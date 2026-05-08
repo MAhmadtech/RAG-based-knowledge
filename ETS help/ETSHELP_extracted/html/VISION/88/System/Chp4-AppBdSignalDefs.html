@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>ETS-88 System - Application Board Signal Definitions</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-AN88-APPB-RDSIGNALDEFS" />
+<meta name="Microsoft.Help.F1" content="ETS-88 Application Board Signal Definitions" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(stylesheet Link - will need to adjust according to topic location)======================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+</head>
+
+<!--(BODY)=========================================================-->
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h1>Application Board Signal Definitions</h1>
+     
+<ul>
+<li class="basic"><a href="#APPBRDLAYOUTS">Application Board Layouts</a></li>
+<li class="basic"><a href="#EEPROMWIRINGANDUSE">EEPROM Wiring and Use</a>
+<ul>
+	<li class="level2"><a href="Writing_and_Reading_EEPROM.html">Writing and Reading the EEPROM</a></li>
+    </ul>
+    </li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="APPBRDLAYOUTS" id="APPBRDLAYOUTS" />Application Board Layouts</h3>
+<div class="figure" align="center">
+<p class="CenteredText"><a href="../../../../Graphics/Drawings/System_Connections/ETS-88/88_App_Bd_Layout_FULL.png"><img src="../../../../Graphics/Drawings/System_Connections/ETS-88/88_App_Bd_Layout_small.png" alt="ETS-88 Application Board Layout" /></a></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Application Board Layout (Single Sector)</p>
+<p class="TableCaption">[Click image for larger version]</p>
+</div>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<p class="CenteredText"><a href="../../../../Graphics/Drawings/System_Connections/ETS-88/88_App_Bd_Layout_Bridged-LEFT_FULL.png"><img src="../../../../Graphics/Drawings/System_Connections/ETS-88/88_App_Bd_Layout_Bridged-LEFT_small.png" alt="ETS-88 Bridged App Board Layout Left Side" /></a></p>
+<p class="CenteredFigureLabel">Figure 2 &#8211; Application Board Layout (Bridged - Left Side)</p>
+<p class="TableCaption">[Click image for larger version]</p>
+</div>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<p class="CenteredText"><a href="../../../../Graphics/Drawings/System_Connections/ETS-88/88_App_Bd_Layout_Bridged-RIGHT_FULL.png"><img src="../../../../Graphics/Drawings/System_Connections/ETS-88/88_App_Bd_Layout_Bridged-RIGHT_small.png" alt="ETS-88 Bridged App Board Layout Right Side" /></a></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; Application Board Layout (Bridged - Right Side)</p>
+<p class="TableCaption">[Click image for larger version]</p>
+</div>
+<p>&#160;</p>
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: When working with the standard ETS-88 application board, all connections are made at the 'Jxxx' numbered pins.&#160; When working with the prototyping version of the application board, connections are made at the 'Hxxx' numbered pins.&#160; The signals are the same regardless of 'H' or 'J' designation.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">Please refer to DOCP1068 &#8211; ETS-88 Pin Listing Spreadsheet (available on Teradyne's <a href="https://ebusiness.teradyne.com/login/STDlogin.html">Semiconductor Test eKnowledge site</a>) &#8211; for a complete listing of the ETS-88 Application Board signal definitions.&#160; Figure 4 below shows an example of one tab of the pin listing spreadsheet.</p>
+<p>&#160;</p>
+<div class="figure" align="center">
+<p class="CenteredText"><a href="../../../../Graphics/Screen_Captures/Non-ETS_Software/Excel/ETS-88_Pin_Assignments_Example_FULL.png"><img src="../../../../Graphics/Screen_Captures/Non-ETS_Software/Excel/ETS-88_Pin_Assignments_Example_Small.png" alt="Example ETS-88 Pin Listing" /></a></p>
+<p class="CenteredFigureLabel">Figure 4 &#8211; Example ETS-88 Signal Definitions (ISO-COMM Slot 0/1)</p>
+<p class="TableCaption">[Click image for larger version]</p>
+</div>
+<p>&#160;</p>
+<h4>See Also:</h4>
+<h5><a href="../Service/Chp2b-DualTestHeads.html#DUTP_PATH_RES_SPEC">DUT Power and Signal Interlock Path Resistance Specification</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />       
+<h2><a name="EEPROMWIRINGANDUSE" id="EEPROMWIRINGANDUSE" />EEPROM Wiring and Use</h2>
+  
+<p>The EEPROM provides data storage for board ID, serial number,
+          etc. on an ETS application board.&#160; These EEPROM devices are included with a
+          purchased application board.&#160; The software coding necessary to communicate with
+EEPROM devices is shown in the program coding example on the following pages.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">If you want to place an EEPROM device on the DUT
+          Adapter Board (DAB), Wafer Probe, or on other associated hardware, wire the I2C
+          CLK and I2C DATA lines to a user-supplied EEPROM IC.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">The I2C CLK line connects to pin 6 of the EEPROM and
+          the I2C DATA line connects to pin 5 of the EEPROM.&#160; On the ASM5111 application
+          board, the I2C CLK signal is at pin H102-45, and the I2C DATA signal is at pin
+          H103-45.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">Up to four EEPROMs can be connected to the I2C
+          serial bus.&#160; This bus consists of two lines - I2C&#160;CLK and I2C DATA.&#160; Each
+          EEPROM on the bus must have its own unique hard-wired address per the table
+          below.&#160; The ETS application board ID functions use the 'Key' parameter in this
+table to select the desired EEPROM:</p>
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="TableCaption">Table 1 – Typical EEPROM Wiring for ETS-88&trade; Testers</p>
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 600px;"
+width="600"
+cellpadding="2"
+cellspacing="0">
+
+<col width="10%" />
+<col width="40%" />
+<col width="25%" />
+<col width="25%" />
+
+
+<tr valign="middle">
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:10%;" width="10%"><p class="TableHeadProto">Key</p></th>
+    
+	<th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:40%;" width="40%"><p class="TableHeadProto">Board Description</p></th>
+    
+	<th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">A2(pin 3)</p></th>
+    
+	<th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">A1(pin 2)</p></th>
+    
+	
+</tr>
+
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">0</p></td>
+  <td class="basicell"><p class="TableTextProto">Performance Board (User DUT Board)</p></td>
+  <td class="basicell"><p class="TableTextProto">Ground</p></td>
+  <td class="basicell"><p class="TableTextProto">Ground</p></td>
+
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">1</p></td>
+  <td class="basicell"><p class="TableTextProto">DUT Adapter Board </p></td>
+  <td class="basicell"><p class="TableTextProto">Pull-up</p></td>
+  <td class="basicell"><p class="TableTextProto">Pull-up</p></td>
+
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">2</p></td>
+  <td class="basicell"><p class="TableTextProto">MCU (ETS internal use only)</p></td>
+ <td class="basicell"><p class="TableTextProto">N/A</p></td>
+ <td class="basicell"><p class="TableTextProto">N/A</p></td>
+</tr>
+
+</table>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/ETS-88/EEPROMconn.png" alt="ETS-88 EEPROM Wiring" /></p>
+<p class="CenteredFigureLabel">Figure 5 &#8211; Typical EEPROM Wiring for ETS-88&trade; Testers</p>
+
+</div>
+
+<p>&#160;</p>
+
+<h5>See Also: <a href="Writing_and_Reading_EEPROM.html">Writing and Reading the EEPROM</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="ETS-88_System.html">Back to the ETS-88 System Overview</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.1 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

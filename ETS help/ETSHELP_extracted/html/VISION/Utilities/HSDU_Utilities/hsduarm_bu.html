@@ -1,0 +1,1438 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hsduarm( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hsduarm" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hsduarm"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hsduarm</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;">
+<col style="width: 450px;">
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150px">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450px">
+<p class="TableCode">hsduarm, status, board, cvrtsPerChan, numSamples, 
+ numSlices, mode;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150px">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450px">
+<p class="TableCode">sampleInterval, triggerDelay;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hsduarm</span>(board, cvrtsPerChan, numSamples, sampleInterval, 
+ numSlices = 1, triggerDelay = 0.0, mode = HSDU_NORMAL);<br />
+ &#160;</p>
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;"/>
+<col style="width: 75px;"/>
+<col style="width: 575px;"/>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">board</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680px">
+<p class="TableTextProto">The HSDU board to arm. Each 
+ board contains four channels.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">Valid values for board are as follows:<br />
+HSDU0_3 (= -2) for channels 0 &#8211; 3<br />
+HSDU4_7 (= -3) for channels 4 &#8211; 7<br />
+HSDU_ALL (= -1) for channels 0 &#8211; 7<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">cvrtsPerChan</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680px">
+<p class="TableTextProto">The number of converters per channel to use on <span class="CourierSpan">board</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">Valid values are as follows: <br />
+HSDU_1CONVERT = 0<br />
+HSDU_2CONVERT = 1<br />
+HSDU_4CONVERT = 2<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">numSamples</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680px">
+<p class="TableTextProto">The number of samples to acquire per slice.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">See the Description below for valid values. 
+ <br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">sampleInterval</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680px">
+<p class="TableTextProto">The sampling interval for the acquisition in &#181;s.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">The minimum sample rate is 10000.0 (10&#160;ms).<br />
+See the Description below for maximum sample rates.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">numSlices</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680px">
+<p class="TableTextProto">The number of slices to be acquired.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">Valid values are between 1 and 200.<br />
+This is an optional parameter. The default is 1.<br />
+<strong>NOTE: Each slice requires its own trigger, and there 
+ must be TBD deadtime from the time one slice ends to the next trigger.<br />
+&#160;</strong></p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">triggerDelay:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680px">
+<p class="TableTextProto">The trigger delay in &#181;s. This 
+ value can be negative for pretriggering or positive for posttriggering.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">See the Description below for valid values.<br />
+This is an optional parameter. The default is 0.0.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode"
+	style="margin-right: 0px;">mode:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680px">
+<p class="TableTextProto">The mode in which to arm the HSDU.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575px">
+<p class="TableTextProto">Valid values are HSDU_NORMAL = 0 or HSDU_MCU = 1.<br />
+HSDU_NORMAL is the only available <span class="CourierSpan">mode</span>.<br />
+This is an optional parameter The default is HSDU_NORMAL.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">status: SUCCESS (0) if OK; nonzero (fatal error 
+ number) on error.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="500">
+<col/>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="Normal-Indent">See examples in <span class="CourierSpan"><a href="hsduset.html">hsduset()</a></span> and <span class="CourierSpan"><a href="hsdutriggermode.html">hsdutriggermode()</a></span>.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.03g<br />&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p class="NOTE--Text">NOTE: Each board has four input channels. The 
+ HSDU0_3 board contains channels 0&#160;&#8211;&#160;3 and the HSDU4_7 board 
+ contains channels 4 &#8211; 7. See 
+ <span class="CourierSpan"><a href="hsdumode.html">hsdumode()</a></span> on 
+ the impact of using HSDU_COMBINE board mode.<br />&#160;</p>
+
+<p>This utility sets the horizontal controls of <span class="CourierSpan">board</span>. When an 
+ internal trigger event is about to occur, it arms all channels on <span class="CourierSpan">board</span> that are 
+ set to HSDU_ON using <span class="CourierSpan">hsduset()</span>. When an 
+ external trigger event is about to occur, it also arms all channels on 
+ <span class="CourierSpan">board</span> that 
+ are set to HSDU_ON using <span class="CourierSpan">hsduset()</span>. If none 
+ of these conditions are met, the board is not armed and no fatal error 
+ is returned.<br />&#160;</p>
+
+<p>Note that while channels 0 &#8211; 3 (and channels 4 &#8211; 7) may have 
+ different vertical settings, they must have the same horizontal settings. The vertical 
+ settings are the range, offset, coupling, and bandwidth, while the horizontal 
+ settings are the <span class="CourierSpan">sampleInterval</span>, 
+ <span class="CourierSpan">triggerDelay</span>, 
+ <span class="CourierSpan">numSamples</span>, and 
+ <span class="CourierSpan">numSlices</span>.<br />&#160;</p>
+
+<p>The HSDU allows you to combine the converters (and memories) 
+ from the four channels to analyze single or dual input channel(s). You 
+ can set up to allow all four channels to use one converter each (HSDU_1CONVERT), 
+ two channels to use two converters each (HSDU_2CONVERT), or one channel 
+ to use four converters (HSDU_4CONVERT).<br />&#160;</p>
+
+<p class="NOTE--Text">NOTE: When you use two or four converters 
+ per channel, you are limited to how many channels can be turned on using 
+ <span class="CourierSpan">hsduset()</span>. Only two 
+ channels per board can be turned on when you use two converters per channel, 
+ and only one channel per board can be turned on when you use four converters 
+ per channel.<br />&#160;</p>
+
+<p>Valid <span class="CourierSpan">sampleInterval</span>, <span class="CourierSpan">numSamples</span>, 
+ and <span class="CourierSpan">numSlices</span> 
+ are determined by the number of converters per channel that are 
+ being used to acquire data per <span class="CourierSpan">board</span>.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				x-cell-content-align: Center;
+				border-spacing: 0px;
+				float: aligncenter;
+				width: 400px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="400">
+<col style="width: 40%;"/>
+<col style="width: 20%;"/>
+<col style="width: 40%;"/>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="40%">
+<p class="TableHeadProto">Converters per Channel</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">Max. Samples</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="40%">
+<p class="TableHeadProto">Max. Sample Interval</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextProto">1 (HSDU_1CONVERT)</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">128K</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextProto">1 ns/pt (1GS/s)</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextProto">2 (HSDU_2CONVERT)</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">256K</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextProto">500 ps/pt (2GS/s)</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextProto">4 (HSDU_4CONVERT)</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">512K</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextProto">250 ps/pt (4GS/s)</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>To determine the max. <span class="CourierSpan">numSamples</span> 
+ when <span class="CourierSpan">numSlice</span> 
+ is something other than 1, divide the max. samples shown in the table above by the number of slices that you are requesting.<br />&#160;</p>
+
+<p>Some memory overhead is required for each waveform. Therefore, the max. number of samples may be reduced by a small amount.<br />&#160;</p>
+
+<p>Sample rates can be programmed from 100 samples/second up to 4 Gigasamples/second 
+ in a 1, 2, 2.5, 4, 5 sequence. Therefore, 
+ valid Sample Intervals in &#181;s are as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;
+				x-cell-content-align: Center;
+				border-spacing: 0px;
+				width: 400px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="400">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.00025</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.0004</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.0005</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.001</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.002</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.0025</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.004</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.005</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.01</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.02</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.025</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.04</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.05</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.2</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.25</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.4</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">0.5</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">1.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">2.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">2.5</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">4.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">5.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">10.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">20.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">25.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">40.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">50.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">100.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">200.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">250.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">400.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">500.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">1000.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">2000.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">2500.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">4000.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">5000.0</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">10000.0</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>The trigger <span class="CourierSpan">triggerDelay</span> 
+ parameter is the time from when the trigger occurs to the start of waveform 
+ recording. If 
+ this number is negative, you have a pretrigger acquisition. In 
+ this case, <span class="CourierSpan">triggerDelay</span> cannot become more negative than -1 * <span class="CourierSpan">sampleInterval</span> 
+ * <span class="CourierSpan">numSamples</span>. The 100% 
+ pretrigger condition is where the <span class="CourierSpan">triggerDelay</span> 
+ equals -1 * <span class="CourierSpan">sampleInterval</span> 
+ * <span class="CourierSpan">numSamples</span>. This indicates 
+ that all data is acquired before the trigger.</p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">triggerDelay</span> 
+ is positive, you have a posttrigger acquisition. The 
+ max. <span class="CourierSpan">triggerDelay</span> 
+ setting for a posttrigger acquisition is 200 Million * <span class="CourierSpan">sampleInterval</span>.<br />&#160;</p>
+
+<p>The <span class="CourierSpan">triggerDelay</span> 
+ parameter is an optional parameter that defaults to 0.0.<br />&#160;</p>
+
+<h4>Future</h4>
+
+<p class="Normal-Indent">If the <span class="CourierSpan">mode</span> 
+ is HSDU_NORMAL, these channels are armed and ready for single or multiple 
+ triggers on completion of this utility. If 
+ the <span class="CourierSpan">mode</span> 
+ is HSDU_MCU, the channels are not armed and ready until the next <span class="CourierSpan">mcustart()</span> 
+ or <span class="CourierSpan">mcurun()</span> 
+ utility call.<br />&#160;</p>
+
+<p class="Normal-Indent">The <span class="CourierSpan">mode</span> 
+ parameter is an optional parameter that defaults to HSDU_NORMAL.<br />&#160;</p>
+
+<h4>NOTE </h4>
+
+<p class="Normal-Indent">Typically, the number of parameters in a utility 
+ call is fixed and every parameter must be assigned some value. However, 
+ as in the case of this utility and others, using optional parameters allows 
+ you to call a utility with an arbitrary number of parameters. When 
+ the utility is executed, the default value of the optional parameter is 
+ used unless some other value is given. If 
+ you do not want to use the default value of the parameter, all parameters 
+ up to and including the optional parameter must be assigned. Check 
+ the parameter list above for all optional parameters.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="high_speed_digitizer_unit_hsdu_utilities.html">Back to High Speed Digitizer Unit (HSDU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

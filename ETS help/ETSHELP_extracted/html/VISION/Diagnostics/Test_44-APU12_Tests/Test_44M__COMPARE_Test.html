@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 44M: COMPARE Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 44M: COMPARE Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that the <span class="CourierSpan">apu12compare()</span> 
+ and <span class="CourierSpan">apu12getcomparedata()</span> 
+ utilities work correctly.&#160;&#160;This 
+ test only runs on diagnostic level 3, and does not use the diagnostic 
+ board.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>The test creates a group of all six pins on the APU-12 bank, uses <span class="CourierSpan">apu12set()</span> to set 
+ each pin to a different force voltage value, then opens the high side 
+ output relays and closes the high side F/S relay.&#160;&#160;It 
+ also opens the low side output relay, closes the low side F/S relay, and 
+ closes the low side park relay.&#160;&#160;The 
+ 15K Home load is also closed for each pin.&#160;&#160;The 
+ values forced and expected measurements are:</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Diagnostics/Test44M_Table.png" alt="image" /></p>
+
+<p>First, an <span class="CourierSpan">apu12compare()</span> 
+ is done with limits set to 0.0 and 2.5.&#160;&#160;An 
+ <span class="CourierSpan">apu12getcomparedata()</span> 
+ is done and the results are checked to ensure that the first 3 pins fail 
+ and the last 3 pins pass.</p>
+
+<p>&#160;</p>
+
+<p>Next, another <span class="CourierSpan">apu12compare()</span> 
+ is done with limits set to -2.5 and 2.5.&#160;&#160;An 
+ <span class="CourierSpan">apu12getcomparedata()</span> 
+ is done and the results are checked to ensure that all six pins pass.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_44_-_analog_pin_unit_12_apu-12.html">Back to Test 44 - Analog Pin Unit 12 (APU-12)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_44N__SETCAPLOAD_Test.html">Test 44N: SETCAPLOAD Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

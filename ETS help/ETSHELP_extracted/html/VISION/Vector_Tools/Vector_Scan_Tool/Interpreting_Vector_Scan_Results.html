@@ -1,0 +1,307 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Interpreting Vector Scan Results</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Interpreting Vector Scan Results</h1>
+
+<p>&#160;</p>
+
+<h4><a href="Interpreting_Vector_Scan_Results.html#Step_ModeState">Step 
+ and Mode/State </a></h4>
+
+<h4><a href="Interpreting_Vector_Scan_Results.html#TDI_TDO_Display">TDI 
+ and TDO Display </a></h4>
+
+<h4><a href="Interpreting_Vector_Scan_Results.html#Instruction_Mnemonics">Instruction 
+ Mnemonics </a></h4>
+
+<h4><a href="Interpreting_Vector_Scan_Results.html#ShowModeInstrChanges">Show 
+ Mode/Instruction Changes Buttons </a></h4>
+
+<h4><a href="Interpreting_Vector_Scan_Results.html#FindFailGroupButton">Find 
+ Fail Group Button/Field </a></h4>
+
+<h4><a href="Interpreting_Vector_Scan_Results.html#RescanButton">Rescan 
+ Button </a></h4>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align=center
+	size=4
+	color=#000080>
+
+
+<h2><a name="Step_ModeState"></a>Step and Mode/State</h2>
+
+<p>The Step column identifies the vector step that the scan tool is interpreting. The scan 
+ tool starts from step 1 when translating a vector, walking through the 
+state table and following the expected flow the device should take.<br />&#160;</p>
+
+<p>When the tool first initializes, step 1 is the first step displayed 
+ by default. The 
+ scan tool assumes that at step 1 the device is in reset mode. If 
+ a TRST pin is defined, the state of the TRST pin also defines the 
+ reset state. If 
+ the TRST is a logic "0", the scan tool assumes that the state machine is 
+ also reset, in accordance with the 1149.1 specification. The 
+scan tool state machine does not advance until TRST is a logic "1."<br />&#160;</p>
+
+<p>You can move to a particular step using either of the following methods:</p>
+
+<ul>
+	
+	<li class="basic">Slide the 
+ right scroll bar down.</li>
+	
+	<li class="basic">Type the 
+ number of the step you want to jump to in the white cell under the Step 
+ column heading and press &lt;Enter&gt;.</li>
+</ul>
+
+<p>The Mode/State column displays the state change that occurs at each 
+step.<br />&#160;</p>
+
+<p>The mode/state abbreviations used in the scan tool correspond to standard abbreviations used in the <span style="color: #0000ff;">&quot;SVF&quot; 
+ standard</span>, and should be familiar to test engineers with some knowledge 
+ of the 1149.x specification. The 
+ state order is described in the <span style="color: #0000ff;">TAP Controller</span> 
+section and is also available from other sources.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="TDI_TDO_Display"></a>TDI and TDO Display</h2>
+
+<p>The details of TDI and TDO are displayed horizontally to simplify interpretation 
+ of the vectors. When 
+ the TDI is shifted in and TDO shifted out, the whole pattern is shown 
+ in the TDI or TDO cell that corresponds to the step on which the shift 
+ takes place. This 
+ always happens during a SHIFT-IR or a SHIFT-DR state. The 
+ step displayed is the step where the shift is activated. That 
+step is actually one vector step before the first valid TDI/TDO bit.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Scan_Tool/EpsilonTDI+TDO.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; TDI and TDO Data (Binary Display 
+ Format)<br />&#160;</p>
+
+<p>The data display defaults to binary. However, you can also view vectors in hex. To 
+ display vectors in hex, right-click in the scan tool control area 
+ and select Display in hex from the pop-up menu.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Scan_Tool/EpsilonHexDisplay.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Data Displayed in Hex Mode<br />&#160;</p>
+
+<p>If all TDI/TDO bits are not visible in a cell, you can view the 
+ hidden values by clicking in the cell and using the left and right arrow 
+ keys to scroll through the data.<br />&#160;</p>
+
+<p>If you place your pointer over a bit in a cell in the TDI or TDO column, 
+ a tooltip pops up showing the bit position of the TDI/TDO word. If 
+ the TDI/TDO word is shifted out from the scan path, and the BSDL contains 
+ a description and name for the bit in the path, the tooltip displays 
+ the name.<br />&#160;</p>
+
+<p>The scan tool uses the IEEE 1149-specified rule that the LSB is shifted 
+ first (and displayed on the right), and the MSB is shifted in last (and 
+ displayed on the left).<br />&#160;</p>
+
+<p>If the Vector Editor is in Debug mode, and the fail memory indicates 
+ a TDO bit has failed, its line is highlighted in light red. The 
+ fail bit is highlighted with a darker red. Also, 
+ when the Vector Editor is in Debug mode, you can change TDO/TDI bits. See <a href="../Vector_Debugger.html">Debug Mode</a>.<br />&#160;</p>
+
+<p>Only the first 1023 bits of TDI/TDO are displayed in a cell. However, 
+ the TDI/TDO stream can be unlimited. The 
+ scan tool ignores any steps containing more then 1023 bits until the 
+ state machine changes.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="Instruction_Mnemonics"></a>Instruction Mnemonics</h2>
+
+<p>If the mode is SHIFT-IR, an instruction is being shifted in on the TDI. If the 
+ BSDL file contains the mnemonic for the instruction, the instruction mnemonic 
+ is displayed in the INST column.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Scan_Tool/EpsilonInstructionMnemonic.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; Instruction Mnemonic Example<br />&#160;</p>
+
+<p>In the above example, the instruction is ISC_INIT, which is the command 
+ 11110000.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="ShowModeInstrChanges"></a>Show Mode Changes and Show Instr Changes 
+ Buttons</h2>
+
+<p>To display each step change &#8211; that is, when the Mode/State changes &#8211; 
+ click the <span style="font-weight: bold;">Show Mode Change</span> 
+ button. Each 
+ time the device's internal state changes, the state name and step is displayed on a new line. This 
+ is the default mode.<br />&#160;</p>
+
+<p>If each state change is not of particular interest, and only the data 
+ shifted through the TDI/TDO data is desired, click the <span style="font-weight: bold;">Show 
+ Instr Change</span> button. The 
+ display only shows the instruction when a SHIFT-IR or SHIFT-DR instruction 
+ is executed.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Scan_Tool/EpsilonShowInstructionChanges.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; Display Options: Show Instruction 
+ Changes<br />&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="FindFailGroupButton"></a>Find Fail Group Button</h2>
+
+<p>You can use the scan tool to find occurrences of specific failures by 
+ entering a number in the box to the right of the <span style="font-weight: bold;">Find 
+ Fail Group</span> button, then clicking that button. For 
+ example, enter a 10 in the Find Fail Group field, then click the <span 
+ style="font-weight: bold;">Find Fail Group</span> button to find the 10th 
+ group of failure.<br />&#160;</p>
+
+<p>Since each cell in the TDO column is limited to 1024 characters, group 
+ failures are only visible if they are within the data display limit.<br />&#160;</p>
+
+<p>If there are no failures, or fewer failures than you search for, the 
+ scan tool pops up a message saying, "Count exceeds number of failures."</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="RescanButton"></a>Rescan Button</h2>
+
+<p>At times, you may need to rescan vectors from the beginning 
+ to "refresh" the results. Clicking 
+ the Rescan button clears the internal memory and starts interpreting 
+ vectors from step 1 up to the current step. You 
+ may want to rescan if, for example, you add new vectors in the Vector 
+ Editor or change a data bit and want to verify the change. The 
+ scan tool alerts you of changes requiring a rescan by changing the 
+ text displayed on the <span style="font-weight: bold;">Rescan</span> button 
+ to "<span style="font-weight: bold;">Requires Rescan</span>." However, you 
+ can rescan at any time.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<p class="SectionRevisionHead"><a href="Using_the_Scan_Tool.html">Back to 
+ Using the Scan Tool</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Vector_Scan_Tool_Views.html">Views 
+ </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

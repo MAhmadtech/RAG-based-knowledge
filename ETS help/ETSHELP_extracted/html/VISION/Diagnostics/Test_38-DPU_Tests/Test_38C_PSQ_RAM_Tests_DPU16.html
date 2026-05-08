@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38C: PSQ RAM Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38C: PSQ RAM Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+  <li class="basic">Only run this test if there is a PSQ module on the board.<br />
+  &#160;</li>
+</ul>
+<h3>Description:</h3>
+
+<ul>
+  <li class="basic">Run at all levels.  </li>
+</ul>
+<p>This test performs the following checks on each RAM module on the PSQ:</p>
+
+<ul>
+<li class="basic">PSQ Instruction RAM&#160;&#160;&#160;&#160; (Op Codes)</li>
+
+<li class="basic">PSQ Auxiliary RAM &#160;&#160;&#160;&#160;&#160; (Capture, PSQ Trig, TMU Arm)</li>
+
+<li class="basic">PSQ Event RAM</li>
+
+<li class="basic">PSQ Event Jump RAM</li>
+
+</ul>
+
+<p>&#160;</p>
+
+<p>This test includes two subtests:</p>
+
+<h4 style="margin-left: 25px;">1.) PSQ RAM Address Line Walk &#8211;</h4>
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">a)&#160;Walks the address lines from 0 to 0x100000 (0x200000 for DPU16-8M).&#160;&#160;This tests the first RAM chip.</p>
+
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">b)&#160;Then, walks the address lines from 0x200000 to 0x280000 (0x400000 to 0x600000 for DPU16-8M).&#160;&#160;This tests the address lines on the second RAM chip.<br />
+<b><i>Error Text:</i></b> &quot;PSQ RAM: Address Walk &lt;address&gt;&quot;</p>
+
+<p style="margin-left: .5in;">&#160;</p>
+
+<h4 style="margin-left: 25px;">2.)&#160;PSQ RAM Auto-Increment Test &#8211;</h4>
+<p class="Normal-Indent">This test selects a random address in a single chip's 
+ range, and writes 0x100 bytes to the RAM using the Auto-Increment bit 
+ on the PSQ using the following procedure:</p>
+
+<p style="margin-left: .5in;">&#160;</p>
+
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">a)&#160;Writes 256 bytes of random 
+ data to a random starting address using the Auto-Increment bit.&#160; 
+Sets the address in the range of the first RAM chip (addresses 0 to 0x1FFFFF).</p>
+
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">b)&#160;Checks the address after a 
+ write operation.&#160; Should be incremented by 0x100 bytes from start.<b><i><br />
+Error Text:</i></b> &quot;PSQ RAM: AUTOINC WRITE ADDRESS&quot;<br />&#160;</p>
+
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">c)&#160;Reads 256 bytes of random data 
+ using the Auto-Increment bit starting from the same address as in step 
+a) above.&#160; </p>
+
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">d)&#160;Checks the address after a 
+ read operation.&#160; Should be incremented by 0x100 bytes from start.<b><i><br />
+Error Text:</i></b> &quot;PSQ RAM: AUTOINC READ ADDRESS&quot;<br />&#160;</p>
+
+<p class="Normal" style="text-indent: -20px; margin-left: 65px;">e)&#160;Checks each element read back 
+ to ensure it matches random data written in step a) above.<b><i><br />
+Error Text:</i></b> &quot;PSQ RAM: AUTOINC &lt;address&gt;&quot;</p>
+
+<p style="margin-left: .75in;">&#160;</p>
+
+<p style="margin-left: .75in;">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 
+ DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38D_Pattern_RAM_Tests_DPU16.html">Test 
+ 38D: Pattern RAM Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.1 [2010A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

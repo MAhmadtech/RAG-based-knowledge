@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>groupgetresults( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="groupgetresults" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="groupgetresults"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">groupgetresults</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">groupgetresults</span>(), status, size;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">RESULTS_STR</p></td>
+<td>
+<p class="TableCode">results[];</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">groupgetresults</span>(results, size);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">results</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to an array that is filled with the 
+ measured results from the last group measurement utility.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">NULLPTR is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Pointers to arrays of integers.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">The array size of the <span class="CourierSpan">results</span> 
+ array.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">The number of resource results in 
+ the <span class="CourierSpan">results</span> array.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility returns the measured results from the last measurement 
+ utility called that operated on a group of resources. The 
+ measured values are returned in the <span class="CourierSpan">results</span> 
+ parameter, which is a user-defined variable of type RESULTS_STR. RESULTS_STR is defined in the <span class="CourierSpan">cdef500d.h</span> header file as follows:</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">typedef struct</span></p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> resource;&#160;<span class="CodeGreen">// ISO-COMM position 
+ or pin number</span></p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> site;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// site, 0-15, -1 
+ if not assigned to a site, -2 if resource is off</span></p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> value;&#160;<span class="CodeGreen">// measured value, 
+ 0.0 if resource is off</span></p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> PassFail;&#160;<span class="CodeGreen">// Filled in by msLogDataAll(), 
+ +1, 0, -1, +2</span></p>
+<p class="CodeBlack">} RESULTS_STR;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>Each array element of this structure is filled with the appropriate 
+ data for each resource in the group. The 
+ <span class="CourierSpan">size</span> parameter is the array element size 
+ of <span class="CourierSpan">results</span>. For example, if <span class="CourierSpan">results</span> 
+ is defined as:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent">RESULTS_STR results[<span class="CodeRed">8</span>];</p>
+
+<p>&#160;</p>
+
+<p>a call to <span class="CodePink">groupgetresults</span><span class="CourierSpan">()</span> appears as:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">groupgetresults</span>(results, <span class="CodeRed">8</span>);</p>
+
+<p>&#160;</p>
+
+<p>If the number of resources in a group is less than <span class="CourierSpan">size</span>, the <span class="CourierSpan">results</span> array is 
+ terminated by a -1 in the resource field. The 
+ return value of this utility indicates how many values were put into the 
+ <span class="CourierSpan">results</span> array. If 
+ <span class="CourierSpan">results</span> is a NULLPTR, the return value 
+ still indicates how many results are available.<br />
+<br />
+A call to <a href="../Init_Utilities/etsinit.html"><span class="CourierSpan">etsinit()</span></a> clears the <span class="CourierSpan">results</span> array.</p>
+
+<p>&#160;</p>
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: You can also datalog directly from the buffer. In this case, a call to <span class="CodePink">groupgetresults</span><span class="CourierSpan">()</span> is unnecessary.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_Grouping_Utilities.html">Back to Multisite &amp; Grouping Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 [2013A GR]</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>msFailSite( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="msFailSite" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="msFailSite"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">msFailSite</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td><p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">msFailSite(), ret;</p></td></tr>
+
+<tr valign="middle">
+<td><p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">site;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">msFailSite</span>(<span class="CodeGray">site</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">site:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The test site to mark as failed.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 63.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p class="footnote-text"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This function marks a subtest failure for the specified test site. If 
+ the STOP ON FAIL flag is set to ON, using this function to mark a failure 
+ causes the <span class="CourierSpan">msSiteStat()</span> function 
+ to return FALSE for subsequent subtests. Tester 
+ resources can also be affected by this function if the resources have 
+ been assigned to the site using the <span class="CourierSpan">msGroupSite()</span> 
+ function. If 
+ the STOP ON FAIL flag is set to ON, the grouped resources are ungrouped 
+ from any groups they have been put into by the <span class="CourierSpan">msgroup()</span> 
+ or <span class="CourierSpan">groupset()</span> utilities. If 
+ a resource is ungrouped during a test run, it is automatically put 
+ back into its original group when the next test run starts. If 
+ the STOP ON FAIL fly is ON, the site disconnect function <span class="CourierSpan">OnFailSite()</span> is called.</p>
+<p>If the return value of a subtest is set to FAILURE, -1, then all active 
+ test sites are marked as failures, and if STOP ON FAIL is set to ON, 
+ the entire test stops and the subsequent subtests are not called. The preferred 
+ method for a subtest return value is as follows:</p>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="Code25pxIndent"><font color="maroon">test1</font><font color="black">()</font></p>
+<p class="Code25pxIndent"><font color="black">{</font></p>
+<p class="Code25pxIndent"><font color="black">&#160;.</font></p>
+<p class="Code25pxIndent"><font color="black">&#160;.</font></p>
+<p class="Code25pxIndent"
+	style="margin-top: 0; margin-bottom: 0;"><font color="black">&#160;.&#160;</font></p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span><font color="black">(</font><span class="CodePink">msSiteStat</span><font color="black">(</font><span class="CodeRed">-1</span><font color="black">));</font></p>
+<p class="Code25pxIndent"><font color="black">}</font></p>
+<p class="Code25pxIndent"><font color="black">&#160;</font></p></td></tr>
+</table>
+
+<p>If any sites are still valid, subsequent subtests are still called, 
+ and it is up to the user to call the <span class="CourierSpan">msSiteStat()</span> 
+ function in subtests to determine if the test site should be tested.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_functions.html">Back to Multisite Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">2.0&#160;[2007B]</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

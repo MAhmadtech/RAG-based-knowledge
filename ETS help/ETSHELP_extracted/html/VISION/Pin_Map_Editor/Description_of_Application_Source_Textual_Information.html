@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Description of Application Source Textual Information</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Application Source Textual Information</h2>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">CAUTION: This section describes text information 
+ in application source files. The 
+ purpose is to clarify the format of this text and how 
+ it relates to low level operation of the PME. ETS strongly 
+ recommends against making manual modifications to pin mapping information. Use the 
+ PME to create and write this information.</p>
+
+<p>The PME adds information to both the application's implementation (cpp) 
+ and header (h) files. This 
+ information has a specific syntactical structure. This 
+ structure is unforgiving, and a syntactical error may cause important pin 
+ information to be lost. Therefore, avoid modifying the structure.<br />&#160;</p>
+
+<p>All statements in the PME header and implementation file sections are 
+ handled using compiler macros and templates. These 
+ templates are contained in the testmain.h header file. Again, 
+ the structure of this header file is extremely strict. Do not edit it in any way.<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4>Header File Text</h4>
+
+<p class="CodeComment">//{{AFX_ETS_PIN_DEFINITION</p>
+
+<p class="CodeComment">// Caution:: The following pin definitions are filled 
+ in by the PinMap Editor.</p>
+
+<p class="CodeComment">...</p>
+
+<p class="CodeComment">//}}AFX_ETS_PIN_DEFINITION</p>
+
+<p class="CodeComment">//{{AFX_ETS_GROUP_DEFINITION</p>
+
+<p class="CodeComment">// Caution:: The following group definitions are 
+ filled in by the PinMap Editor</p>
+
+<p class="CodeComment">...</p>
+
+<p class="CodeComment">//}}AFX_ETS_GROUP_DEFINITION<br />&#160;</p>
+
+<p>The first time you run the PME for a given application, it inserts header 
+ and footer sections in the application's .h file to identify the pin mapping 
+ information. Pin 
+ definitions are contained in the <span class="CourierSpan">//{{AFX_ETS_PIN_DEFINITION</span> 
+ and <span class="CourierSpan">//}}AFX_ETS_PIN_DEFINITION</span> 
+ statements. Similarly, 
+ group definitions are added between the <span class="CourierSpan">//{{AFX_ETS_GROUP_DEFINITION</span> 
+ and <span class="CourierSpan">//}}AFX_ETS_GROUP_DEFINITION</span> 
+ statements. All 
+ of these statements are required. If 
+ any of these statements are missing, or their syntax modified, the PME 
+ cannot locate the information it requires. The 
+ statements must exist exactly as listed.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4>Implementation File Text</h4>
+
+<p>PME information in the implementation (cpp) file is always located 
+ after the ETS closing statement for the datasheet values:</p>
+
+<p class="CodeComment">//}}AFX_ETS_PRODUCT_DATASHEET_VARIABLES<br />&#160;</p>
+
+<p>If this statement does not exist, the PME will not know where to add 
+ or look for PME values.</p>
+
+<p class="CodeComment">//{{AFX_ETS_PINMAP(sites = #)</p>
+
+<p class="CodeComment">// Caution:: The 
+ following pin definitions are filled in by the PinMap Editor.</p>
+
+<p class="CodeComment" style="color: #808080; margin-left: 66px;">DECLARE_PINMAP</p>
+
+<p class="CodeComment" style="color: #808080; margin-left: 66px;">END_PINMAP</p>
+
+<p class="CodeComment">//}}AFX_ETS_PINMAP</p>
+
+<p class="CodeComment">//{{AFX_ETS_GROUPMAP</p>
+
+<p class="CodeComment">// Caution:: The following group definitions are 
+ filled in by the PinMap Editor</p>
+
+<p class="CodeComment" style="color: #808080; margin-left: 66px;">DECLARE_GROUPMAP</p>
+
+<p class="CodeComment" style="color: #808080; margin-left: 66px;">END_GROUPMAP</p>
+
+<p class="CodeComment">//}}AFX_ETS_GROUPMAP<br />&#160;</p>
+
+<p>These statements must exist in order for the PME to identify pin mapping 
+ information. If 
+ these statements do not exist or are incomplete, the PME cannot read pin mapping information contained in them, and the 
+ test program will probably not be able to compile.<br />&#160;</p>
+
+<p>The first line contains the opening<span class="CourierSpan"> 
+ {{//AFX_ETS_PINMAP (sites = #)</span> statement. (In an actual application, 
+ the # would be replaced by the number of sites set up in the PME.) These 
+ site statements are for informational purposes only and are not used 
+ directly by the PME. (The PME determines the number of sites based on the 
+ ADD_PIN information in the header file.) However, they still should not 
+ be edited to ensure proper syntax.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="The_ETS_Pin_Map_Editor.html">Back to Pin Map Editor 
+ Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Resources_Not_Supported.html">Resources Not Supported</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

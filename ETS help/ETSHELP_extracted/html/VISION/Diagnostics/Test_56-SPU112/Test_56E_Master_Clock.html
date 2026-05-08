@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 56E: Master Clock</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 56E: Master Clock</h2>
+
+<p>&#160;</p>
+
+<p>This test points power supply voltages to each ADC 
+ through the diagnostic MUX.&#160;&#160;It then digitizes these voltages 
+ and averages them for the DC measured value.&#160;&#160;The test uses 
+ various SPU clock ratios and compares the number of digitized points to 
+ the number of clocks the Master clock should have sent to the SPU.&#160;&#160;It 
+ then compares each digitized point to the average value.&#160;&#160;Three 
+ specific cases are checked during this test:</p>
+
+<ul>
+	
+	<li class="basic">1 - VADC 
+ clocked only by using SPU_MIADC_OFF in <span class="CourierSpan">sp112adcmode()</span></li>
+	
+	<li class="basic">2 - IADC 
+ clocked only by using SPU_MVADC_OFF in <span class="CourierSpan">sp112adcmode()</span></li>
+	
+	<li class="basic">3 - Both 
+ VADC and IADC are clocked simultaneously. </li>
+</ul>
+
+<p>Test 56E uses the +3.3&#160;V supply to check VADC and the -5&#160;V 
+ supply to check the IADC.&#160;&#160;The 3.3&#160;V expected value is 
+ 3.3 * 100.0 / 5.0 since it is checked in the 100&#160;V range, and the 
+ -5&#160;V expected value in current is -5 * 100.0 / 5.0 since it is 
+ checked in the 100&#160;mA range.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_56-Smart_Pin_Unit_100V_12A_SPU-112.html">Back 
+ to Test 56 &#8211; Smart Pin Unit 100 V / 12 A (SPU-112)</a></p>
+
+<p class="SectionRevisionHead">&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_56F_Output_Continuity.html">Test 
+ 56F: Output Continuity</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.1 [2009B]</p>
+
+<p class="SectionRevisionNumber">&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

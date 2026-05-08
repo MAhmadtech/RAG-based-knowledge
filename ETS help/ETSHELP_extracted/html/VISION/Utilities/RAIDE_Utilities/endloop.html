@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>endloop( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="endloop" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="endloop"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">endloop</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">void <span class="CodePink">endloop</span>()</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack"><span class="CodePink">endloop</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<p class="Util-Text">None</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">None (RAIDE only function)</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<p>The following is an example of a RAIDE looping macro:</p>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				width: 450px;"
+		width="450"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment"># This macro forces 1.3 V on FSS0, then</p>
+<p class="CodeComment"># performs a measurement loop 10 times.</p>
+<p class="CodeBlack">fssset 0 FSS_FV 1.3 FSS_100MA FSS_NOCLAMP FSS_NOCLAMP</p>
+<p class="CodeComment"># Measure Current Loop</p>
+<p class="CodeBlack">beginloop 10 1</p>
+<p class="CodeBlack">fssmi 0 100 1000</p>
+<p class="CodeBlack">endloop</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This function is primarily used in macros to loop on several commands 
+ in the macro. The 
+ <span class="CourierSpan"><span class="CodePink">endloop</span></span> function is the termination point 
+ for the <span class="CourierSpan"><span class="CodePink">beginloop</span></span> command. Macros 
+ execute functions between these two pairs as defined by the <span class="CourierSpan">beginloop</span> macro. RAIDE 
+ searches the macro for a matching <span class="CourierSpan"><span class="CodePink">endloop</span>()</span> 
+ function. If 
+ none is found, the commands following the <span class="CourierSpan"><span class="CodePink">beginloop</span></span> 
+ is executed as if no looping were requested. Nested 
+ <span class="CourierSpan">beginloop/endloop</span> pairs are not supported. 
+ However, if the RAIDE is already in Loop mode (from a previous call to the loop command) nested looping can occur. That is, the macro is 
+ looped on as well as any <span class="CourierSpan">beginloop/endloop</span> 
+ pairs in the macro. Take 
+ care to allow the <span style="font-weight: bold;">STOP</span> button 
+ to terminate both the <span class="CourierSpan">beginloop/endloop</span> 
+ and Loop mode looping.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="raide_specific_controls.html">Back to RAIDE Specific Controls</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

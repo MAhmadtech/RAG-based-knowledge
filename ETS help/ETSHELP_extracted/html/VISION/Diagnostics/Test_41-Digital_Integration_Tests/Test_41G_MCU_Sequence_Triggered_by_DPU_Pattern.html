@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 41G: MCU Sequence Triggered by DPU Pattern</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 41G: MCU Sequence Triggered by DPU Pattern</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that each MCU channel can be triggered to run a sequence 
+ from a DPU pattern.&#160;&#160;It checks MCU channels 0 and 1 by connecting 
+ the clock channel's output to the direct inputs of a QTMU via the diag. 
+ board. </p>
+
+<p>&#160;</p>
+
+<p>The TMU 'start' channel is set to the POS edge of the DRV output of 
+ the first pin on the DPU board.&#160;&#160;The TMU 'stop' channel is connected 
+ to the direct input, set to the NEG edge.&#160;&#160;The digital period 
+ is set to 1&#160;MHz, and a pattern runs that brings the DPU pin high 
+ on step three and generates the MCU trigger signal on step ten.&#160;&#160;The 
+ TMU should read the time from when the DPU pin went high on step three 
+ until the MCU channel started running its sequence after it is triggered 
+ in step ten.&#160;&#160;The expected value is calculated as follows:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				border-spacing: 0px;
+				width: 500px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		width="500"
+		cellspacing="0">
+
+<tr valign="top">
+<td style="width: 664px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="664">
+<p class="CodeComment">// Each period is 1 &#181;sec.</p>
+<p class="CodeBlack">double Period = 1000.0;</p>
+<p class="CodeComment">// MCU main is running at 25 MHz = 40 nsec.</p>
+<p class="CodeBlack">double SrceClk = 40.0;</p>
+<p class="CodeComment">// PSQ Trigger is given one sourceClk before end 
+ of period.</p>
+<p class="CodeBlack">expect = ( 8 * Period )-SrceClk;</p>
+<p class="CodeComment">// MCU takes ~4 master clocks to start up.</p>
+<p class="CodeBlack">expect + = ( 4 * SourceClk );</p>
+<p class="CodeComment">// MCU pulse happens at end of MCU's period.</p>
+<p class="CodeBlack">expect + = ( 1 * Period );</p></td></tr>
+</table>
+</div>
+<p>The test then checks MCU channels 2 through 15.&#160;&#160;The QTMU 
+ cannot directly measure these channels because the diag. board does not 
+ route them to the direct inputs.&#160;&#160;Therefore, the test checks 
+ that the MCU sequence runs by looking for a MCUSTOP Timeout alarm.&#160;&#160;The 
+ test runs a pattern that has 500 digital steps at 1&#160;MHz = 500&#160;&#181;sec.&#160;&#160;The 
+ MCU trigger comes at the end of the pattern, and then the MCU channel 
+ runs its sequence of 1000 ON at 1&#160;MHz = 1000&#160;&#181;sec.&#160;&#160;The 
+ total time from start to finish should be about 1500&#160;&#181;sec.&#160;&#160;The 
+ timeout value is set to 2&#160;msec, and after the pattern runs, the MCU 
+ is checked to make sure it didn't generate an MCUSTOP Timeout alarm.&#160;&#160;Then, 
+ the timeout period is set to 1&#160;msec and the pattern is run again.&#160;&#160;This 
+ time, the MCUSTOP Timeout alarm is expected. </p>
+
+<p>&#160;</p>
+
+<p>Finally, the test runs a pattern that doesn't give any MCU triggers.&#160;&#160;This pattern 
+ is run for each MCU channel, and an MCUSTOP Timeout alarm is expected 
+ after each run.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_41_digital_integration_test.html">Back to Test 41 - Digital Integration Test</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_41H_PSQ_Trigger_Clock_Source_Clocking.html">Test 41H: PSQ Trigger Clock Source-Clocking</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

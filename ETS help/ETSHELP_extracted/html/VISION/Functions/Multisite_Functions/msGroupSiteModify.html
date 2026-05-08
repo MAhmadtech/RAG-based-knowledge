@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>msGroupSiteModify( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="msGroupSiteModify" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="msGroupSiteModify"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">msGroupSiteModify</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">msGroupSiteModify</span>(), status;</p></td></tr>
+
+<tr>
+<td><p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">site, mode;</p></td></tr>
+
+<tr>
+<td><p class="TableCode">char*</p></td>
+<td>
+<p class="TableCode">resources;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">msGroupSiteModify</span>(site, mode, resources, ...);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">site:</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The site number to be modified.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p>&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="TableCode">mode:</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">The modify operation mode.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p class="TableTextProto">TRUE adds resources to the group.<br />
+FALSE removes resources from the group.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">resources:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A character string defining resources to be assigned to the <span class="CourierSpan">site</span></p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid keywords are described in the Description section below.<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+<p style="margin-bottom: 1px;"><span class="CourierSpan">status:</span></p>
+<!--(Table)=========================================================-->
+<table class="util_returns" style="margin-top: 0px;" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p class="Normal-Indent">See <a href="../../Utilities/Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> for a list of error codes and their meanings.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">/* This function takes a variable parameter list 
+ much like sprintf() does, which makes it easier for you to format 
+ string parameters. An example of how to use this syntax is 
+ as follows: */</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> VCC_SITE1 <span class="CodeRed">2</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> ICC_SITE1 <span class="CodeRed">3</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">msGroupSiteModify</span> (<span class="CodePurple">MS_SITE1</span>, TRUE, <span class="CodeBrick">"FSS%d, APU%d"</span>, <span class="CodePurple">VCC_SITE1</span>, <span class="CodePurple">ICC_SITE1</span>);</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 3.01</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This function modifies resources in a site 
+ during execution of a test program. Use this 
+ function to add or remove selected resources from a site. Setting 
+ the '<span class="CourierSpan">mode</span>' parameter to TRUE tells the utility to add the resources 
+ contained in the string that follows. Setting 
+ '<span class="CourierSpan">mode</span>' to FALSE removes the resources from the string.</p>
+
+<p>&#160;</p>
+
+<p>Resources are automatically disqualified from any groups they 
+ are in when a site is marked as a fail using the function <a href="msfailsite.html"><span class="CourierSpan">msFailSite()</span></a>, and the STOP ON FAIL flag is 
+ set to ON. If a site is turned off using the <a href="mssetsites.html"><span class="CourierSpan">msSetSites()</span></a> 
+ function, the resources are automatically disqualified. If 
+ a resource is disqualified during a test run, it is automatically 
+ returned to its original group when the next test run starts.</p>
+
+<p>&#160;</p>
+
+<p>If a resource being added to a site exists in another site, it is removed from the first site before being added to the new site. Resources 
+ in the existing site are left in their current state.</p>
+
+<p>&#160;</p>
+
+<p>The '<span class="CourierSpan">resources</span>' parameter is a character string in which only certain 
+ keywords are accepted. Other characters or words return a utility 
+ error. The keywords are as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 325px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="325">
+<col width="40%" />
+<col width="20%" />
+<col width="40%" />
+
+<tr valign="middle">
+<td class="basicell" style="width: 40%;" width="40%">
+<p class="TableTextProto">&quot;APU0&quot;</p></td>
+<td class="basicell" style="width: 20%;" width="20%">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell" style="width: 40%;" width="40%">
+<p class="TableTextProto">&quot;APU255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;APU12_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;APU12_479&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;CBIT0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;CBIT127&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;DDM0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;DDM3&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;DHVR0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;DHVR255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;DSS0_3&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;DSS44_47&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;FSS0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;FSS255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;GPR1&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;GPR64&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;HOAL0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;HOAL5&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;HPU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;HPU255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;HSDU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;HSDU7&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;ICBIT0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;ICBIT127&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;MATCHAN0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;MATCHAN63&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;MATRES0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;MATRES63&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;MPU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;MPU255&quot;</p></td></tr>
+
+<tr valign="middle">
+  <td class="basicell">
+  <p class="TableTextProto">&quot;QHSU0&quot;</p></td>
+  <td class="basicell">
+  <p class="TableTextCenterProto">up to</p></td>
+  <td class="basicell">
+  <p class="TableTextProto">&quot;QHSU255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;QMS0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;QMS127&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;QTMU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;QTMU7&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RBANK0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RBANK3&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RBIT0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RBIT39&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RDAC0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RDAC7&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RDCCHAN0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RDCCHAN3&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RF3PIN_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RF3PIN_15&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RF3SRC_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RF3SRC_2&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RTP0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RTP255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableText25pxIndentProto">"aRTP0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableText25pxIndentProto">"aRTP255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableText25pxIndentProto">"bRTP0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableText25pxIndentProto">"bRTP255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableText25pxIndentProto">"cRTP0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableText25pxIndentProto">"cRTP255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableText25pxIndentProto">"dRTP0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableText25pxIndentProto">"dRTP255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;RVI0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;RVI7&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;SP100_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;SP100_255&quot;</p></td></tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">&quot;SP112_0&quot;</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">up to</p></td>
+  <td class="basicell"><p class="TableTextProto">&quot;SP112_255&quot;</p></td>
+</tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;SP250_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;SP250_255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;SP500_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;SP500_255&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;WCU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextProto">&quot;WCU63&quot;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">&quot;CLEAR&quot;</p></td>
+<td class="basicell" rowspan="1" colspan="2">
+<p>&#160;</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p style="text-align: justify;">Some examples:</p>
+
+<p class="Normal-Indent">"FSS0 - FSS3, WCU10, MPU12"</p>
+
+<p class="Normal-Indent">"WCU1, WCU2"</p>
+
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">Spaces, commas, hyphens, and lowercase letters 
+ in strings are valid. Keywords are checked to ensure that the specified resource is in the 
+ test&#160;head. For 
+ example, if "FSS15" is specified and there is not a FSS board 
+ at channel 15, a utility error is returned. Another 
+ example that returns an error is if "WCU3" is specified and 
+ there is a different resource, such as a FSS or MPU, at channel 3. If you use "-" to specify a range, all resources in the 
+ range must be present in the test&#160;head.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_functions.html">Back to Multisite Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">6.0 [EV 2013A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

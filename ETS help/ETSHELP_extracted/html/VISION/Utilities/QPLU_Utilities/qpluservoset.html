@@ -1,0 +1,735 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qpluservoset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qpluservoset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qpluservoset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qpluservoset</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr style="vertical-align:top;">
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qpluservoset</span>(), pin, mode, ditherRange, gain, ret;</p>
+</td>
+</tr>
+<tr style="vertical-align:top;">
+<td>
+<p class="TableCode">double</p>
+</td>
+<td>
+<p class="TableCode">force;</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qpluservoset</span>(<span class="CodeGray">pin</span>, <span class="CodeGray">mode</span>, 
+ <span class="CodeGray">force</span>, <span class="CodeGray">gain</span>, 
+ditherRange);<br />&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr style="vertical-align:top;">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pin</p></td>
+    <td colspan="2"><p class="TableTextProto">The QPLU pin to program.</p></td>
+</tr>
+  <tr>
+    <td style="width: 10%;" width="10%"><p>&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 1023 or 1024 &#8211; 32767 for groups of pins.<br />
+     -1 sets all QPLU pins.<br />&#160;</p></td>
+  </tr>
+<tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">mode</p></td>
+    <td colspan="2"><p class="TableTextProto">The mode <span class="Util-Text">for the QPLU pin</span>.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are as follows:</p>   
+      <p class="TableText25pxIndentProto"><span class="CourierSpan">QPLU_ALLOFF</span> = -2<br />
+        <span class="CourierSpan">QPLU_OFF</span> = -1<br />
+        <span class="CourierSpan">QPLU_FV</span> = 0<br />
+        <span class="CourierSpan">QPLU_FVCUT</span> = 1<br />
+      <span class="CourierSpan">QPLU_DITHERDAC_ONLY</span> = 2</p>
+    <p class="TableTextProto">See <a href="#ModeTable">Table 2</a> in the Description section below for details on the operation of the modes.</p></td>
+  </tr>
+  <tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">force</p></td>
+    <td colspan="2"><p class="TableTextProto">The value to force in volts.<br />
+    QPLU software factors in the DUT board gain and offset values specified using <a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a> and computes an appropriate QPLU output voltage so that the requested <span class="CourierSpan">force</span> voltage is applied at the DUT input (when testing ADCs) or the QPLU's PGA input (when testing DACs).</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are &#177;11.5&#160;V.<br />&#160;</p></td>
+  </tr>
+  <tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">gain</p></td>
+    <td colspan="2"><p class="TableTextProto">The gain of the difference amplifier.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Available values are as follows:</p>
+      <p class="TableText25pxIndentProto"><span class="CourierSpan">QPLU_1X</span> = 0<br />
+        <span class="CourierSpan">QPLU_10X</span> = 1<br />
+      <span class="CourierSpan">QPLU_100X</span> = 2<br />&#160;</p></td>
+  </tr>
+  <tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">ditherRange</p></td>
+    <td colspan="2"><p class="TableTextProto">Optional. The Dither DAC voltage range.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are as follows:</p>    
+      <p class="TableText25pxIndentProto"><span class="CourierSpan">QPLU_12MV</span> = 0<br />
+        <span class="CourierSpan">QPLU_120MV</span> = 1<br />
+      <span class="CourierSpan">QPLU_1p2V</span> = 2</p></td>
+  </tr>
+</table>
+<p class="Util-Text">&#160;</p>
+<p class="Util-Text">&#160;</p>
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table style="background-color: #ffffff;
+				margin-left: .25in;
+				border-collapse: collapse;">
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1662</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Specified QPLU pin is not in test system.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1663</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Invalid QPLU pin or group number.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1687</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Invalid <span class="CourierSpan">mode</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1688</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Invalid <span class="CourierSpan">force</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1689</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Invalid <span class="CourierSpan">ditherRange</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1690</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Invalid <span class="CourierSpan">gain</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1691</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Invalid <span class="CourierSpan">force</span> 
+ parameter for <span class="CourierSpan">QPLU_DITHERDAC_ONLY</span> mode &#8211; must be less than <span class="CourierSpan">ditherRange</span>.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1692</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">QPLU pin must be on before programming Dither DAC with 
+  <span class="CourierSpan">QPLU_DITHERDAC_ONLY</span>.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1671</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">QPLU pins in the group are not in the same state.</p></td></tr>
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1703</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 400px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableTextProto">Successful calls to the mode command(s) must be made first.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<h3>Single Resource</h3>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Create a ramp running from -4.15 V to +4.1 5V (265600 steps, step size 31.25 uV)</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluramploader</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">&quot;NewRamp&quot;</span>, <span class="CodeBrick">&quot;First_Ramp_Loop&quot;</span>, <span class="CodeBrick">&quot;Inner_Ramp_Loop&quot;</span>, <span class="CodeBrick">&quot;Outer_Ramp_Loop&quot;</span>, -<span class="CodeRed">4</span>.<span class="CodeRed">15</span>, <span class="CodeRed">31</span>.<span class="CodeRed">25</span>e-<span class="CodeRed">6</span>, <span class="CodeRed">265600</span>);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">qplumode</span>(<span class="CodeRed">0</span>, QPLU_ADC, QPLU_DIFFERENTIAL, <span class="CodeBrick">&quot;SDO_B&quot;</span>, <span class="CodeRed">1</span>.<span class="CodeRed">0</span>, <span class="CodeRed">0</span>.<span class="CodeRed">0</span>, QPLU_DITHERUP);</p>
+<p class="Code25pxIndent"><span class="CodePink">qplurampselect</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">&quot;NewRamp&quot;</span>, -<span class="CodeRed">4</span>.<span class="CodeRed">15</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluservoset</span>(<span class="CodeRed">0</span>, QPLU_FVCUT, -<span class="CodeRed">4</span>.<span class="CodeRed">15</span>, QPLU_100X, QPLU_120MV);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>)); <span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+</td>
+</tr>
+</table>
+
+
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S1		0</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S2		1</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S3		2</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S4		3</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(GP_QPLU, <span class="CodeBrick">&quot;GP_QPLU&quot;</span>, <span class="CodeBrick">&quot;QPLU%d, QPLU%d, QPLU%d, QPLU%d&quot;</span>, QPLU_S1, QPLU_S2, QPLU_S3, QPLU_S4);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE1</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S1);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE2</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S2);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE3</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S3);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE4</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S4);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluramploader</span>(GP_QPLU, <span class="CodeBrick">&quot;NewRamp&quot;</span>, <span class="CodeBrick">&quot;First_Ramp_Loop&quot;</span>, <span class="CodeBrick">&quot;Inner_Ramp_Loop&quot;</span>, <span class="CodeBrick">&quot;Outer_Ramp_Loop&quot;</span>, -<span class="CodeRed">4</span>.<span class="CodeRed">15</span>, <span class="CodeRed">31</span>.<span class="CodeRed">25</span>e-<span class="CodeRed">6</span>, <span class="CodeRed">265600</span>);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">qplumode</span>(GP_QPLU, QPLU_ADC, QPLU_DIFFERENTIAL, <span class="CodeBrick">&quot;SDO_B&quot;</span>, <span class="CodeRed">1</span>.<span class="CodeRed">0</span>, <span class="CodeRed">0</span>.<span class="CodeRed">0</span>, QPLU_DITHERUP);</p>
+<p class="Code25pxIndent"><span class="CodePink">qplurampselect</span>(GP_QPLU, <span class="CodeBrick">&quot;NewRamp&quot;</span>, -<span class="CodeRed">4</span>.<span class="CodeRed">15</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluservoset</span>(GP_QPLU, QPLU_FVCUT, -<span class="CodeRed">4</span>.<span class="CodeRed">15</span>, QPLU_100X, QPLU_120MV);</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>)); <span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+</td>
+</tr>
+</table>
+<p>In these examples, the QPLU is placed in <span class="CourierSpan">QPLU_FVCUT</span> mode in preparation 
+for ADC ramp testing. 
+The initial <span class="CourierSpan">force</span> value of -4.15&#160;V is calculated 
+ using <a href="qpluramploader.html"><span class="CourierSpan">qpluramploader()</span></a>. 
+ This value is forced at this point in the program to give the QPLU time to settle during 
+ the actual test. The Difference Amp gain (used for the ADC CUT test method and DAC testing only) is set to 100X, and the 
+ Dither DAC range is set to &#177;120&#160;mV. Note that while it might 
+ seem redundant to have separate parameters for the Dither DAC range and 
+ the Difference Amp setting, this design provides maximum flexibility 
+ during ADC testing. Also, because the Dither DAC range parameter (<span class="CourierSpan">ditherRange</span>) 
+ is meaningless during DAC testing, separate parameters are needed.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets the output mode, forcing value, voltage range, and 
+ measure gain on a QPLU pin.</p>
+
+<p>&#160;</p>
+
+<p>Because <span class="CodePink">qpluservoset</span><span class="CourierSpan">()</span> depends on various setup parameters provided by other QPLU utilities, you must call some of these other QPLU utilities before calling <span class="CodePink">qpluservoset</span><span class="CourierSpan">()</span>. The following table lists the prerequisite calls:</p>
+
+<div class="table" align="center">
+<p class="TableCaption">Table 1 &#8211; <span class="CodePink">qpluservoset</span><span class="CourierSpan">()</span> Prerequisites</p>
+<!--(TABLE)===============================================-->
+<table id="X" class="proto" cellpadding="2" cellspacing="0" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 500px;" width="500">
+<col width="60%" />
+<col width="40%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 60%;"
+width="60%">
+<p class="TableHeadProto"><span class="CodePink">qpluservoset</span><span class="CourierSpan">()</span> Conditions</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 40%;"
+width="40%"><p class="TableHeadProto">Prerequisite Utility Calls</p></th>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">mode</span> = <span class="CourierSpan">QPLU_ALLOFF</span> or <span class="CourierSpan">QPLU_OFF</span></p></td>
+  <td class="basicell"><p class="TableTextProto">None</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">mode</span> = <span class="CourierSpan">QPLU_FV</span> or <span class="CourierSpan">QPLU_DITHERDAC_ONLY</span></p></td>
+  <td class="basicell"><p class="TableTextProto"><a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a></p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">mode</span> = <span class="CourierSpan">QPLU_FVCUT</span> and you are testing ADCs using the RAMP method</p></td>
+  <td class="basicell"><p class="TableTextProto"><a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a>, <a href="qpluramploader.html"><span class="CourierSpan">qpluramploader()</span></a>, and <a href="qplurampselect.html"><span class="CourierSpan">qplurampselect()</span></a> </p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto"><span class="CourierSpan">mode</span> = <span class="CourierSpan">QPLU_FVCUT</span> and you are testing ADCs using the DITHER method</p></td>
+<td class="basicell"><p class="TableTextProto"><a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a>, <a href="qpluinterceptmode.html"><span class="CourierSpan">qpluinterceptmode()</span></a>, and <a href="qpludithermode.html"><span class="CourierSpan">qpludithermode()</span></a> </p></td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<p>Setting the <span class="CourierSpan">pin</span> parameter 
+ in the range of 0 &#8211; 1023 programs a single QPLU pin. If <span class="CourierSpan">pin</span> is in the range of 1024 &#8211; 32767, then it represents a group number that 
+ has been programmed using a <a href="../MS_Group_Utilities/groupset.html"><span class="CourierSpan">groupset()</span></a> call. All QPLU pins in the group that are present in the tester and are members of an active site are programmed. Use <a href="../../Functions/Multisite_Functions/msGroupSite.html"><span class="CourierSpan">msGroupSite()</span></a> to assign QPLU pins to sites. Setting <span class="CourierSpan">pin</span> to -1 programs all QPLU pins.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">mode</span> parameter 
+ specifies the state in which to place the servo loop for DC testing. 
+ The following modes are available:</p>
+<!--(Table)=========-->
+<div class="table" align="center">
+<a name="ModeTable" />
+<p class="TableCaption">Table 2 &#8211; Mode Definitions</p>
+<table class="Definition" style="width: 600px;">
+<col style="width: 35%;" />
+<col style="width: 65%;" />
+        <tr>
+          <td class="DefCell" style="width: 35%;">
+            <p class="TableCode">QPLU_ALLOFF</p>
+          </td>
+          <td class="DefCell" style="width: 65%;">
+            <ul class="cellist">
+              <li class="cellbullet">Opens all relays on the QPLU to disconnect the pin from the DUT.</li>
+            </ul>
+              <p class="TableTextProto">
+              This is a test-time-saving shortcut that is equivalent to calling <span class="CodePink">qpluservoset</span><span class="CourierSpan">()</span> and <a href="qplurefset.html"><span class="CourierSpan">qplurefset()</span></a> with their modes set to <span class="CourierSpan">QPLU_OFF</span>.</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="DefCell">
+            <p class="TableCode">QPLU_OFF</p>
+          </td>
+          <td class="DefCell">
+            <ul class="cellist">
+            <li class="cellbullet">Programs the servo into a safe state.</li>
+            <li class="cellbullet">Opens the servo output relays.</li>
+            <li class="cellbullet">Excludes the QPLU from any <a href="../MCU_Utilities/mcustart.html"><span class="CourierSpan">mcustart()</span></a> or <a href="../MCU_Utilities/mcurun.html"><span class="CourierSpan">mcurun()</span></a> commands.</li>
+            </ul>
+          </td>
+        </tr>
+<tr>
+          <td class="DefCell">
+            <p class="TableCode">QPLU_FV</p>
+          </td>
+          <td class="DefCell">
+           <ul class="cellist">
+           <li class="cellbullet">Programs the servo to the <span class="CourierSpan">force</span> 
+ value.</li>
+           <li class="cellbullet">Closes the servo output relays based on the <span class="CourierSpan">DutType</span> and <span class="CourierSpan">outputMode</span> parameters set in the last call to <a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a>.</li>
+           <li class="cellbullet">Programs the Pedestal DAC as close to the desired value 
+             as possible.</li>
+           <li class="cellbullet">Programs the Dither DAC to the smallest setting 
+             available to provide the selected <span class="CourierSpan">force</span> value.</li>
+           <li class="cellbullet">Excludes the QPLU from any <a href="../MCU_Utilities/mcustart.html"><span class="CourierSpan">mcustart()</span></a> or <a href="../MCU_Utilities/mcurun.html"><span class="CourierSpan">mcurun()</span></a> commands.</li>
+           <li class="cellbullet">Ignores any CUT tables or computed ramps.</li>
+           </ul>
+          </td>
+        </tr>
+<tr>
+          <td class="DefCell">
+            <p class="TableCode">QPLU_FVCUT</p>
+          </td>
+          <td class="DefCell">
+            <ul class="cellist">
+              <li class="cellbullet">Programs the servo to the <span class="CourierSpan">force</span> 
+                value.</li>
+              <li class="cellbullet">Closes the servo output relays based on the <span class="CourierSpan">DutType</span> and <span class="CourierSpan">outputMode</span> parameters set in the last call to <a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a>.</li>
+              <li class="cellbullet">Programs the Pedestal DAC as close to the desired value 
+                as possible.</li>
+              <li class="cellbullet">Programs the Dither DAC to the smallest setting 
+                available to provide the selected <span class="CourierSpan">force</span> value.</li>
+              <li class="cellbullet">Enables DPU-16 
+                communications.</li>
+              <li class="cellbullet">Executes the CUT or ramp table 
+                selected by <a href="qplucutselect.html"><span class="CourierSpan">qplucutselect()</span></a> 
+                or <a href="qplurampselect.html"><span class="CourierSpan">qplurampselect()</span></a> on the next <a href="../MCU_Utilities/mcustart.html"><span class="CourierSpan">mcustart()</span></a> or <a href="../MCU_Utilities/mcurun.html"><span class="CourierSpan">mcurun()</span></a> command.</li>
+            </ul>
+          </td>
+        </tr>
+<tr>
+          <td class="DefCell">
+            <p class="TableCode">QPLU_DITHERDAC_ONLY</p>
+          </td>
+          <td class="DefCell">
+            <ul class="cellist">
+              <li class="cellbullet">Programs the Dither DAC to output a new value 
+                and changes the range of the Dither DAC.</li>
+            </ul>
+            <p class="TableTextProto">The <span class="CourierSpan">value</span> 
+              parameter determines the voltage to be programmed on the Dither DAC.
+              This value is in addition to the Pedestal DAC setting. The <span class="CourierSpan">value</span> parameter in this mode 
+              is assumed to be absolute. In other words, if you call <span class="CodePink">qpluservoset</span><span class="CourierSpan">()</span> 
+              multiple times in <span class="CourierSpan">QPLU_DITHERDAC_ONLY</span> mode, previous settings 
+              do not affect new settings. This assumes that the Pedestal DAC 
+              is within range and the output is already on. If the new setting 
+              cannot be achieved, a fatal error is returned.<br />
+              <br />
+              This mode does 
+              not change the output mode (or turn on the QPLU outputs). It 
+              simply modifies the Dither DAC setting.</p>
+      </td>
+    </tr>
+      </table>
+</div>
+
+<p>&#160;</p>
+
+<p>In ADC mode, the <span class="CourierSpan">gain</span> 
+ parameter specifies the gain of the difference amplifier before the digitizer. 
+ This voltage difference represents the contribution on the output of the 
+ servo loop of the Dither DAC.<br />
+ <br />
+ In DAC mode, the <span class="CourierSpan">gain</span> 
+ parameter specifies the gain of the amplifier before the digitizer. 
+ This voltage represents the difference between the DAC under test and 
+ the output of the summing junction of the Pedestal and Dither DACs. 
+ In this mode, the Pedestal DAC is used as a pedestal for the difference 
+ amplifier and is subtracted from the output voltage of the DAC under 
+ test.<br />
+ <br />
+ The <span class="CourierSpan">force</span> value is scaled by the <span class="CourierSpan">DUTbrdGain</span> and <span class="CourierSpan">DUTbrdOffset</span> parameters specified using <a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a>. This lets you think about voltages with respect to the DUT, rather than the QPLU output altered by the gain and offset of your DUT board amplifier. For example, if the gain of the DUT board input amplifier for an ADC under test is 2, and the offset is 0 V, the QPLU output would be set to 1/2 the requested value so that the DUT input voltage matches the voltage specified by the <span class="CourierSpan">force</span> parameter.<br />
+ <br />
+ The optional <span class="CourierSpan">ditherRange</span> parameter is only meaningful for ADC testing. 
+ It represents the Dither DAC maximum voltage swing (and hence the Dither 
+ DAC resolution). When testing DACs, the Dither DAC is disconnected 
+ from the summing circuit, and has no effect. Therefore, this parameter is ignored.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.1 [EV 2015A]</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

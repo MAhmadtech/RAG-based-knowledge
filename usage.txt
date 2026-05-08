@@ -1,0 +1,55 @@
+========================================================================
+TERADYNE TEST PROGRAM PIPELINE GENERATOR - USAGE GUIDE
+========================================================================
+
+This tool automatically parses a Teradyne Test Plan (.docx), extracts 
+the test methods, generates C++ code using Claude AI, and updates the 
+master program shell and header files.
+
+PREREQUISITES (USING UV)
+------------------------------------------------------------------------
+We use `uv` (the blazing-fast Python package manager written in Rust) 
+for isolated and reproducible environments.
+
+1. Ensure Python and `uv` are installed on your system.
+2. Navigate to the generator directory:
+   cd "Teradyne c++ code generator"
+3. Create the virtual environment and install the Anthropic SDK:
+   uv venv
+   uv pip install anthropic
+
+BASIC USAGE
+------------------------------------------------------------------------
+To run the automated pipeline with the default settings (Claude 4.5 Sonnet):
+
+1. Export your official Anthropic API Key:
+   export ANTHROPIC_API_KEY="sk-ant-your-actual-api-key"
+
+2. Run the pipeline using the uv virtual environment:
+   uv run main_pipeline.py
+
+ADVANCED USAGE (SYNTHETIC PROXIES / ALTERNATIVE MODELS)
+------------------------------------------------------------------------
+The pipeline is highly modular and allows you to override the LLM endpoint 
+and model without modifying the Python code.
+
+To use a synthetic API proxy (like Kimi-k2.5 over an Anthropic-compatible endpoint):
+
+1. Export the API Key for the proxy:
+   export ANTHROPIC_API_KEY="syn_your_proxy_key"
+
+2. Export the Base URL of the proxy (do not include /v1/messages, the SDK handles that):
+   export ANTHROPIC_BASE_URL="https://api.synthetic.new/anthropic/"
+
+3. Export the specific model string required by the proxy:
+   export ANTHROPIC_MODEL="hf:moonshotai/kimi-k2.5"
+
+4. Run the pipeline:
+   uv run main_pipeline.py
+
+OUTPUTS
+------------------------------------------------------------------------
+When the pipeline finishes, it will:
+1. Save the generated C++ test files in the `output_pipeline/` directory.
+2. Update the `.pds` file in the Base Program directory.
+3. Update `global_vars.h` and `prototype.h` with new variables and function signatures.

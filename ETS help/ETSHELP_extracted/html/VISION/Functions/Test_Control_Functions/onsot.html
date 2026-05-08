@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>OnSot( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="OnSot" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="OnSot"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">OnSot</span>(&#160;)</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px; border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td><p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">OnSot(SotValue);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">OnSot</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">SotValue:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Integer value being passed from the TestMain to <span class="CourierSpan">OnSot()</span> showing where the Start Of Test initiated.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto"><span class="CourierSpan">&#8211;1</span> = a START TEST 
+ request from operator box.<span class="CourierSpan"><br />
+&#8211;2</span> = a START TEST from a handler.<br />
+Values from 0 to 255 = virtual key codes of key pressed on the keyboard.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent">The Start Of Test value</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">int</span> CUCCEX::<span class="CodePink">OnSot</span>(<span class="CodeBlue">int</span> SotValue)</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>(hndlrEn)</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">switch</span>(SotValue)</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">case</span> F4_KEY :</p>
+  <p class="Code75pxIndent">hndlrOn ^= YES; </p>
+  <p class="CodeComment50pxIndent">// Toggle the on/off state</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(hndlrOn) </p>
+  <p class="CodeComment50pxIndent">// Show the current state to  the user</p>
+  <p class="Code75pxIndent">{</p>
+  <p class="Code75pxIndent">hctrl(HNDLR_ON);</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"\nHandler enabled..."</span>);</p>
+  <p class="Code75pxIndent"><span class="CodePink">SetTestMainVariable</span>(SOT_VALUE, HANDLER_SOT);</p>
+  <p class="Code75pxIndent">}</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">else</span></p>
+  <p class="Code75pxIndent">{</p>
+  <p class="Code75pxIndent">hctrl(HNDLR_OFF);</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"\nHandler disabled..."</span>);</p>
+  <p class="Code75pxIndent"><span class="CodePink">SetTestMainVariable</span>(SOT_VALUE, <span class="CodeRed">0</span>);</p>
+  <p class="Code75pxIndent">}</p>
+  <p class="Code75pxIndent">SotValue = NULL; </p>
+  <p class="CodeComment50pxIndent">// Ignore this SotValue - </p>
+  <p class="CodeComment50pxIndent">// don't start a test break;</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">case</span> F5_KEY :</p>
+  <p class="Code75pxIndent">hctrl(HNDLR_STAT); </p>
+  <p class="CodeComment50pxIndent">// Dump the handler's current status to the user</p>
+  <p class="Code75pxIndent">SotValue = NULL; </p>
+  <p class="CodeComment50pxIndent">// Ignore this SotValue - </p>
+  <p class="CodeComment50pxIndent">// don't start a test break;</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">case</span> NULL :</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(hndlrOn &amp;&amp; hsot(hsiteMap) &gt; <span class="CodeRed">0</span>)</p>
+  <p class="Code75pxIndent">{</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(hsiteMap[<span class="CodeRed">0</span>] == <span class="CodeRed">1</span>) siteMap[MS_SITE1] = TRUE;</p>
+  <p class="CodeComment50pxIndent">// contactor 1</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">else</span> <span class="CodeBlue">if</span>(hsiteMap[<span class="CodeRed">1</span>] == <span class="CodeRed">1</span>) siteMap[MS_SITE1] = TRUE;</p>
+  <p class="CodeComment50pxIndent">// contactor 3</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">else</span> siteMap[MS_SITE1] = FALSE; <span class="CodeGreen">// Nobody out there</span></p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(hsiteMap[<span class="CodeRed">2</span>] == <span class="CodeRed">1</span>) siteMap[MS_SITE2] = TRUE;</p>
+<p class="CodeComment50pxIndent">// contactor 2</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">else</span> <span class="CodeBlue">if</span>(hsiteMap[<span class="CodeRed">3</span>] == <span class="CodeRed">1</span>) siteMap[MS_SITE2] = TRUE;</p>
+<p class="CodeComment50pxIndent">// contactor 4</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">else</span> siteMap[MS_SITE2] = FALSE;</p>
+<p class="CodeComment50pxIndent">// Nobody out there</p>
+  <p class="Code75pxIndent"><span class="CodePink">msSetSites</span>(siteCount, siteMap);</p>
+  <p class="Code75pxIndent">SotValue = HANDLER_SOT;</p>
+  <p class="Code75pxIndent">}</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">default</span> :</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">break</span>;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; }</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">return</span>(SotValue);</p>
+  <p class="CodeBlack">}</p>
+  </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p><span class="CourierSpan">OnSot()</span> determines where Start Of Test 
+ initiated and how to proceed accordingly.</p>
+
+<p>&#160;</p>
+
+<p>This function can perform a variety of tasks. It 
+ can simply do nothing, returning the <span class="CourierSpan">SotValue</span>, 
+ or it can be set up to call C library functions and ETS Family 
+ utilities to poll a GPIB or RS232 handler or prober, for example, 
+ to acknowledge if any DUTs are ready to be tested.</p>
+
+<p>&#160;</p>
+
+<p>Regardless of what tasks <span class="CourierSpan">OnSot()</span> performs, 
+ its return value determines whether the Test Executive continues polling 
+ the standard places for a SOT condition or executes your test 
+ program. The 
+ Test Executive continues polling the standard places until a valid 
+ SOT signal is obtained from the operator box, the handler port, or the 
+ return value from the <span class="CourierSpan">OnSot() </span>utility. The Test 
+ Executive ignores all but the following return values from the <span class="CourierSpan">OnSot()</span> utility:</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-spacing: 0px;
+				width: 410px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;"
+		width="410"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			background-color: #c0c0c0;
+            width: 40%;"
+            width="40%"
+	bgcolor="#C0C0C0">
+<p class="TableTextProto"><span style="font-weight: bold;">SOT</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			background-color: #c0c0c0;
+            width: 60%;"
+            width="60%"
+	bgcolor="#C0C0C0">
+<p class="TableTextProto"><span style="font-weight: bold;">Value Meaning</span></p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextProto">'<span class="CourierSpan">T</span>' or '<span class="CourierSpan">VK_T</span>'</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">"Normal" test</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextProto">&lt;<span class="CourierSpan">F1</span>&gt; through 
+ &lt;<span class="CourierSpan">F5</span>&gt;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">function keys "Alternate" test</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextProto">'<span class="CourierSpan">R</span>' or '<span class="CourierSpan">VK_R</span>'</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">Retest</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextProto"><span class="CourierSpan">-1</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">Operator box START TEST</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextProto"><span class="CourierSpan">-2</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">Handler START TEST</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">'<span class="CourierSpan">Q</span>' or '<span class="CourierSpan">VK_Q</span>'</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">Quit test menu</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>If the <span class="CourierSpan">SotValue</span> passed to the <span class="CourierSpan">OnSot()</span> utility is not <span class="CourierSpan">NULL</span>, 
+ you can nullify the SOT by returning any character that is ignored 
+ by the Test Executive. (See the example in this utility description.) If 
+ <span class="CourierSpan">OnSot()</span> is being used for higher level 
+ communication to interface to a handler/prober (using GPIB or RS232 for 
+ example), ETS recommends using a<span class="CourierSpan"> -2</span> returned 
+ by <span class="CourierSpan">OnSot()</span> to indicate the handler's 
+ readiness.</p>
+
+<p class="note"><strong>NOTE: When decoding alphanumeric key presses, use the defines instead of the ASCII single quotation values. The virtual key codes are defined as: <span style="font-size: 8pt; font-weight: normal;">VK_A</span>, 
+ <span style="font-size: 8pt; font-weight: normal;">VK_B</span>, <span 
+ style="font-size: 8pt; font-weight: normal;">VK_C</span>, &#8211;<span style="font-size: 8pt; font-weight: normal;">VK_Z</span> 
+ and <span style="font-size: 8pt; font-weight: normal;">VK_0</span>, <span 
+ style="font-size: 8pt; font-weight: normal;">VK_1</span>, ... <span style="font-size: 8pt; font-weight: normal;">VK_9</span>.</strong></p>
+
+<p>&#160;</p>
+<p style="font-size:16"><strong><a name="LOOPING"></a>Using <span class="CourierSpan">OnSot</span> to Loop Tests</strong></p>
+
+<p>You can also use <span class="CourierSpan">OnSot</span> to run n number of loops and then collect data. In the following code, <span class="CourierSpan">OnSot</span> is used to run 100 laps before collecting data.</p>
+
+<p class="Code25pxIndent">.... <span class="CodePink">OnSot</span>(<span class="CodeBlue">int</span> value)</p>
+<p class="Code25pxIndent">{
+<p class="Code50pxIndent">	<span class="CodeBlue">static int</span> counter = 0;</p>
+<p class="CourierSpan"><span class="CodeBlue">if</span>(counter++ &lt; 100)</p>
+<p class="Code75pxIndent"><span class="CodeBlue">return</span> VK_T;</p>
+<p>	<span class="CodeBlue">else</span></p>
+<p class="Code75pxIndent"><span class="CodeBlue">return</span> VK_Q;</p>
+<p class="Code25pxIndent">}</p>
+<p>&#160;</p>
+
+<p>After 100 tests, it will go back to the menu above the Test/Quit menu.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_control_functions.html">Back to Test Control Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</p></body>
+</html>

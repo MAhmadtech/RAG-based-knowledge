@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf6setmeasrange( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf6setmeasrange" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf6setmeasrange"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf6setmeasrange</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int <span class="CodePink">rf6setmeasrange</span>(), 
+ status, port_group range, delta; </p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">rf6setmeasrange</span>(port_group, <span class="CodeGray">range</span>, <span class="CodeGray">delta</span> 
+ = 0);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table
+		width="100%"
+		cellspacing="0"
+		style="width: 100%; border-spacing: 0px;
+		border-spacing: 0px;">
+  <col style="width: 20.0%;">
+  <col style="width: 6.5%;">
+  <col style="width: 73.5%;">
+  <tr style="valign=top">
+    <td
+	colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="21%"><p class="CodeBlack">port_group</p></td>
+    <td
+	colspan="2" rowspan="1"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-top-style: none;
+			border-right-style: none;"><p class="TableTextProto">The RF port or group number to be programmed.</p>    
+    <p class="TableTextProto">Valid values are -1 to program all present ports or 256 &#8211; 32767 for groups 
+ of ports.</p>
+<p>Valid RF port numbers for ETS-364 test systems are 0 &#8211; 7.<br />
+Additional ports for an ETS-600 are 16 &#8211; 23</p></td>
+    
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="21%"><p class="CodeBlack">range</p></td>
+    
+    <td colspan="2"
+	rowspan="1" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The maximum power (in dBm) expected at the measure port.</p>
+<p>Valid range is -130 dBm to +20 dBm.<br />&#160;</p></td>
+  </tr>
+ 
+  <tr valign="top">
+    <td
+	colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">delta</p></td>
+    <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">Optional. Additional post-filter gain adjustment.<br />
+Valid range is 1 &#8211; 23, depending on the <span class="CourierSpan">range</span> 
+ and the filter used.<br />&#160;</p></td>
+  </tr></table>
+
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; Operation Successful</p>
+
+<p class="Util-Text">Nonzero &#8211; Failure</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLES</h2>
+
+<h4>Single Resource</h4>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeComment">// Set up to measure an RF signal on port 0, at 1234.0 
+      MHZ,</p>
+      <p class="CodeComment">// using -10 dBm range and the 5 MHz LP filter:</p>
+      <p class="CodeBlack"><span class="CodePink">rf6setmeasfreq</span><span 
+ style="color: #000000;">(1234.0, </span><span class="CodePurple">RF6_5MHZ_LP</span><span 
+ style="color: #000000;">, 10.0, 4096);</span></p>
+      <p class="CodeBlack"><span class="CodePink">rf6setmeasrange</span><span 
+ style="color: #000000;">(0, -10)</span></p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>Grouped Resources</h4>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeComment">// Set up to measure RF signals using the 15 dBm range 
+      on all installed ports</p>
+      <p class="CodeBlack"><span class="CodePink">rf6setmeasfreq</span>(1234.0, <span class="CodePurple">RF6_5MHZ_LP</span>, 10.0, 4096);</p>
+      <p class="CodeBlack"><span class="CodePink">rf6setmeasrange</span>(-1, 15);</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets the input switches and the range for down-converter channels 
+ specified by <span class="CourierSpan">port_group</span>. 
+ </p>
+
+<p>&#160;</p>
+
+<p>If using a nonzero value for the optional <span class="CourierSpan">delta</span> 
+ parameter, the utility adjusts post-filter gains of IF amplifiers 
+ accordingly. This is useful for raising the signal above the digitizer's 
+ noise floor.</p>
+
+<p>&#160;</p>
+
+<p>A call to <span class="CourierSpan"><span class="CodePink">rf6setmeasrange</span>()</span> 
+ is required after <span class="CourierSpan"><span class="CodePink">rf6setmeasfreq</span>()</span> 
+to complete the measure-side settings.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000_Utilities.html">Back to RF-6000 Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.2</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

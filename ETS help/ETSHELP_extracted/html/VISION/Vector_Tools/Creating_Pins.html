@@ -1,0 +1,1218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Creating Pins</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Creating Pins</h2>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col>
+<col style="width: 335px;" />
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;">
+<p class="TableTextProto">To create a new pin entry, select the <span style="font-style: italic;">Insert 
+ &#8211; New Pin</span> menu item (keyboard access: &lt;ALT&gt;&#160;+&#160;&lt;I&gt;&#160;+&#160;&lt;P&gt;) 
+ or right-click in the header of the Grid View and select the <span style="font-style: italic;">Insert 
+ New Pin</span> menu item.</p></td>
+<td style="width: 335px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;"
+	width="335">
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/InsertNewPinMenu.jpg" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Inserting Pins<br />
+&#160;</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;">
+<p class="TableTextProto">Selecting <span style="font-style: italic;">New 
+ Pin</span> opens a Digital Pin Setup window. The 
+ content of the window depends on the 
+ file type (DPU-8 or DPU-16) you are editing. The 
+ types of Digital Pin Setup windows are shown in Figures 2a&amp;b.</p></td>
+</tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;">
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/DigitalPinSetupWindows.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figures 2a and 2b &#8211; Digital Pin Setup Windows<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;">
+<p class="TableTextProto">If all hardware channels are already assigned 
+ to pins, the Digital Pin Setup window is not displayed. The 
+ warning message shown in Figure 3 is displayed instead.</p></td>
+<td style="width: 335px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="335">
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/WARNING-UnableToCreateNewPin.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; &quot;Unable to Create New Pin&quot; 
+ Warning<br />
+&#160;</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;">
+<p class="TableHeadLeftProto">Pin Name</p>
+<p class="TableTextProto">Pin Name is a user-defined name that is used as 
+ the column heading in the Grid View. A 
+ test program uses the Pin Name to identify the digital hardware channel 
+ to be programmed. Channel programming is performed using utility function calls.<br />
+<br />
+Pin Name restrictions include the following:</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;">
+<ul>
+	
+	<li class="basic">Pin 
+ Name cannot be of the form:
+	<ul>
+	<li class="level2">DPU8: 
+ DPxxx or RPxxx (where x is a number).</li>
+	
+	<li class="level2">DPU16: 
+ Ioxxx (where x is a number).</li>
+ </ul>
+ </li>
+	<li class="basic">Pin 
+ Name cannot include the following characters:</li>
+</ul></td>
+<td style="width: 335px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="335">
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				x-cell-content-align: Center;
+				width: 250px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="250">
+<col style="width: 150px;" />
+<col style="width: 125px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="150">
+<p class="TableHeadProto">Description</p></td>
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="125">
+<p class="TableHeadProto">Character</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Minus Sign</p></td>
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">-</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Percent Sign</p></td>
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">%</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Back Slash</p></td>
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">\</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Double Quote</p></td>
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">&quot;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Comma</p></td>
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">,</p></td></tr>
+</table>
+</div>
+</td></tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;">
+<p>If a vector file has multiple sheets (as shown in Figures 
+ 2a&amp;b), the pin being created must be added to at least one sheet using 
+ the &quot;Include pin in this sheet&quot; checkbox.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;">
+<p>The default sheet selected is the active sheet in the Grid View. Add the pin to a sheet by checking 'Include pin in this sheet.' If 
+ the pin you're creating needs to be added to other sheets, select the 
+ desired sheet tab and check 'Include pin in this sheet.'<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;">
+<p class="NOTE--Text">NOTE: If a pin is turned off in a sheet, some controls are grayed out and are not selectable.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;">
+<p>All other settings are different for DPU-8s and DPU-16s. The 
+ following sections describe features specific to each type of digital 
+ pin:</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h4><a href="Creating_Pins.html#DPU_8_Pins">DPU-8 Pins</a></h4>
+
+<h4><a href="Creating_Pins.html#DPU_16_Pins">DPU-16 Pins</a></h4>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+<h3><a name="DPU_8_Pins"></a>DPU-8 Pins</h3>
+
+<p>&#160;</p>
+
+<h4>Pin Type</h4>
+
+<p class="Normal-Indent">This is a pull-down menu field with the following pin types: <span style="font-style: italic;">I/O, 
+ DP</span> (split driver), <span style="font-style: italic;">RP</span> 
+ (split receiver).<br />
+The Pin Type for DPU-8s must be the same for all sheets.<br />&#160;</p>
+
+<h4>Format Mode</h4>
+
+<p class="Normal-Indent"
+	style="margin-bottom: 0px;">This is a pull-down menu field with the following modes:</p>
+
+<ul>
+	
+	<li class="basic">Normal, 
+ TSet (Time Set switching), MUX (Multiplex Data Output), Serial2, Serial4, 
+ and Serial8.<br />&#160;</li>
+</ul>
+
+<h4>Compare Mapping</h4>
+
+<p class="Normal-Indent"
+	style="margin-bottom: 0px;">Mutually exclusive receiver type modes. Compare modes are as follows:</p>
+
+<ul>
+	
+	<li class="basic">Valid, 
+ MidBand, and Single Threshold.</li>
+</ul>
+
+<p class=NOTE--Text
+	style="margin-left: 48px;">NOTE: Compare Mapping is 
+grayed out and not selectable when the pin type is DP (split driver).<br />&#160;</p>
+
+<h4>Ignore Failures</h4>
+
+<p class="Normal-Indent">If checked, Ignore Failures overrides the Compare Mapping setting, 
+and the receiver ignores failures.</p>
+
+<p class=NOTE--Text
+	style="margin-left: 48px;">NOTE: Ignore Failures is grayed out and not selectable when the pin type is DP (split driver).</p>
+
+<p class="Normal-Indent">Clicking <span style="font-weight: bold;">OK</span> 
+ creates the appropriate pin columns in the Grid View and automatically 
+ assigns the pin to a hardware channel. (Change hardware channel assignments 
+using the pin map editor.)</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+
+
+<h3><a name="DPU_16_Pins"></a>DPU-16 Pins</h3>
+
+<p>&#160;</p>
+
+<h4>Pin Type</h4>
+
+<p class="Normal-Indent">This is a pull-down menu field with the following pin types: <span style="font-style: italic;">In, 
+ Out, InOut,</span> and <span style="font-style: italic;">In&amp;Out</span>.<br />
+For DPU-16s, each sheet can have a different Pin Type.<br />&#160;</p>
+
+<h4>Pin Mode</h4>
+
+<p class="Normal-Indent">Pin mode includes the following controls: 
+ Data Rate, Data Stream, Data Mode, and Drive Mode. Drive mode options are valid for all pin types and modes. The 
+ possible combinations of the other three categories are listed in the 
+ following table. The 
+ Vector Editor does not let you change the pin mode to a combination that 
+ isn't valid for the selected pin type. It returns an error message 
+ stating that the option you've selected is not available. The 
+sections following the table describe each mode in detail.<br />&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				x-cell-content-align: Center;
+				width: 500px;
+				float: aligncenter;"
+		cellspacing="0"
+		width="500">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+
+<tr valign="middle">
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">Data Rate</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">Data Stream</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">Data Mode</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="40%">
+<p class="TableHeadProto">Valid Pin Types</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextCenterProto">In, Out, InOut, In&amp;Out</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DIFFERENTIAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In, Out, InOut, In&amp;Out</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">SERIAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In, Out, InOut, In&amp;Out</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">SERIAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DIFFERENTIAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DDR</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In, Out, InOut</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DDR</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DIFFERENTIAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In, Out, InOut</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DDR</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">SERIAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">NORMAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In, Out, InOut</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DDR</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">SERIAL</p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">DIFFERENTIAL</p></td>
+<td style="width: 40%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40%">
+<p class="TableTextCenterProto">In</p></td></tr>
+</table>
+</div>
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h5 style="margin-left: 48px;">Data Rate</h5>
+
+<p class="Normal-Indent-More">Data rate modes, Normal and DDR (double data rate), are mutually exclusive. Normal 
+ data rate is defined as one piece of data per step. DDR 
+data rate is defined as two pieces of data per step.</p>
+
+<h5 style="margin-left: 48px;">Data Stream</h5>
+
+<p class="Normal-Indent-More">Data stream modes, Normal and Serial, are mutually exclusive. A Normal 
+ data stream is defined as one piece of data per step stored in that channel's 
+ memory. A Serial 
+ data stream is defined as multiple pieces of data per step stored in adjacent 
+channels' memory.</p>
+
+<h5 style="margin-left: 48px;">Data Mode</h5>
+
+<p class="Normal-Indent-More">Data modes, Normal and Differential, are mutually exclusive. Normal 
+ data mode is defined as one piece of data per step from a single channel. Differential 
+ data mode is defined as two pieces of data acted on simultaneously using 
+ the adjacent channel for the second piece of data. The second piece of 
+ data is the complement of the first piece (stored in the adjacent channels' 
+memory).</p>
+
+<h5 style="margin-left: 48px;">Drive Mode</h5>
+
+<p class="Normal-Indent-More">Drive modes, Normal and VTT, are 
+ mutually exclusive. Drive Mode selects the pin logic for the three level states. For 
+ Normal mode, the logic selections are High, Low, and Tristate. For 
+VTT, the selections are High, Low, and Termination. <br />&#160;</p>
+
+<h5 style="margin-left: 48px;">Serial Stream</h5>
+
+<p class="Normal-Indent-More">Serial stream options are only available 
+ for serial data stream pins. Options include serial count and serial frame direction.</p>
+
+<ul>
+	
+	<li class="basic"><strong>Serial Count</strong><br />
+	Serial frame count specifies the number of adjacent shared-memory 
+ serial channels that are used for a serial frame. This 
+ includes both the serial pin channel and additional channels for serial support pins.</li>
+	
+	<li class="basic"><strong>Driver and Receiver</strong><br />
+	The serial frame direction lets you select the MSB (most significant 
+ bit) first or LSB (least significant bit) first for driver and receiver 
+ pin data. The 
+ Driver option is only available for In, InOut, 
+ and In&amp;Out pins. The 
+ Receiver option is only available for Out, InOut, 
+ and In&amp;Out pins.&#160;&#160;<br />
+	<br />
+	The direction selection for InOut pins can be different for driver 
+ and receiver data. Data for individual InOut serial frames must all be of the same type (drive 
+ or receive). If 
+ your selection is different for drive and receive, steps that are 
+ all drive use the driver direction, and steps that are all receive 
+ use the receiver direction.<br />
+	<br />
+	The current serial stream settings are displayed in the grid view. Each pin's 
+ column includes the frame count and frame direction. For 
+ InOut and In&amp;Out pins, the column shows two settings e.g. (LSB, 
+ MSB). The 
+ first direction setting is for driver data and the second direction 
+ setting is for receiver data.</li>
+</ul>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4>Data Compare Mode</h4>
+
+<h5 style="margin-left: 48px;">Disable</h5>
+
+<p class="Normal-Indent-More">If checked, Disable overrides threshold and edge mode settings and 
+causes 'Out' data to ignore failures.<br />&#160;</p>
+
+<h5 style="margin-left: 48px;">Threshold Mode</h5>
+
+<p class="Normal-Indent-More">Threshold modes are mutually exclusive 
+ 'Out' type modes. Threshold modes are Valid, 
+ MidBand, and Single Threshold</p>
+
+<h5 style="margin-left: 48px;">Edge Mode</h5>
+
+<p class="Normal-Indent-More">Edge modes are mutually exclusive 'Out' 
+ type modes. Edge modes are Single 
+ and Window</p>
+
+<h4>Use Attenuator Input</h4>
+
+<p class="Normal-Indent">This check box directs 
+ the input signal through the onboard attenuator before comparing the data.<br />
+<br />
+Clicking <span style="font-weight: bold;">OK</span> creates 
+ the appropriate pin columns in the Grid View and automatically assigns 
+ the pin to a hardware channel. (Change hardware channel assignments 
+ using the pin map editor).</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Common_Tasks_New_Data.html">Back 
+ to Common Tasks &#8211; New Data</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Inserting_Steps.html">Inserting Steps</a></p>
+
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p class="SectionRevisionHead">Section Revision</p>
+
+<p class="SectionRevisionNumber">2.0</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

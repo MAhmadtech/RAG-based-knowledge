@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hcmuxoff( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hcmuxoff" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hcmuxoff"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hcmuxoff</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="Code25pxIndent">int&#160;&#160;&#160;<span class="CodePink">hcmuxoff</span>(), status;</p>
+
+<p class="Code25pxIndent">int&#160;&#160;&#160;MuxNumber;</p>
+
+<p class="Code25pxIndent">int&#160;&#160;&#160;RelayToOpen;</p>
+
+<p class="Code25pxIndent">int&#160;&#160;&#160;WaitStateOn </p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">hcmuxoff</span>(<span class="CodeGray">MuxNumber</span>, <span class="CodeGray">RelayToOpen</span>, <span class="CodeGray">WaitStateOn</span> = HCMUX_WAIT_ON);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">MuxNumber</span>&#160;&#160;&#160;&#160;&#160;
+Selects one of the 16 available multiplexers.</p>
+
+<p class="Util-Text">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Valid range is 0 &#8211; 15 (HCMUX_MUX_0 &#8211; HCMUX_MUX_15).</p>
+
+<p class="Util-Text">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;The value -1 selects all matrices (HCMUX_ALL).</p>
+
+<p class="Util-Text">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;For multiplexer grouping, the range is 1024 &#8211; 32767.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">RelayToOpen</span>&#160;&#160;&#160;&#160;The multiplexer output to be removed.<br />
+Valid range is -3 &#8211; 11. Each define corresponds to the output number and type to be disconnected:</p>
+
+<p class="FindOnPageTip">&#160;</p>
+<div align="center">
+<table class="borderless" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="50%" />
+<col width="40%" />
+
+  <tr>
+    <td style="width: 10%;" width="10%" nowrap="nowrap"><p class="TableTextProto">0:&#160;&#160;&#160;</p></td>
+    <td style="width: 50%;" width="50%" nowrap="nowrap"><p class="TableTextProto">Force &amp; Sense, Output 0&#160;</p></td>
+    <td style="width: 40%;" width="40%" nowrap="nowrap"><p class="TableTextProto">(HCMUX_FS_0)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">1:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 1</p></td>
+    <td><p class="TableTextProto">(HCMUX_FS_1)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">2:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 2</p></td>
+    <td
+	valign="top class=InlineTableText" style="padding: 0in 5.4pt 0in 5.4pt;
+			border-right-style: solid;
+			border-right-width: 0pt;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">(HCMUX_FS_2)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">3:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 3</p></td>
+    <td><p class="TableTextProto">(HCMUX_FS_3)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">&#160;</p></td>
+    <td><p class="TableTextProto">&#160;</p></td>
+    <td><p class="TableTextProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">4:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 0</p></td>
+    <td><p class="TableTextProto">(HCMUX_F_0)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">5:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 1</p></td>
+    <td><p class="TableTextProto">(HCMUX_F_1)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">6:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 2</p></td>
+    <td><p class="TableTextProto">(HCMUX_F_2)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">7:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 3</p></td>
+    <td><p class="TableTextProto">(HCMUX_F_3)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">&#160;</p></td>
+    <td><p class="TableTextProto">&#160;</p></td>
+    <td><p class="TableTextProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">8:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 0</p></td>
+    <td><p class="TableTextProto">(HCMUX_S_0)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">9:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 1</p></td>
+    <td><p class="TableTextProto">(HCMUX_S_1)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">10:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 2</p></td>
+    <td><p class="TableTextProto">(HCMUX_S_2)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">11:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, Output 3</p></td>
+    <td><p class="TableTextProto">(HCMUX_S_3)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">&#160;</p></td>
+    <td><p class="TableTextProto">&#160;</p></td>
+    <td><p class="TableTextProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">-1:</p></td>
+    <td><p class="TableTextProto">Force &amp; Sense, All Outputs</p></td>
+    <td><p class="TableTextProto">(HCMUX_FS_ALL)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">-2:</p></td>
+    <td><p class="TableTextProto">Force, All Outputs</p></td>
+    <td><p class="TableTextProto">(HCMUX_F_ALL)</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextProto">-3:</p></td>
+    <td><p class="TableTextProto">Sense, All Outputs</p></td>
+    <td><p class="TableTextProto">(HCMUX_S_ALL)</p></td>
+  </tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h4>&#160;&#160;&#160;&#160;&#160;&#160;Optional Parameters</h4>
+<p class="Util-Text" style="margin-left: 145px; text-indent: -95px; margin-bottom: 0;"><span class="CourierSpan">WaitStateOn</span>&#160;:&#160;&#160;1&#160;(HCMUX_WAIT_ON)&#160;[Default]<br />
+0 (HCMUX_WAIT_OFF)<br />
+<br />
+Exerts a fixed length wait period after the change of the output state.<br />
+Default value is HCMUX_WAIT_ON (1).<br />
+To cancel the wait state, set the parameter to HCMUX_WAIT_OFF (0).</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="5%" />
+<col width="85%" />
+
+<tr>
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 85%;"
+	width="85%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+  <tr>
+    <td><p class="TableTextRightProto">1812</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Specified HCMFB is not in the test system</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1814</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Code execution failure is encountered</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1817</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Incorrect <span class="CourierSpan">MuxNumber</span> parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1818</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Incorrect Relay Switching State parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1830</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">HCMFB cannot be programmed while master clock is running</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1842</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Failure to identify the group members/member</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1847</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Incorrect Reset parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1848</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Incorrect <span class="CourierSpan">WaitStateOn</span> parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1849</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Failure to set the hardware - make &amp; break patterns</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLES</h2>
+
+<h4>Single Resource</h4>
+ 
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+ 
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+  <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxclr</span>();</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">// Fill with the user initialization code. Make sure that the Status is</p>
+  <p class="CodeComment25pxIndent">// updated to the SUCCESS value. Otherwise the created error or the initial</p>
+  <p class="CodeComment25pxIndent">// FAILURE value of Status needs to be trapped before exiting the initialization.</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> != <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code25pxIndent">{</p>
+  <p class="CodeComment50pxIndent">// Handle failures.</p>
+  <p class="Code25pxIndent">}</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="Code25pxIndent">.</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodeGray">status</span>;</p>
+  <p class="CodeBlack">}</p>
+  <p>&#160;</p>
+  <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">// Connect all multiplexer force and sense lines.</p>
+  <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxon</span>(<span class="CodeRed">2</span>, HCMUX_FS_ALL);</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">// Multiplexer 2 is selected and FS_3 lines are opened, both force and</p>
+  <p class="CodeComment25pxIndent">// sense line relays. Multiplexer 2 remaining output states are left</p>
+  <p class="CodeComment25pxIndent">// intact. Also by default a fixed wait duration after change of output</p>
+  <p class="CodeComment25pxIndent">&// states is also applied.</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(<span class="CodeRed">2</span>, HCMUX_FS_3);</p>
+  <p>&#160;</p>
+  <p class="CodeComment50pxIndent">// Open second output of multiplexer 2 and exit with sense lines intact.</p>
+  <p class="CodeComment50pxIndent">// Also the routine does not place a wait state before its return</p>
+  <p class="Code50pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code75pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(<span class="CodeRed">2</span>, HCMUX_F_2, HCMUX_WAIT_OFF);</p>
+  <p>&#160;</p>
+  <p class="CodeComment75pxIndent">// Open second output of multiplexer 2. Also the utility does</p>
+  <p class="CodeComment75pxIndent">// not exert a wait state to be placed at the end of the function call.</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code100pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(<span class="CodeRed">2</span>, HCMUX_FS_1, HCMUX_WAIT_OFF);</p>
+  <p>&#160;</p>
+  <p class="CodeComment75pxIndent">// Disconnect call results in the first sense of multiplexer 2 (sense line 0),</p>
+  <p class="CodeComment75pxIndent">// followed by a wait state observed after closing the sense relay</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code100pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(<span class="CodeRed">2</span>, HCMUX_S_0, HCMUX_WAIT_ON);</p>
+  <p>&#160;</p>
+  <p class="CodeComment75pxIndent">// Connect all multiplexer 2 force and sense lines. The wait</p>
+  <p class="CodeComment75pxIndent">// state is also observed after all connections are made.</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code100pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxon</span>(<span class="CodeRed">2</span>, HCMUX_FS_ALL);</p>
+  <p>&#160;</p>
+  <p class="CodeComment75pxIndent">// Disconnect call results in sense line 3 of multiplexer 2 when</p>
+  <p class="CodeComment75pxIndent">// a wait state is observed after opening sense relay.</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code100pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(<span class="CodeRed">2</span>, HCMUX_S_3);</p>
+  <p>&#160;</p>
+  <p class="CodeComment75pxIndent">// Reset all force/sense outputs with the exception of sense line</p>
+  <p class="CodeComment75pxIndent">// 2, and exert a wait state by default before returning.</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code100pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxon</span>(<span class="CodeRed">2</span>, HCMUX_S_2);</p>
+  <p>&#160;</p>
+  <p class="CodeComment50pxIndent">// Disconnect sense line 2 of multiplexer 2 when</p>
+  <p class="CodeComment50pxIndent">// a wait state is observed after opening the force relay.</p>
+  <p class="Code50pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code75pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(<span class="CodeRed">2</span>, HCMUX_S_2);</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> != <span class="CodePurple">SUCCESS</span>)</p>
+  <p class="Code25pxIndent">{</p>
+  <p class="CodeComment50pxIndent">// Handle failures.</p>
+  <p class="Code25pxIndent">}</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+  <p class="CodeBlack">}</p></td></tr></table> 
+
+<p style="margin-top:0;margin-bottom:0">&#160;</p>
+  <h4>Grouped Resources</h4>
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+  <col style="width: 100%;" />
+  <tr valign="top">
+    <td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+        <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+      <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxclr</span>();</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">const</span> <span class="CodeBlue">int</span> HcMuxOnOffGRP = <span class="CodeRed">2000</span>;</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// The groupset defines a group of multiplexers 0, 7, 8, and 15.</p>
+      <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">groupset</span>(HcMuxOnOffGRP, <span class="CodeBrick">"HcMuxOnOffGRP"</span>, <span class="CodeBrick">"HCMUX0, HCMUX7, HCMUX8, HCMUX15"</span>);</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> != <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code25pxIndent">{</p>
+      <p class="CodeComment50pxIndent">// Handle failures.</p>
+      <p class="Code25pxIndent">}</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodeGray">status</span>;</p>
+      <p class="CodeBlack">}</p>
+      <p>&#160;</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Connect multiplexers 0, 7, 8, and 15 four force lines in combination with the<br />
+    // last sense node as the only active sense line.</p>
+      <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxon</span>(HcMuxOnOffGRP, HCMUX_FS_ALL);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Open multiplexers 0, 7, 8, and 15 for FS_3 lines, both</p>
+      <p class="CodeComment25pxIndent">// force and sense line relays. The multiplexes remaining output states are left</p>
+      <p class="CodeComment25pxIndent">// intact. By default a fixed wait duration after change of output states is applied</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(HcMuxOnOffGRP, HCMUX_FS_3);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Open outputs of multiplexers 0, 7, 8, and 15, and exit with sense</p>
+      <p class="CodeComment25pxIndent">// lines intact. No a wait state is placed before its return.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(HcMuxOnOffGRP, HCMUX_F_2, HCMUX_WAIT_OFF);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Open outputs of multiplexers 0, 7, 8, and 15. The</p>
+      <p class="CodeComment25pxIndent">// utility does not place a wait state at the end of the function call.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(HcMuxOnOffGRP, HCMUX_FS_1, HCMUX_WAIT_OFF);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Disconnect the first sense lines of multiplexers 0, 7, 8, and 15 (sense line 0)</p>
+      <p class="CodeComment25pxIndent">// followed by a wait state observed after closing the sense relay.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(HcMuxOnOffGRP, HCMUX_S_0, HCMUX_WAIT_ON);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Connect multiplexers 0, 7, 8, and 15 force and sense lines. The</p>
+      <p class="CodeComment25pxIndent">// wait state is also observed after all connections are made.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxon</span>(HcMuxOnOffGRP, HCMUX_FS_ALL);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Disconnect sense line 3 of multiplexers 0, 7, 8, and 15</p>
+      <p class="CodeComment25pxIndent">// when a wait state is observed after opening the sense relay.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(HcMuxOnOffGRP, HCMUX_S_3);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Reset all force/sense outputs with the exception of sense line 2 and</p>
+      <p class="CodeComment25pxIndent">// exert a wait state by default before returning.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxon</span>(HcMuxOnOffGRP, HCMUX_S_2);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Disconnect sense line 2 of multiplexers 0, 7, 8, and 15</p>
+      <p class="CodeComment25pxIndent">// when a wait state is observed after opening the force relay.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxoff</span>(HcMuxOnOffGRP, HCMUX_S_2);</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> != <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code25pxIndent">{</p>
+      <p class="CodeComment50pxIndent">// Handle failures.</p>
+      <p class="Code25pxIndent">}</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));</p>
+      <p>&#160;</p>
+      <p class="CodeBlack">}</p>
+      </td></tr></table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p>&#160;ETS Software Rev. 2008A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility disconnects an input resource (<span class="CourierSpan">MuxNumber</span>) for a specified multiplexer output (<span class="CourierSpan">RelayToOpen</span>). The <span class="CourierSpan">MuxNumber</span> can also be a group number, taking the values that remain in the range of 1024 &#8211; 32767.</p>
+
+<p>&#160;</p>
+
+<p>The defined values for the <span class="CourierSpan">RelayToOpen</span> parameter enable opening of force and sense lines simultaneously. An individual force or sense line can be disconnected if desired when the proper "defined value" for the parameter is selected. The <span class="CourierSpan">RelayToOpen</span> parameter can take the singular value of -1, which results in opening of all force and sense lines for a particular or group of multiplexers. Similarly, singular values -2 and -3 open all connected force and sense lines, respectively.</p>
+
+<p>&#160;</p>
+
+<p class="Block_Text" >The parameter <span class="CourierSpan">WaitStateOn</span> enables fixed wait durations applicable to either sense or force lines to be exerted at the opening of the last relay. This is when the parameter is set to the On state or its default value. These fixed default values can be reviewed in the "cdef500d.h" header file. If the parameter is set to HCMUX_WAIT_OFF, the delay is not applied at all, likely providing you with the choice of selecting a different delay value to be enforced at a different place in the code.</p>
+
+<p>&#160;</p>
+
+<p class="Block_Text" >In the case of combined opening of both sense and force relays, the applied fixed default delay is the one with the longer duration (the force line).</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hcmfb_utilities.html">Back to High Current Multiplexer Family Board (HCMFB aka HCMUX) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber" >2.0 [2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

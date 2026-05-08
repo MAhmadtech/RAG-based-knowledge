@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qtmustat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qtmustat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qtmustat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qtmustat</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qtmustat</span>(), retval, tmu;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">QTMU_STR</p></td>
+<td>
+<p class="TableCode">*qtmu_data;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">retval = <span class="CodePink">qtmustat</span>(tmu, qtmu_data, int StartSlice = 1);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">tmu</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The TMU to return.</p></td>
+</tr>
+
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid range is QTMU0 (0) through QTMU7 (7).</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">qtmu_data</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to an array of type QTMU_STR which is 
+ filled with the current QTMU board settings.<br />
+Each QTMU_STR holds info about 10 slices of data.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">NULL is accepted.</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">StartSlice</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The starting slice number to fill the QTMU_STR 
+ structure.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Starts at 1.</p></td></tr>
+</table>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">The number of time-slices available in TMU memory.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// USE qtmustat() TO FIND HOW MANY POINTS WERE READ.</p>
+<p class="CodeBlack"><span class="CodePink">qtmumode</span>(<span class="CodeRed">0</span>, QTMU_TIMER);</p>
+<p class="CodeBlack"><span class="CodePink">qtmustart</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">&quot;Direct&quot;</span>, QTMU_DIRECTA, QTMU_POS, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qtmustop</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">&quot;Direct&quot;</span>, QTMU_DIRECTB, QTMU_POS, <span class="CodeRed">1</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// QTMU is armed after this call.</p>
+<p class="CodeBlack"><span class="CodePink">qtmuarm</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">&quot;AUTO&quot;</span>, <span class="CodeRed">1000</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// Cause the DUT to generate signals.</p>
+<p class="CodeBlack">actTime = <span class="CodePink">qtmumt</span>(<span class="CodeRed">0</span>, QTMU_READTIME, <span class="CodeRed">5000</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// If the QTMU did not make a proper measurement, find out how many</p>
+<p class="CodeComment">// slices it got and how many points it got in the first slice.</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span> (actTime == FLT_MAX)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">QTMU_STR QtmuStat;</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustat</span>( <span class="CodeRed">0</span>, &amp;QtmuStat, <span class="CodeRed">1</span> );</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (QtmuStat.SlicesAvailable &gt; <span class="CodeRed">0</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment50pxIndent">// Check number of points in slice 1</p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> numPoints = QtmuStat.SliceInfo[<span class="CodeRed">0</span>].numPoints;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment50pxIndent">// Check the values of the good points in slice 1.</p>
+<p class="Code50pxIndent">actTime = <span class="CodePink">qtmumt</span>(<span class="CodeRed">0</span>, QTMU_READTIME, <span class="CodeRed">500</span>, <span class="CodeRed">1</span>,</p>
+<p class="Code50pxIndent">&#160;&#160;&#160;&#160;QtmuStat.SliceInfo[<span class="CodeRed">0</span>].numPoints, <span class="CodeRed">1</span>);</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This routine either fills the <span class="CourierSpan">qtmu_data</span> 
+ structure pointer with the QTMU's current information or displays a status 
+ screen if called from RAIDE. If 
+ called from RAIDE the syntax is: <span class="CodePink">qtmustat</span></p>
+
+<p>&#160;</p>
+
+<p>The structure definition for QTMU_STR is in the <span class="CourierSpan">cdef500d.h</span> header file.</p>
+
+<p>&#160;</p>
+
+<p>Note that this structure holds information on up to 10 slices of 
+ data. This 
+ information includes the number of data points in the slice and any error 
+ conditions. It 
+ does not include data points for each slice. The 
+ <span class="CourierSpan">StartSlice</span> parameter indicates the slice 
+ number, which is the first one put into this group of 10 slices. For example, 
+ if <span class="CourierSpan">StartSlice</span> equals 5 and 
+ 20 slices are available, the call to <span class="CourierSpan"><span class="CodePink">qtmustat</span>()</span> 
+ returns information about slices 5 through 14.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Time_Measurement_Unit_QTMU_utilities.html">Back to Quad Time Measurement Unit (QTMU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

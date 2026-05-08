@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>GetUserSwitch( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="GetUserSwitch" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="GetUserSwitch"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">GetUserSwitch</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td><p class="TableCode">BOOL</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">GetUserSwitch(), Switch;</p></td></tr>
+
+<tr valign="middle">
+<td><p class="TableCode">Uint</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">UserSwitch;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">Switch = <span class="CodePink">GetUserSwitch</span>(UserSwitch);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<p class="Util-Text"><span class="CourierSpan">UserSwitch</span>:&#160;The 
+ value of the User Switch to retrieve. User 
+ Switch is a member of the USER_SWITCHES typedef defined in the testmain.h 
+ file.</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">Switch:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The logical value of the requested switch.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">If switch is on, returns TRUE; if switch is off, returns 
+ FALSE.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>()</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">/* Get state of GP3 switch */</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>( <span class="CodePink">GetUserSwitch</span>(GP3))</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"The 'GP3' Switch is ON"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; }</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">else</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"The 'GP3' Switch is OFF"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; }</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">return</span> (status);</p>
+  <p class="CodeBlack">}</p>
+  </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>Use <span class="CourierSpan">GetUserSwitch()</span> to get the current 
+ value of User Switches as contained in the USER_SWITCHES typedef 
+ defined in testmain.h. If 
+ UserSwitch is (UINT)-1, all switches are returned in a bitmapped value 
+ as described in the USER_SWITCHES typedef. This 
+ function returns the TRUE/FALSE status of User Switches GP1 through 
+ GP10.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_functions.html">Back to Miscellaneous Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

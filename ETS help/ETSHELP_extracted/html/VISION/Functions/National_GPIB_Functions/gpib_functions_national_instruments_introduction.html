@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>National Instruments GPIB Functions Introduction</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>National Instruments 
+ GPIB Functions</h1>
+
+<p>This section lists the traditional calls of the NI-488.2 API and describes 
+ the purpose, format, input and output parameters, and possible errors 
+ for each function.&#160;&#160;This 
+ section is taken from the National Instruments document - NI-488.2&#8211; - 
+ NI-488.2 Function Reference Manual for Windows.<a href="Device_Level_Calls.html"><br />
+<br />
+Device-Level Calls</a></p>
+
+<p><a href="Board_Level_Calls.html">Board-Level Calls</a></p>
+
+<p>&#160;</p>
+
+<p>The table below describes the sections of each function description 
+ in this chapter.</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				margin-top: 5px;
+				width: 500px;"
+		width="500"
+		cellspacing="0">
+<col style="width: 150px;" />
+<col style="width: 350px;" />
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #ffff00;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#FFFF00" width="500">
+<p class="TableHeadProto">Sections of Function Descriptions</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="150">
+<p class="TableHeadProto">Section</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="350">
+<p class="TableHeadProto">Description</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Function Names</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">The functions in this chapter are listed alphabetically.&#160;&#160;Each function 
+ is designated as board-level, device-level, or both.</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Purpose</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">A brief statement of the purpose of the function.</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Format</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">Describes the format of the function in the following 
+ languages &#8211;<br />
+Microsoft Visual C/C++ (version 2.0 or later),<br />
+Borland C/C++ (version 4.0 or later),<br />
+Microsoft Visual Basic (version 4.0 or later).</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Input and Output</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">The input and output parameters for the function.&#160;&#160;Most 
+ of the NI-488.2 multi-device calls have an input parameter, which is either 
+ a single address or a list of addresses.&#160;&#160;The 
+ address parameter is a 16-bit integer that has two components &#8211; the low 
+ byte is a valid primary address (0 to 30), and the high byte is a valid 
+ secondary address (NO_SAD(0) or 96 to 126).&#160;&#160;A 
+ list of addresses is an array of single addresses.&#160;&#160;You 
+ must mark the end of the list with the constant NOADDR.&#160;&#160;An 
+ empty address list is either an array with only the NOADDR constant in 
+ it, or a NULL pointer.<br />
+<br />
+The C++ language interface header file includes the definition of a type 
+ (typedef) called Addr4882_t.&#160;&#160;Use 
+ the Addr4882_t type when declaring addresses or address lists.</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Description</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">Describes the purpose and the effect of the function.</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Examples</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">For more detailed and complete examples, refer to the 
+ example programs that are installed with the NI-488.2 software.</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Possible Errors</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">A list of errors that could occur when you invoke the 
+ function.</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableHeadProto">Release</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="350">
+<p class="TableTextProto">ETS designation - tells the software release in which 
+ these functions were implemented.</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

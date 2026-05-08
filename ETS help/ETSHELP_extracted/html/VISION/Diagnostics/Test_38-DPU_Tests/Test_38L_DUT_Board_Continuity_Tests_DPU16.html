@@ -1,0 +1,508 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38L: DUT Board Continuity Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38L: DUT Board Continuity Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">Diagnostic 
+ DUT Board.</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>This test only runs if a Diagnostic DUT Board is detected.&#160; It 
+ checks the paths through the backplane to adjacent pins according to the 
+ following table:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-spacing: 0;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 5px;
+				margin-bottom: 5px;
+				width: 200px;"
+		width="200"
+		cellspacing="0">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Channel</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Connection</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 0</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 9</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 8</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 11</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 10</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 13</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 5</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 12</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 6</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 15</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 7</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 14</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>This test includes the following subtests:<br />&#160;</p>
+
+<h4>Normal Paths Check</h4>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p class="Normal-Indent">Uses <span style="font-family: 'Courier New';">dpinforce()</span>, 
+ <span style="font-family: 'Courier New';">dpinrcvset()</span>, and <span 
+ style="font-family: 'Courier New';">dpinstrobe()</span> to check the connections 
+ to the adjacent pins as described in the above table.&#160; This test 
+ is done in two passes:&#160; first it forces out the lower eight pins 
+ and strobes on the upper eight pins; then, it forces out the upper pins, 
+ and strobes on the lower eight pins.&#160; The test proceeds as follows:</p>
+
+<ol>
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinforce()</span> 
+ to set the Drive pins to 5 volts.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinrcvset()</span> 
+ to set the upper and lower thresholds on the Receive pins to 7.0 and 2.0 
+ volts, respectively.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinstrobe()</span> 
+ to get the state of the pins.&#160; Should get EXPECT_HIGH on all pins 
+ (code 3).<b><i><br />
+Error Text:</i></b> &quot;CONTINUITY: &lt;DRV PIN&gt; -&gt; &lt;RCV PIN&gt;&quot;</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinrcvset()</span> 
+ to set the upper and lower thresholds on the Receive pins to 4.0 and 2.0 
+ volts, respectively.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinstrobe()</span> 
+ to get the state of the pins.&#160; Should get EXPECT_MID on all pins 
+ (code 1).<b><i><br />
+Error Text:</i></b> &quot;CONTINUITY: &lt;DRV PIN&gt; -&gt; &lt;RCV PIN&gt;&quot;</li>
+
+<li class="numbered">Reverses rolls of Drive 
+ and Receive paths, and repeats a &#8211; e.</li>
+ </ol>
+
+<p>&#160;</p>
+
+<h4>PMU Comparator Paths Check</h4>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p class="Normal-Indent">This test uses <span style="font-family: 'Courier New';">dpinviset()</span> 
+ and <span style="font-family: 'Courier New';">dpinvicompare()</span> to 
+ check the connections to the adjacent pins as described in the above table.&#160; 
+ It is done in two passes: first, it forces out the lower eight pins, and 
+ strobe on upper eight pins; then, it forces out the upper pins, and strobes 
+ on the lower eight pins.&#160; The test proceeds as follows:</p>
+
+<ol>
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinvicompare()</span> 
+ to set the PMU comparators' high and low levels to 4.0 and 2.0 volts, 
+ respectively.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinviset()</span> 
+ to force 3.0 volts out the force path.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinvicompare()</span> 
+ again to get the state of the pins.&#160; Should get midband indication 
+ on all pins (code 1).<b><i><br />
+Error Text:</i></b> &quot;CONTINUITY: &lt;Force Pin&gt; -&gt; &lt;Compare Pin&gt;&#160; 
+ PMU&quot;</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinviset()</span> 
+ to force 3.0 volts out the force path.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinvicompare()</span> 
+ again to get the state of the pins.&#160; Should get all high indication 
+ on all pins (code 3).<b><i><br />
+Error Text:</i></b> &quot;CONTINUITY: &lt;Force Pin&gt; -&gt; &lt;Compare Pin&gt;&#160; 
+ PMU&quot;</li>
+
+<li class="numbered">Reverses the rolls of 
+ the force and compare paths, and repeats a &#8211; e.</li>
+ </ol>
+
+<p>&#160;</p>
+
+<h4>Attenuator Paths Check</h4>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p class="Normal-Indent">This test uses <span style="font-family: 'Courier New';">dpinforce()</span>, 
+ <span style="font-family: 'Courier New';">dpinrcvset()</span>, and <span 
+ style="font-family: 'Courier New';">dpinstrobe()</span> to check the attenuator 
+ connections to the adjacent pins as described in the above table.&#160; 
+ This test is done in two passes: first it forces out the lower eight pins, 
+ and strobes on the upper eight pins; then, it forces out the upper pins, 
+ and strobes on the lower eight pins.&#160; The test proceeds as follows:</p>
+
+<ol>
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinforce()</span> 
+ to set the Drive pins to 5 volts.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinrcvset()</span> 
+ to set the Receive pins in the attenuator mode.&#160; Sets the upper and 
+ lower thresholds on the Receive pins to 7.0 and 1.0 volts, respectively.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinstrobe()</span> 
+ to get the state of the pins.&#160; Should get EXPECT_HIGH on all pins 
+ (code 3).<b><i><br />
+Error Text:</i></b> &quot;CONTINUITY: &lt;DRV PIN&gt; -&gt; &lt;RCV PIN&gt;&quot;</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinrcvset()</span> 
+ to set the upper and lower thresholds on the Receive pins to 3.0 and 1.0 
+ volts, respectively.</li>
+
+<li class="numbered">Calls <span style="font-family: 'Courier New';">dpinstrobe()</span> 
+ to get the state of the pins.&#160; Should get EXPECT_MID on all pins 
+ (code 1).<b><i><br />
+Error Text:</i></b> &quot;CONTINUITY: &lt;DRV PIN&gt; -&gt; &lt;RCV PIN&gt;&quot;</li>
+
+<li class="numbered">Reverses the rolls of 
+ the Drive and Receive paths, and repeats a &#8211; e.</li>
+ </ol>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 
+ DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38M_Interrupt_Generation_Tests_DPU16.html">Test 
+ 38M: Interrupt Generation Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

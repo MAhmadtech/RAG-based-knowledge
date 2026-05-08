@@ -1,0 +1,979 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Compiler Options</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 VALUE="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Compiler Options</h2>
+
+<p>&#160;</p>
+
+<p>The VecCompiler program supports the following compiler options: Overwrite, 
+ Merge and List.</p>
+
+<p>&#160;</p>
+
+<h5>Overwrite</h5>
+
+<p class="Normal-Indent">After data is compiled, but before the output 
+ file is written, the compiler checks to be sure the new data does not 
+ overwrite an existing vector in the data file. If 
+ a vector with the same tag exists in the file, you are given the 
+ options of a) overwriting the existing vector, b) retagging the new vector, 
+ or c) aborting the compile altogether. If 
+ you choose the overwrite option, this checking is skipped and new 
+ data is written to the file without operator intervention.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>Merge</h5>
+
+<p class="Normal-Indent">The merge option combines the data that is being 
+ compiled with other vector data that is already in a Template file. Ordinarily, 
+ when vector data is compiled to a tag that already contains card data, 
+ the old card data is purged, and the vector tag is filled with the newly 
+ compiled data. When you choose 
+ the merge option, the old card data is retained and the newly 
+ compiled data is added to the vector. Refer 
+ to the following table for an example.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;
+				x-cell-content-align: Center;
+				border-spacing: 0px;
+				margin-top: 5px;
+				border-spacing: 0px;"
+		cellspacing="0">
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="3"
+	style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-top-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 2px;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">Original Vector</p></td>
+
+
+<td colspan="3"
+	rowspan="1"
+	style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-top-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 2px;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">Source File</p></td>
+
+
+<td rowspan="1"
+	colspan="3"
+	style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 2px;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">New Vector</p></td>
+
+</tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">c</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">a</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">+</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">=</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">r</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">d</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">2</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">2</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">N</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">O</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">N</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			border-left-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">E</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">L</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: none;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">E</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">W</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">D</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 5px;
+			padding-bottom: 5px;">
+<p class="TableHeadProto">W</p></td></tr>
+</table>
+</div>
+<p class=NOTE--Text
+	style="text-align: center;"
+	align="center">NOTE: The 'new' data for card 0 replaces the 'old' data 
+ in the original vector.</p>
+
+<p class="Normal-Indent">Data in the source file <b>must</b> compile to precisely 
+ the same length as the data in the original vector, or the merger will 
+ fail.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>List</h5>
+
+<p class="Normal-Indent">The final command line option is the Listing option. This option 
+ creates a file that lists each source statement, and the resulting vector 
+ data. The 
+ compiler names the list file by adding a ".LST" extension to 
+ the root of the source file name. The 
+ list option exists for diagnostic purposes, so you do not use it routinely. See <a href="Error_Messages_and_Warnings.html">Error Messages and Warnings</a> for an example of the listing output.</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compiler.html">Back to the Vector Compiler</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Sample_Session.html">Sample Session</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

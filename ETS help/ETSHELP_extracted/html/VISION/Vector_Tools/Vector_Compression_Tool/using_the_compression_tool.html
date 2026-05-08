@@ -1,0 +1,1102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Using the Compression Tool</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Using the Vector Compression Tool</h2>
+
+<p>&#160;</p>
+
+<p>To use the Compression Tool, run the <a href="../Vector_Editor.html">Vector 
+ Editor</a>, and open a vector file. Select the sheet to be compressed 
+and use the Vector Editor's <i>Tools &#8211; Compression Tool</i> menu command. This opens the Optimize Vectors dialog box as shown in Figure 1.</p>
+ 
+
+<p class="CenteredText">&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/CompressionDialogBox.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Optimize Vectors Dialog Box for 
+ Controlling Compression Settings</p>
+
+<p>&#160;</p>
+
+<p>The dialog box opens with the default values, or 
+ those settings used for the previous compression, along with the name 
+ of the current sheet (in the &quot;Sheet list&quot; in the &quot;By sheet&quot; 
+group).<br />&#160;</p>
+
+<p>Note the two groups at the top of this 
+ dialog box: &quot;By sheet&quot; and &quot;By test.&quot; These 
+ are the primary compression methods. You must select one of these 
+options to perform compression.<br />&#160;</p>
+
+<ul>	
+	<li class="basic">&quot;By 
+ sheet&quot; compresses the vectors on an entire sheet.</li>
+	
+	<li class="basic">&quot;By 
+ test&quot; identifies a test in the sheet, and compresses it to either 
+ a step in the test or to the first halt instruction.<br />&#160;</li>
+</ul>
+
+<p>The following sections explain these options in detail. 
+</p>
+
+<p>&#160;</p>
+
+<p><a href="using_the_compression_tool.html#By_sheet_Compression_Method">&quot;By 
+ sheet&quot; Compression Method</a></p>
+
+<p><a href="using_the_compression_tool.html#By_Test_Compression_Method">&quot;By 
+ test&quot; Compression Method</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool.html">Back 
+ to the Vector Compression Tool Overview</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="By_sheet_Compression_Method"></a>&quot;By sheet&quot; Compression 
+ Method</h4>
+
+<p>The &quot;By sheet&quot; compression method provides a quick way of 
+ setting up the tool to compress an entire sheet or multiple sheets. 
+Compressing an entire sheet works as follows:</p>
+
+<ol>
+<li class="numbered">Compress 
+only the specified sheet.</li>
+
+<li class="numbered">Preserve any subroutines, bursts, jumps, timing sets, 
+or any other PSQ instruction on the sheet.</li>
+
+<li class="numbered">Reuse the identical labels on the sheet. For example, 
+ if there is a subroutine xyz, this subroutine remains intact and is 
+labeled 'xyz.'</li>
+
+<li class="numbered">Preserve the same sheet name after compression.</li>
+
+</ol>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/By_sheet_Settings.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; &quot;By sheet&quot; Compression 
+ Settings</p>
+
+<p>&#160;</p>
+
+<p>The "By sheet" group contains the "Entire Sheet" 
+ checkbox and the &quot;Sheet list&quot; field. Checking &quot;Entire 
+ Sheet&quot; enables the &quot;Sheet list&quot; field for editing. 
+ This field contains the active sheet by default, and you can add sheets 
+ by typing their sheet names in the field. One or more sheet names 
+ are required. You can type each sheet name on a new line, or put 
+ them all on the same line by using spaces or commas between sheet names. 
+ Type "All" (case insensitive) to indicate all sheets in a file.
+</p>
+
+<p>&#160;</p>
+
+<p>Pressing the <b>Start</b> button expands the sheet 
+ names listed in the &quot;Sheet list&quot; field, displaying the first 
+ and last steps of the sheet to identify the range of each sheet. 
+ (See <span style="color: #0000ff;"><a href="using_the_compression_tool.html#Range">Range</a></span> 
+ for more information.) In cases where you have entered 
+ "All," each sheet in the vector file is expanded to show its range. 
+ For example N2 would expand to N2:1-16200, where 1 is the first step and 
+16200 is the last step in the sheet.</p>
+
+<p>&#160;</p>
+
+<p>Pressing <b>Start</b> also initiates compression 
+ using the options included on the dialog. The following 
+sections explain these options in detail:</p>
+
+<p>&#160;</p>
+
+<p><a href="using_the_compression_tool.html#Bursts">Bursts</a></p>
+
+<p><a href="using_the_compression_tool.html#Subroutines">Subroutines</a></p>
+
+<p><a href="using_the_compression_tool.html#Comments">Comments</a></p>
+
+<p><a href="using_the_compression_tool.html#Miscellaneous_Options">Miscellaneous 
+ Options</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool.html">Back 
+ to Vector Compression Tool Overview</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="By_Test_Compression_Method"></a>&quot;By test&quot; Compression 
+ Method</h4>
+
+<p>&#160;</p>
+
+<p>The "By test" group provides options for compressing an individual test 
+ or multiple tests in a sheet. You can compress a single complete test or a range in a vector test.</p>
+
+<p>&#160;</p>
+
+<p>When performing compression "By test," the tool follows 
+ the flow of vectors. Any vectors normally executed with an unconditional 
+ jump, a call in the sheet, or a call on another sheet is compressed. 
+ The result is a smaller number of steps on a sheet. You can 
+ create a new sheet in which to store the compressed vectors, or use the 
+ same name as the selected sheet to replace its contents with the compressed 
+vectors. </p>
+
+<p>&#160;</p>
+
+<p>To compress a single test, click the "Single test" 
+ checkbox in the "By test" group. The following options for a single test 
+ are enabled: &quot;Range,&quot; &quot;Create 
+ sheet with name of,&quot; &quot;Preserve existing subroutines,&quot; &quot;Keep 
+ a label on any pre-existing labeled step,&quot; and &quot;Replace source 
+sheet after compression.&quot;</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/By_test_Settings.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; &quot;By test&quot; Compression Settings</p>
+
+<p>&#160;</p>
+
+<p>The following sections describe options 
+available when performing compression &quot;By test&quot;:</p>
+
+<p>&#160;</p>
+
+<p><a href="using_the_compression_tool.html#Range">Range</a></p>
+
+<p><a href="using_the_compression_tool.html#Create_a_sheet_with_the_name_of">Create 
+ sheet with name of...</a></p>
+
+<p><a href="using_the_compression_tool.html#Preserve_existing_subroutines">Preserve 
+ existing subroutines</a></p>
+
+<p><a href="using_the_compression_tool.html#Keep_a_label_on_any_pre_existing_labeled_step">Keep 
+ a label on any pre-existing labeled step</a></p>
+
+<p><a href="using_the_compression_tool.html#Replace_existing_source_sheet_after_compression">Replace 
+ source sheet after optimization</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="Range"></a>Range</h5>
+
+<p class="Normal-Indent">Identifies the sheet name and the starting 
+ and ending (stopping) steps of the compression operation. Syntax for Range is as follows:</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="CenteredText">"Sheetname":Label1-Label2</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">Where:</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent"><b style="font-weight: bold;">Sheetname</b> is the 
+name of a sheet. Names must be enclosed in quotes (") if the sheetname includes an embedded space.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent"><b style="font-weight: bold;">Label1</b> and <b>Label2</b> 
+ are the starting and ending steps on a sheet. 
+ Labels can be step numbers (numeral) or existing Vector Editor label names 
+ from the sheet. If you specify a label name, the label is automatically 
+ replaced with the step number after you click the <b>Start</b> button. 
+ An error occurs if the optimizer cannot find the specified label in 
+the file.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">Compression 
+ either starts at step 1 or at the specified starting step number or label.
+</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">A hyphen ("-") is 
+ required if a <b>Label2</b> is specified. If Label2 is unspecified, 
+ compression stops at the last step on the sheet or at the first halt, 
+ unless the last step contains a jump instruction. The ending step 
+number can be larger than the number of steps on the sheet.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">To compress multiple tests to a single sheet, use the following syntax:</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="CenteredText">Sheetname1:Label1-Label2, Sheetname2:Label1-Label2</p>
+
+<p class="CenteredText">for example...</p>
+
+<p class="CenteredText">N1:1-500, N2:1-12000</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This example 
+ specifies compression of sheet N2 from step 1 to 500, adding a halt 
+ instruction at the last step of the test (source sheet step 500); then, 
+ compression of sheet N3 from 1 to 12000, adding a halt instruction 
+ at the end of this test. Both tests exist on one sheet after 
+compression.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">Other Range syntax examples:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 450px;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				x-cell-content-align: Center;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="450">
+<col style="width: 200px;" />
+<col style="width: 250px;" />
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">N3</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="250">
+<p class="TableTextProto">Compress sheet N3.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">&quot;N3 B&quot;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="250">
+<p class="TableTextProto">Compress sheet 'N3 B'. Note 
+ the space in the sheet name.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">N3:50</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="250">
+<p class="TableTextProto">Compress sheet N3, starting from step 50 to the end 
+ of the sheet or the first halt.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">N3:Mylabel</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="250">
+<p class="TableTextProto">Compress sheet N3 starting from label Mylabel to 
+ the end of the sheet or to the first halt.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">N3:Mylabel1-EndOfTest</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="250">
+<p class="TableTextProto">Compress sheet N3 starting from label Mylabel1 
+ to label EndOfTest or to the first halt.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">N3, N4, N5</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="250">
+<p class="TableTextProto">For &quot;Entire sheet&quot; option, compress sheets 
+ N3, N4, and N5.</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p class="NOTE--Text">NOTE: You do not need to identify multiple ranges if 
+ there is an unconditional jump (call) in the specified range of the 
+ test being compressed. If compression is done "By test," and any 
+ jump (call) instruction falls in the range being compressed, the tool 
+ follows the flow of the test and compresses those vectors, even if they 
+are on a different sheet.</p>
+
+<p>&#160;</p>
+
+<h5><a name="Create_a_sheet_with_the_name_of"></a>Create a sheet with the 
+ name of</h5>
+
+<p class="Normal-Indent">Use this field to specify the name of the new sheet 
+ to be generated by compression. Any valid Vector Editor sheet 
+ name is permitted. The file name dialog box pops up with a suggested 
+name, and you can change this name.</p>
+
+<ul>
+	
+	<li class="basic">If you select 
+ "Replace existing source sheet after compression," this name 
+ is ignored.</li>
+</ul>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5><a name="Preserve_existing_subroutines"></a>Preserve existing subroutines</h5>
+
+<p class="Normal-Indent">When this box is checked, no subroutines in the 
+ test linearized or changed. That is, the tool does not attempt 
+ to compress subroutines further. If any subroutines are on the 
+ original sheet, new labels are created for them in the new sheet, 
+ and they are copied to the sheet using the newly created name. If the subroutines are on another sheet, they are not copied, and 
+the original label name is used in the new sheet.</p>
+
+<ul>
+	
+	<li class="basic">If you select
+ "Replace source sheet after compression,", the original label 
+ name is used in the new sheet.</li>
+	
+	<li class="basic">If 
+ this box is not checked, the Compression Tool linearizes any and all 
+ subroutine calls in the test and attempts to compress them.</li>
+</ul>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5><a name="Keep_a_label_on_any_pre_existing_labeled_step"></a>Keep a label 
+ on any pre-existing labeled step</h5>
+
+<p class="Normal-Indent">If this box is checked, the tool creates a label 
+ in the new sheet at the same location as any existing label in the original 
+ sheet. This label has a unique name unless you select "Replace source sheet 
+after compression," in which case, the original name is used.</p>
+
+<ul>
+	
+	<li class="basic">If 
+ this option is not selected, the Compression Too only uses the label 
+ to identify the vector sequence.</li>
+	
+	<li class="basic">If 
+ the label is used as the target for a conditional jump, a unique name 
+ is created and added to that vector step unless you select "Replace source sheet 
+ after compression," in which case, the original label name 
+ is used.</li>
+</ul>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5><a name="Replace_existing_source_sheet_after_compression"></a>Replace 
+ existing source sheet after compression</h5>
+
+<p class="Normal-Indent">Selecting this option replaces the original vector 
+ file with the compressed vectors by using the name of the original sheet 
+for the compressed sheet. Any labels on the original sheet, such as on subroutines, are not changed.</p>
+
+<ul>
+	
+	<li class="basic">If 
+ multiple sheets are specified, only the first sheet in the range list 
+ is replaced. All other newly compressed sheets receive 
+ new names since the Compression Tool cannot replace multiple sheets.</li>
+	
+	<li class="basic">To 
+ maintain the label names for all sheets, compress sheets one at 
+ a time or use the "By sheet" compression method.</li>
+</ul>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5><a name="Compressing_sheets_with_conditional_calls_and_jumps"></a>Compressing 
+ sheets with conditional calls and jumps</h5>
+
+<p class="Normal-Indent">If a conditional call or jump instruction exists 
+ in a test being compressed, you must select "Keep a label on any pre-existing labeled 
+ step" and "Preserve existing subroutines" to 
+perform the compression.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>The Compression Tool recognizes these 
+ types of commands and preserves them by copying the vector to the 
+compressed sheet at the appropriate step.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool.html">Back 
+ to Vector Compression Tool Overview</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Compression_Options"></a>Compression Options</h4>
+
+<p>&#160;</p>
+
+<p>The primary considerations when setting up a vector file compression are whether to use bursts or not, and the format of the subroutines. 
+ You must set these options whether you are compressing an entire sheet 
+ or individual tests. The following sections describe these 
+options.</p>
+
+<p>&#160;</p>
+
+<h5><a name="Bursts"></a>Bursts</h5>
+
+<p class="Normal-Indent">The Compression Tool looks for vectors that are 
+ repeated and attempts to compress these vectors into bursts. If 
+ the burst count exceeds the legal number of bursts, vectors are 
+ divided down, giving consecutive bursts of the maximum count until the 
+burst count is reached.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">Vectors are considered unique if the following conditions 
+ apply:</p>
+
+<ul>
+	
+	<li class="basic">A 
+ label exists at the step, and "preserve labels" is specified,</li>
+	
+	<li class="basic">A 
+ conditional jump instruction &#8211; e.g. jump (!fail) label, jump (match) label, 
+ etc. &#8211; exists at the step,</li>
+	
+	<li class="basic">A 
+ call instruction exists at the step if the "Preserve Existing Subroutines&quot; 
+ option is specified,</li>
+	
+	<li class="basic">The 
+ step includes a timeset change (DPU-16 only).</li>
+</ul>
+
+
+<p class="Normal-Indent">You can select either option, both options, or neither 
+ option (for no bursting).</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/Burst_Ops.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; Burst Options</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">Figure 5 shows an 
+ example of compression using bursts. Note how repeated vectors are 
+reduced to bursts.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/Bursting_with_Compression.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 5 &#8211; Example of Compression Using Bursting</p>
+
+<p>&#160;</p>
+
+<h6>Use bursts before subroutines</h6>
+
+<p class="Normal-Indent">Burst reduction takes place before reducing 
+ vectors to subroutines. Selecting this option generally decreases 
+ compression time because it reduces the number of vectors for the 
+ subroutine pattern analyzer to examine.</p>
+
+<p>&#160;</p>
+
+<h6>Use bursts after subroutine</h6>
+
+<p class="Normal-Indent">Burst reduction is normally handled before 
+ subroutine reduction. To wait until after subroutine reduction 
+ to implement bursting, select "Use bursts after subroutine." You 
+ may want to experiment with this option since vectors may compress more 
+after reduction by subroutines.</p>
+
+<p>&#160;</p>
+
+<h6>Except range(s)</h6>
+
+<p class="Normal-Indent">Use this option to exclude a range of vectors while 
+ compressing with bursts. When specified, vectors in this 
+range are not compressed to bursts.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">The syntax of this range is identical to the sheet 
+ range as specified in the <u><span style="color: #0000ff;"><a href="using_the_compression_tool.html#Range">Range</a></span></u> 
+ section of the compression &quot;By test&quot; discussion.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="Subroutines"></a>Subroutines</h5>
+
+<p class="Normal-Indent">The strength of the Compression Tool lies in 
+ its automatic subroutine reduction capability. This feature is based 
+ on an algorithm that examines vectors for repeated patterns and creates 
+subroutines in place of repeated vector groups.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">To enable subroutine 
+ generation, select the "Use subroutines" option. If this box is 
+not checked, the subroutine reduction options are grayed out.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/Subroutines_Jumps-n-Labels.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 6 &#8211; Subroutine Compression Options</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">Subroutine options are as follow:</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h6>Use subroutines</h6>
+
+<p class="Normal-Indent-More">Determines whether to use subroutine 
+reduction.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h6>Search for optimum size</h6>
+
+<p class="Normal-Indent-More">Careful selection of the minimum subroutine size 
+ reduces compression time and improves compression. Selecting this 
+ option causes the Compression Tool to determine the best minimum size 
+ for a sheet automatically. It does this by comparing the compression 
+ results of successive "minimum subroutine size" values, starting with 
+ the value initially entered in the "minimum subroutine size" box, and 
+ proceeding up to the value entered in the "maximum subroutine size." 
+ It then replaces the original "minimum subroutine size" with the optimum 
+size.</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<p class="Normal-Indent-More">You can uncheck this option and attempt to determine the optimum &quot;minimum 
+ subroutine size&quot; manually. Start compression with a small 
+ value in &quot;Minimum subroutine size,&quot; apply compression, 
+ and save the resultant step size of the sheet. Reload the original 
+ sheet, increase &quot;Minimum subroutine size&quot; by one, and apply 
+ compression again. You will notice that the resultant compression gets 
+ better as the minimum size value increases until 
+ some point when the post-compression sheet size (number of steps) starts 
+to rise.</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<p class="Normal-Indent-More">While it would 
+ seem that the last point before the total number of steps starts to rise 
+ would be the optimum value, vector sets may actually be compressed more 
+ or less by each selection of the minimum size. Therefore, the tool checks 
+ all values from the minimum to the maximum. This assures determination 
+ of the proper minimum subroutine size that a manual search may miss.
+</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTICE:&#160; Selecting this option may significantly 
+ increase compression time on some computers depending on the speed 
+of the computer and the number of vectors being compressed.<br />&#160;</p>
+
+<h6>Maximum nested subroutine depth</h6>
+
+<p class="Normal-Indent">Limits: 1 &#8211; 255</p>
+
+<p class="Normal-Indent-More">While generating subroutines, the Compression 
+ Tool attempts to nest subroutines. Nested subroutines are subroutines 
+ called from other subroutines, which in turn call other subroutines.
+ You may wish to limit the number of nested subroutines for debugging 
+or to make manually reading the vectors easier.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h6>Minimum subroutine step size</h6>
+
+<p class="Normal-Indent">Limits: 3 &#8211; 255</p>
+
+<p class="Normal-Indent-More">This field sets the smallest number of steps 
+ that a subroutine can have. This prevents generation of excessive 
+ quantities of smaller subroutines. Setting this limit to a higher 
+ number may increase compression levels. If you choose not to use 
+ the &quot;Search for optimum size&quot; option, you can try different 
+values in this box to obtain the best compression.</p>
+
+<p>&#160;</p>
+
+<h6>Maximum subroutine step size</h6>
+
+<p class="Normal-Indent">Limits: 3 &#8211; 255</p>
+
+<p class="Normal-Indent-More">This field sets the largest number of steps 
+ that a subroutine can have. This prevents subroutines from getting 
+ too large. Setting this limit to a lower number may decrease the 
+ complexity of the compressed file and increase the speed of compression. 
+ Most vector files have an optimum subroutine step size, above which 
+ compression no longer increases and compression time 
+increases.</p>
+
+<p>&#160;</p>
+
+<h6>Labeling Subroutines</h6>
+
+<p class="Normal-Indent">When generating new subroutines, the Compression 
+ Tool creates a name for each based on the first three letters of the original 
+ sheetname. If you select the "preserve existing subroutine" option, 
+ the tool retains any subroutines from the original file and renames 
+ them using the new naming scheme in the compressed file. If you select the 
+ "replace existing sheet" option, the existing subroutines 
+are not renamed in the new compressed file.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="Comments"></a>Comments</h5>
+
+<p class="Normal-Indent">The Compression Tool can automatically add comments 
+ to the comment column of the new sheet using options in this 
+group.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/Comment_Ops.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 7 &#8211; Comment Options Group<br />&#160;</p>
+
+<p class="Normal-Indent">Comments options are as follows:</p>
+
+<h6>Copy source comment</h6>
+
+<p class="Normal-Indent-More">This option copies any comments from 
+ the original sheet to the new sheet, unless the comments 
+ are on vectors that are part of a subroutine. Comments are taken 
+ from individual steps in the source (original) sheet. If the target 
+ step has been reduced using bursts, the comment at the first source vector 
+of a burst is copied.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h6>Add vector count (vc)</h6>
+
+<p class="Normal-Indent-More">The Compression Tool maintains a count of the 
+ number of vectors given to a device. This option adds the vector count to the comments. The tool write 
+ the comment in the form of vc=number, where 'number' is the vector count. 
+This value may be useful for future analysis of vector processing.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h6>Add source step number</h6>
+
+<p class="Normal-Indent-More">This option identifies 
+ the original source vector step number on the new sheet. The comment 
+uses the following syntax:</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p style="text-align: center;"
+	align="center">step=sheetname:stepnumber</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent-More"
+	style="margin-bottom: .0001pt; line-height: 95%;">Where 'sheetname' is the original sheet name, and 'stepnumber' is the 
+original vector step number. </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5><a name="Miscellaneous_Options"></a>Miscellaneous Options</h5>
+
+<p class="Normal-Indent">The Miscellaneous group includes the following options: &quot;Maximum run time&quot; and &quot;Verbose mode - list 
+details,&quot; as shown in Figure 8 below.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/Misc_Ops.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 8 &#8211; Miscellaneous Options Group<br />&#160;</p>
+
+<p class="Normal-Indent">The following sections describe these options.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h6>Maximum run time</h6>
+
+<p class="Normal-Indent-More">Use this field to set the maximum amount of 
+ time (in minutes) that the Compression Tool can use compressing a 
+ file. If the compression process exceeds this time, the 
+ tool stops, and an error message is printed to 
+the Message Handler.</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<p class="Normal-Indent-More">A value of '0' 
+ turns off the maximum run-time constraint, and the tool runs to completion 
+no matter how long the process takes.</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<h6>Verbose mode &#8211; listing details</h6>
+
+<p class="Normal-Indent-More">Set this option to receive detailed messages 
+ on the compression process. Messages are sent to the ETS 
+Message Handler, where you can save the information as necessary.</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Aborting_Compression"></a>Aborting Compression</h4>
+
+<p>You can abort the compression process at any time by clicking the 
+ <b>Cancel</b> button at the bottom of the Optimize Vectors dialog box. 
+ You can also set a time limit for compression using the "Maximum run 
+ time" option described in <span style="color: #0000ff;"><a href="using_the_compression_tool.html#Miscellaneous_Options">Miscellaneous 
+Options</a></span>.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Backing_up_the_Vector_File"></a>Backing Up a Vector File</h4>
+
+<p>ETS recommends making backups of the vector file you are compressing 
+ in case you need to return to its original, uncompressed state for any 
+ reason.&#160; </p>
+
+<p>&#160;</p>
+
+<p>Whenever you select the "Entire sheet" or "replace sheet 
+ after compression" options, the Compression Tool automatically 
+ backs up the original file in the Vector Editor. The backup file 
+ is saved in the same directory as the original file. The backup 
+ filename has "(n)" appended to the filename, where 'n' is a number 
+ starting at 1, and incremented until a file with that name does not exist. 
+ For example, if the original file was called &quot;syspart.vec&quot;, 
+ and there was already a backup of this file in the directory (syspart(1).vec), 
+the new backup file would be named &quot;syspart(2).vec&quot;.&#160; </p>
+
+<p>&#160;</p>
+
+<p>The backup file is created before starting compression.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool.html">Back 
+ to Vector Compression Tool</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="advanced_compression_techniques.html">Advanced 
+ Compression Techniques</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2007B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

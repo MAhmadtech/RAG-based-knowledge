@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 44S: VOLTMETER LOADING Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 44S: VOLTMETER LOADING Test</h2>
+
+<p>&#160;</p>
+
+<p>This  test checks the impact of connecting an active load (&quot;pin under test&quot;) to each APU-12 pin channel (&quot;measurement pin&quot;) sequentially with FI=0. This test runs on all three diagnostic levels, and uses the diagnostic board.&#160;This test will not run on a Gator tester.</p>
+
+<!--<p> If the measured change of the APU-12 pin under test exceeds the diagnostic limit, the &#8211;pin under test&#8211; fails and is reported.</p> -->
+
+
+<p>The &quot;measurement pin&quot; measures the change in current of  the &quot;pin under test&quot; under two conditions: 1) the &quot;pin under test&quot; is not connected and 2) the &quot;pin under test&quot; is connected to the &quot;measurement pin&quot;.&#160;  If the change in current exceeds the diagnostic limit, the &quot;pin under test&quot; fails and is reported.&#160;</p>
+
+
+  <p>Additionally, if in the not connected state, the current does not pass a simple limits test, the &quot;measurement pin&quot; fails and is reported.</p>
+
+
+<p>&#160;</p>
+<p>Voltages forced by the &quot;measurement pin&quot; are as follows: </p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 500px;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				x-cell-content-align: Center;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="25%">
+<p class="TableHeadProto">Voltage Range</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="25%">
+<p class="TableHeadProto">Current Range</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">FV&#160;Values</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="TableTextCenterProto">APU12_10V</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">APU12_10MA</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="60%">
+<p class="TableTextCenterProto">-10&#160;V, -5&#160;V, 0&#160;V, 5&#160;V, 10&#160;V</p></td></tr>
+</table>
+</div>
+
+
+<p>&#160;</p>
+
+<p>Since the APU-12 has two banks of 6 pins (0-5 and 6-11), a pin from each bank is used as the &quot;measurement pin&quot; for the &quot;pins under test&quot; on the opposite bank.&#160; APU12_0 is always the &quot;measurement pin&quot; for pins under test 6-11 and APU12_6 is always the &quot;measurement pin&quot; for pins under test 0-5.</p>
+<p>&#160;</p>
+
+
+<p>Each &quot;pin under test&quot; returns five (5) results.&#160; The test will compare the each result with the diagnostic limits.&#160; If  any pin result exceeds  the APU-12 diagnostic limit, the &quot;pin under test&quot; is reported as a failure.</p>
+<h5>Example (Pin under test =  APU12_2, Measurement pin = APU12_0):</h5>
+<ol>
+<li class="numbered">V/I Meas; FV -10&#160;V with APU12_2  FI = 0&#160;A</li>
+<li class="numbered">V/I Meas; FV = -5 V with  APU12_2  FI = 0&#160;A</li>
+<li class="numbered">V/I Meas; FV = 0 V with  APU12_2  FI = 0&#160;A</li>
+<li class="numbered">V/I Meas; FV = 5 with  APU12_2  FI = 0&#160;A</li>
+<li class="numbered">V/I Meas; FV = 10 with  APU12_2  FI = 0&#160;A</li>
+</ol>
+<!--<p>&#160;</p> -->
+
+<p>&#160;</p>
+
+
+<h4>On an ETS-364/600 diagnostic board:</h4>
+
+<ul>
+	
+<li class="basic">Switching is performed on the APU-12 instrument.&#160; Whether using pin 0 or pin 6 as the "measurement pin", the measurement path to the diagnostic board remains constant: via pin 0 except under the following condition.</li>
+
+<li class="basic">When pin 6 is the &quot;measurement pin&quot; and pin 0 is the &quot;pin under test&quot;, pin 1 provides the connections to the diagnostic board.</li>
+<li class="basic">The XFBUS on the diagnostics board is not used. </li>
+</ul>
+
+<h4>On an ETS-200/300 diagnostic board:</h4>
+
+<ul>
+<li class="basic">This test is not supported for ETS-200/300.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_44_-_analog_pin_unit_12_apu-12.html">Back to Test 44 - Analog Pin Unit 12 (APU-12)</a></p>
+
+<p>&#160;</p>
+
+<!--<p class="SectionRevisionHead"><a href="Test_44T__Drive_Accuracy_Test.html">Test 44T: DRIVE ACCURACY Test</a></p>
+ -->
+ 
+ <p class="SectionRevisionHead"><a href="Test_44U__Step_Time_Test.html">Test 44U: STEP TIME Test</a></p>
+ 
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

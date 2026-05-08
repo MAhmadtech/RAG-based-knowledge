@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Documentation Block, Product Datasheet</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>The Product Datasheet Documentation Block</h1>
+
+<p>&#160;</p>
+
+<p>The Product Datasheet Documentation Block (Figure 1 below), located 
+ in the upper left corner of the Datasheet Editor window, contains miscellaneous 
+ datasheet information. It can be used to store user-specific 
+ comments or instructions about the datasheet.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Datasheet_Editor/Documentation_Block.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Product Datasheet Documentation 
+ Block<br />&#160;</p>
+
+<p>The Documentation Block has eight items that are required for all PDS 
+ files. The first four rows &#8211; Data Sheet Name, Product Description, 
+ Product Revision, and Origination Date &#8211; are used by the datalog file 
+ system to describe the product datasheet used by the test program. Use 
+ the <span class="CourierSpan">DScomment() </span>function in your test 
+ program to retrieve information stored in this section.<br />&#160;</p>
+
+<h5>EXAMPLE:</h5>
+
+<p class="CodeBlack"><span style="color: #0000ff;">const char</span>* 
+ data_sheet;</p>
+
+<p class="CodeBlack">data_sheet = <span style="color: #ff00ff;">DScomment</span>(DATA 
+ SHEET);</p>
+
+<p class="CodeBlack">&#160;</p>
+
+<p>The above example will search the Documentation block for the DATA SHEET 
+ entry, and return its value to the data_sheet character string. Once 
+ that information is returned to the test program, it can then be compared 
+ to text in the program to verify that this is the correct datasheet 
+ desired before continuing on in the test program.</p>
+
+<p>&#160;</p>
+
+<p>The next four entries &#8211; User Flag 1 through User Flag 4 &#8211; describe the 
+ user flag fields used in the test information sections User Flags column. User 
+ Flags are application-specific flags set up by the developer. To 
+ access the state of a particular flag, call the <span class="CourierSpan">DSGetUserFlags() 
+ </span>function anytime during the test program. The aforementioned 
+ entries are required by default. Any 
+ additional entries are optional, and you can place information on those 
+ lines accordingly.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="product_datasheet_file.html">Back 
+ to the Product Datasheet File</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Product_Datasheet_Binning_Block.html">The 
+ Binning Block</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

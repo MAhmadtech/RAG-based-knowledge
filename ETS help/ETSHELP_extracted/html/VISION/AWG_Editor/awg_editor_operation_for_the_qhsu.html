@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>AWG Editor Operation for the QHSU</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>AWG Editor Operation for the QHSU</h1>
+
+<p>&#160;</p>
+
+<h5><a href="#STANDARD">Standard Mode</a></h5>
+<h5><a title="14 Bit Mode"
+		href="#14_Bit_Mode">14 Bit Mode</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="STANDARD" id="STANDARD" />Standard Mode</h2>
+<!--(Table)=========================================================-->
+<table style="width: 910px;"
+		cellspacing="0"
+        cellpadding="2"
+		width="910">
+<tr valign="top">
+<td colspan="2">
+<p class="TableTextProto">The QHSU instrument can run an AWG pattern that is controlled 
+ by a Pattern Sequencer (PSQ). This capability lets you perform operations such as jumps, loops, and subroutine 
+ calls. Because of this capability, the AWG Editor includes several QHSU-specific features. Figure 
+ 1 shows an example of a QHSU AWG pattern with two regions defined and no PSQ instructions.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsuawgstructloader.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ AWG Editor Dialog</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 450px;"
+	width="450">
+<p class="TableTextProto">You can set several additional columns for the 
+ QHSU beyond the 'Start,' 'Stop,' and 'Comments' fields. The 
+ 'PSQ' column defines Pattern Sequencer instructions for controlling how 
+ an AWG pattern will run. When 
+ you click the 'PSQ' field, the dialog in Figure 2 appears. The 
+ PSQ dialog displays the entire range of the AWG pattern, not just the 
+ range for the region row that was clicked. The 
+ PSQ dialog jumps to the starting sample point for the region row that 
+ was clicked. For example, clicking the PSQ cell for region 2 in Figure 
+ 1 will bring up the PSQ dialog starting at sample point 401.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">Use the 'Label' column to enter an alphanumeric label 
+ on any step. Just click a field and type the label text. The 
+ 'Value' column is a display-only column that shows the data point value 
+ for each AWG sample point. Clicking 
+ the 'Opcode' column opens one of the dialogs shown in Figure 3.</p></td>
+<td style="width: 450px;"
+	width="450">
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsu-psq.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 2 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ PSQ Dialog</p></td></tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_opcodesetupdialogen.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ PSQ Opcode Dialogs</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">The 'Opcode' pulldown menu changes how the dialog appears. Note 
+ that the 'Jump' and 'Call' opcodes activate the label control, and the 
+ 'Loop' opcode activates the count and label controls. Clicking 
+ OK on this dialog brings up the PSQ grid dialog, which displays data as 
+ shown in Figure 4. The 
+ 'Call,' 'Loop' and 'Jump' opcodes are shown on the grid in a double-spaced 
+ row, indicating that the AWG data value on the step will be forced before 
+ the opcode command is executed.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">After you add PSQ labels and opcodes and click <span 
+ style="font-weight: bold;">OK</span>, the AWG Editor's plot window changes 
+ to show two graphs as shown in Figure 5. The 
+ top graph is the AWG pattern before PSQ opcodes have been applied. The bottom 
+ graph is how the AWG pattern will run with PSQ opcodes applied to 
+ the waveform. The 
+ top graph has text annotations in white indicating PSQ labels, and 
+ green text annotations for PSQ opcodes. The 
+ bottom graph only has PSQ labels in white. The 
+ opcode commands have been expanded so there is no need to display them. You can 
+ click and drag any of the text annotations on either graph to move them 
+ to different locations. There 
+ are lines tied to the sample points to indicate where the label or opcode 
+ is defined.</p></td>
+<td>
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsu_psq_wdata.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 4 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ PSQ Dialog with Data</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsu_plot_wpsq.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 5 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ Plot with PSQ Data</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">Use the 'Measure' column to enable digitizing during 
+ each region. When 
+ you click the 'Measure' field, the dialog shown in Figure 6 appears.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">Here you can enable measurements for the region. You 
+ can enable measurements on each step and specify where new measurement 
+ slices will be started. The 
+ 'Value' column is a display-only column for showing the data point value 
+ for each AWG sample point. You can click the 
+ 'New Slice' column to toggle the checkbox for each sample 
+ point. When 
+ the 'New Slice' field is set, any measurements made after that point go 
+ into a new 'slice' of data.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">You can click in individual cells of the 'Measure Enable' 
+ column to toggle the checkbox, or left-click, hold down the left mouse 
+ button and drag from cell to cell to toggle a range of measurement points. To enable 
+ a large range of measurement samples, click the <span style="font-weight: bold;">Specify 
+ Range</span> button to bring up the dialog shown in Figure 7.</p></td>
+<td>
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsuawgstructloader_measuredialog.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 6 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ Measure Dialog</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">The Start and Stop measurement values come up as the 
+ entire range of the region by default. You 
+ can either type in these fields or use the up and down arrow buttons to 
+ increase and decrease the number. When 
+ you click <span style="font-weight: bold;">OK</span>, the range of measurements 
+ are turned on with checkboxes. Note 
+ that this is an additive range. That is, it does not remove measurements enabled 
+ outside of the specified range within the region.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">Once measurements are enabled, the plot windows 
+ change to display the measurement points in red as shown in Figure 8. Text annotations in orange indicate the measurement slices. The 
+ top graph displays the text "Slice" to indicate where 'New 
+ Slice' steps are enabled. The 
+ bottom graph displays the text with the slice numbers after the 
+ AWG waveform has had PSQ opcodes applied. These 
+ slice numbers match the 'slice_no' parameter that must be used 
+ in the <span class="CourierSpan">namearray()</span> 
+ calls to retrieve the digitized data.</p></td>
+<td>
+<p class="TableTextCenterProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_specifyrangedialog.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 7 &#8211; Specify Range Dialog</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="TableHeadProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsu_plot_wmeasureenabled.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 8 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ Plot with Measurements Enabled</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="14_Bit_Mode"></a>14 Bit Mode</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 910px;"
+		cellspacing="0"
+        cellpadding="2"
+		width="910">
+
+<tr valign="middle">
+<td style="width: 450px;"
+	width="450">
+<p class="TableTextProto">If the <span class="CourierSpan">qhsuawgstructloader()</span> 
+ call is run in high speed 14 Bit mode, then there are a few differences 
+ in the operation of the AWG Editor. The 
+ first difference is that the minimum sample step size when adding points 
+ is two samples. The 
+ next difference is in the PSQ dialog as shown in Figure 9.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">Because of the minimum sample step size, labels in 
+ the PSQ dialog can only be entered on odd sample point steps and opcodes 
+ can only be entered on even steps. Cells that are grayed out cannot be edited.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">The last difference in 14 Bit mode is in the measure 
+ dialog as shown in Figure 10. The 
+ 'New Slice' and 'Measure Enable' checkboxes can only be toggled on odd 
+ sample point steps. Grayed out steps cannot be selected.</p></td>
+<td style="width: 450px;" width="450">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsu_14bit_psq_dialog.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 9 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ 14 Bit Mode PSQ Dialog</p></td></tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_qhsu14bitmode_measure.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 10 &#8211; <span class="CourierSpan">qhsuawgstructloader()</span> 
+ 14 Bit Mode Measure Dialog</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AWG_Editor_Introduction.html">Back to AWG Editor Introduction</a></p>
+ 
+<p>&#160;</p> 
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

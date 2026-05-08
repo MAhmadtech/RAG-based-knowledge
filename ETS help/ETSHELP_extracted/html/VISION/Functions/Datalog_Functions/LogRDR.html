@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogRDR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogRDR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogRDR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogRDR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent">int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; LogRDR(),&#160; command</p>
+<p class="Code25pxIndent">STDF_RDR*&#160;&#160; pMyRDR</p>
+<p class="Code25pxIndent"><span class="CourierSpan">ULONG64&#160;&#160;&#160;&#160; Fields</span></p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span><span class="CourierSpan"> status = <span class="CodePink">LogRDR</span>(command, pMyRDR, Fields);</span><span style="line-height:115%; "> </span></p>
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure or specified field pointed to by <span class="CourierSpan">pMyRDR</span> to zero.</p>
+      <p class="TableTextProto">STDF_GET: Returns the <span class="CourierSpan">pMyRDR</span> structure to the overridden values, or the current ETS data if no overrides are present.</p>
+
+      <p class="TableTextProto">STDF_GETETSVALUES: Returns the <span class="CourierSpan">pMyRDR</span> structure to the current ETS data whether overridden values are present or not.</p>
+      <p class="TableTextProto">STDF_SET: Overrides ETS data in the STDF file with data supplied in the <span class="CourierSpan">pMyRDR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+      <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores the ETS data.</p>
+    <p class="TableTextProto"></p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pMyRDR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Provides a pointer to a structure of the STDF_RDR (Retest Data Record) type.</p></td>
+  </tr>
+
+     </table>
+
+ 
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The RDR fields on which the function will run. Fields can be combined by using the Addition ( + ) and logical Or ( | ) operators. Contains RDR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">RDR_NUM_BINS</p>
+      <p class="TableTextProto">RDR_RTST_BIN</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates the function has completed the requested action, even if some warnings were returned. Failure indicates some requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</p>
+
+<p>&#160;</p>
+<h2>EXAMPLES:</h2>
+
+<h4>Initialize User Structure</h4>
+
+<p>This example sets the user structure to zero. The user structure should be cleared after creation and before first use.</p>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_RDR MyRDR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogRDR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyRDR);</span></p>
+ 
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Set The Retest Bin Array
+  <!--(Table)=========================================================-->
+</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_RDR MyRDR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogRDR</span>(STDF_CLEAR, &amp;MyRDR);</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span> MyRetestBins[<span class="CodeRed">8</span>] = { <span class="CodeRed">3</span>, <span class="CodeRed">1</span>, <span class="CodeRed">4</span>, <span class="CodeRed">1</span>, <span class="CodeRed">5</span>, <span class="CodeRed">9</span>, <span class="CodeRed">2</span>, <span class="CodeRed">65</span> };</p>
+  <p class="CodeBlack">MyRDR.num_bins = <span class="CodeRed">8</span>;</p>
+  <p class="CodeBlack">MyRDR.rtst_bin = MyRetestBins;</p>
+  <p class="CodeBlack"><span class="CodePink">LogRDR</span>(STDF_SET, &amp;MyRDR);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>&#160;</p>
+
+<p>This function allows you to override data contained in a Retest Data Record (RDR) that is output to an STDF file. You must call this function in or before the <span class="CourierSpan">OnTestCompletion()</span> function.</p>
+<p>&#160;</p>
+<p>ETS data for any field can be recovered by issuing <span class="CourierSpan">LogRDR(STDF_RESET...;)</span> on that field. The STDF_RESET removes the override, as if it was never issued.</p>
+<p>&#160;</p>
+<p>You can use the STDF_CLEAR command with this function to zero the STDF_RDR structure before use, either in whole or in part based on the <span class="CourierSpan">FieldIDs</span>, for initialization purposes.</p>
+<p>&#160;</p>
+<p>The &quot;rtst_bin&quot; field points to an array or retest bin numbers, whose size is given by &quot;num_bins.&quot; A maximum of 255 retest bins can be recorded. These fields are tightly coupled and must be set or reset together. Attempts to set or reset one or the other independently are ignored and send a description of the error to the ETS Message Handler.</p>
+<p>&#160;</p>
+<p> The GET_ETSVALUES operation returns zeros for all fields since ETS software does not otherwise use this record type.</p>
+<p>&#160;</p>
+<p>This function populates the record with whatever data is provided to it. No error checking is performed to guarantee that the retest bin values that are provided are actually valid software or hardware bins.</p>
+<p>&#160;</p>
+<p>Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p>&#160;</p>
+<p>This STDF record is not normally created by ETS software. It is only produced if the application creates the record with a call to <span class="CourierSpan">LogRDR(STDF_SET...;)</span>.</p>
+<p style="margin-bottom: 0">&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">1.0&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBBNA</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBBNA" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBBNA"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBBNA</span></h1>
+
+<p class="Util-Descript">Device-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Change the access interface of a device.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibbna (int ud, char *bname)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibbna (ud%, bname$)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = ilbna (ud%, bname$)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;A device unit 
+ descriptor</p>
+
+<p class="Util-Text"><span class="CourierSpan">bname</span>&#160;An access 
+ interface name such as GPIB0</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text">Function Return&#160;&#160;The value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">ibbna</span> assigns the device described by 
+ <span class="CourierSpan">ud</span> to the access interface described 
+ by <span class="CourierSpan">bname</span>.&#160;&#160;All subsequent bus activity 
+ with device <span class="CourierSpan">ud</span> occurs through the access 
+ interface <span class="CourierSpan">bname</span>.&#160;&#160;If the call succeeds, 
+ <span class="CourierSpan">iberr</span> contains the previous access interface 
+ index.</p>
+
+<h2>Possible Errors</h2>
+
+<p class="Util-Text">EARG&#160;Either <span class="CourierSpan">ud</span> 
+ does not refer to a device or <span class="CourierSpan">bname</span> does 
+ not refer to a valid interface name.</p>
+
+<p class="Util-Text">ECIC&#160;The access interface is not Controller-In-Charge. 
+ For more information, refer to the NI-488.2 online help.&#160;&#160;For instructions 
+ on accessing the online help, refer to the Using the NI-488.2 Documentation 
+ section in About This Manual.</p>
+
+<p class="Util-Text">EDVR&#160;Either <span class="CourierSpan">ud</span> 
+ is invalid or the NI-488.2 driver is not installed.</p>
+
+<p class="Util-Text">ENEB&#160;The access interface is not installed or configured 
+ properly.</p>
+
+<p class="Util-Text">EOIP&#160;Asynchronous I/O is in progress.</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

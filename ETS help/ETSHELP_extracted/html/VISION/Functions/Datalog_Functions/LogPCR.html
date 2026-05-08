@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogPCR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogPCR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogPCR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogPCR</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="CodeBlack">int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;LogPCR(), 
+ status, command</p>
+
+<p class="CodeBlack">STDF_PCR*&#160;&#160;&#160;MyPCR</p>
+
+<p class="CodeBlack">ULONG64&#160;&#160;&#160;&#160;&#160;Fields</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><font style="color:#0000ff;" color="#0000ff">int</font><font style="color: #ff00ff;"
+	color="#ff00ff">LogPCR</font>(<font color="#0000ff"> </font><font 
+ style="color: #808080;"
+	color="#808080">command</font>, <font style="color: #808080;" color="#808080">pMyPCR</font>, <font style="color: #808080;" color="#808080">Fields</font>);</p>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure or specified field pointed to by <span class="CourierSpan">pMyPCR</span> to zero.</p>
+      <p class="TableTextProto"> STDF_GET: Returns the <span class="CourierSpan">pMyPCR</span> structure to the overridden values or to the current ETS data if no overrides are present.</p>
+      <p class="TableTextProto"> STDF_GETETSVALUES: Returns the <span class="CourierSpan">pMyPCR</span> structure to the current ETS data whether overridden values are present or not.</p>
+      <p class="TableTextProto"> STDF_SET: Overrides ETS data in the STDF file with data supplied in the <span class="CourierSpan">pMyPCR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+      <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores ETS data.</p>
+      <p class="TableTextProto"> STDF_LOT_GET: Returns the <span class="CourierSpan">pMyPCR</span> structure to the overridden lot summary values, or the current ETS lot summary data if no overrides are present.</p>
+      <p class="TableTextProto"> STDF_LOT_GETETSVALUES: Returns the <span class="CourierSpan">pMyPCR</span> structure to the current ETS lot summary data whether overridden values are present or not.</p>
+      <p class="TableTextProto"> STDF_LOT_SET: Overrides ETS lot summary data in the STDF file with data supplied in the <span class="CourierSpan">pMyPCR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+      <p class="TableTextProto"> STDF_LOT_RESET: Cancels prior overrides and restores the ETS lot summary data.</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pMyPCR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto"><span class="Util_Text">Provides a pointer to a structure 
+ of the STDF_PCR (Part Count Record) type.</span></p></td>
+  </tr>
+
+</table>
+
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Fields can be combined by using the Addition ( + ) 
+ and logical Or ( | ) operators. Contains PCR_ALL_FIELDS (the default if 
+ this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto"><span class="Util_Text">PCR_HEAD_NUM</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> PCR_SITE_NUM</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> PCR_PART_CNT</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> PCR_RTST_CNT </span></p>
+      <p class="TableTextProto"><span class="Util_Text"> PCR_ABRT_CNT</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> PCR_GOOD_CNT</span></p>
+      <p class="TableTextProto"><span class="Util_Text">PCR_FUNC_CN</span></p></td>
+  </tr>
+</table>
+&#160;
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">SUCCESS or FAILURE<span class="Util_Text">. Success indicates the function has completed the requested action, even if some warnings were returned. Failure indicates some requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</span></p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+<h4>Initialize User Structure</h4>
+<p>This sets the structure to zero. The structure should be cleared after creation and before first use.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_MIR&#160;MyMIR;</p>
+        <p class="CodeBlack"><span class="CodePink">LogMIR</span>(STDF_CLEAR, &amp;MyMIR);</p>
+</td></tr></table>
+<p>&#160;</p>
+<h4>Get Current Tester Values of the PCR Record for Site 3</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">STDF_PCR&#160;MyPCR;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_CLEAR, 
+ &amp;MyPCR);</p>
+<p class="CodeBlack">MyPCR.site_num = MS_SITE3;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_GET, 
+ &amp;MyPCR);</p></td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Set the Number of Parts Retest Value to 150 for Site 2 and Leave All 
+ Other Fields With the Default Value</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">STDF_PCR&#160;MyPCR;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_CLEAR, 
+ &amp;MyPCR);</p>
+<p class="CodeBlack">MyPCR.site_num = MS_SITE2;</p>
+<p class="CodeBlack">MyPCR.rtst_cnt = <font style="color: #ff0000;" color="#ff0000">150</font>;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_SET, 
+ &amp;MyPCR, PCR_RTST_CNT);</p></td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Get Total Count on All Sites When STDF_SET Was Executed Prior</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">STDF_PCR&#160;MyPCR;</p>
+<p class="CodeBlack"><font style="color:#ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_CLEAR, 
+ &amp;MyPCR);</p>
+<p class="CodeBlack">MyPCR.head_num = STDF_ALL_SITES;</p>
+<p class="CodeBlack">MyPCR.site_num = STDF_ALL_SITES;</p>
+<p class="CodeBlack"><font style="color:#ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_GETETSVALUES, 
+ &amp;MyPCR, PCR_PART_CNT);</p></td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Reset Record to ETS Tester Default Values for All Sites</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_RESET, 
+ NULL);</p></td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Reset Only Site 3 to ETS Tester Default Values</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">STDF_PCR&#160;MyPCR;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_CLEAR, 
+ &amp;MyPCR);</p>
+<p class="CodeBlack">MyPCR.site_num = MS_SITE3;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_RESET, 
+ &amp;MyPCR);</p></td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Reset Only the Functional Part Count for Site 1 to ETS Tester Default 
+ Values</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">STDF_PCR&#160;MyPCR;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_CLEAR, 
+ &amp;MyPCR);</p>
+<p class="CodeBlack">MyPCR.site_num = MS_SITE1;</p>
+<p class="CodeBlack"><font style="color: #ff00ff;"
+								color="#ff00ff">LogPCR</font>(STDF_RESET, 
+ &amp;MyPCR, PCR_FUNC_CNT);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">&#160;ETS Software Rev. 2008A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The <span class="CourierSpan">LogPCR</span> function allows you to 
+ override data contained in a PCR record that is output to an 
+ STDF file. You can override any or all fields in this record. If you override 
+ a field, the ETS software does not write to that field with any data generated 
+ by ETS operations until you issue STDF_RESET on that field. STDF_RESET 
+ removes the override, as if it was never issued.</p>
+
+<p>&#160;</p>
+
+<p>You must call <span class="CourierSpan">LogPCR</span> in or before the 
+ <span class="CourierSpan">OnTestCompletion()</span> 
+ function.</p>
+
+<p>&#160;</p>
+
+<p>The PCR record allows for a '<span class="CourierSpan">site_num</span>' 
+ value of STDF_ALL_SITES, which reports totals across all sites. A valid 
+ '<span class="CourierSpan">site_num</span>' 
+ is required to identify the PCR record to be overridden.</p>
+
+<p>&#160;</p>
+
+<p>The PCR record also operates on lot summary data as well as sublot data.</p>
+
+<p>&#160;</p>
+
+<p>Definitions that are required by this function are in the 
+ &quot;stdfstructures.h&quot; file.</p>
+
+<p>&#160;</p>
+<p>Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.0&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

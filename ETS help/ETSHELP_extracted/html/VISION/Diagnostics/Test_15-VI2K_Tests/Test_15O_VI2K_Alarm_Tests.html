@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 15O: VI2K Alarm Tests</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 15O: VI2K Alarm Tests</h2>
+
+<p>&#160;</p>
+
+<h3>Goal:</h3>
+
+<p class="Normal-Indent">To test the alarm register and the catastrophic 
+ alarm mechanisms.&#160;&#160;This diagnostic is performed on levels two 
+ and three only.</p>
+
+<h3>Description:</h3>
+
+<p class="Normal-Indent">This test purposely triggers the oscillation detect, 
+ high Kelvin, and low Kelvin catastrophic alarms to test the alarm generation. 
+ <br />
+<br />
+It will first generate these alarms and check the alarm register to see 
+ if the alarm conditions have been latched.&#160;&#160;Next, it will mask 
+ out each alarm and try to generate the alarm condition to see if they 
+ are being masked correctly.<br />
+<br />
+For the oscillation alarm test, the we load the AWG RAM with a 4000 point 
+ sinusoid with a period of 200 samples.&#160;&#160;The Master Clock is 
+ set to 20&#160;MHz with a divide ratio of 20 to generate a 1&#160;MHz 
+ clock pulse.&#160;&#160;This gives the sinusoid a 5&#160;kHz frequency.&#160;&#160;The 
+ waveform will be clocked out over 8000 clock cycles to generate the oscillation 
+ detect error.<br />
+<br />
+For the low Kelvin alarm test, the 10&#160;&#937; load from high force and 
+ ground will be closed.&#160;&#160;Next the local loop (high force/sense 
+ short relay) is closed to set up the low Kelvin condition.&#160;&#160;Next 
+ we force &#177;10&#160;V in the 20&#160;V and 10&#160;mA ranges to trigger 
+ both the positive and negative low Kelvin alarms.<br />
+<br />
+For the high Kelvin alarm test, the 10K diagnostic resistor (high sense-to-ground) 
+ relay is closed, and the local loop (high force/sense short) relay is 
+ opened.&#160;&#160;Next we force &#177;20&#160;V in the 20&#160;V and 10&#160;mA 
+ ranges to check both the positive and negative high Kelvin alarms.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_15_vi_2000.html">Back to Test 15 - VI-2000</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_15P_VI2K_Power_Supply_Test.html">Test 15P - VI2K Power Supply Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

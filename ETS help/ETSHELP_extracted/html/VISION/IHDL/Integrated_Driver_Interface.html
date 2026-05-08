@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IHD Technical Description</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h2>IHD Technical Description</h2>
+<p>&#160;</p>
+<div align="center">
+<!--(Table)=========================================================-->
+<table style="width: 550px;
+				margin-left: 25px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 50%;">
+<col style="width: 50%;">
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="width: 100%;
+			border-left-style: None;
+			border-top-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="TableTextProto">The application program interface (API) refers to the 
+ model and methods by which an application calls library functions 
+ to poll and control a handler or prober. The 
+ model under which the handler/prober library has been developed mimics, 
+ in large part, the classic "acquire item perform I/O release item" 
+ sequence that operating systems have used on files and peripheral devices 
+ since the inception of secondary storage.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="width: 100%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="TableTextProto">Generally, ETS System software initiates control 
+ over a handler/prober by mounting and opening 
+ it. Mounting 
+ a handler establishes the hardware connection and configures the software 
+ interface. Opening 
+ the device may include verification of the model and revision-level 
+ of the peripheral, validation of the number of test sites to be used by 
+ the program, and (re)initialization of the interface or handler/prober.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="width: 100%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="TableTextProto">IHD information flow depends on whether a 
+ test uses a Per-Site-Retest-enabled handler and handler driver. If 
+ it does not, input from the peripheral comes in the form of scanning 
+ or polling for "sites-ready" or for a Start-Of-Test (SOT). Successful 
+ polling of the handler/prober returns a "map" of the sites with 
+ devices ready-to-test, as well as a count of the number of sites that 
+ are ready. Following 
+ device testing, handler/prober driver output occurs, categorizing 
+ devices into (physical) bins and signaling the EOT.<br />&#160;</p>
+<p class="TableTextProto">With Per-Site Retest, communication is similar, but 
+ more is involved. In this case, input from the peripheral 
+ consists not only of "sites-ready" or SOT, but also includes 
+ "sites to be retested" information, which is transmitted before the Start 
+ of Test.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 100%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="TableTextProto">When it has finished using the handler/prober, the 
+ device must be closed. Closing 
+ a device may include shutting down the peripheral, commanding 
+ the handler/prober to send management or production information to MIS 
+ or SPC over a network, and releasing communication channels between 
+ the tester and the handler/driver.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Finally, the Integrated Driver Interface provides a catch-all operation that gives the application a back door 
+ method of controlling the driver or peripheral in a nonstandard way. This operation 
+ also provides a means of gathering status or other information about the 
+ driver, the handler/prober, or the DUTs. This 
+ low-level control function is specific to the particular driver or device 
+ being controlled and may not be needed or supported.<br />
+&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Plots_and_Charts/Flowcharts/IHD_API_Flow.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Handler Driver Library API Flow</p></td></tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="width: 100%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="TableTextProto">The flowchart in Figure 1 shows how routines relate 
+ to handler/prober functions. The 
+ most important aspect of the design of the Integrated Driver Interface 
+ is that all handler/prober functions shown in the diagram are integrated 
+ in the ETS System software. This 
+ integration means that nothing needs to be added to the application program 
+ source code to use the handler/prober functions. The 
+ ETS System software calls these functions automatically at the appropriate 
+ times. However, 
+ if the application program has requirements that internal handler/prober 
+ functions do not provide, these functions can be overridden in the application 
+ source code. Overriding 
+ the embedded functions lets you add custom functionality as desired. For most applications, this is unnecessary.</p></td>
+</tr>
+</table>
+</div>
+<ul>
+<li class="basic"><a href="Integrated_Driver_Interface_Contents.html">Interface Components</a></li>
+
+<li class="basic"><a href="Integrated_Driver_Interface_Program_Cycle.html">Integrated 
+ Driver Interface Program Cycle</a></li>
+
+<li class="basic"><a href="Integrated_Driver_Interface_Functions_Overview.html">Integrated 
+ Handler Interface Functions</a></li>
+
+<li class="basic"><a href="Specific_Handler_and_Prober_Support.html">Specific Handler 
+ and Prober Support</a></li>
+
+<li class="basic"><a href="Modifying_the_Default_Driver_Settings.html">Modifying the Default 
+ Driver Settings</a>
+<ul>
+<li class="level2"><a href="Organization_of_the_INI_File.html">Organization of the INI File</a></li>
+<li class="level2"><a href="Using_the_Handling_Equipment_Setup_Dialog_Box.html">Using the Handling Equipment Setup Dialog Box</a></li>
+</ul>
+</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="handling_equipment_interface.html">Back to Integrated Handling Equipment 
+ Interface (IHD) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Integrated_Driver_Interface_Functions_Overview.html">Integrated 
+ Handler Interface Functions</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.1 [EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

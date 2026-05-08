@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>mcuinit( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="mcuinit" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="mcuinit"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">mcuinit</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">mcuinit</span>() retval, channel;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">retval = <span class="CodePink">mcuinit</span>(channel);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode"><span style="font-size: 9pt;">channel</span></p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">A clock channel programmed by this call.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid channels:<br />
+MCU_CH0 = 0 to MCU_CH15 = 15<br />
+MCU_ALL=-1</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This routine initializes the specified clock channel. If 
+ the <span class="CourierSpan">channel</span> parameter is -1, then all 
+ clock channels are initialized. Otherwise, only the specified clock 
+ channel is initialized. If 
+ this routine is called while the clocks are already running, a utility 
+ error is returned. For 
+ the specified clock channel, the following actions are performed:</p>
+
+<ul>
+	
+	<li class="basic">Mode turned 
+ to MCU_OFF</li>
+	
+	<li class="basic">Clkratio 
+ set to 2</li>
+	
+	<li class="basic">Delay set 
+ to 0</li>
+	
+	<li class="basic">All sequences 
+ cleared</li>
+	
+	<li class="basic">All resources 
+ disconnected from the clock channel</li>
+</ul>
+
+<p>If all clocks are specified (channel = -1), then the following 
+ actions are performed:</p>
+
+<ul>
+	
+	<li class="basic">All above 
+ actions are done for all clock channels.</li>
+	
+	<li class="basic">Clock A connected to MCU_MAIN</li>
+	
+	<li class="basic">Clock B connected to MCU_AUX</li>
+	
+	<li class="basic">Main, 
+ Aux, and DUT frequency sources turned off</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="MCU_utilities.html">Back to Master Clock Unit (MCU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

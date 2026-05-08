@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 11M: Shorted Output Relay Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 11M: Shorted Output Relay Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the FSS high and low side output relays for shorted 
+ relays.&#160;&#160;This test checks a FSS channel by using its corresponding channel. 
+ For these tests all other FSSs and WCUs in the system other than the two 
+ being tested will be initialized and then their PARK relays will be opened 
+ in case one of them have a shorted output relay.&#160;&#160;This test is the same 
+ on all three levels.<br />&#160;</p>
+
+<h4>LO Side Test:</h4>
+
+<ul>
+	
+	<li class="basic">Connect the high sides of 
+ the FSSs to ground either through the matrix or through the 10&#160;&#937; load on the DUT board. </li>
+	
+	<li class="basic">Connect the low sides of 
+ the FSSs together and disconnect them from ground.</li>
+	
+	<li class="basic">Turn the test FSS OFF so 
+ its PARK relay is closed with a 1&#160;k&#937; load 
+ to ground, then turn the opposite FSS in DRV mode forcing -9&#160;V. </li>
+	
+	<li class="basic">Do a MI with 
+ the opposite FSS.&#160;&#160;If the test FSSs LO side relay is not shorted, the MI 
+ should read 0&#160;mA.&#160;&#160;If it is shorted, the MI will read -9&#160;mA.</li>
+</ul>
+
+<h4>HI Side, HI Range Test:</h4>
+
+<ul>
+	
+	<li class="basic">Connect the high sides of 
+ the FSSs together either through the matrix or on the FR bus on the DUT 
+ board. </li>
+	
+	<li class="basic">Connect the low sides of 
+ the FSSs to ground. </li>
+	
+	<li class="basic">Turn the test FSS in DRV 
+ mode in the 1&#160;A range forcing 0&#160;V, then bit-thump open its HI 
+ side HI range force relay and close its PARK relay so theres a 1&#160;k&#937; load to ground, then turn the opposite FSS in 
+ DRV mode forcing 9&#160;V. </li>
+	
+	<li class="basic">Do a MI with the opposite 
+ FSS. </li>
+	
+	<li class="basic">If the test FSSs 
+ HI side relay is not shorted, the MI should read 0&#160;mA.&#160;&#160;If it is shorted, 
+ the MI will read 9&#160;mA.</li>
+</ul>
+
+<h4>HI Side, LO Range Test:</h4>
+
+<p>The same as the HI range test except put the test FSS in the 10&#160;mA 
+ range and bit-thump open its HI side, LO range force relay.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11_Floating_Signal_Source_Boards_FSS.html">Back to Test 11 - Floating Signal Source Boards (FSS)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11N_ADC_Gain_and_Zero_Calibration_DACs.html">Test 11N: ADC Gain and Zero Calibration DACs</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

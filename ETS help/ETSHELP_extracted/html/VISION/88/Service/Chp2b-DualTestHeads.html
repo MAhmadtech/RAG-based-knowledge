@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>ETS-88 Service - Dual Test Heads</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-ANGE-T88D-UALTESTHEADS" />
+<meta name="Microsoft.Help.F1" content="ETS-88 Dual Test Head Service" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(stylesheet Link - will need to adjust according to topic location)======================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+</head>
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h2>2.2 <a name="DUALTESTHEADS" id="DUALTESTHEADS" />ETS-88 Service &#8211; Dual Test Heads</h2>
+<p class="BodyTextULTRATight">&#160;</p>
+<div align="left">
+<!--(Table)=========================================================-->
+<table id="System_TOC" class="proto" cellpadding="2" cellspacing="0" style="margin-left: 50px; width: 400px;"
+	width="400">
+<col width="100%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 100%;"
+width="100%">
+  <p class="TableHeadProto">Section</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#DTHOVERVIEW">Overview</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#DCCCONS">Digital Card Cage Connections</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#FRCCONS">Floating Resource Card Cage Connections</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#HIGHICONS">High Current Connections</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#DUTBRDINTERLOCK">DUT Board Interlock</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#TESTHEADGND">Test Head Grounding</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#CTRLPANEL">Control Panel</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#TESTHEADCOM">Dual Test Head Weight and Center of Mass</a></p></td>
+</tr>
+</table>
+</div>
+<p>&#160;</p>
+<h3><a name="DTHOVERVIEW" id="DTHOVERVIEW" />Overview</h3>
+<p>ETS-88 test systems can be
+  configured with one or two dual test&#160;heads. Each dual test&#160;head has two sides &#8211; the &#34;A&#34; side and the &#34;B&#34; side. One Test Head Control
+  Board (TCB) is needed to control each side of each dual test&#160;head, resulting in
+  a maximum of four possible TCBs in a system. Each side of a dual test&#160;head has
+  one 68 pin SCSI cable connected between its TCB and the PC Interface Board
+(PCIB) in the system computer. </p>
+<p>&#160;</p>
+<h3>2.2.1 <a name="DCCCONS" id="DCCCONS" />Digital Card Cage Connections</h3>
+
+<p>The
+Digital Card Cage occupies the upper half of a dual test&#160;head and is
+accessible from the rear of the ETS-88 mainframe. Before working
+in the Digital Card Cage, power down the dual test&#160;head in which it resides
+(using the switch on the DC Power Supply). Opening the rear door of the
+mainframe disengages the power interlock circuit, which prevents the
+test system from being powered up while the rear door is open.</p>
+<p>&#160;</p>
+<p>Each
+digital card cage can contain up to twenty cables if the dual test&#160;head is
+fully populated: two test&#160;head interface cables, two MS handler cables, two
+operator box cables, eight ISO-COMM cables, four Quad Precision Linearity Unit
+(QPLU) cables, and four Quad Time Measurement Unit (QTMU) cables. The number
+of QPLU and QTMU cables present depends on how many QTMU and Digital Pin Unit (DPU-16)
+boards are installed.</p>
+<p>&#160;</p>
+<p>Cables for the test&#160;head interface, MS handler, and operator box all connect to
+the TCBs.  QPLU cables connect between  QPLU resources ( located in
+the FR card cage) and the CIB on the TCB.  QTMU cables connect between  
+QTMU and DPU-16 instruments.</p>
+<p>&#160;</p>
+<p>Figure
+1 shows  resource placement in the digital card cage. Not all test systems
+ have all the boards shown installed. A TH-1A-only tester has only
+one TCB. This is the only board that is required in an ETS-88 test system. </p>
+<div class="figure" align="center">
+<img src="../../../../Graphics/Photos/System_Components/ETS-88/88_DCC_Photo_TH-xAandB_Ver.jpg" alt="dcc" width="750" height="521"/>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Digital Card Cage Contents</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<h3>2.2.2 <a name="FRCCONS" id="FRCCONS" />Floating Resource Card Cage Connections</h3>
+
+<p>The
+Floating Resource Card Cage (FR Cage) is located in the lower half of a dual
+test&#160;head and is accessible from the rear of the ETS-88 mainframe. Before working in the FR Cage, power down the dual test&#160;head in
+which it is resides (using the switch on the corresponding DC Power Supply). Opening the rear door of the mainframe  disengages the power interlock
+circuit, which prevents the tester from being powered up while the rear
+door is open.</p>
+<p>&#160;</p>
+<p>The
+FR Cage houses all  floating resources that are installed in a dual
+test&#160;head. Examples of floating resources include the 12 Channel Analog Pin
+Unit (APU-12), Quad Precision Linearity Unit (QPLU), and the High Power Unit
+(HPU-25/100).</p>
+<p>&#160;</p>
+<p>The exact number and type of cables housed in the FR Cage depends on the instruments installed. For details
+on the cables used for floating resources, see <a href="Chp3-IndividualResources.html">Individual Resources</a>.</p>
+<p>&#160;</p>
+<p>When
+checking FR Cage connections with an ohmmeter, use a blank application board
+rather than the diagnostic board, as the diagnostic board has many connections
+to the FR Cage that may yield false readings.</p>
+<p>&#160;</p>
+<p>When
+attempting to ohm out the FR Cage, the instructions refer to position number. Use the following diagram (Figure&#160;2) to identify position numbers in the FR
+Cage. Positions numbered 0, 2, 4, ..., 10, are referred to as even side
+positions, while positions numbered 1, 3, 5, ..., 11, are referred to as odd
+side positions.</p>
+<p>&#160;</p>
+<p>Floating resource I/O connections in the card cage are
+made through the fifty pin connectors found at the rear of the FR Cage. Power
+connections are made to the AC Rail located at the bottom of the card cage. The FR Cage also includes additional connections for high current
+resources/applications. These connections are described in the next section.</p>
+<div class="figure" align="center">
+<img src="../../../../Graphics/Drawings/System_Components/ETS-88/Card_Cages/FR_Cage_Layout_THxA_B_Ver.png" width="658" alt="FR Cage"/>
+<p class="CenteredFigureLabel">Figure 2 &#8211; ETS-88 FR Card Cage Layout</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<h3>2.2.3 <a name="HIGHICONS" id="HIGHICONS" />High Current Connections</h3>
+
+<p>High
+current (HC) resources have two possible paths to the application board:
+low current connections and high current connections. The low current
+path uses the even side of a floating resource slot to connect force high,
+force low, sense high, and sense low. This connection is used only for low
+current applications. The high current path is routed to the &#34;HC
+A&#34;/&#34;HC B&#34; connectors located below the AC Rail on the test&#160;head
+fan panel. The letters correspond to the &#34;HC A&#34; and &#34;HC B&#34;
+designations on the DUT board. One high current connection is available
+on each side of a dual test&#160;head.</p>
+<p>&#160;</p>
+<p>You can check high current connections using the blank application board
+mounted on the test&#160;head. Power to the tester should be OFF before
+measuring the continuity of these connections. You must 
+the rear door and disconnect the high current cable from its connector.</p>
+<p>&#160;</p>
+<p>Use
+an ohmmeter to verify high current connections. Using Table 1 and Figure
+3, identify the application board pin location and measure continuity to the
+high current cable connector. Also check that no connections are shorted
+together. With a blank application board installed, the force and sense
+connections have continuity to the appropriate connections on the
+application board only and do not have continuity to any other point in the tester.</p>
+ <div align="center">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td style="width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Symbols/ISO3864_NoB31.png" align="middle" alt="ios"/></p></td>
+<td style="width: 70%;"
+width="70%"><p class="TableHeadLeftProto">Power down the tester when verifying high current connections.</p></td>
+ </tr>
+ <tr valign="middle">
+<td style="width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" align="middle" alt="ios"/></p></td>
+<td style="width: 70%;"
+width="70%"><p class="TableHeadLeftProto">Hazardous voltages may be present on the high current connector when
+powered.</p></td>
+ </tr>
+
+</table>
+
+</div>
+<div class="figure" align="center">
+<img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/HighCurrentConnector.png" width="350" alt="hi"/>
+<p class="CenteredFigureLabel">Figure 3 &#8211; High Current Cable Pinout</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<div align="center">
+<p class="TableCaption">Table 1 &#8211; Application Board Pin Locations</p>
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 600px;"
+cellpadding="2"
+cellspacing="0">
+
+<col width="40%" />
+<col width="10%" />
+<col width="40%" />
+<col width="10%" />
+
+
+<tr valign="middle">
+    <th width="40%" colspan="2" style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:40%;"><p class="TableHeadProto">High Current Connector<br />
+      A</p></th>
+    
+	<th width="40%" colspan="2" style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 5px;
+	background-color: #D9D9D9;
+	width:40%;"><p class="TableHeadProto">High Current Connector<br />
+	  B</p></th>
+    
+	</tr>
+
+<tr valign="middle">
+  <td width="40%" class="basicell" style="border-bottom-width:5"><p class="TableTextCenterProto"><em>Application Connection</em></p></td>
+  <td width="10%" class="basicell" style="border-bottom-width:5"><p class="TableTextCenterProto"><em>Pin</em></p></td>
+  <td width="40%" class="basicell" style="border-bottom-width:5px; border-left-width:5"><p><em>Application Connection</em></p></td>
+  <td width="10%" class="basicell" style="border-bottom-width:5"><p><em>Pin</em></p></td>
+
+</tr>
+<tr valign="middle">
+  <td width="40%" class="basicell"><p class="TableTextProto">J107-1, J107-2,<br />
+    J108-1, J108-2, J108-4,<br />
+    J109-1, J109-2,<br />
+    J109-3, J109-4</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">A-A1</p></td>
+  <td width="40%" class="basicell" style="border-left-width:5"><p class="TableTextProto">J207-1, J207-2,<br />
+    J208-1, J208-2, J208-4,<br />
+    J209-1, J209-2,<br />
+    J209-3, J209-4</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">B-A1</p></td>
+
+</tr>
+<tr valign="middle">
+  <td width="40%" class="basicell"><p class="TableTextProto">J104-31, J104-32,<br />
+    J105-30, J105-31, J105-32,<br />
+    J106-29, J106-30,<br />
+    J106-31, J106-32</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">A-A2</p></td>
+  <td width="40%" class="basicell" style="border-left-width:5"><p class="TableTextProto">J204-31, J204-32,<br />
+    J205-30, J205-31, J205-32,<br />
+    J206-29, J206-30,<br />
+    J206-31, J206-32</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">B-A2</p></td>
+
+</tr>
+<tr valign="middle">
+  <td width="40%" class="basicell"><p class="TableTextProto">J108-3</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">A-2</p></td>
+  <td width="40%" class="basicell" style="border-left-width:5"><p class="TableTextProto">J208-3</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">B-2</p></td>
+
+</tr>
+<tr valign="middle">
+  <td width="40%" class="basicell"><p class="TableTextProto">J105-29</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">A-1</p></td>
+  <td width="40%" class="basicell" style="border-left-width:5"><p class="TableTextProto">205-29</p></td>
+  <td width="10%" class="basicell"><p class="TableTextCenterProto">B-1</p></td>
+
+</tr>
+</table>
+</div>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<div align="center">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td style="width: 30%;" width="30%">
+<p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Symbols/ISO3864_NoB31.png" align="middle" alt="ios"/></p></td>
+<td style="width: 70%;"
+width="70%"><p class="TableHeadLeftProto">If
+open connections are found on the high current cables, remove the connector
+housing from the floating resource cage end connector. Examine the cable for
+broken solder connections. If necessary, you can resolder the connector. Thoroughly clean the connection of flux before replacing the cable
+housing. Failure to clean the connection will cause excessive leakage across
+the connector, making low current readings difficult. An open connection at
+the DUT area or internal to the cable should be repaired or replaced by factory
+personnel only.</p></td>
+ </tr>
+
+</table>
+
+</div>
+
+<p>&#160;</p>
+
+<h3>2.2.4 <a name="DUTBRDINTERLOCK" id="DUTBRDINTERLOCK" />DUT Board Interlock</h3>
+
+<p>High voltage resources within the FR Cage, such as the MPU, should
+never force a voltage unless a DUT board has been fully installed onto the test
+head. For this reason, pin 11 of each slot in the FR Cage is designated as the
+interlock.</p>
+<p>&#160;</p>
+<p>To enable this interlock, DUT board pin H20-9C must be connected to
+H20-24C, and H21-9C must be connected to H21-24C. When the DUT board is
+removed from the test&#160;head, contact is broken between these connections,
+disengaging the interlock. This allows the tester to trigger the interlock,
+signaling a DUT board removal to the FR Cage.</p>
+<div class="figure" align="center">
+<img src="../../../../Graphics/Drawings/System_Connections/ETS-88/Interlock_Wiring.png" alt="inter"/>
+<p class="CenteredFigureLabel">Figure 4 &#8211; DUT Board Interlock and Wiring Operation</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<div class="figure" align="center">
+<img src="../../../../Graphics/Drawings/System_Connections/ETS-88/Bridged_Interlock_Wiring.png" alt="bridge"/>
+<p class="CenteredFigureLabel">Figure 5 &#8211; DUT Board Interlock for Bridged Operation</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<h4>2.2.4.1 <a name="DUTP_PATH_RES_SPEC" id="DUTP_PATH_RES_SPEC" />DUT Power and Signal Interlock Path Resistance Specification</h4>
+<p>ETS recommends using direct connects (see DOCP1068 – ETS-88 Pin Assignments available on <a href="http://support.teradyne.com">eKnowledge</a>) to tie signals together for applications requiring relays to complete interlocks. Use the values below to determine component choices.</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<div align="center">
+<p class="TableCaption">Table 2 &#8211; DUT Power Path Resistance</p>
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 700px;" width="700">
+<col width="22%" />
+<col width="18%" />
+<col width="30%" />
+<col width="30%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 22%;"
+width="22%">
+<p class="TableHeadProto">Path Resistance Specification</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%">
+<p class="TableHeadProto">Value</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%">
+<p class="TableHeadProto">DIB (Pinout) Signal Name</p>
+<p class="TableHeadProto">A Side</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%"><p class="TableHeadProto">DIB (Pinout) Signal Name</p>
+  <p class="TableHeadProto">B Side</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">Max Allowed</p></td>
+<td class="basicell"><p class="TableTextProto">10&#160;&#937; Typical</p></td>
+<td class="basicell"><p class="TableTextProto">(J103-64) PWRINTLK1_A to (J101-1) PWRINTLK0_A</p></td>
+<td class="basicell"><p class="TableTextProto">(J203-64) PWRINTLK1_B to (J201-1) PWRINTLK0_B</p></td>
+</tr>
+</table>
+</div>
+<p>&#160;</p>
+<div align="center">
+<p class="TableCaption">Table 3 &#8211; Signal Interlock Path Resistance</p>
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 700px;" width="700">
+<col width="22%" />
+<col width="18%" />
+<col width="30%" />
+<col width="30%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 22%;"
+width="22%">
+<p class="TableHeadProto">Path Resistance Specification</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%">
+<p class="TableHeadProto">Value</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%">
+<p class="TableHeadProto">DIB (Pinout) Signal Name</p>
+<p class="TableHeadProto">A Side</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%"><p class="TableHeadProto">DIB (Pinout) Signal Name</p>
+  <p class="TableHeadProto">B Side</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">Max Allowed</p></td>
+<td class="basicell"><p class="TableTextProto">200&#160;&#937; Typical</p></td>
+<td class="basicell"><p class="TableTextProto">(J102-32) APPINTLK1_A to (J100-1) SIGINTLK0_A</p></td>
+<td class="basicell"><p class="TableTextProto">(J202-32) APPINTLK1_B to (J200-1) SIGINTLK0_B</p></td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<h4>2.2.4.2 <a name="INTERLOCKTROUBLESHOOTING" id="INTERLOCKTROUBLESHOOTING" />Interlock Troubleshooting</h4>
+<p>Interlock
+problems are most likely caused by the interlock not being satisfied on the DUT
+board, but also can be caused by bent or broken pins in the FR Cage.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>2.2.5 <a name="TESTHEADGND" id="TESTHEADGND" />Test Head Grounding <img src="../../../../Graphics/Drawings/Symbols/Chassis_GND_24pt.png" alt="chass"/></h3>
+<p>All
+metal surfaces that comprise the test&#160;head chassis are electrically grounded,
+regardless of surface treatment (paint or anodize, etc.). Figure 6 below shows a block diagram of  ETS-88 grounding.</p>
+
+<div class="figure" align="center">
+<a href="../../../../Graphics/Drawings/Block_Diagrams/ETS-88/Grounding_Diagram.png"><img src="../../../../Graphics/Drawings/Block_Diagrams/ETS-88/Grounding_Diagram_small.png" alt="ground" width="650" height="853"/></a>
+<p class="CenteredFigureLabel">Figure 6 &#8211; ETS-88 Test System Grounding</p>
+<p class="TableCaption">[Click image for a larger version]</p>
+</div>
+<p>&#160;</p>
+
+<h3>2.2.6 <a name="CTRLPANEL" id="CTRLPANEL" />Control Panel</h3>
+
+<p>Each test&#160;head control panel (Figure 7) consists of two push-button switches and
+four LED indicator lights. The switches allow you to turn DC power ON or
+OFF for the DUT board. The LEDs indicate the status of the DC power supply,
+power to the DUT board, the AC power supply, and the DUT board interlock.</p>
+<p>&#160;</p>
+<h4>2.2.6.1 <a name="DUTBRDPWRSWITCHES" id="DUTBRDPWRSWITCHES" />DUT Board Power Switches</h4>
+
+<p>These
+buttons control DC power to the DUT board. The ON switch turns DC power ON
+only when both the DUT power and DUT board interlocks are satisfied (see <a href="#DUTBRDINTERLOCK">DUT Board Interlock</a>). The DUT power interlock is satisfied when a functioning DUT
+board is engaged on the test&#160;head. The OFF switch turns the DC power off.</p>
+<p>&#160;</p>
+<h4>2.2.6.2 <a name="DCPWRLEDS" id="DCPWRLEDS" />DC Power LED Indicator</h4>
+
+<p>This
+green LED indicates whether or not the DC power supplies to the tester are ON. The LED monitors the +5 VDC power.</p>
+
+<p class="NOTEnew">&gt;&gt;&#160;NOTE:
+The LED is nothing more than an ON/OFF indicator and does not provide
+diagnostic information or guarantee that all DC supplies are functioning
+properly.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>2.2.6.3 <a name="ACPWRLEDS" id="ACPWRLEDS" />AC Power LED Indicator</h4>
+
+<p>This
+green LED indicates whether or not the AC power supply is ON. The LED monitors
+the AC Rail 110 V<img src="../../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/> 19 kHz power.</p>
+
+<p class="NOTEnew">&gt;&gt;&#160;NOTE:
+The LED is nothing more than an ON/OFF indicator and does not provide
+diagnostic information or guarantee that all AC Rail receptacles are
+functioning properly.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>2.2.6.4 <a name="DUTBRDPWRLEDS" id="DUTPWRLEDS" />DUT Board Power LED Indicator</h4>
+
+<p>This
+green LED indicates whether or not the DUT board DC power supplies are ON. The
+LED monitors the +12 VDC power provided to the DUT board.</p>
+
+<p class="NOTEnew">&gt;&gt;&#160;NOTE:
+The LED is nothing more than an ON/OFF indicator and does not provide
+diagnostic information or guarantee that all DUT board DC supplies are
+functioning properly.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>2.2.6.5 <a name="INTERLOCKLEDS" id="INTERLOCKLEDS" />Interlock LED Indicator</h4>
+
+<p>This
+yellow LED indicates whether or not the application board interlock is satisfied and high voltage resource output relays
+are enabled. The application board interlock is satisfied when a functioning
+application board is engaged on the ETS-88 tester. See <a href="#DUTBRDINTERLOCK">The DUT Board Interlock</a>.</p>
+<div class="figure" align="center">
+<img src="../../../../Graphics/Photos/System_Components/ETS-88/ETS-88_CTRL_Panel.jpg" alt="ctrl" width="700" height="133"/>
+<p class="CenteredFigureLabel">Figure 7 &#8211; ETS-88 Test Head Control Panel</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>2.2.7 <a name="TESTHEADCOM" id="TESTHEADCOM" />Dual Test Head Weight and Center of Mass</h3>
+
+<p>The
+dual test&#160;heads are designed to house resource configurations based on
+customers' test program requirements. The weight will vary based on the tester 
+configuration. Because the dual test&#160;heads are contained in the mainframe
+of ETS-88 test systems, their weight and center of mass are considered
+ part of the overall tester. See <a href="../88Site_Guide.html#88COMS">ETS-88 Weight and Center of Mass</a> for details on
+the test system's weight and center of mass.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="Chp2-MainComponents.html">Back to the ETS-88 Main Components</a></h5>
+<p class="BodyTextULTRATight">&#160;</p>
+<h5><a href="88Service_SystemPC.html">ETS-88 System PC</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

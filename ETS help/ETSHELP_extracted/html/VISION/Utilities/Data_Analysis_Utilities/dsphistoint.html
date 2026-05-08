@@ -1,0 +1,514 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dsphistoint( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dsphistoint" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dsphistoint"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dsphistoint</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 20px; margin-top: 5px;
+				width: 735px;"
+		cellspacing="0"
+        cellpadding="2"
+		width="735">
+<tr>
+<td style="width: 225px;"
+	valign="top"
+	width="225">
+<p class="TableCode"
+	style="margin-bottom: 0;">int</p></td>
+<td style="width: 500px;"
+	valign="top"
+	width="500">
+<p class="TableCode"
+	style="margin-bottom: 0;">dsphistoint(), ret, resource, bins, start, length, size, site;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode"
+	style="margin-bottom: 0;">LPCTSTR</p></td>
+<td>
+<p class="TableCode"
+	style="margin-bottom: 0;">destName, pinGrpName;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode"
+	style="margin-bottom: 0;">DSP_SPARKLE_RESULTS_STR</p></td>
+<td>
+<p class="TableCode"
+	style="margin-bottom: 0;">sparkleResults[];</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">dsphistoint </span> (destName, resource, pinGrpName, bins, start, length, site, sparkleResults, size);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 839px;"
+		cellspacing="0"
+        cellpadding="2"
+		width="839">
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">destName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">A constant pointer referencing a destination work 
+ area in the histogram bins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">Each bin is a 32-bit integer.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">resource</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">Type of resource:</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">Valid value = DSP_HISTOINT_DPU16.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">pinGrpName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">A constant pointer containing the name of a group of 
+ digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">bins</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">Number of bins in <span class="CourierSpan">destName</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">start</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">Sample number that is the first sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">length</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">Number of capture memory samples to bin.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">site</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">The site number to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">Valid ranges are MS_ALL and 0 to MS_MAX_SITES.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">sparkleResults</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">A pointer to a structure of type DSP_SPARKLE_RESULTS_STR 
+ to be filled with sparkle code results, as shown below (defined in the <span class="CourierSpan">cdef500d.h </span> header file):</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="CodeBlack"><span class="CodeBlue">typedef struct </span></p>
+<p class="CodeBlack">&#160;&#160;&#160;{</p>
+<p class="CodeBlack">&#160;&#160;&#160;<span class="CodeBlue">int </span> maxSparkle;</p>
+<p class="CodeBlack">&#160;&#160;&#160;<span class="CodeBlue">int </span> maxSparkleCode1;</p>
+<p class="CodeBlack">&#160;&#160;&#160;<span class="CodeBlue">int </span> maxSparkleCode2;</p>
+<p class="CodeBlack">&#160;&#160;&#160;<span class="CodeBlue">int </span> sampleCount;</p>
+<p class="CodeBlack">&#160;&#160;&#160;LPCTSTR sparkleArrName;</p>
+<p class="CodeBlack">&#160;&#160;&#160;} DSP_SPARKLE_RESULTS_STR;<br />&#160;</p>
+<p class="TableTextProto">If NULL, then no sparkle code testing is done.<br />&#160;</p>
+<p class="TableTextProto"><span class="CourierSpan">maxSparkle</span> is the worst case sparkle code; that is, the largest difference between two successive conversions.<br />&#160;</p>
+<p class="TableTextProto"><span class="CourierSpan">maxSparkleCode1</span> and <span class="CourierSpan">maxSparkleCode2</span> are respectively 
+ the lower and upper codes at which the worst case sparkle occurs.<br />&#160;</p>
+<p class="TableTextProto"><span class="CourierSpan">sparkleArrName</span> is a constant pointer referencing a 
+ destination work area in DSP that contains all of the sparkle 
+ codes. It 
+ is used debugging.<br />&#160;</p>
+<p class="NOTE--Text">NOTE: If <span class="CourierSpan">sparkleResults</span> 
+ is an array with more than one element, only the name defined in first 
+ element is accepted, and all debug info is saved in the work 
+ area named by this name. If 
+ NULL, then no sparkle code work area is created.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">Array size of the <span class="CourierSpan">sparkleResults</span> 
+ array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: 
+ FAILURE (-1); or the number of samples processed.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 850px;"
+		width="850"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeComment">// Using the gather technique, data in capture RAM does not have</p>
+  <p class="CodeComment">// to be formatted</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// pinGrpName consists of two sites with one DPU-16 board on each site</p>
+  <p class="CodeComment">// One time init:</p>
+  <p class="CodeComment">// Compute "GatherArray", probably on host side.</p>
+  <p class="CodeBlack"><span class="CodePink">dsppaste</span>(<span class="CodeBrick">"GatherArray"</span>, DSP_DPU16, pinGrpName, gatherDataArray, start, stop, MS_ALL);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// This histogram function directly reads capture memory and</p>
+  <p class="CodeComment">// bins the results on-the-fly.</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Example 1, no sparkle code test</p>
+  <p class="CodeComment">// Start histoInt</p>
+  <p class="CodeBlack"><span class="CodePink">dsphistoint</span>(<span class="CodeBrick">"histoInt"</span>, DSP_HISTOINT_DPU16, pinGrpName, bins, start, length, MS_ALL);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Accumulate histoInt</p>
+  <p class="CodeBlack"><span class="CodePink">dsphistoint</span>(<span class="CodeBrick">"histoInt"</span>, DSP_HISTOINT_DPU16, pinGrpName, bins, start, length, MS_ALL);</p>
+  <p class="CodeBlack"><span class="CodePink">dspgather</span>(<span class="CodeBrick">"histoInt"</span>, <span class="CodeBrick">"ScrambledHistoBins"</span>, <span class="CodeBrick">"GatherArray"</span>); </p>
+  <p class="CodeBlack"><span class="CodePink">dsplinearityint</span>(<span class="CodeBrick">"ScrambledHistoBins"</span>, <span class="CodeBrick">"DnlName"</span>, <span class="CodeBrick">"InlName"</span>, type, method, &amp;Results);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Clear out histoInt</p>
+  <p class="CodeBlack"><span class="CodePink">dsphistoint</span>(<span class="CodeBrick">"histoInt"</span>, DSP_HISTOINT_DPU16, NULL, bins, start, length, MS_ALL);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Example 2, do sparkle code test with dsphistoint()</p>
+  <p class="CodeBlack">DSP_SPARKLE_RESULTS_STR sparkleResult[<span class="CodeRed">2</span>]={<span class="CodeRed">0</span>};</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Only first name counts</p>
+  <p class="CodeBlack">sparkleResult[<span class="CodeRed">0</span>].sparkleArrName =<span class="CodeBrick"> "sparkleArrName"</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">dsphistoint</span>(<span class="CodeBrick">"histoInt"</span>, DSP_HISTOINT_DPU16, pinGrpName, bins, start, length, </p>
+  <p class="CodeBlack">&#160;&#160;&#160; MS_ALL, sparkleResult, <span class="CodeRed">1</span>);</p>
+  <p class="CodeBlack"><span class="CodePink">dspgather</span>(<span class="CodeBrick">"histoInt "</span>, <span class="CodeBrick">"ScrambledHistoBins"</span>, <span class="CodeBrick">"GatherArray"</span>); </p>
+  <p class="CodeBlack"><span class="CodePink">dsplinearityint</span>(<span class="CodeBrick">"ScrambledHistoBins"</span>, <span class="CodeBrick">"DnlName"</span>, <span class="CodeBrick">"InlName"</span>, type, method, &amp;Results);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.05a.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan">dsphistoint()</span> 
+ function generates a histogram from the integer values in capture memory. Capture 
+ memory is read directly, and the results are binned on-the-fly without 
+ the need to move data to DSP working memory before binning. DPU-16 
+ SDR or DDR mode is handled automatically. For 
+ the most efficient use of memory, wire DPU-16 pins from DPU channel 0 
+ to ADC LSB, DPU channel 1 to ADC LSB + 1, and so on. If 
+ this is not done, the amount of DSP working memory needed to complete 
+ the operation will be greater than necessary.<br />&#160;</p>
+
+<p class="NOTE--Text">NOTES: </p>
+
+<ul>
+	<li class="basic"><strong>This utility 
+ only works with the DPU-16 resource.</strong></li>
+	
+	<li class="basic"><strong>If <span class="CourierSpan">pinGrpName</span> 
+ is not NULL and <span class="CourierSpan">destName</span> does not exist, then <span class="CourierSpan">destName</span> 
+ is created, initialized, and filled with fresh histogram results.</strong></li>
+	
+	<li class="basic"><strong>If <span class="CourierSpan">pinGrpName</span> 
+ is not NULL and <span class="CourierSpan">destName</span> does exist, then the histogram 
+ is accumulated to the existing bins.</strong></li>
+	
+	<li class="basic"><strong>If <span class="CourierSpan">pinGrpName</span> 
+ is NULL and <span class="CourierSpan">destName</span> does exist, then <span class="CourierSpan">destName</span> 
+ bins is zeroed and initialized for a fresh histogram.</strong></li>
+ <li class="basic"><strong><span class="CourierSpan">dsphistoint()</span> always generates a histogram of the captured data as if it were Straight Binary, even if you have specified Two's Complement with <span class="CourierSpan">dspgenlookuptable()</span>. If your data is not in Straight Binary format, bins in <span class="CourierSpan">dsphistoint()</span> destination work area will be out of order. In such cases, use the <span class="CourierSpan"><a href="dspgather.html">dspgather()</a></span> utility to rearrange the <span class="CourierSpan">dsphistoint()</span> results to be in the proper order.</strong></li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">4.0 [EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

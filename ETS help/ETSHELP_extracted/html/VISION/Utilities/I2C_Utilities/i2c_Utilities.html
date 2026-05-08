@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>i2C Utilities</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>i2C Utilities</h1>
+
+<h5>&#160;</h5>
+
+<p><a href="i2cmode.html">i2cmode( )</a></p>
+
+<p><a href="i2cramread.html">i2cramread( ) </a></p>
+
+<p><a href="i2cramwrite.html">i2cramwrite( ) </a></p>
+
+<p><a href="i2cread.html">i2cread( ) </a></p>
+
+<p><a href="i2cwrite.html">i2cwrite( ) </a></p>
+
+<p>&#160;</p>
+<h2><a name="I2C_ADDY_AVAIL" id="I2C_ADDY_AVAIL" />i2c Address Availability</h2>
+<p class="BodyTextULTRATight">&#160;</p>
+<h3>Availability Key</h3>
+<ul>
+<li class="basic">A = Available to user</li>
+<li class="basic">N = Not available to user</li>
+<li class="basic">P = Predefined &#8211; contact Teradyne support for assistance</li>
+</ul>
+<div align="center">
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 650px;" width="650">
+<col width="28%" />
+<col width="18%" />
+<col width="18%" />
+<col width="18%" />
+<col width="18%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 28%;"
+width="28%">
+<p class="TableHeadProto">Device Type</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%"><p class="TableHeadProto">ETS-88</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%"><p class="TableHeadProto">ETS-<br />
+  200/300</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%"><p class="TableHeadProto">ETS-<br />
+  364/600</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%"><p class="TableHeadProto">ETS-<br />
+  500/564</p></th>
+</tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 0 (0000)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 1    (0001)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 2    (0010)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type    3 (0011)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 4 (0100)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+  </tr>
+
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 5 (0101)&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type    6 (0110)&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">A</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 7 (0111)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 8 (1000)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type 9 (1001)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type A (1010)&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">P</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type B (1011)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type C (1100)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type D (1101)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type E (1110)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableHeadLeftProto">Device Type F (1111)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">N</p></td>
+  </tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="../utilities.html">Back to Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">3.0 (EV 2015A)</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>TestMain Functions</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p>&#160;</p>
+
+<p class="Chapter">TestMain Functions</p>
+
+<p>This section discusses the definitions of several types of test functions, 
+ and provides examples of each to help assist you in programming your test 
+ applications. These 
+functions can help you streamline your test programming.<br />&#160;</p>
+
+<p>The graphic below provides a preliminary example of how a test should 
+flow using various functions.<br />&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Drawings/Plots_and_Charts/Flowcharts/TestProgFlow_IHDL.png" alt="image" /><br />
+&#160;</p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Example of Intended Test Flow</p>
+
+<p class="CenteredText">&#160;</p>
+
+<p>Basic test program flow can be divided into the following steps: 
+ startup, testing, and datalogging. Functions used in these steps can be further divided into the following 
+categories:<br />&#160;</p>
+
+<h4 style="margin-left: 50px;"><a href="Binning_Functions/Binning_Functions.html">Binning 
+ Functions</a></h4>
+
+<h4 style="margin-left: 50px;"><a href="Datalog_Functions/Datalog_Functions.html">Datalog 
+ Functions</a></h4>
+
+<h4 style="margin-left: 50px;"><a href="Datasheet_Functions/Datasheet_Functions.html">Datasheet 
+ Functions</a></h4>
+
+<h4 style="color: #0000ff; margin-left: 50px;"><a href="IHD_Functions/Integrated_Handler_Interface_Functions.html">Integrated 
+ Handler Interface Functions</a></h4>
+
+<h4 style="margin-left: 50px;"><a href="Miscellaneous_Functions/Miscellaneous_Functions.html">Miscellaneous 
+ Functions</a></h4>
+
+<h4 style="margin-left: 50px;"><a href="Multisite_Functions/Multisite_Functions.html">Multisite 
+ Functions</a></h4>
+
+<h4 style="margin-left: 50px;"><a href="Test_Control_Functions/Test_Control_Functions.html">Test 
+ Control Functions</a></h4>
+
+<p>&#160;</p>
+
+<p>The tables below provide basic information on how some functions 
+within these subcategories are used throughout the test process.<br />&#160;</p>
+
+<h2>//&#160;&#160;Startup</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 500px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 30%;" />
+<col style="width: 70%;" />
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;"
+	width="30%">
+<p class="TableCode">UserInit()</p></td>
+<td style="width: 70%;
+padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+            width="70%">
+<p class="TableTextProto">Executed once after you click <span style="font-weight: bold;">Run</span> 
+ from the Shell main screen. This 
+ function loads a datasheet and can also be used to load vectors and mclk setups and to execute <span class="CourierSpan">for()</span> 
+ loops necessary to load arrays with the required AWG patterns. Where 
+ feasible, you should awgload the FSS, APU, MPU, or VI-1200 in 
+ this function.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">OnTestInit()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Executed once after you click <span style="font-weight: bold;">Run</span> from the Test Control screen. Typically, 
+ handler and prober initialization is performed here. In 
+ multisite applications, this function is used to change the number of valid 
+ sites periodically when debugging. The 
+ <span class="CourierSpan">msSetSites()</span> 
+ function can be placed here and GLOBAL Switches (GP1-GP6) used to 
+ turn ON and OFF needed sites during debug.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">OnSot()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Executed as the first function in a test program to determine a valid start-of-test, allowing you to determine where the start-of-test signal came from (such as a handler, Operator Box, or keyboard). 
+<br /><br />
+OnSot can also be used to automatically loop test functions and programs.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">OnTestStartup()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Executed as the second function in a test program after you click 
+ <span style="font-weight: bold;">Test</span> from the Test 
+ Control screen. This 
+ is a useful function for the following tasks: initializing all global 
+ arrays and variables, determining the number of sites in multisite applications 
+ when interfacing to a handler or prober, and initializing device conditions.<br />
+<br />
+Following any of these operations, test program flow is executed in 
+ the order specified in the program's DECLARE_PROGRAM_FLOW(UserFlow).<br />
+<br />
+If a failure occurs and STOP_ON_FAIL is set, then the program does the 
+ following:</p>
+<ul>
+	
+	<li class="basic">In a single 
+ site program, <span class="CourierSpan">OnTestCompletion()</span> 
+ is executed.</li>
+	
+	<li class="basic">In a multisite 
+ program, the failing site is passed to <span class="CourierSpan">OnFailSite()</span> 
+ where you set up a disconnect routine for each site on 
+ a site-by-site basis.</li>
+</ul></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">OnTestCompletion()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Used to disconnect instruments in a single site 
+ application OR for group disconnections in multisite applications, as well 
+ as for resetting C-Bits.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">OnTestExit()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Performs any final code. Typically, 
+ a <span class="CourierSpan">freedata_all()</span> 
+ utility is called to remove any data analysis memory designations that 
+ were declared in the test program with a <span class="CourierSpan">namedata()</span>.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableCode">UserExit()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Typically unused, but available if needed.</p></td></tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h2>//&#160;&#160;Datalogging</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 500px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 30%;" />
+<col style="width: 70%;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;">
+<p class="TableCode">OnLogData()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+            width: 70%;"
+            width="70%">
+<p class="TableTextProto">This function is called in <span class="CourierSpan">LogData()</span>. It sets 
+ the PostAlarm field in the datalog output to display PASS, FAIL, or another 
+ designation in the log file.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">LogData()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">If a test result is found to be less than low limit 
+ or greater than high limit, the function returns a nonzero value to determine PASS or FAIL.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">LogString()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Adds the specified character string to the datalog 
+ output.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">LogHeader()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Adds a character string to the datalog file.</p></td></tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h2>//&#160;&#160;Control 
+ Switches</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 500px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 30%;" />
+<col style="width: 70%;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+            width: 30%;"
+	width="30%">
+<p class="TableCode">GetUserString()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+            width: 70%;"
+            width="70%">
+<p class="TableTextProto">Retrieves the character string data, GPSTR1-GPSTR16.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">GetUserSwitch()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Retrieves the data from GP1-GP10 (0 &#8211; OFF, 1 &#8211; ON).</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">SetUserSwitch()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Sets the GP1-GP10 variable selected (0 &#8211; OFF, 1 &#8211; 
+ ON).</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">SetGlobalSwitchName()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Associates a title to GP1-GP10 that displays in the 
+ <span style="font-style: italic;">Test Control</span> menu.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">SetGlobalIntegerName()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Associates a title to GPI1-GPI6 that displays in the 
+ <span style="font-style: italic;">Test Control</span> menu.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">GetTestMainVariable()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Retrieves the value of the system variable selected.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">SetTestMainVariable()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Sets the value of the system variable selected.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">GetTestSwitch()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Retrieves the value of the test control variable selected.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">SetTestSwitch()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Sets the value of the test control variable selected.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">GetDlogSwitch()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Retrieves the value of the datalog control variable 
+ selected.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableCode">SetDlogSwitch()</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Sets the value of the datalog control variable selected.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../System_Software.html">Back to System Software </a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.2 [2014A GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

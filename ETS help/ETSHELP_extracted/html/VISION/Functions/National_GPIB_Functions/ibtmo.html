@@ -1,0 +1,1136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBTMO</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBTMO" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBTMO"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBTMO</span></h1>
+
+<p class="Util-Descript">Board-Level/Device-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Change or disable the I/O timeout period.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibtmo (int ud, int v)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibtmo (ud%, v%)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = iltmo (ud%, v%)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;Interface or 
+ device descriptor</p>
+
+<p class="Util-Text"><span class="CourierSpan">v</span>&#160;Timeout duration 
+ code</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text">Function Return&#160;&#160;The value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">ibtmo</span> sets the timeout period of the 
+ interface or device to <span class="CourierSpan">v</span>.&#160;&#160;The 
+ timeout period is used to select the maximum duration allowed for a synchronous 
+ I/O operation (for example, <span class="CourierSpan">ibrd</span> and 
+ <span class="CourierSpan">ibwrt</span>) or for an <span class="CourierSpan">ibwait</span> 
+ operation with TIMO in the wait mask.&#160;&#160;If 
+ the operation does not complete before the timeout period elapses, the 
+ operation is aborted and TIMO is returned in <span class="CourierSpan">ibsta</span>.&#160;&#160;Refer to 
+ Table&#160;10 for a list of valid timeout values.&#160;&#160;These 
+ timeout values represent the minimum timeout period.&#160;&#160;The 
+ actual period could be longer.</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 336px;
+				border-spacing: 0px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="336">
+
+<tr valign="top">
+<td colspan="3"
+	style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	bgcolor="#C0C0C0" width="336">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Table&#160;10</span> 
+ - <span style="font-weight: bold;">Timeout Code Values</span></p></td>
+
+</tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Constant</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Value of </span><span 
+ style="font-weight: bold;"><span class="CourierSpan">v</span></span></p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Minimum Timeout</span></p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">TNONE</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">disable (no timeout)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T10us</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">10&#160;&#181;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T30us</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">30&#160;&#181;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T100us</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">100&#160;&#181;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T300us</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">300&#160;&#181;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T1ms</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">5</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">1&#160;ms</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T3ms</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">6</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">3&#160;ms</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T10ms</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">7</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">10&#160;ms</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T30ms</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">8</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">30&#160;ms</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T100ms</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">9</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">100&#160;ms</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T300ms</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">10</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">300&#160;ms</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T1s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">11</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">1&#160;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T3s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">12</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">3&#160;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T10s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">13</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">10&#160;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T30s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">14</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">30&#160;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T100s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">15</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">100&#160;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T300s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">16</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">300&#160;s</p></td></tr>
+
+<tr valign="top">
+<td style="width: 83px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="83">
+<p class="TableTextCenterProto"><span class="CourierSpan">T1000s</span></p></td>
+<td style="width: 97px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="97">
+<p class="TableTextCenterProto">17</p></td>
+<td style="width: 156px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="156">
+<p class="TableTextCenterProto">1000&#160;s</p></td></tr>
+</table>
+</div>
+<h2>Possible Errors</h2>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: alignleft;
+				margin-left: 25px;
+				margin-top: 5px;
+				border-spacing: 0px;
+                width: 500px;"
+                width="500"
+		cellspacing="0">
+<col style="width: 20%;" />
+<col style="width: 80%;" />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+            width: 20%;"
+            width="20%">
+<p class="TableTextProto">EARG</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+            width: 80%;"
+            width="80%">
+<p class="TableTextProto"><span class="CourierSpan">v</span> is invalid.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">EDVR</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Either <span class="CourierSpan">ud</span> is invalid 
+ or the NI-488.2 driver is not installed.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">ENEB</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">The interface is not installed or is not properly configured.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">EOIP</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Asynchronous I/O is in progress.</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>tmumt( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="tmumt" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="tmumt"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">tmumt</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">mode;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">tmumt(), value;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">value = <span class="CodePink">tmumt</span>(mode);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">mode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">An integer indicating the form of the returned value.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid mode values are: <span class="CourierSpan"><br />
+TMUREAD_TIME</span>: The TMU measurement unmodified (in nsec), <span class="CourierSpan"><br />
+TMUREAD_AVG</span>: The TMU measurement divided by the STOP count value 
+ <span class="CourierSpan"><br />
+TMUREAD_FREQ</span>: The TMU measurement adjusted for the STOP count, and 
+ converted to a frequency.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent">The results of the TMU measurement. &#160;<span class="CourierSpan">TMUREAD_TIME</span>, 
+ and <span class="CourierSpan">TMUREAD_AVG</span> values are returned in 
+ nsec, <span class="CourierSpan">TMUREAD_FREQ</span> values are returned 
+ in kHz.&#160;&#160;If the measurement did not complete successfully, this 
+ utility will return <span class="CourierSpan">FLT_MAX</span> defined in 
+ the "<span class="CourierSpan">float.h</span>" header file.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="500">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeComment">// Measure  frequency of a 10 VP-P signal using the </p>
+  <p class="CodeComment">// TMU(avg over  100 cycles)</p>
+  <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan"> stat;</span></p>
+  <p class="CodeBlack"><span class="CodePink">tmuset</span><span class="CourierSpan">(TMU_AUTO, <span class="CodeRed">0.0</span>, TMU_POS, <span class="CodeRed">32</span>,  TMU_1US, <span class="CodeRed">50</span>);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">stat = <span class="CodePink">tmuxstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0.0</span>, TMU_POS);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">stat = <span class="CodePink">tmuxstop</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0.0</span> TMU_POS, <span class="CodeRed">100</span>);</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">if</span><span class="CourierSpan">(stat == <span class="CodeRed">0</span>)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">tmuarm</span>();</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">/* code to start frequency source */</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>((freq = <span class="CodePink">tmumt</span>(TMUREAD_FREQ))==FLT_MAX)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">etsprintf</span>(<span class="CodeBrick">" Frequency = %lf KHz.\n"</span>, freq);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">else</span> <span class="CodePink">etsprintf</span>(<span class="CodeBrick">" ERROR in  frequency measurement !\n"</span>);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">}</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">else</span><span class="CourierSpan"> <span class="CodePink">etsprintf</span>(<span class="CodeBrick">" ERROR in  TMU frequency setup!\n"</span>);</span></p>
+  <p class="CodeComment">&#160;</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p class=footnote-text
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility waits for the TMU to indicate that a measurement has been 
+ completed, it then collects the TMU reading, combines it with the TMU 
+ calibration data to produce a corrected time measurement.&#160;&#160;Then, 
+ depending on which mode has been requested, <span class="CourierSpan">tmumt() 
+ </span>returns the measurement without modification (TMUREAD_TIME), or 
+ returns the measurement divided by the STOP count (TMUREAD_AVG), or returns 
+ the reciprocal of the measurement divided by the STOP count (TMUREAD_FREQ).</p>
+
+<p>&#160;</p>
+
+<p>If the TMU does not complete a measurement within the timeout specified 
+ in the last <span class="CourierSpan">tmuset() </span>call, <span class="CourierSpan">tmumt() </span>returns a value of FLT_MAX.&#160;&#160;The 
+ cause of a time out error can be determined by calling the <span class="CourierSpan">tmustat() </span>utility with NULLPTR as its parameter 
+ (See <span class="CourierSpan">tmustat() </span>for the error code return 
+ values).</p>
+
+<p class=footnote-text
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<p class="NOTE--Text">NOTE: the <span class="CourierSpan">tmumt() </span>utility 
+ only reads the TMU status and returns a measurement, it does not cause 
+ the target event to occur.&#160;&#160;Also, if the STOP count is zero, 
+ the TMUREAD_AVG, and TMUREAD_FREQ calls will return FLT_MAX and a call 
+ to <span class="CourierSpan">tmustat() </span>will reveal the TMU over 
+ range error value (TMU_OVRNG).</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TMU_utilities.html">Back to the Time Measurement Unit (TMU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

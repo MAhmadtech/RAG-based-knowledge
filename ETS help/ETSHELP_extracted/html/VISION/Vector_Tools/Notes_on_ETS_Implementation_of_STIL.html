@@ -1,0 +1,449 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Notes on ETS's Implementation of STIL</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Notes on ETS Implementation of STIL</h2>
+
+<p>&#160;</p>
+
+<h4><a name="ETS_Supported_Pin_Types"></a>ETS Supported Pin Types</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				width: 500px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="500">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+
+<tr valign="top">
+<td style="width: 33.333%;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">Name in STIL</p></td>
+<td style="width: 33.333%;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">Name in ETS .vec<br />
+(DPU-8)</p></td>
+<td style="width: 33.333%;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">Name in ETS .evd <br />
+(DPU-16)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">In</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">driver (DP)</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">In</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">Out</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">receiver (RP)</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">Out</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">InOut</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">input-output (I/O)</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">In&amp;Out</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4><a name="ETS_Supported_Waveform_Characters"></a>ETS Supported Waveform 
+ Characters</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				width: 500px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="500">
+<col style="width: 50%;">
+<col style="width: 50%;">
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadLeftProto">For In Pins</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="50%">
+<p class="TableTextProto">0, 1, or Z</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadLeftProto">For Out Pins</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="50%">
+<p class="TableTextProto">L, H, V, or M</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadLeftProto">For InOut Pins</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="50%">
+<p class="TableTextProto">0, 1, Z, L, H, V, or M</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<ul>
+	
+	<li class="basic">The Vector 
+ Editor treats both block comments (/* &#8211; */) and line comments (//) as 
+ white space &#8211; they are not imported.</li>
+	
+	<li class="basic">Loops that 
+ iterate over one statement import as bursts. Other 
+ loops are imported normally as loops.</li>
+	
+
+	
+	<li class="basic">WaveformTable 
+ names can be imported into .evd (DPU-16) targets as timeset names. However, 
+ ETS rules for timeset names are more restrictive than the STIL 1450-1999 
+ rules for WaveformTable names:
+	<ul>
+	<li class="level2">A 
+ WaveformTable to be mapped to an ETS timeset can be associated with only 
+ one type of signal. All 
+ sigrefs must be either In, Out, or InOut.</li>
+	
+	<li class="level2">A 
+ WaveformTable to be mapped to an ETS timeset can have only one complete 
+ timing. &quot;One 
+ complete timing&quot; means the information in one STIL &quot;timing 
+ expression,&quot; and the timing information used in one <span class="CourierSpan"><a href="../Utilities/DPIN_Utilities/dpintimeset.html">dpintimeset()</a></span> 
+ call. A 
+ WaveformTable can contain any number of waveform statements.</li>
+	
+	<li class="level2">The 
+ DPU-16 and Vector Editor allow only four timesets per pin.</li>
+	</ul>
+    </li>
+	<li class="basic">Label names 
+ larger than 99 characters are truncated.</li>
+	
+	<li class="basic">The Vector 
+ Editor supports a maximum of 131072 labels. Only the first 131072 labels 
+ are read.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="STIL_Syntax.html">Back to STIL Syntax</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Invalid_Timeset_Name_Resource_Assignment_Errors.html">"Invalid 
+ Timeset Name Resource Assignment" Errors</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>Topic Revision:</h2>
+<p class="Normal-Indent">2.0  [2008A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

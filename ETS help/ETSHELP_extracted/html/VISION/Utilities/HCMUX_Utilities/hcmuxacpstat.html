@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hcmuxacpstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hcmuxacpstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hcmuxacpstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+.style1 {font-family: "Courier New", Courier, monospace}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.rh1NormalIndent {
+margin-top:0in;
+margin-right:.1in;
+margin-bottom:2.4pt;
+margin-left:.5in;
+tab-stops:.25in .5in .75in 1.0in 1.25in 1.5in 1.75in 2.0in 2.25in 2.5in 2.75in 3.0in 3.25in 3.5in 3.75in 4.0in 4.25in 4.5in 4.75in 5.0in 5.25in 5.5in;
+font-size:10.0pt;
+font-family:"Arial","sans-serif";
+}
+-->
+</style>
+<style type="text/css">
+<!--
+p.rh1Normal {
+margin-top:0in;
+margin-right:.1in;
+margin-bottom:2.4pt;
+margin-left:.1in;
+tab-stops:.1in .25in .5in .75in 1.0in 1.25in 1.5in 1.75in 2.0in 2.25in 2.5in 2.75in 3.0in 3.25in 3.5in 3.75in 4.0in 4.25in 4.5in 4.75in 5.0in 5.25in 5.5in;
+font-size:10.0pt;
+font-family:"Arial","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hcmuxacpstat</span>( )</h1>
+ 
+ <h2>DECLARATIONS</h2>
+ 
+ <p class="CodeBlack">int&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodePink">hcmuxacpstat</span>(), status;</p>
+ <p class="CodeBlack">int&#160;&#160;&#160;&#160;&#160;&#160;MuxNumber, SizeACP;</p>
+ <p class="CodeBlack">char&#160;&#160;&#160;&#160;&#160;&#160;*NameACP;</p>
+ <p class="CodeBlack">HCMUXACP_STR</p>
+ <p class="CodeBlack">HcMuxACPInfo [];</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+ 
+ <p class="CodeBlack">status = <span class="CodePink">hcmuxacpstat</span>(<span class="CodeGray">MuxNumber</span>, <span class="CodeGray">NameACP</span>, <span class="CodeGray">HcMuxACPInfo</span>, <span class="CodeGray">SizeACP</span>, <span class="CodeBlue">int</span> Revision = HCMUXACP_STR_REV);</p>
+ 
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+ 
+<p class="Util-Text"><span class="CourierSpan">MuxNumber</span>&#160;&#160;&#160;&#160;&#160;&#160; Selects one of the 16 available multiplexers.</p>
+ 
+ <p>&#160;</p>
+ <p class="Util-Text"><span class="CourierSpan">NameACP</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; The name of a loaded pattern. NULL is acceptable.</p>
+ <p>&#160;</p>
+ <p class="Util-Text"><span class="CourierSpan">HcMuxACPInfo</span>&#160; A pointer to the first element of an array that will be filled with the ACP information. NULL is acceptable.</p>
+ <p>&#160;</p>
+ <p class="Util-Text"><span class="CourierSpan">SizeACP</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; The number of patterns.</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+ 
+ <table style="background-color: #ffffff;
+				margin-left: .25in;
+				border-collapse: collapse;">
+
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto"><span class="CourierSpan">SizeACP</span> value &#8211; Number of retrieved patterns</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">0</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">No ACP has been loaded or an error has occurred</p></td>
+   </tr>
+ </table>
+<p class="Util-Text">&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLES</h2>
+ <h4>Single Resource</h4>
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+ 
+ <p class="CodeBlack">BOOL CUserApp<span class="CodePurple">::</span><span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span><span class="CodePurple">)</span></p>
+
+ <p class="CodeBlack">{</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE;</span></p>
+ <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP1<span class="CodePurple">[</span><span class="CodeRed">5</span><span class="CodePurple">]</span> = {<span class="CodeRed">0xC0</span>, <span class="CodeRed">0x30</span>, <span class="CodeRed">0x0C</span>, <span class="CodeRed">0x03</span>,  <span class="CodeRed">0x20</span>};</p>
+ <p class="Code50pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP2<span class="CodePurple">[</span><span class="CodeRed">7</span><span class="CodePurple">]</span> = {<span class="CodeRed">0x40</span>, <span class="CodeRed">0x10</span>, <span class="CodeRed">0x04</span>, <span class="CodeRed">0x01</span>,  <span class="CodeRed">0xC0</span>, <span class="CodeRed">0x30</span>, <span class="CodeRed">0x0C</span>};</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern1 on multiplexer 0.</p>
+ <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Pattern1"</span>, ACP1, <span class="CodeRed">5</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern2 on multiplexer 7.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">7</span>, <span class="CodeBrick">"Pattern2"</span>, ACP2, <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern3 on multiplexer 8.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">8</span>, <span class="CodeBrick">"Pattern3"</span>, ACP2, <span class="CodeRed">7</span>); </p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern4 on multiplexer 15.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">15</span>, <span class="CodeBrick">"Pattern4"</span>, ACP2, <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code25pxIndent">{</p>
+ <p class="CodeComment50pxIndent">// To handle the failure.</p>
+ <p class="Code25pxIndent">}</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent">.</p>
+ <p class="Code25pxIndent">.</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">return </span><span class="CodeGray">status</span><span class="CodePurple">;</span></p>
+ <p class="CodeBlack">}</p>
+ <p>&#160;</p>
+ <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+ <p class="CodeBlack">{</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Status &amp; Array</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">int</span> PatternNumber = <span class="CodeRed">0</span>;</p>
+ <p class="Code25pxIndent">HCMUXACP_STR HcMuxACPInfo;</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Retrieve the loaded ACP status information for Pattern1.</p>
+ <p class="Code25pxIndent">PatternNumber = <span class="CodePink">hcmuxacpstat</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Pattern1"</span>, &amp;HcMuxACPInfo, <span class="CodeRed">1</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Retrieve the loaded ACP status information for Pattern2.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(PatternNumber == <span class="CodeRed">1</span>)</p>
+ <p class="Code50pxIndent">PatternNumber = <span class="CodePink">hcmuxacpstat</span>(<span class="CodeRed">7</span>, <span class="CodeBrick">"Pattern2"</span>, &amp;HcMuxACPInfo, <span class="CodeRed">1</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Retrieve the loaded ACP status information for Pattern3.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(PatternNumber == <span class="CodeRed">1</span>)</p>
+ <p class="Code50pxIndent">PatternNumber = <span class="CodePink">hcmuxacpstat</span>(<span class="CodeRed">8</span>, <span class="CodeBrick">"Pattern3"</span>, &amp;HcMuxACPInfo, <span class="CodeRed">1</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Retrieve the loaded ACP status information for Pattern4, loaded into the 15th </p>
+ <p class="CodeComment25pxIndent">// multiplexer.</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(PatternNumber == <span class="CodeRed">1</span>)</p>
+ <p class="Code50pxIndent">PatternNumber = <span class="CodePink">hcmuxacpstat</span>(<span class="CodeRed">15</span>, <span class="CodeBrick">"Pattern4"</span>, &amp;HcMuxACPInfo, <span class="CodeRed">1</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Examine the status informations being acquired successfully.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(PatternNumber != <span class="CodeRed">1</span>)</p>
+ <p class="Code25pxIndent">{</p>
+ <p class="CodeComment50pxIndent">// To handle the failure.</p>
+ <p class="Code25pxIndent">}</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL<span class="CodePurple">));</span></p>
+ <p class="CodeBlack">}</p></td></tr>
+</table>
+
+ <p>&#160;</p><h4>Grouped Resources</h4>
+ <p class="NormalIndent">Since groups can only load the same pattern, the utility retrieves pattern information only if the utility is invoked for a member of the group.</p>
+ <p>&#160;</p>
+<h2>RELEASE</h2>
+
+ <p>ETS Software Rev. 2008B</p>
+
+ <p>&#160;</p>
+ <p class="Util-Descript">Description</p>
+
+ <p>This utility retrieves the loaded control pattern information and places that information in the <span class="CourierSpan">HcMuxACPInfo</span> array. The HCMFB ACP information can only be reflective of a single pattern if the applicable <span class="CourierSpan">NameACP</span> parameter is passed to the routine, or a cascaded set can be made of all loaded patterns when NULL is passed for the <span class="CourierSpan">NameACP</span> parameter.</p>
+ <p>&#160;</p>
+ <p><span class="CourierSpan">SizeACP</span> counts the number of patterns when a NULL <span class="CourierSpan">NameACP</span> parameter is passed to the utility. If you are not using NULL as the pattern name, any <span class="CourierSpan">SizeACP</span> value is permissible, but it must remain within the range of 0 &#8211; 1024.</p>
+ <p>&#160;</p>
+ <p>If NULL is used for the pattern name, multiple sets of pattern status information can be placed in the <span class="CourierSpan">HcMuxACPInfo</span> parameter depending on the <span class="CourierSpan">SizeACP</span> value. The acquired pattern information always starts from the first pattern and continues to the last pattern. Using a <span class="CourierSpan">SizeACP</span> that is greater than the number of loaded patterns extracts information on all of the loaded patterns.</p>
+ <p class="NOTE--Text">NOTE: Make sure that the <span style="line-height:85%; font-family:'Courier New'; font-size:9.0pt; ">HcMuxACPInfo</span> user defined array structure is properly sized.</p>
+ <p>Use of a NULL value for both the <span class="CourierSpan">NameACP</span> and <span class="CourierSpan">HcMuxACPInfo</span> returns the number of loaded patterns. As a result, the total number of loaded patterns can be retrieved by the utility call using NULL values for both, using the proper array size for the second call to collect all loaded patterns information. </p>
+ <p>&#160;</p>
+ <p>When the utility runs successfully, the number of patterns that have been extracted is placed in the <span class="CourierSpan">HcMuxACPInfo</span> parameter. A return of zero (0) indicates the specified pattern was not found, there was no ACP data, or there was a utility execution failure. If there is a utility execution failure, the applicable errors are returned and displayed before the utility return.</p>
+ <p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hcmfb_utilities.html">Back to High Current Multiplexer Family Board (HCMFB aka HCMUX) Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+ <p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber" >1.0 [2008B]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 44R: WHEREAT Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 44R: WHEREAT Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the hardware "whereat" capabilities of each 
+ APU-12 pin.&#160;&#160;It 
+ runs on all three diagnostic levels, and does not use the diagnostic board.&#160;&#160;This test 
+ is done all onboard, it will open the high and low side output relays, 
+ and close the high and low side F/S relays.&#160;&#160;It 
+ also closes the park relay to reduce noise.</p>
+
+<p>&#160;</p>
+
+<p>For each pin, an AWG pattern is loaded, "whereat" parameters 
+ are set, the master clock is setup, and the AWG pattern is run and digitized.&#160;&#160;The digitized 
+ data is then captured into a work area and the data analysis <span class="CourierSpan">whereat()</span> 
+ utility is called with the same parameters (start, stop, thresholdValue) 
+ used for the hardware "whereat."&#160;&#160;The 
+ software <span class="CourierSpan">whereat()</span> 
+ answer is then the expected value.&#160;&#160;The 
+ hardware "whereat" value is obtained with <span class="CourierSpan">apu12getwhereat()</span>.</p>
+
+<p>&#160;</p>
+
+<p>All of the AWG patterns run are sine waves.&#160;&#160;The 
+ FI AWG patterns use the onboard 15k Home load.&#160;&#160;The 
+ test will check hardware "whereat" in FV/MV for all three voltage 
+ ranges, in FI/MI 1x gain for all 6 current ranges, in FI/MI 10x gain for 
+ the 1mA and 10mA ranges, and then in FV/MV using the USE_ACCUM value for 
+ all parameters.</p>
+
+<p>&#160;</p>
+
+<p>The different AWG patterns and hardware "whereat" settings 
+ are as follows:</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Diagnostics/Test44R_Table.png" alt="image" /></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_44_-_analog_pin_unit_12_apu-12.html">Back to Test 44 - Analog Pin Unit 12 (APU-12)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_44S__VMETER_LOADING_Test.html">Test 44S: VOLTMETER LOADING Test</a></p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

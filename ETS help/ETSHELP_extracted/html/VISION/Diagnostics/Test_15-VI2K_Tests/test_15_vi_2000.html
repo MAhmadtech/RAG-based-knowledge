@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 15 - VI-2000</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Test 15 - VI-2000</h1>
+
+<p>&#160;</p>
+
+<p>The basic test level methodology presented with the VI-2000 diagnostics 
+ is to test the overall functionality of the box before proceeding to the 
+ less critical sections of the VI-2000 hardware.&#160;&#160;Consequently, the following 
+ 3 diagnostic levels have been defined:<br />&#160;</p>
+
+<h4>Level 1:</h4>
+
+<p class="Normal-Indent">This level will exercise the box from a functional 
+ point of view.&#160;&#160;Only those routines that determine the overall working 
+ condition of the VI-2000 are performed.&#160;&#160;The following list shows the tests 
+ performed in this level.</p>
+
+<ul>
+	
+	<li class="basic"><a href="Test_15A_VI2K_Port_Test.html">TEST 15A - VI2K Port Test</a></li>
+	
+	<li class="basic"><a href="Test_15B_VI2K_Shunt_0_V_Relay_Test.html">TEST 15B - VI2K Shunt 0 V Relay Test</a></li>
+	
+	<li class="basic"><a href="Test_15C_VI2K_Power_Amp_Relay_Tests.html">TEST 15C - VI2K Power Amp Relay Tests</a></li>
+	
+	<li class="basic"><a href="Test_15D_VI2K_Interlock_Relay_Test.html">TEST 15D - VI2K Interlock Relay Test</a></li>
+	
+	<li class="basic"><a href="Test_15E_VI2K_Matrix_Cable_Inversion_Test.html">TEST 15E - VI2K Matrix Cable Inversion Test</a></li>
+	
+	<li class="basic"><a href="Test_15F_VI2K_Output_Connect_Relay_Test.html">TEST 15F - VI2K Output Connect Relay Test</a></li>
+	
+	<li class="basic"><a href="Test_15H_VI2K_FIFO_Tests.html">TEST 15H - VI2K FIFO Tests</a></li>
+	
+	<li class="basic"><a href="Test_15I_VI2K_AWG_Looping_Test.html">Test 15I - VI2K AWG Looping Test</a></li>
+	
+	<li class="basic"><a href="Test_15J_VI2K_V_I_Mode_Force_Static_Voltage_Test.html">Test 15J - VI2K V/I Mode Force Static Voltage Test</a></li>
+	
+	<li class="basic"><a href="Test_15K_Positive_and_Negative_Current_Clamp_Tests.html">Test 15K - Positive and Negative Current Clamp Tests</a></li>
+	
+	<li class="basic"><a href="Test_15L_VI2K_V_I_Mode_Force_Static_Current_Test.html">Test 15L - VI2K V/I Mode Force Static Current Test</a></li>
+	
+	<li class="basic"><a href="Test_15M_VI2K_Pulse_Current_Pulse_Tests.html">Test 15M - VI2K Pulse Current Pulse Tests</a></li>
+	
+	<li class="basic"><a href="Test_15N_Voltage_Clamp_Tests.html">Test 15N - Voltage Clamp Tests</a></li>
+</ul>
+
+<p>&#160;</p>
+
+<h4>Level 2:</h4>
+
+<p class="Normal-Indent">This level will add some of the other important, 
+ but less critical tests of the overall operation of the VI-2000.&#160;&#160;The tests 
+ added for Level 2 are listed as follows:</p>
+
+<ul>
+	
+	<li class="basic"><a href="Test_15O_VI2K_Alarm_Tests.html">Test 15O - VI2K Alarm Tests</a></li>
+	
+	<li class="basic"><a href="Test_15P_VI2K_Power_Supply_Test.html">Test 15P - VI2K Power Supply Test</a></li>
+</ul>
+
+<p>&#160;</p>
+
+<h4>Level 3:</h4>
+
+<p class="Normal-Indent">This level performs all the diagnostic procedures 
+ on the VI-2000.&#160;&#160;They include the static current and voltage force routines 
+ (Level 1), the miscellaneous hardware routines (Level 2), as well as the 
+ AWG RAM and FIFO tests.&#160;&#160;The following list of routines are added to the 
+ Level 1 and Level 2 routines:</p>
+
+<ul>
+	
+	<li class="basic"><a href="Test_15G_VI2K_Voltage_and_Current_AWG_RAM_Test.html">TEST 15G - VI2K Voltage and Current AWG RAM Test</a></li>
+</ul>
+
+<p>Additional Notes: Great care was taken to make sure that no high voltage 
+ would be present at the input to the High Voltage Matrix during these 
+ tests.&#160;&#160;A special version of <span class="CourierSpan">VI2KSET()</span> 
+ was written for these diagnostics that leaves the output connect relays 
+ open for all forcing functions that do not depend on the DUT board loads. 
+ Also, if no DUT board or matrix is present in the testhead, the routines 
+ that use the DUT board loads will not run.&#160;&#160;If an error occurs in sub-tests 
+ H or I, the pulse test (sub-test M) will not run.&#160;&#160;If any errors are detected 
+ in sub-test M, the test will abort prematurely.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">The VI-2000 test is dependent upon proper operation 
+ of the PCIB, THIB, VFO, MCB, ISO-COMM, and HVMAT.&#160;&#160;No other tests are dependent 
+ upon a properly functioning VI-2000.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Diagnostic_Test_Descriptions.html">Back to the Test Descriptions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

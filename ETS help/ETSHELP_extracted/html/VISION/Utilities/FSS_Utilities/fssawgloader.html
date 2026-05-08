@@ -1,0 +1,683 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>fssawgloader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="fssawgloader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="fssawgloader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">fssawgloader</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="CodeBlack"><span class="CodePink">fssawgloader</span>(), status, pos, mode, range, size;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="CodeBlack">*name;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="CodeBlack">*pattern;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">fssawgloader</span>(pos, name, mode, range, pattern, size);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">FSS channel to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid range is -1&#160;&#8211;&#160;63 for all testers except 
+ the ETS-600, where the valid range is -1&#160;&#8211;&#160;95.<br />
+Value of -1 programs all FSSs.<br />
+If FSS grouping is used, <span class="CourierSpan">pos</span> (which becomes 
+ a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">name</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">The name of the pattern to supply to <span class="CourierSpan"><span class="CodePink">fssawgselect</span>()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">NULL is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">The mode for the FSS.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid ranges are:<br />
+FSS_CLEAR = -1<br />
+FSS_DRV = 0<br />
+FSS_FV = 1<br />
+FSS_FI = 2<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">The range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid FSS-2000 ranges are:</p>
+<p class="TableText25pxIndentProto">FSS_1A=0<br />
+FSS_100MA=1<br />
+FSS_10MA=2<br />
+FSS_1MA=3<br />
+FSS_100UA=4<br />
+FSS_10UA=5<br />
+FSS_1UA=6<br />&#160;</p>
+<p class="TableTextProto">Valid FSS-2010 ranges are:</p>
+<p class="TableText25pxIndentProto">FSS_2A=0<br />
+FSS_200MA=1<br />
+FSS_20MA=2<br />
+FSS_2MA=3<br />
+FSS_200UA=4<br />
+FSS_20UA=5<br />
+FSS_2UA=6<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">pattern</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">The pattern to load in either volts or milliamps depending on the mode set.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">NULL is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">The number of elements in the pattern array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 65536 for 64KB AWG modules and<br />
+0 &#8211; 4096 for 4KB AWG modules.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+<table
+		cellspacing="0"
+		style="margin-top: 5px;">
+  <col />
+  <tr valign="top">
+    <td style="border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="CodeComment">// Prepare FSS pin 13 to use the waveform generator</p>
+      <p class="CodeBlack"><span class="CodeBlue">double</span> vsin_pattern[<span class="CodeRed">500</span>];</p>
+      <p class="CodeBlack"><span class="CodeBlue">double</span> vpulse[<span class="CodeRed">150</span>];</p>
+      <p class="CodeBlack"><span class="CodeBlue">double</span> icharge[<span class="CodeRed">2000</span>];</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeComment25pxIndent">// Initialize arrays vsin_pattern, vpulse, and icharge with the desired</p>
+      <p class="CodeComment25pxIndent">// voltage and current values</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(<span class="CodeRed">13</span>, <span class="CodeBrick">"VSIN"</span>, FSS_FV, FSS_1A, vsin_pattern, <span class="CodeRed">500</span>);</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(<span class="CodeRed">13</span>, <span class="CodeBrick">"VPULSE"</span>, FSS_FV, FSS_1A, vpulse, <span class="CodeRed">150</span>);</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(<span class="CodeRed">13</span>, <span class="CodeBrick">"ICHARGE"</span>, FSS_FI, FSS_1A, icharge, <span class="CodeRed">2000</span>);</p>
+      <p class="Code25pxIndent">&#160;</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">&#160;</p>
+      <p class="Code25pxIndent">&#160;<span class="CodeBlue">return</span> TRUE;</p>
+      <p class="CodeBlack">}</p>
+      <p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssset</span>(<span class="CodeRed">13</span>, FSS_FVAWG, <span class="CodeRed">5.0</span>, FSS_1A, FSS_NOCLAMP, FSS_NOCLAMP);</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssawgselect</span>(<span class="CodeRed">13</span>, <span class="CodeBrick">"VSIN"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">500</span> , <span class="CodeRed">0</span>);</p>
+      <p class="CodeComment25pxIndent">// Connect clock to the Board 13</p>
+      <p class="Code25pxIndent"><span class="CodePink">mclkchannel</span>(MCLK_CH0, <span class="CodeBrick">"FSS13"</span>);</p>
+      <p class="CodeComment25pxIndent">// go</p>
+      <p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</p>
+      <p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssset</span>(<span class="CodeRed">13</span>, FSS_FVAWG, <span class="CodeRed">5.0</span>, FSS_1A, FSS_NOCLAMP, FSS_NOCLAMP);</p>
+      <p class="Code25pxIndent"><span class="CodePink">fssawgselect</span>(<span class="CodeRed">13</span>, <span class="CodeBrick">"VPULSE"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">150</span>);</p>
+      <p class="CodeComment25pxIndent">// go</p>
+      <p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</p>
+      <p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeComment25pxIndent">// Return w/status</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeComment">// END_ETS_PRGFLOW_FUNC</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="CodeComment">// Resources were grouped in UserInit using the define GP_VIN=256 and</p>
+  <p class="CodeComment">// the groupset() utility</p>
+  <p class="CodeComment">// Prepare GP_VIN to use the waveform generator</p>
+  <p class="CodeBlack"><span class="CodeBlue">double</span> vsin_pattern[<span class="CodeRed">500</span>];</p>
+  <p class="CodeBlack"><span class="CodeBlue">double</span> vpulse[<span class="CodeRed">150</span>];</p>
+  <p class="CodeBlack"><span class="CodeBlue">double</span> icharge[<span class="CodeRed">2000</span>];</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment25pxIndent">// Initialize arrays vsin_pattern, vpulse, and icharge with the</p>
+  <p class="CodeComment25pxIndent">// desired voltage and current values</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(GP_VIN, <span class="CodeBrick">"VSIN"</span>, FSS_FV, FSS_1A, vsin_pattern, <span class="CodeRed">500</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(GP_VIN, <span class="CodeBrick">"VPULSE"</span>, FSS_FV, FSS_1A, vpulse, <span class="CodeRed">150</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(GP_VIN, <span class="CodeBrick">"ICHARGE"</span>, FSS_FV, FSS_1A, icharge, <span class="CodeRed">2000</span>);</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+  <p class="Code25pxIndent">}</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Test Function: Test1</p>
+  <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssset</span>(GP_VIN, FSS_FVAWG, <span class="CodeRed">5.0</span>, FSS_1A, FSS_NOCLAMP, FSS_NOCLAMP);</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssawgselect</span>(GP_VIN, <span class="CodeBrick">"VSIN"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">500</span>);</p>
+  <p class="CodeComment25pxIndent">//Connect clock to GP_VIN</p>
+  <p class="Code25pxIndent"><span class="CodePink">mclkchannel</span>(MCLK_CH0, <span class="CodeBrick">"GROUP256"</span>);</p>
+  <p class="CodeComment25pxIndent">// go</p>
+  <p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssset</span>(GP_VIN, FSS_FVAWG, <span class="CodeRed">5.0</span>, FSS_1A, FSS_NOCLAMP, FSS_NOCLAMP);</p>
+  <p class="Code25pxIndent"><span class="CodePink">fssawgselect</span>(GP_VIN, <span class="CodeBrick">"VPULSE"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">150</span>);</p>
+  <p class="CodeComment25pxIndent">// go</p>
+  <p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+  <p class="Code25pxIndent">.</p>
+  <p class="Code25pxIndent">.</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p class="NOTE--Text">NOTE: You can use this utility with the AWG Editor 
+ tool, which is available in the 4.03a release. Invoke the AWG Editor from the ACE dialog window for this utility.</p>
+
+<p>This routine loads multiple patterns into the AWG of the specified FSS. If the 
+ <span class="CourierSpan">pos</span> parameter is -1, then all FSSs present 
+ are programmed. If 
+ a group <span class="CourierSpan">pos</span> is used, all valid resources 
+ in the group are programmed. If 
+ a voltage force mode is specified, the values in the pattern array is 
+ range checked against &#177;30 V for an FSS-2000 and &#177;10 V for an FSS-2010. If a current 
+ force mode is selected, values in the pattern array are range 
+ checked against the current range selected. Any 
+ values in the pattern outside of the allowed range return a utility 
+ error.<br />
+<br />
+You can use <span class="CourierSpan"><span class="CodePink">fssawgloader</span>()</span> to load multiple 
+ AWG patterns into an FSS, up to the available AWG memory. The 
+ <span class="CourierSpan">name</span> parameter is a character string 
+ used to identify each pattern. The 
+ utility <span class="CourierSpan"><span class="CodePink">ffssawgselect</span>()</span> is used to select 
+ which pattern runs during the next <span class="CourierSpan"><span class="CodePink">fmclkstart</span>()</span>. A call 
+ to <span class="CourierSpan"><span class="CodePink">ffssse</span>t()</span> is still needed to 
+ program the FSS forcing condition, as <span class="CourierSpan"><span class="CodePink">ffssawgloader</span>()</span> 
+ and <span class="CourierSpan"><span class="CodePink">ffssawgselec</span>t()</span> only program the AWG. They do not program the forcing condition. If 
+ the FSS is not in the correct forcing mode for the AWG pattern selected, 
+ <span class="CourierSpan"><span class="CodePink">fmclkstart</span>()</span> returns a utility error.<br />
+<br />
+You can overwrite an AWG pattern that has already been loaded. To do this, 
+ set <span class="CourierSpan">name</span> the same as in 
+ the existing AWG pattern and <span class="CourierSpan">size</span> 
+ equal to or less than the existing pattern. If 
+ the size of the new AWG pattern is larger than the existing pattern, a 
+ utility error is returned. Also, 
+ note that the <span class="CourierSpan">start</span>, <span class="CourierSpan">stop</span>, and <span class="CourierSpan">loopback</span> 
+ settings from any previous <span class="CourierSpan"><span class="CodePink">fawgselect</span>()</span> 
+ call for this AWG pattern are reset to the defaults.<br />
+<br />
+You can load a pattern from a work area created by the <span class="CourierSpan"><span class="CodePink">fnamearray</span>()</span> utility. To do this, 
+ set <span class="CourierSpan">pattern</span> to NULL and 
+ <span class="CourierSpan">name</span> to the same name as the work area name. <span class="CourierSpan">size</span> specifies how many points 
+ to take from the work area. Values taken from the work area are loaded as voltage or current 
+ values depending on the <span class="CourierSpan">mode</span> specified. Note that only work areas in the host computer memory can 
+ be loaded as AWG patterns. Work 
+ areas in DSP memory, such as a work area in a QMS, cannot be loaded as AWG patterns.<br />
+<br />
+To clear all patterns loaded into an FSS AWG, call <span class="CourierSpan"><span class="CodePink">ffssawgloader</span>()</span> 
+ using the FSS_CLEAR define specified for <span class="CourierSpan">mode</span>. All 
+ other parameters are ignored, and any pointers can be specified as 
+ NULL. Clearing 
+ individual AWG patterns is not supported.<br />
+<br />
+The existing FSS AWG utilities <span class="CourierSpan"><span class="CodePink">ffssawgload</span>()</span> 
+ and <span class="CourierSpan"><span class="CodePink">ffssawgstartstep</span>()</span> 
+ are still supported, but they cannot be used with this 
+ utility. If you call 
+ <span class="CourierSpan"><span class="CodePink">ffssawgload</span>()</span> after <span class="CourierSpan"><span class="CodePink">ffssawgloader</span>()</span> has been called to load AWG 
+ patterns, or vice-versa, a utility error is returned.<br />
+<br />
+This utility is supported on FSSs with 4KB AWG modules with some restrictions. The 
+ restrictions are due to the 4KB AWG modules only being able to loop back 
+ to a specified start step when they reach the last address in the AWG RAM. Therefore, 
+ only the first AWG pattern loaded can be looped continuously. Also, 
+ if any patterns other than the first one are run, <span class="CourierSpan"><span class="CodePink">fmclkstart</span>()</span> 
+ error checks that the sequence that is about to run will not exceed 
+ the length of the AWG pattern.</p>
+
+<p class="NOTE--Text">NOTE: Make sure the <span class="CourierSpan">pattern</span> 
+ array is <span class="CourierSpan">size</span> elements long.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="fss_utilities.html">Back to Floating Signal Source (FSS) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

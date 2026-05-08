@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBEOS</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBEOS" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBEOS"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBEOS</span></h1>
+
+<p class="Util-Descript">Board-Level/Device-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Configure the end-of-string (EOS) termination mode or 
+ character.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibeos (int ud, int v)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibeos (ud%, v%)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = ileos (ud%, v%)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;Interface or 
+ device descriptor</p>
+
+<p class="Util-Text"><span class="CourierSpan">v</span>&#160;EOS mode and character 
+ information</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text">Function Return&#160;&#160;The value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">ibeos</span> configures the EOS termination 
+ mode or EOS character for the interface or device.&#160;&#160;The 
+ parameter v describes the new end-of-string (EOS) configuration to use.&#160;&#160;If <span class="CourierSpan">v</span> is zero, the EOS configuration is disabled.&#160;&#160;Otherwise, 
+ the low byte is the EOS character and the upper byte contains flags which 
+ define the EOS mode.</p>
+
+<p class="NOTE--Text">NOTE: Defining an EOS byte does not cause the driver 
+ to automatically send that byte at the end of write I/O operations.&#160;&#160;Your 
+ application is responsible for placing the EOS byte at the end of the 
+ data strings that it defines.</p>
+
+<p>&#160;</p>
+
+<p>Table&#160;8 describes the different EOS configurations and the corresponding 
+ values of v.&#160;&#160;If 
+ no error occurs during the call, the value of the previous EOS setting 
+ is returned in <span class="CourierSpan">iberr</span>.</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 533px;
+				margin-left: 1.80pt;
+				border-spacing: 0px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0"
+		width="533">
+
+<tr valign="top">
+<td colspan="4"
+	style="width: 533px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	bgcolor="#C0C0C0" width="533">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Table 1-8</span> 
+ - <span style="font-weight: bold;">EOS Configurations</span></p></td>
+
+
+</tr>
+
+<tr valign="top">
+<td rowspan="2"
+	style="width: 45px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="45">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Bit</span></p></td>
+<td rowspan="2"
+	style="width: 282px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="282">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Configuration</span></p></td>
+<td colspan="2"
+	style="width: 205px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	valign="middle"
+	width="205">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Value of v</span></p></td>
+</tr>
+
+<tr valign="top">
+
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	valign="middle">
+<p class="TableHeadProto">High Byte</p></td>
+<td style="width: 88px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="88">
+<p class="TableHeadProto">Low Byte</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 45px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="45">
+<p class="TableTextCenterProto">A</p></td>
+<td style="width: 282px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="282">
+<p>Terminate read when EOS is detected</p></td>
+<td style="width: 88px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	valign="middle"
+	width="88">
+<p class="TableTextCenterProto">00000100</p></td>
+<td style="width: 117px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	valign="middle"
+	width="117">
+<p class="TableTextCenterProto">EOS Character</p></td></tr>
+
+<tr valign="top">
+<td style="width: 45px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="middle"
+	width="45">
+<p class="TableTextCenterProto">B</p></td>
+<td style="width: 282px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="middle"
+	width="282">
+<p>Set EOI with EOS on write function</p></td>
+<td style="width: 88px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="middle"
+	width="88">
+<p class="TableTextCenterProto">00001000</p></td>
+<td style="width: 117px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="middle"
+	width="117">
+<p class="TableTextCenterProto">EOS Character</p></td></tr>
+
+<tr valign="top">
+<td style="width: 45px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="45">
+<p class="TableTextCenterProto">C</p></td>
+<td style="width: 282px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="282">
+<p>Compare all 8 bits of EOS byte rather than <br />
+low 7 bits (all read and write functions)</p></td>
+<td style="width: 88px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	valign="middle"
+	width="88">
+<p class="TableTextCenterProto">00010000</p></td>
+<td style="width: 117px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="middle"
+	width="117">
+<p class="TableTextCenterProto">EOS Character</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>Configuration bits A and C determine how to terminate read I/O operations.&#160;&#160;If bit 
+ A is set and bit C is clear, a read ends when a byte that matches the 
+ low seven bits of the EOS character is received.&#160;&#160;If 
+ bits A and C are both set, a read ends when a byte that matches all eight 
+ bits of the EOS character is received.<br />
+<br />
+Configuration bits B and C determine when a write I/O operation asserts 
+ the GPIB EOI line.</p>
+
+<p>If bit B is set and bit C is clear, EOI is asserted when the written 
+ character matches the low seven bits of the EOS character.&#160;&#160;If 
+ bits B and C are both set, EOI is asserted when the written character 
+ matches all eight bits of the EOS character.<br />
+<br />
+For more information about the termination of I/O operations, refer to 
+ the NI-488.2 online help.&#160;&#160;For 
+ instructions on accessing the online help, refer to the Using the NI-488.2 
+ Documentation section in About This Manual.</p>
+
+<h2>Examples</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">ibeos (ud, 0x140A); </p>
+<p class="CodeComment">/* Configure the software to end reads on newline 
+ character (hex 0A) for the unit descriptor, ud */</p>
+<p class="CodeBlack">ibeos (ud, 0x180A); </p>
+<p class="CodeComment">/* Configure the software to assert the GPIB EOI 
+ line whenever the newline character (hex 0A) is <br />
+written out by the unit descriptor, ud */</p></td></tr>
+</table>
+
+<p class="CodeComment">&#160;</p>
+
+<h2>Possible Errors</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-top: 5px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 25px;"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 75%;" />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>EARG</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>The high byte of v contains invalid bits.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>EDVR</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>Either <span class="CourierSpan">ud</span> is invalid or the NI-488.2 
+ driver is not installed.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>ENEB</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>The interface is not installed or is not properly configured.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>EOIP</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p>Asynchronous I/O is in progress.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

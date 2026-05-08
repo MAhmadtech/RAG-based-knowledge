@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 15D: VI2K Interlock Relay Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 15D: VI2K Interlock Relay Test</h2>
+
+<p>&#160;</p>
+
+<h3>Goal:</h3>
+
+<p class="Normal-Indent">To check the operation of the matrix/VI2K interlock 
+ relay and its ability to inhibit the VI2Ks output.&#160;&#160;This diagnostic will 
+ be performed on all levels.</p>
+<p>&#160;</p>
+<h3>Description:</h3>
+
+<p class="Normal-Indent">This test performs the following procedures:</p>
+
+<ul>
+	
+	<li class="basic">Forces a voltage (10&#160;V), 
+ inhibits the voltage control loop by closing the shunt 0&#160;V relay, 
+ and waits for the output to reach 0&#160;V. </li>
+	
+	<li class="basic">Opens the interlock relay 
+ on the diagnostic DUT board, which will opens the matrix interlock.&#160;&#160;This 
+ should open the internal VI2K interlock relay and inhibit the output force 
+ of the box. </li>
+	
+	<li class="basic">Opens the shunt 0&#160;V 
+ relay and measures the VI2Ks output (it should be 0&#160;V) and reads 
+ the interlock relay status from the error status register. (This checks 
+ for a shorted interlock relay, or the inability of the error PLD to latch 
+ the disable interlock correctly.)</li>
+	
+	<li class="basic">Closes the shunt 0&#160;V 
+ relay, closes the matrix interlock relay on the diagnostic DUT board, 
+ and opens the shunt 0&#160;V relay.&#160;&#160;The output should be back to forcing 
+ the original value (10&#160;V) and the error status register should indicate 
+ the interlock relay is open. </li>
+</ul>
+
+
+<p class="Normal-Indent">This test is performed on all test levels.&#160;&#160;If any 
+ of the above tests fail, a global variable will be set to inhibit further 
+ testing of the VI-2000. </p>
+<p class="Normal-Indent">&#160;</p>
+<h3>Coverage:</h3>
+
+<p class="Normal-Indent">This test checks the operation of relay K7 (interlock 
+ relay).</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_15_vi_2000.html">Back to Test 15 - VI-2000</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_15E_VI2K_Matrix_Cable_Inversion_Test.html">TEST 15E - VI2K Matrix Cable Inversion Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

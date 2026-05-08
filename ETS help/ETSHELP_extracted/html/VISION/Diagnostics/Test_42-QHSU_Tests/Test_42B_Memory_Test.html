@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 42B: Memory Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 42B: Memory Test</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">None.</li>
+</ul>
+
+<p>&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p><span style="font-size: 11.0pt;">This test checks the 1 Meg AWG RAM 
+ and 1 Meg ADC RAM on each pin of a QHSU board, as well as the 1 Meg DSP 
+ RAM that is shared between two pins (one per ISO-COMM channel).&#160; 
+ <br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; First, an address 
+ bus test is performed for each RAM by walking a 1 through the 20 address 
+ bits, and writing a scrambled data pattern through the addresses. &#160;The 
+ test then reads back the data for each address bit, and verifies that 
+ it is the proper data. &#160;It also writes the scrambled data at address 
+ zero, and makes sure that it does not appear at the location of each address 
+ bit.&#160; The first address that passes is saved for the next part of 
+ the test.&#160; <br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; The next part of 
+ the RAM testing is a data bus test. &#160;At the first good address from 
+ the previous step, a walking 1 through 0's is written and read through 
+ the data bus bits. &#160;<br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; The final test for 
+ the three RAMs runs only on Level 3.&#160; It writes scrambled data to 
+ each address in the RAM, reads back the data, and verifies it.<br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; The counters, debug 
+ memory, and PSQ (Pattern Sequencer) counters &#8211; which are up to 512 bytes 
+ deep &#8211; are tested next at all three diagnostic levels.&#160; The test 
+ writes alternating 0xAAAA and 0x5555 patterns through the memory locations, 
+ and verifies the patterns.&#160; <br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; Next, all of the 
+ single address memory locations, such as sample counts and PSQ loop counts, 
+ are tested at all three diagnostic levels.&#160; The test writes and verifies 
+ a data pattern at each location, and checks that the other counters remain 
+ unaffected.<br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; Finally, a read/write 
+ test is done on the calibration FLASH RAM that is shared between two pins 
+ (one per ISO-COMM channel).&#160; The test runs only once for each run 
+ of the Diagnostic program, runs only in "Debug" mode, and only on Level 
+ 3.&#160; It saves any existing calibration data in the RAM, writes scrambled 
+ data to the FLASH, reads it back, and does a comparison.&#160; At the 
+ conclusion of the test, the calibration data is restored to the FLASH.&#160; 
+ Note that this part of Test 42B cannot be interrupted, because the calibration 
+ data would be lost.</span></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Test_42_-_Quad_High_Speed_Signal_Unit_QHSU.html">Back to Test 42 &#8211; Quad High Speed Signal Unit (QHSU)</a></p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Test_42C_Clocking_Test.html">Test 42C: Clocking Test </a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

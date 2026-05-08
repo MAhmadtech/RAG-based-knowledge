@@ -1,0 +1,622 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Invalid Timeset Name Resource Assignment Errors</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>"Invalid Timeset Name Resource Assignment" Errors</h2>
+
+<p>&#160;</p>
+
+<p>You may occasionally receive this error when importing STIL files into 
+ the Vector Editor. The 
+ error stems from the auto-assignment of timeset option numbers to pins, 
+ and multiple timesets being assigned the same option number on the same 
+ pin. <br />&#160;</p>
+
+<p>Every pin on a DPU-16 has dedicated timing resources. You 
+ can group these resources to form 'N' (usually four) complete sets or 
+ "timesets." You 
+ can quickly toggle between the timesets during a test.<br />&#160;</p>
+
+<p>Eagle utilities require timeset resource-assignments in vector files 
+ to prevent the additional processing time required to auto-assign 
+ timesets during testing. Typically, 
+ if vector files are created in ETS's Vector Editor, the "Timeset 
+ Editor" is used to assign timeset option numbers manually when 
+ setting up pins. When 
+ STIL files are imported however, the STIL importer employs a simple, "first-come/first-served" 
+ algorithm to assign timeset option numbers automatically based on WaveformTables.<br />&#160;</p>
+
+<p>If different pins use the same timeset name, the pins share timeset 
+ resource assignments. This 
+ creates a problem, because pins cannot share timeset resources, and sometimes 
+ the Vector Editor's STIL importer tries to give one pin a resource assignment 
+ that conflicts with other pins' resource assignments. An 
+ example may make this clearer:<br />&#160;</p>
+
+<p class="Normal-Indent">Say you have three pins and five timesets. The 
+ STIL importer, following the simple, "first-come/first-served" 
+ or "first-in-the-file/first-assigned-an-option-number" algorithm, 
+ might make the following assignments, where "opt" is short for 
+ "timeset option number"</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-spacing: 0;
+				width: 500px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		width="500"
+		cellspacing="0">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+
+<tr valign="top">
+<td style="background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">pin1</p></td>
+<td style="background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">pin2</p></td>
+<td style="background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">pin3 <span style="color: #ff0000;">(ERROR!)</span></p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetA &#160;&#160;&#160;opt=<span 
+ style="color: #ff0000;">1</span></p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetB &#160;&#160;&#160;opt=2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetA &#160;&#160;&#160;opt=<span 
+ style="color: #ff0000;">1</span></p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetB &#160;&#160;&#160;opt=2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetC &#160;&#160;&#160;opt=3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetE &#160;&#160;&#160;opt=<span 
+ style="color: #ff0000;">1</span></p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetC &#160;&#160;&#160;opt=3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetD &#160;&#160;&#160;opt=4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetD &#160;&#160;&#160;opt=4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetE &#160;&#160;&#160;opt=<span 
+ style="color: #ff0000;">1</span></p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="Normal-Indent">When the software assigns an option number, it associates a certain timeset name with certain collections of timing 
+ resources. In 
+ the example above, pin3's "timesetA" and "timesetE" 
+ are trying to use the same timing resources.<br />&#160;</p>
+
+<p class="Normal-Indent">For a simple three-pin case as in the example above, 
+ you could easily resolve the conflicts by reassigning the option numbers 
+ to provide valid resource assignments as shown in the table below.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-spacing: 0;
+				width: 500px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		width="500"
+		cellspacing="0">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+
+<tr valign="top">
+<td style="background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">pin1</p></td>
+<td style="background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">pin2</p></td>
+<td style="background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">pin3</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetA &#160;&#160;&#160;opt=1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetB &#160;&#160;&#160;opt=1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetA &#160;&#160;&#160;opt=1</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetB &#160;&#160;&#160;opt=2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetC &#160;&#160;&#160;opt=3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetE &#160;&#160;&#160;opt=2</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetC &#160;&#160;&#160;opt=3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetD &#160;&#160;&#160;opt=4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetD &#160;&#160;&#160;opt=4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">timesetE &#160;&#160;&#160;opt=2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">In this example, timesetB can be assigned to a different 
+ set of timing resources (those used by timesetA on pin1) on pin2 than 
+ it was on pin1, because timesetA is not used on pin2. However, 
+ with 300 pins and 20 shared timeset names, resolving conflicts in such 
+ a manner may be practically, or even mathematically, impossible. Luckily, 
+ there is another way preventing these types of conflicts.<br />&#160;</p>
+
+<p>Because an "Invalid Timeset Name Resource Assignment" message 
+only appears if pins share timeset names, the workaround is to "unshare" 
+ the names. For 
+ example, if the error message says:<br />&#160;</p>
+
+<p class="CenteredFigureLabel">"The timeset option number auto-assignment 
+ for timeset [timeset35] is untenable."<br />&#160;</p>
+
+<p>Do the following:</p>
+
+<p class="Normal-Indent"><span style="font-weight: bold;">1.)</span> Make 
+ a copy of the "timeset35" WaveformTable, and name the copy "timeset35_2."</p>
+
+<p class="Normal-Indent"><span style="font-weight: bold;">2.)</span> In "timeset35," 
+ delete the waveform statement that refers to "pin20."</p>
+
+<p class="Normal-Indent"><span style="font-weight: bold;">3.)</span> In "timeset35_2," 
+ delete every waveform statement except the one for "pin20."</p>
+
+<p class="Normal-Indent"><span style="font-weight: bold;">4.)</span> Add 
+ "W timeset35_2;" to the waveform pattern statement before (above) 
+ the appropriate vector statements.</p>
+
+<p class="Normal-Indent"><span style="font-weight: bold;">5.)</span> If "W 
+ timeset35;" on the waveform pattern statement you just modified is 
+ now unnecessary, remove it.<br />&#160;</p>
+
+<p>Removing any timeset names shared between pins in this manner prevents 
+ "Invalid Timeset Name Resource Assignment" messages when importing 
+ STIL files into ETS vector files.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="STIL_Syntax.html">Back to STIL Syntax</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

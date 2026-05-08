@@ -1,0 +1,754 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hldcm( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hldcm" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hldcm"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hldcm</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">hldcm</span>(), value, measdelay, sampledelay;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">loop, mode, numsamples, pass;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack">value = <span class="CodePink">hldcm</span>(loop, mode, pass, measdelay, numsamples, sampledelay);<br />&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">loop</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The op-amp loop to measure.&#160;&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are 0 &#8211; 5, -1 to set all loops present, 
+ and 256 &#8211; 32767 groups of loops.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The type of measurement.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">HL_NOTEST<br />
+HL_VOS<br />
+HL_IOS<br />
+HL_IB<br />
+HL_AVOL<br />
+HL_CMRR<br />
+HL_PSRR<br />
+HL_VOUT.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">pass</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">Which pass of the test is being performed.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid values are HL_PASS1 and HL_PASS2.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">measdelay</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">The time to delay before reading in microseconds.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Range is 0 &#8211; 10000000&#160;&#181;s.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">numsamples</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of samples to read and average.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid range is 1 &#8211; 4096.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">sampledelay</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The time between samples in microseconds.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Range is 20 &#8211; 500000&#160;&#181;s.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">value</span>:&#160;The value 
+ measured by the ADC. Units 
+ are determined by the measurement mode and the pass..</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;
+				x-cell-content-align: Center;
+				border-spacing: 0px;
+				width: 300px;"
+		width="300"
+		cellspacing="0">
+<col>
+<col>
+<col>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">MODE</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">PASS1 UNITS</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">PASS2 UNITS</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_NOTEST</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_VOS</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">&#8211;</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_IOS</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">mA</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_IB</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">mA</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_AVOL</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">V/mV</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_CMRR</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">dB</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_PSRR</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HL_VOUT</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">Volts</p></td></tr>
+</table>
+</div>
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<p>See <a href="hlset.html"><span class="CourierSpan">hlset()</span></a>.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility makes measurements in the DC measure path. You program the type of test being performed and which pass of the test 
+ it is measuring. <span class="CourierSpan">measdelay</span> is used to let the loop settle. Choose the number 
+ of samples and the delay between samples carefully to 
+ allow for the surrounding electrical environment and test time. The 
+ return value of the first pass is the result of that pass, while the return 
+ value of the second pass is the final result of the test. A 
+ mode of HL_NOTEST reads the ADC without any scaling for a particular mode, 
+ gain, or pass. You 
+ can use <span class="CourierSpan"><span class="CodePink">namearray</span>()</span> to move data into 
+ an ETS work area or "quick plot" through the Measurement 
+ Data Areas under ETS Utility Data Space from RAIDE.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent"><strong>NOTES:</strong></p>
+
+<ul>
+
+<li class="basic">A 
+ VOS test requires the pass parameter to be HL_PASS1.</li>
+
+<li class="basic">An 
+ IOS test requires that both source resistors are the same.</li>
+
+<li class="basic">IOS 
+ and IB tests require that the source resistors are not in circuit during 
+ HL_PASS1 and are in circuit during HL_PASS2.</li>
+
+<li class="basic">PSRR 
+ and VOUT tests return the same measurements as a VOS test. You must then manually complete the calculation for final results.</li>
+
+<li class="basic">AVOL 
+ and CMRR first pass measurements are not really VOS due to loop DAC &amp; 
+ cm ref DAC being set.</li>
+
+<li class="basic">ADC over-ranging 
+ is detected when used with the alarm utilities.</li>
+ 
+ </ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hex_op_amp_loop_hoal_utilities.html">Back to Embedded Op Amp Loop (EOAL) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

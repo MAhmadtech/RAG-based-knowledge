@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hpumiaccum( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hpumiaccum" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hpumiaccum"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hpumiaccum</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">double</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hpumiaccum</span>(), value;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pos, timeslice;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">value = <span class="CodePink">hpumiaccum</span>(pos, timeslice);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of the pin or group of pins to be programmed.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">The name is a string defined in the Pin Map Editor (PME). If you are not using the PME to map your pins, then the default value format is HPU_#, where # is the pin number defined in config.ets. No default value.<br />
+  &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">timeslice</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The time slice inside the VI Control Based Pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are 1 to the total number of available 
+ slices after the pattern has been executed with a maximum of 32 timeslices.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">The value measured in amps. Scaling 
+ due to any gain settings is done internal to this utility so the value 
+ returned is the absolute current measurement. If 
+ a group measurement is made, the value is from the first HPU in the group. Group results 
+ are obtained with <span class="CourierSpan">groupgetresults()</span>.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<p class="Normal-Indent">See int UserTest1(void) in <span class="CourierSpan"><a href="hpuawgstructloader.html">hpuawgstructloader()</a></span>.</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility returns the current measurement value from the given time 
+ slice in the last VI Control Based Pattern executed. A 
+ time slice is defined as the period of time from which the Measurement 
+ Bit inside a pattern was enabled to the time in which it was disabled. See the 
+ <span class="CourierSpan">hpuawgstructloader()</span> 
+ Bit 13 description. Time 
+ slices start at 1 and then increment by one from the start to the end 
+ of the pattern. A 
+ maximum of 32 time slices can be generated during pattern execution.</p>
+
+<p>&#160;</p>
+
+<p>A <span class="CourierSpan">namearray(pos, 
+ NAMEARRAY_HPU_IADC, timeslice)</span> can be called after <span class="CourierSpan">hpumiaccum()</span> 
+ to perform data analysis on all data in the measurement. No 
+ <span class="CourierSpan">blockread</span> 
+ is required.</p>
+
+<p>-OR-</p>
+
+<p>A <span class="CourierSpan">namearray(pos, 
+ NAMEARRAY_HPU_IADC_DSP, timeslice)</span> can be called after <span class="CourierSpan">hpumiaccum()</span> 
+ to use the DSP to perform data analysis on all data in the measurement. The DSP 
+ must be enabled before the measurement with <span class="CourierSpan">dspmode()</span>. No <span class="CourierSpan">blockread</span> 
+ is required.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<ul>
+	
+	<li class="basic">A call to this utility 
+ with <span class="CourierSpan">timeslice</span> 
+ equal to -1 prepares the measured data for all time slices available 
+ after the last Pattern-Based VI Control run. A 
+ subsequent call to <span class="CourierSpan">namearray()</span> 
+ with slice equal to -1 then allows you to view all measured 
+ time slices in a single plot. This 
+ is more of a debug feature and is not suggested for use during an application.</li>
+	
+	<li class="basic">A <span class="CourierSpan">hpumvaccum()</span>/<span class="CourierSpan">hpumiaccum()</span> 
+ is optional before naming a time slice after running VI Control 
+ Based patterns. Therefore, 
+ after the master clock runs you can immediately name a time slice and 
+ then use the data analysis utilities.</li>
+	
+	<li class="basic"><strong>CAUTION:</strong> A <span class="CourierSpan">blockread()</span>, <span class="CourierSpan">hpumv()</span>, or <span class="CourierSpan">hpumi()</span> destroys 
+ the data available after running the master clock with a HPU VI 
+ Control Based Pattern selected. Therefore, 
+ perform any analysis of VI Control Based Pattern 
+ slices before calling any of these utilities.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hpu_utilities.html">Back to High Power Unit (HPU-25/100) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

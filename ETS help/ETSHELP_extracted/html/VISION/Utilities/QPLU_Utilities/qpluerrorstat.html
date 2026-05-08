@@ -1,0 +1,688 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qpluerrorstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qpluerrorstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qpluerrorstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+.style1 {font-family: "Courier New", Courier, monospace}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qpluerrorstat</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<table style="border-spacing: 0px;
+				border-spacing: 0px;"
+		cellspacing="0">
+  <col style="width: 175px;" />
+  <col style="width: 450px;" />
+  <tr valign="top">
+    <td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175"><p class="CodeBlack">int</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450"><p class="CodeBlack"><span class="CodePink">qpluerrorstat</span>() numErrors, pin, size;</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175"><p class="CodeBlack">QPLU_RESULTS_STR</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450"><p class="CodeBlack">*errorResults;</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">numErrors = <span class="CodePink">qpluerrorstat</span>(<span class="CodeGray">pin</span>, errorResults=<span class="CodePurple">NULL</span>, 
+ <span class="CodeGray">size</span>=<span class="CodeRed">0</span>);<br />&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pin</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"><p class="TableTextProto">The QPLU pin to program.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto">Valid range is 0 &#8211; 1023 or 1024 &#8211; 32767 for groups of pins.<br />
+      -1 sets all QPLU pins.</p></td>
+  </tr>
+  <tr>
+    <td>&#160;</td>
+    <td>&#160;</td>
+    <td>&#160;</td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">errorResults</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">A pointer to an array, for each pin in the group, that is filled 
+ with results from the first failing CUT code.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto">NULLPTR is accepted.</p></td>
+  </tr>
+  <tr>
+    <td>&#160;</td>
+    <td>&#160;</td>
+    <td>&#160;</td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">size</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The size of the <span class="CourierSpan">errorResults</span> array.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto"></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<p>FAILURE (-1) if a fatal error occurs;<br />
+ or the number of CUT codes from the last dither run that had any error 
+ conditions.</p>
+
+<p>For a group operation, this is the number of error codes 
+ for the entire group.<br />
+ Error codes for each pin in a group can be obtained using <span class="CourierSpan"><span class="CodePink">groupgetresults</span>()</span>.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 600px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%"><p class="CodeComment">// Test Function: Test1</p>
+  <p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span><span 
+ style="color: #000000;"> Test1(</span><span class="CodeBlue">int</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">DSIndex</span><span 
+ style="color: #000000;">, </span><span class="CodeBlue">LPCTSTR</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">TestLabel</span><span 
+ style="color: #000000;">)</span></p>
+  <p class="CodeBlack"><span style="color: #000000;">{</span></p>
+  <p class="CodeBlack"><span style="color: #000000;">&#160;&#160; QPLU_RESULTS_STR </span><span class="CodeGray">errResults</span><span style="color: #000000;">;</span></p>
+  <p class="CodeBlack"><span style="color: #000000;">&#160;&#160; </span><span class="CodePink">qpluerrorstat</span><span style="color: #000000;">(</span><span class="CodeRed">0</span><span style="color: #000000;">, 
+    &amp;</span><span class="CodeGray">errResults</span><span style="color: #000000;">, </span><span class="CodeRed">1</span><span style="color: #000000;">);</span></p>
+  <p class="CodeBlack"><span style="color: #000000;">&#160;&#160; </span></p>
+  <p class="CodeBlack"><span style="color: #000000;">&#160;&#160; </span><span class="CodeBlue">return</span><span style="color: #000000;">(</span><span class="CodePink">msSiteStat</span><span style="color: #000000;">(</span><span class="CodePurple">MS_ALL</span><span style="color: #000000;">));&#160;&#160; </span><span class="CodeGreen">// Return w/status</span></p>
+  <p class="CodeBlack"><span style="color: #000000;">} </span><span class="CodeGreen">// 
+    END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 700px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="700">
+  <tr valign="top">
+    <td style="width: 700px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="700"><p class="CodeComment">// Test Function: Test1</p>
+        <p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span><span 
+ style="color: #000000;"> Test1(</span><span class="CodeBlue">int</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">DSIndex</span><span 
+ style="color: #000000;">, </span><span class="CodeBlue">LPCTSTR</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">TestLabel</span><span 
+ style="color: #000000;">)</span></p>
+        <p class="CodeBlack"><span style="color: #000000;">{</span></p>
+      <p class="Code25pxIndent"><span class="CodePink">groupset</span><span 
+ style="color: #000000;">(GP_QPLU, <span class="CodeBrick">"GP_QPLU"</span>, <span class="CodeBrick">"QPLU%d, 
+      QPLU%d, QPLU%d, QPLU%d"</span>, QPLU_S1, QPLU_S2, QPLU_S3, QPLU_S4);</span></p>
+        <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span><span style="color: #000000;">(</span>MS_SITE1<span style="color: #000000;">, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S1);</span></p>
+        <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span><span style="color: #000000;">(</span>MS_SITE2, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S2);</p>
+        <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span><span style="color: #000000;">(</span>MS_SITE3<span style="color: #000000;">, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S3);</span></p>
+        <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span><span style="color: #000000;">(</span>MS_SITE4<span style="color: #000000;">, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S4);</span></p>
+        <p class="Code25pxIndent"><span style="color: #000000;">QPLU_RESULTS_STR </span><span class="CodeGray">errResults</span><span style="color: #000000;">[</span><span class="CodeRed">4</span><span style="color: #000000;">];</span></p>
+        <p class="Code25pxIndent"><span class="CodePink">qpluerrorstat</span><span style="color: #000000;">(GP_QPLU, </span><span class="CodeGray">errResults</span><span style="color: #000000;">, </span><span class="CodeRed">4</span><span style="color: #000000;">);&#160;&#160;&#160;&#160; </span></p>
+        <p class="CodeBlack"><span style="color: #000000;">&#160;&#160; </span></p>
+      <p class="Code25pxIndent"><span class="CodeBlue">int</span><span style="color: #000000;"> &#160;&#160; </span><span class="CodeGray">QPLU</span><span style="color: #000000;">[</span><span class="CodePurple">NUM_SITES</span><span style="color: #000000;">] 
+      =&#160;&#160;&#160; { QPLU_S1, QPLU_S2, QPLU_S3, QPLU_S4 };</span></p>
+        <p class="Code25pxIndent"><span class="CodePurple">FOR_EACH_SITE</span><span style="color: #000000;">(</span><span class="CodeGray">site</span><span style="color: #000000;">, </span><span class="CodePurple">NUM_SITES</span><span style="color: #000000;">) </span></p>
+        <p class="Code25pxIndent">{</p>
+        <p class="Code50pxIndent"><span class="CodePink">SetSubTestNumber</span><span style="color: #000000;">(</span><span class="CodeGray">SubTestNmbr</span><span style="color: #000000;">[</span><span class="CodeGray">DSIndex</span><span style="color: #000000;">]);</span></p>
+        <p class="Code50pxIndent"><span class="CodePink">msLogResult</span><span style="color: #000000;">(</span><span class="CodeGray">site</span><span style="color: #000000;"> , </span><span class="CodeGray">DSIndex</span><span style="color: #000000;">, </span><span class="CodePink">qpluerrorstat</span><span style="color: #000000;"> (</span><span class="CodeGray">QPLU</span><span style="color: #000000;">[</span><span class="CodeGray">site</span><span style="color: #000000;">], </span><span class="CodePurple">NULL</span><span style="color: #000000;">, </span><span class="CodeRed">0</span><span style="color: #000000;">));</span></p>
+        <p class="Code25pxIndent">}</p>
+        <p class="CodeBlack"><span style="color: #000000;">&#160;&#160; </span></p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span><span style="color: #000000;">(</span><span class="CodePink">msSiteStat</span><span style="color: #000000;">(</span><span class="CodePurple">MS_ALL</span><span style="color: #000000;">));&#160;&#160; </span><span class="CodeGreen">// Return w/status</span></p>
+        <p class="CodeBlack"><span style="color: #000000;">} </span><span class="CodeGreen">// 
+          END_ETS_PRGFLOW_FUNC</span></p></td>
+  </tr>
+</table>
+<p class="CodeBlack"><span class="CodeGreen"><br />
+&#160;</span></p>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility is used for ADC testing. It returns the number of 
+ CUT codes from the last rapid dither run that had any error codes on them. 
+ The following error codes are checked:<br />
+</p>
+
+<center>
+<table style="border-spacing: 0px;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				float: aligncenter;"
+		cellspacing="0">
+<col style="width: 250px;" />
+<col style="width: 350px;" />
+
+<tr>
+<td
+	valign="top"
+            style="width: 250px;
+            padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;">
+<p class="SmallTableTextProto">QPLU_RDITH_NO_CODE_LOCK <br />
+(Bit 0/LSB of the error word)</p></td>
+<td
+	width="350"
+	valign="top"
+	style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-bottom-width: 2px;">
+<p class="SmallTableTextProto">Rapid dither is defined to lock onto 
+ a defined code after a certain number of changes in direction of the Dither 
+ DAC. Such changes indicate the capture of DUT codes that are both 
+ above and below the desired code. However, they do not necessarily mean 
+ that the desired code itself was received. (This is what the MISSING_CODE 
+ flag is used for.) You set the number of Dither DAC reversals 
+ required for a code lock using <span class="CourierSpan"><span class="CodePink">qpludithermode</span>()</span>. See <span class="CourierSpan"><a href="qpludithermode.html">qpludithermode()</a></span> for details on code lock.<br />
+<br />
+When starting to look for a new code transition, rapid dither sets this 
+ flag at the beginning of the search and clears it only when the code 
+ lock condition is satisfied.</p></td>
+</tr>
+
+<tr>
+<td
+	width="250"
+	valign="top"
+           style="width: 250px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+ 			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;">
+<p class="SmallTableTextProto">QPLU_RDITH_MISSING_CODE <br />
+(Bit 1 of the error word)</p></td>
+<td
+	width="350"
+	valign="top"
+	style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 2px;">
+<p class="SmallTableTextProto">While you can still achieve code lock as described above, this does not necessarily mean that the desired code 
+ was ever captured. As such, this flag is used to determine whether 
+the desired code was ever captured.<br />
+<br />
+When starting to look for a new code transition, rapid dither sets this 
+ flag at the beginning of the search and clears it only when the desired 
+ code is captured.</p></td>
+</tr>
+<tr>
+  <td width="250"
+	valign="top"
+    		style="width: 250px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"><p class="SmallTableTextProto">QPLU_RDITH_INIT_FAILURE <br />
+    (Bit 2 of the error word)</p></td>
+  <td width="350"
+	valign="top"
+	style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"><p class="SmallTableTextProto">Reserved for future use.</p></td>
+  
+</tr>
+
+<tr>
+<td
+	width="250"
+	valign="top"
+    		style="width: 250px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;">
+<p class="SmallTableTextProto">QPLU_RDITH_DITHER_DAC_ROLLOVER<br />
+(Bit 3 of the error word)</p></td>
+<td
+	width="350"
+	valign="top"
+	style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 2px;">
+  <p class="SmallTableTextProto">Under some conditions, you can exceed 
+ the Dither DAC range. This error can be caused by many problems 
+ and is likely to happen during initial debug. But it can also happen during 
+ production testing. The following is a brief list of possible causes 
+ for this error:</p>
+<p class="SmallTableTextProto"><strong>Initial Debug:</strong></p>
+<ul>
+<li class="cellbullet">Incorrectly calculated Pedestal DAC Voltage for 
+ the desired code.</li>
+<li class="cellbullet">Incorrect setup of the CUT table.</li>
+<li class="cellbullet">Incorrect setup of the vector pattern (wrong or missing capture mode, no conversion signal to the DUT, incorrect setup of the Driver and Receiver pins).</li>
+<li class="cellbullet">Incorrect timing setup for stimulating and receiving data from the DUT.</li>
+<li class="cellbullet">Incorrect setup of rapid dither (Dither DAC range, DUT output format, Dither DAC step size, etc.).</li>
+<li class="cellbullet">The DUT is not powered up, or the external reference level is incorrect.</li>
+<li class="cellbullet">Bad DUT.</li></ul>
+<p>&#160;</p>
+<p class="SmallTableTextProto"><strong>During Production Testing:</strong></p>
+<ul>
+<li class="cellbullet">Bad DUT.</li>
+<li class="cellbullet">Poor DUT INL, which tends to cause the Dither DAC to go to one extreme 
+ of its range or the other. The solution to this might be to use 
+ the next larger Dither DAC range to see if conditions improve.</li>
+</ul>
+<p class="SmallTableTextProto">Note that <span class="CourierSpan">qpludebugplot()</span> can produce a plot 
+ that helps determine the cause of a Dither DAC rollover. See the <span class="CourierSpan"><a href="qpludebugplot.html">qpludebugplot()</a></span> utility description for details.</p>
+<p class="SmallTableTextProto">&#160;</p>
+<p class="SmallTableTextProto">When starting to look for a new code transition, 
+ rapid dither clears this flag at the beginning of the search and sets 
+ it only when a rollover occurs.</p></td>
+</tr>
+
+<tr valign="top">
+<td
+	width="250"
+    		style="padding-left: 2px;
+			width: 250px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="SmallTableTextProto">QPLU_RDITH_SPARKLE_CODE_FOUND <br />
+(Bit 4 of the error word)</p></td>
+<td
+	width="350"
+	style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="SmallTableTextProto">Reserved for future use.</p></td>
+</tr>
+</table>
+</center>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">errorResults</span> array 
+ is an optional parameter that can get the results from the first 
+ failing CUT code. If <span class="CourierSpan">pin</span> 
+ specifies a group, this array is filled with results from each 
+ pin in the group, up to the <span class="CourierSpan">size</span> 
+ parameter. The structure is defined as follows:<br />&#160;</p>
+
+<table style="margin-left: 50px;" border="0" cellspacing="0" cellpadding="0">
+  <col style="width: 50px;" />
+  <col style="width: 75px;" />
+  <col style="width: 100px;" />
+  <col style="width: 500px;" />
+  <tr>
+    <td colspan="4"><p class="TableCode"><span class="CodeBlue">typedef struct</span></p></td>
+  </tr>
+  <tr>
+    <td style="width: 50px;"><p class="TableCode">{</p></td>
+    <td style="width: 75px;">&#160;</td>
+    <td style="width: 100px;">&#160;</td>
+    <td style="width: 500px;">&#160;</td>
+  </tr>
+  <tr>
+    <td>&#160;</td>
+    <td><p class="TableCode"><span class="CodeBlue">int</span></p></td>
+    <td><p class="TableCode">pin;</p></td>
+    <td><p class="TableCode"><span class="CodeGreen">// The QPLU pin number</span></p></td>
+  </tr>
+  <tr>
+    <td>&#160;</td>
+    <td><p class="TableCode"><span class="CodeBlue">int</span></p></td>
+    <td><p class="TableCode">code;</p></td>
+    <td><p class="TableCode"><span class="CodeGreen">// The CUT code on which the first failure occurred</span></p></td>
+  </tr>
+  <tr valign="top">
+    <td>&#160;</td>
+    <td><p class="TableCode"><span class="CodeBlue">double</span></p></td>
+    <td><p class="TableCode">AdcReading;</p></td>
+    <td><p class="TableCode"><span class="CodeGreen">// The ADC measurement from the first failing code</span></p></td>
+  </tr>
+  <tr>
+    <td>&#160;</td>
+    <td><p class="TableCode"><span class="CodeBlue">double</span></p></td>
+    <td><p class="TableCode">DitherDAC;</p></td>
+    <td><p class="TableCode"><span class="CodeGreen">// The Dither DAC setting from the first failing code</span></p></td>
+  </tr>
+  <tr>
+    <td>&#160;</td>
+    <td><p class="TableCode"><span class="CodeBlue">int</span></p></td>
+    <td><p class="TableCode">errorFlags;</p></td>
+    <td><p class="TableCode"><span class="CodeGreen">// The error flags from the first failing code</span></p></td>
+  </tr>
+  <tr>
+    <td><p class="TableCode">}</p></td>
+    <td colspan="3"><p class="TableCode"><span class="CodeBlue">QPLU_RESULTS_STR;</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<p>NULLPTR is allowed for the second parameter so that the error 
+ results can be quickly and easily checked to see if pins failed 
+in some way.</p>
+
+<p>&#160;</p>
+
+<p>In the single site example listed above, a single structure (that is,
+ non-arrayed) is used to retrieve the data. In the multisite example, 
+ an array of structures is used to retrieve data for a hypothetical quad 
+ site application.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.1 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

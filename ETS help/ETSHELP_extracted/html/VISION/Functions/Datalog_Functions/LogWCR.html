@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogWCR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogWCR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogWCR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogWCR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">LogWCR</span>(), command;</p></td>
+</tr>
+
+<tr valign="middle">
+<td><p class="TableCode">STDF_WCR*</p></td>
+<td><p class="TableCode">pMyWCR</p></td>
+</tr>
+
+<tr valign="middle">
+<td><p class="TableCode">ULONG64</p></td>
+<td><p class="TableCode">Fields</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span><span class="CourierSpan"> status = <span class="CodePink">LogWCR</span>(command, pMyWCR, Fields);</span></p>
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure or specified field pointed to by <span class="CourierSpan">pMyWCR</span> to zero.</p>
+      <p class="TableTextProto"> STDF_GET: Returns the <span class="CourierSpan">pMyWCR</span> structure to the overridden values or to the current ETS data if no overrides are present.</p>
+ 
+      <p class="TableTextProto"> STDF_GETETSVALUES: Returns the <span class="CourierSpan">pMyWCR</span> structure to the current ETS data whether overridden values are present or not.</p>
+      <p class="TableTextProto"> STDF_SET: Overrides ETS data in an STDF file with data supplied in the <span class="CourierSpan">pMyWCR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+      <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores the ETS data.</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pMyWCR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Provides a pointer to a structure of the STDF_WCR (Wafer Configuration Record) type.</p></td>
+  </tr>
+     </table>
+
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The WCR fields on which the function will run. Fields can be combined by using the Addition ( + ) and logical Or ( | ) operators. Contains WCR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">WCR_SETUP_T</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates the function has completed the requested action, even if some warnings were returned. Failure indicates some requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</p>
+
+<p>&#160;</p>
+<h2>EXAMPLES:</h2>
+
+<h4>Initialize User Structure</h4>
+
+<p>This sets you structure to zero. Your structure should be cleared after creation and before first use.</p>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_WCR MyWCR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogWCR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyWCR);</span> </p>
+  <p>&#160;</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4><!--(Table)=========================================================-->
+Set All Fields In The WCR</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_WCR MyWCR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogWCR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyWCR);</span></p>
+  <p class="CodeBlack">WCR_Record.wafr_siz = (<span class="CodeBlue">float</span>) <span class="CodeRed">1.618033</span>;</p>
+  <p class="CodeBlack">WCR_Record.die_ht =&#160;&#160; (<span class="CodeBlue">float</span>)<span class="CodeRed">3.0</span>;</p>
+  <p class="CodeBlack">WCR_Record.die_wid =&#160; (<span class="CodeBlue">float</span>)<span class="CodeRed">2.8</span>;</p>
+  <p class="CodeBlack">WCR_Record.wf_units = <span class="CodeRed">1</span>;</p>
+  <p class="CodeBlack">WCR_Record.wf_flat = <span class="CodeBrick">'U'</span>;</p>
+  <p class="CodeBlack">WCR_Record.center_x = <span class="CodeRed">220</span>;</p>
+  <p class="CodeBlack">WCR_Record.center_y = <span class="CodeRed">284</span>;</p>
+  <p class="CodeBlack">WCR_Record.pos_x = <span class="CodeBrick">'L'</span>;</p>
+  <p class="CodeBlack">WCR_Record.pos_y = <span class="CodeBrick">'U'</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">LogWCR</span><span class="CourierSpan">(STDF_SET,&amp;WCR_Record);</span></p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Remove Overrides From Center and Pos Fields in the WCR</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_WCR MyWCR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogWCR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyWCR);</span></p>
+  <p class="CodeBlack"><span class="CodePink">LogWCR</span><span class="CourierSpan">(STDF_SET, &amp;WCR_Record, WCR_CENTER_X | WCR_CENTER_Y |</span></p>
+  <p class="Code50pxIndent">WCR_POS_X | WCR_POS_Y);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Remove All Overrides From the WCR</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack"><span class="CodePink">LogWCR</span><span class="CourierSpan">(STDF_SET, NULL);</span></p>
+<p>&#160;</p>
+
+</td></tr></table>
+
+<p>Note that providing NULL as the structure pointer always removes the entire record, even if individual field bits are specified.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>This function allows you to override data contained in a Wafer Configuration Record (WCR) that is output to an STDF file. If you override a field, the ETS software writes the provided data to that field instead of using any data generated internally by ETS operations. The ETS data for a field can be recovered by issuing a <span class="CourierSpan">LogWCR(STDF_RESET...;)</span> on that field. The STDF_RESET removes the override as if it was never issued. Overrides only affect data written to an STDF file and do not affect internal data, which may be used for other purposes. 
+You must call this function in or before <span class="CourierSpan">OnTestCompletion()</span>.</p>
+<p>&#160;</p>
+<p>You can use the STDF_CLEAR command with this function to zero the STDF_WCR structure before use, either in whole or in part based on the <span class="CourierSpan">Field </span> bits, for initialization purposes.</p>
+<p>&#160;</p>
+<p>Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given as warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p style="margin-bottom: 0">&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">1.0&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

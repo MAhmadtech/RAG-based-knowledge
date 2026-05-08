@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>SPU-500 User Interface</title>
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-5A42-4A5E-BSPU-500USERINTFC" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<h2>SPU-500 User Interface</h2>
+<p class="BodyTextULTRATight">&#160;</p>
+<h3><a name="SPU500SWUI" id="SPU500SWUI" />Software</h3>
+<p>The SPU-500 is programmed using dedicated software
+utilities, which are identified by the prefix <span class="Style1">sp500</span>. Some examples of these utilities' usage are as follows:</p>
+<ul>
+	<li class="basic">To force a DC voltage &#8211; Use the utility <a href="../Utilities/SPU-500_Utilities/sp500set.html"><span class="CourierSpan">sp500set()</span></a> to program the output voltage,
+select the current range, and set the mode to <span class="CourierSpan">SPU_DRV</span> or <span class="CourierSpan">SPU_FV</span>.</li>
+  <li class="basic">To force an AC voltage &#8211;
+      <ol>
+      <li class="numbered">Use the utility <a href="../Utilities/SPU-500_Utilities/sp500set.html"><span class="CourierSpan">sp500set()</span></a>
+          to set the mode to SPU_AWG.</li>
+    <li class="numbered">Use the utility <a href="../Utilities/SPU-500_Utilities/sp500awgloader.html"><span class="CourierSpan">sp500awgloader()</span></a>
+          to load the AWG with a single waveform or multiple waveforms.</li>
+   <li class="numbered">Use the MCU utilities to select, connect, and program a master
+          clock channel that will drive the programmed waveform(s) out the AWG. Program
+          the clock frequency of the selected Master Clock channel using the utilities <a href="../Utilities/MCU_Utilities/mcuset.html"><span class="CourierSpan">mcuset()</span></a> and <a href="../Utilities/MCU_Utilities/mcumode.html"><span class="CourierSpan">mcumode()</span></a>. 
+          Program the timing sequences that will drive the desired AWG pattern(s) using <a href="../Utilities/MCU_Utilities/mcusequence.html"><span class="CourierSpan">mcusequence()</span></a>. Connect the selected Master Clock
+          channel to the SPU-500 using the utility <a href="../Utilities/MCU_Utilities/mcuconnect.html"><span class="CourierSpan">mcuconnect()</span></a>.</li>
+    </ol>
+	</li>
+    <li class="basic">To read the status of an SPU-500 from the eRAIDE
+          debug environment &#8211; Call the utility <a href="../Utilities/SPU-500_Utilities/sp500stat.html"><span class="CourierSpan">sp500stat()</span></a>. 
+          You can do this by clicking the &#34;SPU&#34; button. The
+          programmed state and status conditions for all SPU-500s in the tester are
+displayed graphically.</li>
+</ul>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h3><a name="SPU500HWUI" id="SPU500HWUI" />Hardware</h3>
+<h4>ETS-88</h4>
+<p>The SPU-500 requires two ISO-COMM channels, one for
+          each SPU-500 channel. ISO-COMM channel N, where N = 0 to 255, identifies the
+          SPU-500 address in a call to a SPU-500 software utility. To determine the
+          ISO-COMM addresses assigned to the SPU-500s in the tester, refer
+          to the tester configuration listing or run LCONFIG from the eRAIDE debug
+environment.</p>
+<p>&#160;</p>
+<p>There are two channels per board, and they are housed
+          in the Floating Resource Card Cage (FR&#160;Cage). The SPU-500 can be
+connected to the application board in two ways:</p>
+       <ul>
+       <li class="basic">Direct Connection – Allows for connections up to the DUT area.</li>
+     <li class="basic">Matrixed Connections – Allows a channel to be used at multiple
+          locations simultaneously.</li></ul>
+ 
+<p>On ETS-88&trade; test systems, you can connect the SPU-500 to
+the 8x8 Matrix through the application board.</p>
+<p>&#160;</p>
+<p>See <a href="../88/System/Chp4-AppBdSignalDefs.html">ETS-88 Application Board Signal Definitions</a> for SPU-500 connections and pinouts.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="SPU-500.html">Back to Smart Pin Unit 500 V/50 mA (SPU-500) Overview</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 42C: Clocking Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 42C: Clocking Test</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">None.</li>
+</ul>
+
+<p>&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>&#160;</p>
+
+<p><span style="font-size: 11.0pt;">This test checks that both the 14-bit 
+ and 16-bit DACs on each pin can be clocked with the correct number of 
+ clocks, that the measure counter works properly, and that the PSQ (Pattern 
+ Sequencer) and slice mechanisms are functioning properly.&#160; The test 
+ level determines the size of the PSQ patterns that are run &#8211; the higher 
+ the test level, the larger the patterns, with some patterns up to 1 Meg 
+ being run at Level 3.<br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; Besides the DAC 
+ clocking, this test checks the following clocking-related matters:</span></p>
+
+<ol>
+<li class="numbered">The use of various MCU channels,</li>
+
+<li class="numbered">Digitizing multiple slices by triggering the QHSU multiple times while the Master clock is in both Gate Mode and Clock Mode.</li>
+
+<li class="numbered">Digitizing more points than the clock period, causing the QHSU to retrigger before it is done with the previous sample period, and generating a fatal error.</li>
+
+<li class="numbered">Various forms of the <span style="font-family: 'Courier New';">qhsuawgloader()</span> 
+ and <span style="font-family: 'Courier New';">qhsuawgstructloader()</span> 
+ utilities.</li>
+
+<li class="numbered">That the two pins on a single ISO-COMM channel start simultaneously.</li>
+
+<li class="numbered">AWG sub-tests (with clock source):</li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: .75in;
+				border-collapse: collapse;
+                width: 500px;"
+		cellspacing="0"
+        width="500">
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 80%;" />
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+            width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">1</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+            width: 10%;"
+	width="10%">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+            width: 80%;"
+	width="80%">
+<p class="TableTextProto">16-Bit Measure-only PCLK</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">2</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit Measure-only PCLK</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">3</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit Measure-only PCLK with a GroupSet 
+ on the First Pin</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">4</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit Measure-only DDS with PCLK Trigger</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">5</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">16-Bit AWG and Measure PCLK</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">6</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit AWG and Measure PCLK</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">7</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit AWG and Measure DDS with PCLK Trigger</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">8</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit AWG and Measure PLL with PCLK Trigger</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">9</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">16-Bit complex AWG and Measure PCLK</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">10</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit complex AWG and Measure PCLK</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">11</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">14-Bit complex AWG and Measure PLL with 
+ PCLK Trigger</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">12</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">Mix w/ PSQ</p></td></tr>
+
+<tr>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextRightProto">13</p></td>
+<td style="padding: 0in .05in 0in .05in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="padding: 0in .05in 0in 0in;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;">
+<p class="TableTextProto">Check for Two-Pin Simultaneous AWGing</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_42_-_Quad_High_Speed_Signal_Unit_QHSU.html">Back to Test 42 &#8211; Quad High Speed Signal Unit (QHSU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_42D_Power_Supply_Test.html">Test 42D: Power Supply Test </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

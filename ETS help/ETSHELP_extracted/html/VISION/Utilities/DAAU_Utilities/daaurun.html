@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>daaurun( )</title>
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Keywords" content="daaurun( )" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-67B8-42A7-9BA6-BCE59DAAURUN" />
+<meta name="Microsoft.Help.F1" content="daaurun" />
+<meta name="Microsoft.Help.TocParent" content="ETS_EV88-5BB3-4A9C-B9F5-9DADAAUUTILS" />
+<meta name="Microsoft.Help.TocOrder" content="800" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="template" content="utility.htt" />
+<meta name="filetype-version" content="1" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="daaurun" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="daaurun"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">daaurun</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">daaurun</span>(), status;</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+<p class="Code25pxIndent">status = <span class="CodePink">daaurun</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<p class="Normal-Indent" style="margin-top: 0; margin-bottom: 0;">N/A</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<!--((( Returns Table )))++++++++++++++++++++++++++++++++++++++-->
+<p class="Normal-Indent">status: </p>
+<p class="Normal-Indent-More">0 = operation successful<br />
+  nonzero = failure</p>
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Pin</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodePink">daausourceset</span>(0, DAAU_DIFFERENTIAL, 102, DAAU_OUTPUT_ZERO);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(0, DAAU_AWG, DAAU_AUTO-TRIGGER, 10000, 1.0, 0.0);</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeComment50pxIndent">// Load a pattern crated in the AWG editor</p>
+      <p class="Code50pxIndent"><span class="CodePink">daauawgloader</span>(0, &quot;sine_1K&quot;, daau_10V, data,(sizeof(data)/sizeof(double)));</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasureset</span>(0, DAAU_DIFFERENTIAL, DAAU_10V, 102, DAAU_DC_COUPLED, 1000);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span> 0, DAAU_MEASURE_SELF, DAAU_RISING, 10000, 1.0, 0.0);</p>
+      <p>&#160;</p>
+      <p class="CodeComment50pxIndent">// Arm the measurement on daaurun()</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasurearm</span>(0, DAAU_ARM_DAAU_RUN);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+      <p class="CodeBlack">}</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">//Start the AWG pattern and the measurement</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaurun</span>( );</p>
+      <p class="Code50pxIndent"><span class="CodePink">namearray</span>(<span class="CodePurple">&quot;DAAU_Data&quot;</span>, NAMEARRAY_DAAU_VADC, 0, 1);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">// Return w/status</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// END_ETS_PRGFLOW_FUNC</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h4>Grouped Pins</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+        <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodePink">daausourceset</span>(300, DAAU_DIFFERENTIAL, 102, DAAU_OUTPUT_ZERO);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(300, DAAU_AWG, DAAU_AUTO-TRIGGER, 10000, 1.0, 0.0);</p>
+      <p>&#160;</p>
+      <p class="CodeComment50pxIndent">// Load a pattern created in the AWG editor</p>
+      <p class="Code50pxIndent"><span class="CodePink">daauawgloader</span>(300, &quot;sine_1K&quot;, daau_10V, data,(sizeof(data)/sizeof(double)));</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasureset</span>(300, DAAU_DIFFERENTIAL, DAAU_10V, 102, DAAU_DC_COUPLED, 1000);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(300, DAAU_MEASURE_SELF, DAAU_RISING, 10000, 1.0, 0.0);</p>
+      <p>&#160;</p>
+      <p class="CodeComment50pxIndent">// Arm the measurement on daaurun()</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasurearm</span>(300, DAAU_ARM_DAAU_RUN);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+      <p class="CodeBlack">}</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">//Start the AWG pattern and the measurement</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaurun</span>( );</p>
+      <p class="Code50pxIndent"><span class="CodePink">namearray</span>(<span class="CodePurple">&quot;DAAU_Data&quot;</span>, NAMEARRAY_DAAU_VADC, 300,);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">// Return w/status</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// END_ETS_PRGFLOW_FUNC</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility runs all AWGs that were loaded with <a href="daauawgloader.html"><span class="CourierSpan">daauawgloader()</span></a> and arms all measurement pins that are programmed to use the <span class="CourierSpan">DAAU_ARM_DAAU_RUN</span> arming mode. (See <a href="daaumeasurearm.html"><span class="CourierSpan">daaumeasurearm()</span></a> for details.)<br />&#160; </p>
+<p class="NOTE--Text">NOTES:</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -25px;">This utility will not return until all AWGs and measurements have finished or have timed out.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -25px;">The time delay is greater before running a pattern or taking a measurement the first time a DAAU is used after being set up.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Dual_Audio_Analyzer_Unit_DAAU_Utilities.html">Back to Dual Audio Analyzer Unit (DAAU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">4.0 [EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

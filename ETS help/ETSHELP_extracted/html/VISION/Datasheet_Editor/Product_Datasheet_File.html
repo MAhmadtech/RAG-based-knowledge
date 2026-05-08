@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Product Datasheet File</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>The Product Datasheet File</h1>
+
+<p>&#160;</p>
+
+<p>The Product Datasheet is an ASCII file that provides flexibility for setting up and arranging tests in applications. You can fill the 
+ file with various input voltages or currents for device 
+ pins, test limits, test units, and test descriptions. Some 
+advanced capabilities of the Product Datasheet are outlined below.</p>
+
+<ul>
+	
+	<li class="basic"><span style="font-weight: bold;">Test 
+ Program Execution Control</span> &#8211; Lets you control the test program execution 
+ order without a hard-coded program flow table.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Enhanced 
+ Free Format Structure:</span>
+
+<ul>
+	
+	<li class="level2">Multiple 
+ data lines per test label (test function).</li>
+	
+	<li class="level2">No 
+ limitation on the order of the test labels between the Product Datasheet 
+ file and the test application's program flow table.</li>
+	
+	<li class="level2">Lets 
+ you define extra test labels that are not used by the test application's 
+ program flow table.</li>
+	
+	<li class="level2">Variable 
+ type, name, and description checking added between source code variables 
+ and the contents of the datasheet file.</li>
+	
+	<li class="level2">No 
+ limitation on the order of columns in the Product Datasheet file or 
+ the order of source code variable declarations. It is sufficient 
+ that a variable declared in the source code exists in the product datasheet 
+ file.</li>
+	
+	<li class="level2">Lets 
+ you declare extra columns of data (variables) in the Product Datasheet 
+ file that are not used in the test application.</li>
+ </ul>
+ 
+</li>	
+	<li class="basic"><span style="font-weight: bold;">User 
+ Defined Flags</span> &#8211; The Product Datasheet has four definable user flags. These 
+ flags are accessible from the test program through the <span class="CourierSpan">DSGetUserFlags()</span> function.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Generate 
+ <span class="CourierSpan">sync()</span> Pulse at Start of Sub-Test</span> 
+ &#8211; Lets you turn on/off automatic generation of a sync pulse at the 
+ start of a subtest.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Software-to-Hardware 
+ Bin Mapping</span> &#8211; Lets you specify mapping between software (logical) 
+ bins and hardware (physical) bins. </li>
+</ul>
+
+<p>The product datasheet file resembles a windows INI file format and 
+ consists of at least five separate sections:</p>
+
+<h5 style="margin-left: 50px;"><a href="Product_Datasheet_Editor_Preferences_Section.html">The 
+ Datasheet Preferences</a> Section</h5>
+
+<h5 style="margin-left: 50px;"><a href="Product_Datasheet_Documentation_Block.html">The 
+ Documentation Block</a> Section</h5>
+
+<h5 style="margin-left: 50px;"><a href="Product_Datasheet_Binning_Block.html">The 
+ Binning Block</a> Section</h5>
+
+<h5 style="margin-left: 50px;"><a href="Product_Datasheet_Variable_Map_Section.html">The 
+ Datasheet Variable Map</a> Section</h5>
+
+<h5 style="text-indent: -50px;
+			margin-left: 100px;
+			margin-right: 75px;"><a href="Product_Datasheet_Test_Order_Section.html">The 
+ Test Order Section</a> (Each test label included in the Test Order Section 
+ has its own information section in the PDS file. This 
+ information is located under each respective <a href="Product_Datasheet_Test_Label_Sections.html">Test 
+ Label Section</a> and is edited through the <a href="Product_Datasheet_Test_Information_Block.html">Information 
+ Block</a> in the Datasheet Editor.)</h5>
+
+<p>&#160;</p>
+
+<p>To generate a blank datasheet file, chose <span style="font-style: italic;">Configuration 
+ &#8211; Data Sheet &#8211; New File</span> from the shell menu or click the 'Create 
+ New Data Sheet File'<span style="font-weight: bold;"> </span>button on 
+ the main shell window. To 
+ edit an existing datasheet file, choose the <span style="font-style: italic;">Configuration 
+ &#8211; Data Sheet &#8211; Edit File</span> shell menu command, or click the 'Edit 
+ Data Sheet File' button on the main shell window. Either 
+ of these options invokes the ETS Datasheet Editor program (see Figure 
+ 1 below). </p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Datasheet_Editor/PDSEditor_blocks_and_sections.png" width="825" height="610" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Datasheet Editor Main Screen</p>
+
+<p class="CenteredFigureLabel">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Editing_a_Product_Datasheet_Using_the_Datasheet_Editor.html">Editing 
+ Product Datasheet Files</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Old_Style_Datasheet_Files.html">Old 
+ Style Datasheet Files</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

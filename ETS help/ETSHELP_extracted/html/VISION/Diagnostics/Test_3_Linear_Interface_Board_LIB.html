@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 03 - Linear Interface Board (LIB)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Test 3 &#8211; Linear Interface Board (LIB)</h1>
+
+<p class="NOTE--Text">NOTE: The LIB test is dependent upon proper operation 
+ of the PCIB and the THIB.&#160;&#160;Tests 8, 13, and 24 are dependent 
+ upon a properly functioning LIB, so a failing LIB may cause results from 
+ Tests 8 and 13 to fail or report as questionable.</p>
+
+<p>&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 3A</h2>
+
+<p>This test checks the operation of the registers on the Linear Interface 
+ Board.&#160;&#160;Failures are displayed with expected and actual data.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 3B</h2>
+
+<p>This test performs multiple reads of the memory on the LIB.&#160;&#160;Failures 
+ are displayed with expected data, actual data, and memory address.<br />
+<br />
+Note that if a failure occurs in tests 3A or 3B, test 3C will be skipped.&#160;&#160;If no failures 
+ have occurred, the LIB test checks for the presence of a file named <span class="CourierSpan">c:etsbinetslib.mem,</span> which contains a backup 
+ copy of the memory on the LIB.&#160;&#160;This file will only exist if 
+ there was a failure restoring the memory during a previous run of the 
+ Linear Diagnostic, or the Linear Diagnostic program was stopped during 
+ the LIB test.<br />
+<br />
+Before performing test 3C, the file <span class="CourierSpan">c:etsbinetslib.mem</span> 
+ is opened, and the contents of the LIB memory are saved to the file.&#160;&#160;The 
+ contents of the file are then verified against the contents of the memory.&#160;&#160;Any errors 
+ at this point are FATAL, and the program will delete the file if possible, 
+ and end test 3C.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 3C</h2>
+
+<p>This test checks the memory by writing a pattern to the memory and then 
+ reading it back.&#160;&#160;Failures are displayed with expected data, 
+ actual data, and address.&#160;&#160;If failures have occurred, the file 
+ <span class="CourierSpan">c:etsbinetslib.mem</span> is not deleted.<br />
+<br />
+If the LIB passed tests 3A, 3B, and 3C, the contents of the memory are 
+ restored and verified from the file <span class="CourierSpan">c:etsbinetslib.mem</span>.&#160;&#160;Any error 
+ restoring the memory aborts the test, and saves the file.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Diagnostic_Test_Descriptions.html">Back 
+ to the Test Descriptions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

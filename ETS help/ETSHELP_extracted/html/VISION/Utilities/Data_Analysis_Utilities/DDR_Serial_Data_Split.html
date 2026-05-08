@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dspgenlookuptable-DDR Serial Data Split</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>DDR Serial Data Split</h2>
+
+<p>&#160;</p>
+
+<h4>10-Bit Stereo DUT</h4>
+
+<p class="Normal-Indent">Consider a 10-bit stereo device with left (5-bit) and 
+ right (5-bit) channels, as shown below:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="margin-top: 10px;
+				margin-bottom: 5px;"
+		cellspacing="0"
+cellpadding="2">
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 30px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+<col style="width: 45px;" />
+
+<tr valign="middle">
+<td style="width: 45px;
+			border-left-style: none;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">MSB</p>
+<p class="SmallTableTextCenterProto">(Left)</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">LSB</p>
+<p class="SmallTableTextCenterProto">(Left)</p></td>
+<td style="width: 30px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: None;"
+	width="30">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">MSB</p>
+<p class="SmallTableTextCenterProto">(Right)</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-top-style: None;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="45">
+<p class="SmallTableTextCenterProto">LSB</p>
+<p class="SmallTableTextCenterProto">(Right)</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 45px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Left-4</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Left-3</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Left-2</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Left-1</p></td>
+<td style="width: 45px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Left-0</p></td>
+<td style="width: 30px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-style: none;"
+	width="30">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Right-4</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Right-3</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Right-2</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Right-1</p></td>
+<td style="width: 45px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="45">
+<p class="SmallTableTextCenterProto">&lt;&#8211;Right-0</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>This example captures this 10-bit data using DDR serial 
+ pins with a Serial Count of 5 as defined in the Vector Editor.</p>
+
+<p>&#160;</p>
+
+<p>In this case, we want to split the two 5-bit substep data frames into 
+ two separate sets of output data so that we can analyze the left and right 
+ channel data separately. To do this, we declare the 
+ parameter '<span class="CourierSpan">stepsPerData</span> 
+ = 1'.</p>
+
+<p>&#160;</p>
+
+<p>There is no need to define the '<span class="CourierSpan">bitMaskPattern</span>' 
+ parameter, since all bits are to be included to form the final output 
+ data. Therefore, '<span class="CourierSpan">bitMaskPattern</span>' 
+ is set to NULL, while the '<span class="CourierSpan">dspDataPackingStr</span>' 
+ parameter would be defined as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 1px;
+				border-right-style: Solid;
+				border-right-width: 1px;
+				border-top-style: Solid;
+				border-top-width: 1px;
+				border-bottom-style: Solid;
+				border-bottom-width: 1px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 10px;
+				margin-bottom: 5px;
+				margin-left: 25px;
+				width: 625px;"
+		cellspacing="0"
+		width="625">
+<col style="width: 100%;" />
+
+<tr valign="middle">
+<td style="width: 100%;
+			border-left-color: #808080;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #808080;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-bottom-color: #808080;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #808080;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100%">
+<p class="CodeBlack">DspDataPackingStr = </p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">&#160;&#160; <span class="CodeRed">1</span>,&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//stepsPerData = 1 indicates to split DDR 
+ two substeps into</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//two separate sets of output data</span></p>
+<p class="CodeBlack">&#160;&#160; <span class="CodeRed">5</span> 
+ (or -<span class="CodeRed">1</span>),&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//resolution = 5 or</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//-1 lets dspgenlookuptable() figure it 
+ out</span></p>
+<p class="CodeBlack">&#160;&#160; <span class="CodePurple">NULL</span>,&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//Packing the data using all bits </span></p>
+<p class="CodeBlack">&#160;&#160; <span class="CodePurple">FALSE</span>,&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//packingOrder = FALSE, since no packing</span></p>
+<p class="CodeBlack">&#160;&#160; <span class="CodePurple">FALSE</span>(or 
+ <span class="CodePurple">TRUE</span>),&#160; <span class="CodeGreen">//doingDither=FALSE 
+ (or TRUE) means QPLU dither</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//will be called later</span></p>
+<p class="CodeBlack">&#160;&#160; &quot;label&quot;,&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//This is the vector label executed when 
+ the data</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//is to be captured.</span></p>
+<p class="CodeBlack"><span class="CodePurple">&#160;&#160; NULL</span>,&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//For nonserial data packing, this parameter 
+ set to NULL</span></p>
+<p class="CodeBlack">&#160;&#160; <span class="CodeRed">0</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">//reserved = 0. Must be set as '0'</span></p>
+<p class="CodeBlack">};</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>After execution, all odd steps of the named DSP work area represent 
+ data from the left channel, and all even steps represent data 
+ from the right channel. Use the utility <span class="CourierSpan">dspstride()</span> or 
+ <span class="CourierSpan">dspgather()</span> to separate 
+ left and right channel data into different work areas.</p>
+
+<p>&#160;</p>
+
+<h5>Back to <span style="font-family: 'Courier New', monospace; color: #0000ff;"><a href="dspgenlookuptable.html">dspgenlookuptable()</a></span></h5>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

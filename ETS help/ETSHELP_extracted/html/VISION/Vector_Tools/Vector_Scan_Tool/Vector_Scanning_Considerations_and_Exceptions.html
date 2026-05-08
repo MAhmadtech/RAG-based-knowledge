@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Vector Scanning Considerations and Exceptions</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Vector Scanning Considerations and Exceptions</h1>
+
+<p>&#160;</p>
+
+<p>The scan tool uses the following considerations and exceptions when 
+ parsing vectors:</p>
+
+<ul>
+ 
+  <li class="basic">TCK rises at the start of the period and falls in the same period.</li>
+
+  <li class="basic">DDR mode is supported. If 
+ one of the TAP pins uses DDR mode, the clock pin should also use DDR for 
+ the scan tool to clock the second pin properly.</li>
+
+ <li class="basic">
+ Vector files start at Step 1. Vector 
+ files that start at a label in the middle of the sheet are not supported.</li>
+
+ <li class="basic">
+ Vectors are decoded until a HALT instruction or until the last step on the sheet.</li>
+
+ <li class="basic">
+ Vector data is displayed on TDI/TDO pins during a SHIFT state. TDI/TDO 
+ values are not displayed for any other states.</li>
+
+<li class="basic">
+ TRST does not have to be defined or used. If 
+ not defined, the device is assumed to be in the RESET state at Step 1.</li>
+
+ <li class="basic">
+ TDI/TDO displays on the first 1023 logic levels of the TDI/TDO SHIFT. If there 
+ are greater than 1023 logic levels, the scan still works but TDI/TDO 
+ bits beyond 1023 are ignored until the next SHIFT.</li>
+
+ <li class="basic"> 
+ When logic levels are changed in TDI/TDO pins on the Vector Editor 
+ grid, the changes are immediately displayed correctly in the scan tool. If any 
+ pin other then TDI/TDO is changed, you must click the 
+ <span style="font-weight: bold;">Rescan</span> button for the change to 
+ be displayed correctly in the tool. This 
+ is because a change in the TMS pin may have a major impact on subsequent 
+ steps.</li>
+</ul>
+
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="ETS_IEEE_1149.1_Vector_Scan_Tool.html">Back 
+ to the ETS IEEE 1149.1 Vector Scan Tool</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

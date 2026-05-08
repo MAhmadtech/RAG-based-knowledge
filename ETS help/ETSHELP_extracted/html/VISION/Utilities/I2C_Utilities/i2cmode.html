@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>i2cmode( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="i2cmode" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="i2cmode"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">i2cmode</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">i2cmode</span>(), ret, DataRate;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">i2cmode</span>(DataRate);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">DataRate</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Selects the communication clock data rate for the I<sup>2</sup>C 
+ interface.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">I2C_66KHZ = 0</p>
+<p class="TableText25pxIndentProto">I2C_100KHZ = 1</p>
+<p class="TableText25pxIndentProto">I2C_130KHZ = 2</p>
+<p class="TableText25pxIndentProto">I2C_466KHZ = 3</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful</p>
+<p class="Util-Text">1628 &#8211; Invalid DataRate parameter (i2cmode).</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 650px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="650">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeBlack">BOOL CApu12::UserInit(void)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Speed up the I2C interface for this test 
+ program.</p>
+<p class="Code25pxIndent"><span class="CodePink">i2cmode</span>(I2C_466KHZ);<br />&#160;</p>
+<p class="CodeComment25pxIndent">//////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment25pxIndent">// Returning FALSE aborts loading test program and exits Test</p>
+<p class="CodeComment25pxIndent">// Executive.</p>
+<p class="CodeComment25pxIndent">//</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.07a</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets the communication clock data rate for the I<sup>2</sup>C interface. A call 
+ to <span class="CourierSpan">thinit()</span> 
+ resets the data rate to the default of I2C_66KHZ.<br />&#160;</p>
+
+<p>The following utilities use the data rate set by an <span class="CourierSpan">i2cmode()</span> 
+ call:</p>
+
+<p class="Code50pxIndent"><a href="i2cread.html">i2cread()</a></p>
+
+<p class="Code50pxIndent"><a href="i2cwrite.html">i2cwrite()</a></p>
+
+<p class="Code50pxIndent"><a href="i2cramread.html">i2cramread()</a></p>
+
+<p class="Code50pxIndent"><a href="i2cramwrite.html">i2cramwrite()</a></p>
+
+<p class="Code50pxIndent">&#160;</p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gprclosek.html">gprclosek()</a></p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gprclosem.html">gprclosem()</a></p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gpropenk.html">gpropenk()</a></p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gpropenm.html">gpropenm()</a></p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gprsetk.html">gprsetk()</a></p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gprsetm.html">gprsetm()</a></p>
+
+<p class="Code50pxIndent"><a href="../GP_Relay_Utilities/gprclear.html">gprclear()</a></p>
+
+<p class="CodeBlack">&#160;</p>
+
+<p class="Code50pxIndent"><a href="../DUT_Bd_ID_Utilities/board_id_checksum.html">board_id_checksum()</a></p>
+
+<p class="Code50pxIndent"><a href="../DUT_Bd_ID_Utilities/read_board_id.html">read_board_id()</a></p>
+
+<p class="Code50pxIndent"><a href="../DUT_Bd_ID_Utilities/read_dutbrd_info.html">read_dutbrd_info()</a></p>
+
+<p class="Code50pxIndent"><a href="../DUT_Bd_ID_Utilities/write_board_id.html">write_board_id()</a></p>
+
+<p class="Code50pxIndent"><a href="../DUT_Bd_ID_Utilities/write_dutbrd_info.html">write_dutbrd_info()</a></p>
+
+<p>&#160;</p>
+
+<p>Use a <span class="CourierSpan">utilstat()</span> 
+ utility call to retrieve the current I<sup>2</sup>C data rate setting. This 
+ setting can also be displayed in RAIDE by clicking the <span style="font-weight: bold;">UTIL 
+ Status</span> button.</p>
+<p>&#160;</p>
+<p>See the <a href="i2c_Utilities.html#I2C_ADDY_AVAIL">i2c Address Availability</a> section for I<sup>2</sup>C address availability when using this command.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="i2c_Utilities.html">Back to i2C Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">3.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

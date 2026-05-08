@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IEEE 1149.1 Device Circuitry</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>IEEE 1149.1 Device Circuitry</h1>
+
+<p>&#160;</p>
+
+<h4><a href="IEEE_1149.1_Device_Circuitry.html#Pins">Pins </a></h4>
+
+<h4><a href="IEEE_1149.1_Device_Circuitry.html#State_Machine">State Machine 
+ </a></h4>
+
+<h4><a href="IEEE_1149.1_Device_Circuitry.html#Instruction_Register">Instruction 
+ Register </a></h4>
+
+<h4><a href="IEEE_1149.1_Device_Circuitry.html#ID_Register">ID Register 
+ </a></h4>
+
+<h4><a href="IEEE_1149.1_Device_Circuitry.html#Bypass_Register">Bypass Register 
+ </a></h4>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align=center
+	size=4
+	color=#000080>
+
+
+<h2><a name="Pins"></a>Pins</h2>
+
+<p>The IEEE 1149.x specification (also referred to as "boundary scan") 
+ defines five pins. Four 
+ of these pins are required, and the fifth is optional. Collectively, 
+ these pins are called the Test Access Port (TAP). The 
+ pins are defined as follows:</p>
+
+<ul>
+	
+	<li class="basic"><span style="font-weight: bold;">TDI, 
+ TDO</span> &#8211; Test Data In and Out. Data 
+ shifts to the functional circuitry through boundary scan registers (instruction 
+ &#8211; IR, or data &#8211; DR). TDI 
+ is the input for these registers, and TDO is the output.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">TMS</span> 
+ &#8211; Test Mode Select. The 
+ boundary scan control includes a 16 state machine that sets the test circuit 
+ to different modes so data can be scanned to and from the Instruction Register 
+ (IR) or a series of Data Registers (DR). The 
+ TMS is a serial pin that sets the mode of the state machine based on the 
+ rise and fall of the TCK signal, determining whether test data received 
+ on TDI is shifted to the IR or DR.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">TCK</span> 
+ &#8211; Test Clock. Clocks 
+ the movement of data through the TAP. Data 
+ is shifted in by the rise of the clock (setting the mode through the TMS, 
+ and inputting data from the TDI) and updated/shifted out on the fall (outputting 
+ data to the TDO). This 
+ keeps race conditions to a minimum and allows data to settle before applying 
+ to the next stage.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">TRST</span> 
+ &#8211; (Optional) Reset pin. Resets 
+ the scan circuitry and the interface functions around it.</li>
+</ul>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Drawings/Block_Diagrams/Basic_1149_Circuit.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Basic IEEE 1149.1 Compliant Circuit<br />&#160;</p>
+
+<p>Although there are boundary scan cells connecting all input ports, 
+ the input from these ports is rarely used to apply data directly to the 
+ functional circuitry. Instead, 
+ data is scanned in from the TDI and shifted to all Boundary Scan 
+ Modules (BSMs) serially when the controller is in the SHIFT-DR mode. Data 
+ can then be applied to either the functional circuitry or the external 
+ port pins.</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="State_Machine"></a>State Machine</h2>
+
+<p>The TAP contains a state machine to control the scan circuitry. The 
+ state machine is controlled by the Test Mode Select (TMS) pin. The 
+ different states of this machine are explained in the next section.</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="Instruction_Register"></a>Instruction Register</h2>
+
+<p>To accomplish certain modes of test, the Boundary Scan architecture 
+ must have instructions applied. These 
+ instructions are received on the TDI and shifted into a register called 
+ the Instruction Register (IR) when the TAP controller is in SHIFT-IR mode. The IR 
+ applies the instructions to the BSMs and other modules and registers of 
+ the 1149.1 compliant device. IEEE 
+ 1149.1 requires that all compliant devices perform certain instructions, 
+ and also defines four optional instructions. These 
+ instructions are described in detail in the Instruction Register Instructions 
+ discussion.</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="ID_Register"></a>ID Register</h2>
+
+<p>This read-only register stores an IC's identifying characteristics, 
+ and is connected between TDI and TDO.</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="Bypass_Register"></a>Bypass Register</h2>
+
+<p>The Bypass register basically serves as a bridge between the TDI and 
+ TDO pins for passing serial data through a device without shifting through 
+ the boundary scan chain. It 
+ is used for more efficient testing of a specific device in a chain of 
+ IEEE 1149.1 compliant devices.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="IEEE_1149.1_Specification.html">Back 
+ to IEEE 1149.1 Specification</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="IEEE_1149.1_TAP_Controller_States.html">TAP 
+ Controller States </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

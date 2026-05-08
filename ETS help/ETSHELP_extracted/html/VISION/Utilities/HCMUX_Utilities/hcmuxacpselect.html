@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hcmuxacpselect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hcmuxacpselect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hcmuxacpselect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hcmuxacpselect</span>( )</h1>
+ 
+ <h2>DECLARATIONS</h2>
+ <!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hcmuxacpselect</span>(), StartACP, StopACP, LoopBackACP, status;</p></td>
+   </tr>
+   <tr valign="middle">
+     <td><p class="TableCode">char</p></td>
+     <td><p class="TableCode">*NameACP;</p></td>
+   </tr>
+   <tr valign="middle">
+     <td><p class="TableCode">unsigned char[]</p></td>
+     <td><p class="TableCode">FSRelaysStatesACP;</p></td>
+   </tr>
+ </table>
+<p>&#160;</p>
+<p style="margin-top:0;margin-bottom:0">&#160;</p>
+ 
+ <h2>CALLING SYNTAX</h2>
+ 
+<p class="Code25pxIndent">status = <span class="CodePink">hcmuxacpselect</span>(<span class="CodeGray">NameACP</span>, <span class="CodeGray">StartACP</span> = 0, <span class="CodeGray">StopACP</span> = 0 <span class="CodeGray">LoopBackACP</span> = 0);</p>
+ 
+<p>&#160;</p>
+<p>&#160;</p>
+
+ 
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">NameACP</p></td>
+<td colspan="2" rowspan="1"><p class="TableTextProto">The name of the pattern.</p></td>
+</tr>
+   <tr valign="top">
+   <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+   <td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+   </tr>
+<tr>
+<td colspan="3"><p class="TableTextProto">&#160;</p></td></tr>
+<tr>
+<td colspan="3"><p class="TableHeadLeftProto">Optional Parameters</p></td></tr>
+   <tr valign="top">
+     <td colspan="1"
+	rowspan="2"><p class="TableCode">StartACP</p></td>
+     <td colspan="2" rowspan="1"><p class="TableTextProto">This parameter defines the starting pattern index in the selected ACP.<br />
+       The index starts from one (1) for the first pattern element, and it increments accordingly for the remainder.</p></td></tr>
+   <tr valign="top"><td><p class="TableTextProto">&#160;</p></td>
+     <td><p class="TableTextProto">&#160;</p></td>
+   </tr>
+   <tr valign="top">
+     <td colspan="1"
+	rowspan="2"><p class="TableCode">StopACP</p></td>
+     <td colspan="2" rowspan="1"><p class="TableTextProto">This parameter defines the end pattern point in the selected ACP.</p>
+       <p class="TableTextProto">The index starts from one (1) for the first pattern element, and it increments accordingly for the remainder.</p></td></tr>
+   <tr valign="top"><td><p class="TableTextProto">&#160;</p></td>
+     <td><p class="TableTextCenterProto">&#160;</p></td>
+   </tr>
+   <tr valign="top">
+     <td colspan="1"
+	rowspan="2"><p class="TableCode">LoopBackACP</p></td>
+     <td colspan="2" rowspan="1"><p class="TableTextProto">This parameter defines the step to loop back to when the <span class="CourierSpan">StopACP</span> has reached.<br />
+       One (1) reflects the first pattern element, and it increments accordingly for the remainder.</p></td></tr>
+   <tr valign="top"><td><p class="TableTextProto">&#160;</p></td>
+     <td><p class="TableTextProto">&#160;</p></td>
+   </tr>
+ </table>
+<p class="Normal-Indent">&#160;</p>
+<p class="Util-Text" >&#160;</p>
+ 
+ <h2>RETURNS</h2>
+ <!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="5%" />
+<col width="85%" />
+
+<tr>
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 85%;"
+	width="85%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+   <tr>
+     <td><p class="TableTextRightProto">-1</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto">Operation failure</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1812</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto">Specified HCMFB is not in the test system</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1830</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto">HCMFB cannot be programmed while master clock is running</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1831</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto"><span class="CourierSpan">NameACP</span> does not exist and the pattern is not loaded</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1832</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto"><span class="CourierSpan">StartACP</span> is invalid, not within the pattern boundaries</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1833</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto"><span class="CourierSpan">StopACP</span> is invalid, not within the pattern boundaries</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1834</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto"><span class="CourierSpan">LoopBackACP</span> is invalid, not within <span class="CourierSpan">StartACP</span> and pattern boundaries</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1866</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto">Erroneous ACP clock frequency </p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1867</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto">ACP LoopBack is not supported with rev. 2 firmware</p></td>
+   </tr>
+   <tr>
+     <td><p class="TableTextRightProto">1868</p></td>
+     <td><p class="TableTextCenterProto">--</p></td>
+     <td><p class="TableTextProto">ACP Name parameter error</p></td>
+   </tr>
+ </table>
+<p>&#160;</p>
+<p>&#160;</p>
+ 
+ <h2>EXAMPLES</h2>
+ <h4>Single Resource</h4>
+<!--(Table)=========================================================-->
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp<span class="CodePurple">::</span><span class="CodePink">UserInit</span><span class="CodePurple">(</span><span class="CodeBlue">void</span><span class="CodePurple">)</span></p>
+
+ <p class="CodeBlack">{&#160</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE;</span></p>
+ <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP1<span class="CodePurple">[</span><span class="CodeRed">5</span><span class="CodePurple">]</span> <span class="CodePurple">=</span> <span class="CodePurple">{</span><span class="CodeRed">0xC0</span><span class="CodePurple">,</span> <span class="CodeRed">0x30</span><span class="CodePurple">,</span> <span class="CodeRed">0x0C</span><span class="CodePurple">,</span> <span class="CodeRed">0x03</span><span class="CodePurple">,</span> <span class="CodeRed">0x20</span><span class="CodePurple">};</span> &#160;&#160; </p>
+ <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP2<span class="CodePurple">[</span><span class="CodeRed">7</span><span class="CodePurple">]</span> <span class="CodePurple">=</span> <span class="CodePurple">{</span><span class="CodeRed">0x40</span><span class="CodePurple">,</span> <span class="CodeRed">0x10</span><span class="CodePurple">,</span> <span class="CodeRed">0x04</span><span class="CodePurple">,</span> <span class="CodeRed">0x01</span><span class="CodePurple">,</span> <span class="CodeRed">0xC0</span><span class="CodePurple">,</span> <span class="CodeRed">0x30</span><span class="CodePurple">,</span> <span class="CodeRed">0x0C</span><span class="CodePurple">};</span> </p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern1 on multiplexer 0.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span><span class="CodeRed">0</span><span class="CodePurple">,</span> <span class="CodeBrick">"Pattern1"</span><span class="CodePurple">,</span> ACP1<span class="CodePurple">,</span> <span class="CodeRed">5</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern2 on multiplexer 7.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span><span class="CodeRed">7</span><span class="CodePurple">,</span> <span class="CodeBrick">"Pattern2"</span><span class="CodePurple">,</span>&#160; ACP2<span class="CodePurple">,</span> <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern3 on multiplexer 8.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span><span class="CodeRed">8</span><span class="CodePurple">,</span> <span class="CodeBrick">"Pattern3"</span><span class="CodePurple">,</span> ACP2<span class="CodePurple">,</span> <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Load Pattern4 on multiplexer 15.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span><span class="CodeRed">15</span><span class="CodePurple">,</span> <span class="CodeBrick">"Pattern4"</span><span class="CodePurple">,</span> ACP2<span class="CodePurple">,</span> <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Select and set the frequency for the clock channel.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcuset</span><span class="CodePurple">(</span>MCU_MAIN<span class="CodePurple">,</span> <span class="CodeRed">50</span>);</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcumode</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> MCU_CLK<span class="CodePurple">,</span> <span class="CodeRed">52200</span><span class="CodePurple">,</span> MCU_CLKA<span class="CodePurple">, </span>MCU_TRIGNORMAL<span class="CodePurple">,</span> <span class="CodeRed">0.0</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Choose the clock sequences to run the patterns.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq1"</span><span class="CodePurple">,</span> <span class="CodeBrick">"5 on"</span>);</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq2"</span><span class="CodePurple">,</span> <span class="CodeBrick">"7 on"</span>);</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq3"</span><span class="CodePurple">,</span> <span class="CodeBrick">"7 on"</span>);</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq4"</span><span class="CodePurple">,</span> <span class="CodeBrick">"7 on"</span>);</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code25pxIndent">{</p>
+ <p class="CodeComment50pxIndent">// To Handle the Failure.</p>
+ <p class="Code25pxIndent">}</p>
+ <p class="Code25pxIndent"><span class="CodePurple">&#160;</span></p>
+ <p class="Code25pxIndent"><span class="CodePurple">.</span></p>
+ <p class="Code25pxIndent"><span class="CodePurple">.</span></p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">return </span><span class="CodeGray">status</span><span class="CodePurple">;</span></p>
+ <p class="CodeBlack">}</p>
+ <p>&#160;</p>
+ <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1<span class="CodePurple">(</span><span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span><span class="CodePurple">,</span> <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span><span class="CodePurple">)</span></p>
+ <p class="CodeBlack">{</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Arrays &amp; Status</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE;</span></p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Select Pattern1 and run its five ACP elements on Mux0.</p>
+ <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacpselect</span><span class="CodePurple">(</span><span class="CodeBrick">"Pattern1"</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Connect the clock channel</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcuconnect</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"HCMUX"</span><span class="CodePurple">,</span> <span class="CodeRed">0</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Run the pattern</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == SUCCESS)</p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcurun</span>(<span class="CodeBrick">"ClkSeq1"</span>, NULL);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Select Pattern2 and run its five ACP elements on the 7th multiplexer.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == SUCCESS)</p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacpselect</span>(<span class="CodeBrick">"Pattern2"</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Run the clock for the second sequence.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == SUCCESS)</p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">mcurun</span>(<span class="CodeBrick">"ClkSeq2"</span>, NULL);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// The following utility call selects Pattern3 to run on multiplexer 8; starting</p>
+ <p class="CodeComment25pxIndent">// from the second pattern, continuing to reach and execute the 6th one, and then</p>
+ <p class="CodeComment25pxIndent">// jumping back to pattern element 5. This can be iterated for as long as desired,</p>
+ <p class="CodeComment25pxIndent">// governed by the number of running clock cycles. (Stop, Start, and LoopBack is</p>
+ <p class="CodeComment25pxIndent">// only available on the HcMuxes of firmware version number of 5 or higher.)</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == SUCCESS)</p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacpselect</span>(<span class="CodeBrick">"Pattern3"</span>, <span class="CodeRed">2</span>, <span class="CodeRed">6</span>, <span class="CodeRed">5</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// Run the Seq3 clock for 100 cycles.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == SUCCESS)</p>
+ <p class="Code25pxIndent">&#160;&#160; <span class="CodeGray">status</span> = <span class="CodePink">mcurun</span>(<span class="CodeBrick">"ClkSeq3"</span>, NULL);</p>
+ <p class="Code25pxIndent">&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeGreen">// The following utility call selects Pattern4 to run on multiplexer 15, to</span></p>
+ <p class="Code25pxIndent"><span class="CodeGreen">// start from the first pattern. Continue to reach and execute the last, and then jump</span></p>
+ <p class="Code25pxIndent"><span class="CodeGreen">// back to pattern's first element. This process is iterated for the rest of the 100</span></p>
+ <p class="Code25pxIndent"><span class="CodeGreen">// clock cycles. (Stop, Start, and LoopBack is only available on the HcMuxes of</span></p>
+ <p class="Code25pxIndent"><span class="CodeGreen">// firmware version&#160; number of 5 or higher.)</span></p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == SUCCESS)</p>
+ <p class="Code25pxIndent">&#160;&#160; <span class="CodeGray">status</span> = <span class="CodePink">hcmuxacpselect</span>(<span class="CodeBrick">"Pattern4"</span>, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+ <p class="Code25pxIndent">&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeGreen">// Run the pattern</span></p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="Code25pxIndent">&#160;&#160; <span class="CodeGray">status</span> = <span class="CodePink">mcurun</span>(<span class="CodeBrick">"ClkSeq4"</span>, NULL);</p>
+ <p class="Code25pxIndent">&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> != <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="Code25pxIndent">{</p>
+ <p class="Code25pxIndent"><span class="CodeGreen">&#160;&#160;&#160; // To Handle the Failure.</span></p>
+ <p class="Code25pxIndent">}</p>
+ <p class="Code25pxIndent">&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));</p>
+ <p class="Code25pxIndent">&#160;</p>
+ <p class="CodeBlack">}</p></td></tr>
+</table>
+
+ <p style="margin-top:0;margin-bottom:0">&#160;</p>
+ <p>&#160;</p>
+ <h4>Grouped Resources</h4>
+ <!--(Table)=========================================================-->
+ <table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp<span class="CodePurple">::</span><span class="CodePink">UserInit</span><span class="CodePurple">(</span><span class="CodeBlue">void</span><span class="CodePurple">)</span></p>
+       <p class="CodeBlack">{</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE;</span></p>
+       <p class="Code25pxIndent"><span class="CodeBlue">const</span> <span class="CodeBlue">int</span> HcMuxAcpLoadGRP <span class="CodePurple">=</span> <span class="CodeRed">2000</span><span class="CodePurple">;</span></p>
+       <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP1<span class="CodePurple">[</span><span class="CodeRed">5</span><span class="CodePurple">]</span> <span class="CodePurple">=</span> <span class="CodePurple">{</span><span class="CodeRed">0xC0</span><span class="CodePurple">,</span> <span class="CodeRed">0x30</span><span class="CodePurple">,</span> <span class="CodeRed">0x0C</span><span class="CodePurple">,</span> <span class="CodeRed">0x03</span><span class="CodePurple">,</span> <span class="CodeRed">0x20</span><span class="CodePurple">};</span> &#160;&#160; </p>
+       <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP2<span class="CodePurple">[</span><span class="CodeRed">7</span><span class="CodePurple">]</span> <span class="CodePurple">=</span> <span class="CodePurple">{</span><span class="CodeRed">0x40</span><span class="CodePurple">,</span> <span class="CodeRed">0x10</span><span class="CodePurple">,</span> <span class="CodeRed">0x04</span><span class="CodePurple">,</span> <span class="CodeRed">0x01</span><span class="CodePurple">,</span> <span class="CodeRed">0xC0</span><span class="CodePurple">,</span> <span class="CodeRed">0x30</span><span class="CodePurple">,</span> <span class="CodeRed">0x0C</span><span class="CodePurple">};</span> </p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent">// The groupset defines a group of multiplexers 0, 7, 8, and 15.</p>
+       <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">groupset</span><span class="CodePurple">(</span>HcMuxAcpLoadGRP<span class="CodePurple">,</span> <span class="CodeBrick">"AcpLoadPatternGRP"</span><span class="CodePurple">,</span> <span class="CodeBrick">"HCMUX0, HCMUX7, HCMUX8, HCMUX15"</span>);</p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent"><span class="CodeGreen">// Load Pattern1 on group of multiplexers 0, 7, 8, and 15.</span></p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span>HcMuxAcpLoadGRP<span class="CodePurple">,</span> <span class="CodeBrick">"Pattern1"</span><span class="CodePurple">,</span> ACP1<span class="CodePurple">,</span> <span class="CodeRed">5</span>);</p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent">// Load Pattern 2 on group of multiplexers 0, 7, 8, and 15.</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span>HcMuxAcpLoadGRP<span class="CodePurple">,</span> <span class="CodeBrick">"Pattern2"</span><span class="CodePurple">,</span>&#160; ACP2<span class="CodePurple">,</span> <span class="CodeRed">7</span>);</p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent">// Load Pattern 3 on group of multiplexers 0, 7, 8, and 15.</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span>HcMuxAcpLoadGRP<span class="CodePurple">,</span> <span class="CodeBrick">"Pattern3"</span><span class="CodePurple">,</span> ACP2<span class="CodePurple">,</span> <span class="CodeRed">7</span>);</p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent">// Load Pattern 4 on group of multiplexers 0, 7, 8, and 15.</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span><span class="CodePurple">(</span>HcMuxAcpLoadGRP<span class="CodePurple">,</span> <span class="CodeBrick">"Pattern4"</span><span class="CodePurple">,</span> ACP2<span class="CodePurple">,</span> <span class="CodeRed">7</span>);</p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent">// Select and set the frequency for the clock channel.</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodePink">mcuset</span><span class="CodePurple">(</span>MCU_MAIN<span class="CodePurple">,</span> <span class="CodeRed">50</span>);</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodePink">mcumode</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> MCU_CLK<span class="CodePurple">,</span> <span class="CodeRed">52200</span> <span class="CodePurple">,</span> MCU_CLKA<span class="CodePurple">,</span> MCU_TRIGNORMAL<span class="CodePurple">,</span> <span class="CodeRed">0.0</span>);</p>
+       <p>&#160;</p>
+       <p class="CodeComment25pxIndent">// Choose the clock sequences to run the patterns.</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent">mcusequence<span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq1"</span><span class="CodePurple">,</span> <span class="CodeBrick">"5 on"</span>);</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq2"</span><span class="CodePurple">,</span> <span class="CodeBrick">"7 on"</span>);</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq3"</span><span class="CodePurple">,</span> <span class="CodeBrick">"100 on"</span>);</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if</span><span class="CodePurple">(</span><span class="CodeGray">status</span> =<span class="CodePurple">=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code50pxIndent"><span class="CodePink">mcusequence</span><span class="CodePurple">(</span>MCU_CH0<span class="CodePurple">,</span> <span class="CodeBrick">"ClkSeq4"</span><span class="CodePurple">,</span> <span class="CodeBrick">"100 on"</span>);</p>
+       <p>&#160;</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS)</span></p>
+       <p class="Code25pxIndent">{</p>
+       <p class="CodeComment50pxIndent">// To Handle the Failure.</p>
+       <p class="Code25pxIndent">}</p>
+       <p>&#160;</p>
+       <p class="Code25pxIndent">.</p>
+       <p class="Code25pxIndent">.</p>
+       <p>&#160;</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">return </span><span class="CodeGray">status</span><span class="CodePurple">;</span></p>
+       <p class="CodeBlack">}</p></td></tr>
+</table>
+ <p>&#160;</p>
+ <p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript" >Description</p>
+
+<p>This utility, by deploying the stored ACP using the prior calls as determined by <a href="hcmuxacploader.html"><span class="CourierSpan">hcmuxacploader( )</span></a>, selects a particular control pattern to be processed by the connected clock signal. This pattern governs the multiplexer outputs and transitions from one set of states to another by each clock transaction. The pattern must be loaded into the resource and identified by a unique <span class="CourierSpan">NameACP</span> before being set as a selected ACP.</p>
+<p>&#160;</p>
+ <p>The remaining three parameters, <span class="CourierSpan">StartACP</span>, <span class="CourierSpan">StopACP</span>, and <span class="CourierSpan">LoopBackACP</span>, are applied to a HCMFB resource with firmware rev. 3 or higher. For an HCMFB resource with firmware rev.2 or lower, these parameters must remain at zero to guarantee the inclusion of the entire pattern run. Also, the maximum ACP clock frequency is set to 961.5&#160;Hz. Using a clock frequency faster than 961.5&#160;Hz generates a fatal error and aborts the ACP run.</p>
+ <p>&#160;</p>
+ <p>For an HCMFB resource with firmware rev. 3 or higher,  <span class="CourierSpan">StartACP</span> and <span class="CourierSpan">StopACP</span> designate either the entire or a portion of a loaded ACP for the looping. These start and stop values must both remain within the loaded pattern boundaries. The default value of zero (0) for these optional parameters results in selection of the entire ACP by the utility.</p>
+ <p>&#160;</p>
+ <p>The last optional parameter, <span class="CourierSpan">LoopBackACP</span>, provides an infinite loopback mechanism. If not set to 0 when reaching the pattern <span class="CourierSpan">StopACP</span> point, a jump to <span class="CourierSpan">LoopBackACP</span> follows. This process can be continued in an infinite loop, or as a limited number of steps all governed by the number of depicted clock cycles. The <span class="CourierSpan">LoopBackACP</span> parameter must always be the default value (0) or greater-than-or-equal-to the <span class="CourierSpan">StartACP</span> parameter.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hcmfb_utilities.html">Back to High Current Multiplexer Family Board (HCMFB aka HCMUX) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+ <p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber" >2.0 [2010A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

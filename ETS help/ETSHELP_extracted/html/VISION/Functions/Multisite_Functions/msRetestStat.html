@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>msRetestStat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="msRetestStat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="msRetestStat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">msRetestStat</span>( )</h1>
+
+<h2>DECLARATIONS:&#160;</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="CodeBlack"
+	style="color: #0000ff;">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="CodeBlack"
+	style="color: #000000;"><span class="CodePink">msRetestStat</span>(), 
+ site, ret;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">&#160;</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">msRetestStat</span>(<span class="CodeGray">site</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">site:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The test site whose retest status this call will check.</p>
+<p class="TableTextProto">The valid domain is 0 &#8211; MS_MAX_SITES or MS_ALL(-1).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">The number of retests at the specified site.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">/// Are any sites set for retest?</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span>((<span class="CodePink">msRetestStat</span>(MS_ALL) &gt; 0) == TRUE)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack" style="color: #000000; margin-left: 75px;">FOR_EACH_SITE(site, NUM_SITES)</p>
+<p class="CodeBlack"
+	style="color: #000000; margin-left: 75px;">{</p>
+<p class="CodeComment" style="margin-left: 75px;">/// Check each site.</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodeBlue">if</span>((<span class="CodePink">msRetestStat</span>(site) &gt; 0) == TRUE)</p>
+<p class="CodeBlack"
+	style="color: #000000; margin-left: 100px;">{</p>
+<p class="CodeBlack"
+	style="color: #000000; margin-left: 100px;">...</p>
+<p class="CodeBlack"
+	style="color: #000000; margin-left: 100px;">}</p>
+<p class="CodeBlack"
+	style="color: #000000; margin-left: 75px;">}</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>If the '<span class="CourierSpan">site</span>' 
+ parameter is greater than or equal to 0, this function returns the number 
+ of retest events for the specified site.<br />
+&#160;</p>
+
+<p>If the '<span class="CourierSpan">site</span>' 
+ parameter is MS_ALL, this function returns the total number of sites that 
+ are to be retested in the following test run.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_functions.html">Back to Multisite Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

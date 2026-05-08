@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 41C: QTMU Edge Mode Arming Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 41C: QTMU Edge Mode Arming Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that the QTMU can be armed in the Edge mode from a 
+ DPU running a pattern.&#160;&#160;It only runs if there is a DPU on the same side 
+ as the QTMU under test.&#160;&#160;The digital period is set to 1&#160;MHz with the 
+ DPU pin set to NF at driver levels of 0.1&#160;V and 5.0&#160;V.&#160;&#160;Using 
+ the first DPU pin on each board, the TMU start is connected to the DRV 
+ output on the POS edge, and the TMU stop is connected to the DRV output 
+ on the NEG edge.&#160;&#160;The test checks each of the four arming lines between 
+ the DPU and the QTMU.&#160;&#160;It sets the TMU to PSQ arming on one of the arming 
+ lines, then runs a pattern where the driver output alternates from high 
+ to low.&#160;&#160;The first pattern generates four arm signals from the PSQ.&#160;&#160;Each 
+ slice will be a full slice of 10 samples.&#160;&#160;The TMU is checked for four 
+ slices containing the correct value.&#160;&#160;Then, a pattern is run that generates 
+ six arming signals from the PSQ, where some of the slices do not get 10 
+ edges so they will be partial slices.&#160;&#160;The TMU is checked for the six slices 
+ with the correct measurement or for a FLT_MAX for a partial slice.&#160;&#160;The 
+ test is run on all four arming lines from each DPU; then, the test is 
+ repeated on the next TMU.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_41_digital_integration_test.html">Back to Test 41 - Digital Integration Test</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_41D_QTMU_Level_Mode_Arming_Test.html">Test 41D: QTMU Level Mode Arming Test</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

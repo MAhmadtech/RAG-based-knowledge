@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 42Q: Source/Measure VCM Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 42Q: Source/Measure VCM Test</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+	
+	<li class="basic">Filter Module 
+ and Converter Module (per pin).</li>
+</ul>
+
+<p>&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+	
+	<li class="basic">Run at all 
+ levels.<br />&#160;</li>
+</ul>
+
+<p><span style="font-size: 11.0pt;">This test checks that the VCM (Voltage 
+ Common Mode) '</span><span style="font-size: 11.0pt; font-family: 'Courier New';">offset</span><span 
+ style="font-size: 11.0pt;">' parameter in the </span><span style="font-size: 11.0pt; font-family: 'Courier New';">qhsusourceset()</span><span 
+ style="font-size: 11.0pt;"> and </span><span style="font-size: 11.0pt; font-family: 'Courier New';">qhsumeasureset()</span><span 
+ style="font-size: 11.0pt;"> utilities is handled properly in the host 
+ and DSP software.&#160; </span></p>
+
+<p>&#160;</p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; The test creates 
+ a single-ended loopback path from the source side to the measure side, 
+ and verifies that a &#177;4&#160;V measure offset voltage in </span><span style="font-size: 11.0pt; font-family: 'Courier New';">qhsumeasureset()</span><span 
+ style="font-size: 11.0pt;"> results in a &#177;4&#160;V reading on the measurement 
+ side (with allowances for uncalibrated offset).&#160; It then puts a &#177;4&#160;V 
+ offset in </span><span style="font-size: 11.0pt; font-family: 'Courier New';">qhsusourceset()</span><span 
+ style="font-size: 11.0pt;"> and verifies that this results in a &#177;4&#160;V 
+ measurement.&#160; Both tests are done with the 16-bit ADC and DAC.</span></p>
+
+<p>&#160;</p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; Next, the test adds 
+ a positive and negative offset to an AWG'ed sine wave (using </span><span 
+ style="font-size: 11.0pt; font-family: 'Courier New';">qhsusourceset()</span><span 
+ style="font-size: 11.0pt;">), and checks that the offset is present on 
+ the measure side.&#160; <br />
+&#160;</span></p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; Finally, the test 
+ forces a 0&#160;V offset, AWG'ed sine wave, and uses a positive and negative 
+ measurement offset to check that the 0&#160;V offset is washed-out in 
+ the digitized data, because </span><span style="font-size: 11.0pt; font-family: 'Courier New';">namearray()</span><span 
+ style="font-size: 11.0pt;"> adds the measure offset back in.&#160; The 
+ offset checks are performed on both the host and DSP.</span></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_42_-_Quad_High_Speed_Signal_Unit_QHSU.html">Back to Test 42 &#8211; Quad High Speed Signal Unit (QHSU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_42R_Grouping_Test.html">Test 42R: Grouping Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

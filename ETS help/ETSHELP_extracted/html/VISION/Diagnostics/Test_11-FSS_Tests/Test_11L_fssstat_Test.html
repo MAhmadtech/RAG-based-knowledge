@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 11L: fssstat( ) Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 11L: <span class="CourierSpan">fssstat()</span> Test</h2>
+
+<p>&#160;</p>
+
+<p>This test tests all the structure members contained within the FSS_STR 
+structure by calling all the utilities that modify these structure members.</p>
+<p class="NOTEnew">&gt;&gt; NOTE: THIS IS A LEVEL 3 TEST ONLY.</p>
+
+<h4>Part 1: <span class="CourierSpan">mclkset()</span> test:</h4>
+
+<p class="Normal-Indent">This sub-test will set the Master Clock to test 
+ the FSS_STR mclkfreq structure member.&#160;&#160;Will test frequencies from 1&#160;kHz 
+ to 1&#160;MHz.<br />&#160;</p>
+
+<h4>Part 2: <span class="CourierSpan">fssinit()</span> test:</h4>
+
+<p class="Normal-Indent">This sub-function will test to see if all FSS_STR 
+ structure members have been properly initialized after a call to <span class="CourierSpan">fssinit()</span>.<br />&#160;</p>
+
+<h4>Part 3: <span class="CourierSpan">fssset(), fssmv(), fssmi()</span> tests:</h4>
+
+<p class="Normal-Indent">This sub-function will test the following FSS_STR 
+ structure members:</p>
+
+<ul>
+	
+	<li class="basic">output_mode</li>
+	
+  <li class="basic">forced</li>
+	
+  <li class="basic">irange</li>
+	
+  <li class="basic">uvclamp</li>
+	
+  <li class="basic">lvclamp</li>
+	
+  <li class="basic">measure_mode</li>
+	
+  <li class="basic">measured</li>
+</ul>
+
+<p class="Normal-Indent">Test <span class="CourierSpan">fssstat()</span> 
+ by calling <span class="CourierSpan">fssset()</span> for each mode of 
+ operation, and current range.&#160;&#160;Also, for the appropriate mode of operation, 
+ call <span class="CourierSpan">fssmv()</span>, or <span class="CourierSpan">fssmi()</span> 
+ to measure the output.<br />
+<br />
+For FSS_FI operation mode, force zero current.&#160;&#160;For the lower 5 current 
+ ranges, set the upper and lower voltage clamps at 10.0 and -10.0&#160;V, 
+ respectively.&#160;&#160;Uses 100&#160;&#937; diagnostic resistor.<br />
+<br />
+For all voltage forcing functions, force a voltage of 5.0&#160;V.<br />&#160;</p>
+
+<h4>Part 4: <span class="CourierSpan">fssawgload()</span>, 
+ <span class="CourierSpan">fssawgstartstep()</span> tests:</h4>
+
+<p class="Normal-Indent">This test checks to see if the FSS_STR structure 
+ members - pattern_start, and pattern_size - get updated correctly after 
+ a call to one of these two functions.<br />
+<br />
+Load several pattern sizes into the AWG module RAM and compare expected 
+ FSS_STR results to actual gathered by <span class="CourierSpan">fssstat()</span>.<br />&#160;</p>
+
+<h4>Part 5: <span class="CourierSpan">fssadcmode(), 
+ fssadcread()</span> tests:</h4>
+
+<p class="Normal-Indent">This subtest checks the utilities <span class="CourierSpan">fssadcmode()</span> and <span class="CourierSpan">fssadcread()</span> 
+ to make sure that they are correctly updating the FSS_STR status structure. 
+ This test uses the 100&#160;&#937; diagnostic resistor.<br />
+<br />
+This test manipulates the measure_mode and measured FSS_STR status structure 
+ members.&#160;&#160;This test loads a known pattern into the AWG module RAM, and 
+ tests each of the measuring modes of the ADC.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11_Floating_Signal_Source_Boards_FSS.html">Back to Test 11 - Floating Signal Source Boards (FSS)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11M_Shorted_Output_Relay_Test.html">Test 11M: Shorted Output Relay Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

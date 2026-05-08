@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>average( ), dspaverage( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="average" />
+   <MSHelp:Keyword Index="F" Term="dspaverage" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="average"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">average</span>( ), <span class="CodePink">dspaverage</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+  <tr valign="middle">
+    <td><p class="TableCode">double</p></td>
+    <td><p class="TableCode"><span class="CodePink">average</span>()<span style="font-family: Arial, sans-serif; color: #000000;"> or</span> <span class="CodePink">dspaverage</span>(), retVal;</p></td>
+  </tr>
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode">start, stop;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">dataName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<h4>Single Site</h4>
+<p class="CodeComment25pxIndent">// Single return value</p>
+<p class="Code25pxIndent">retVal = <span class="CodePink">average</span>(dataName, start, stop);</p>
+
+<p>&#160;</p>
+<h4>Multisite</h4>
+<p class="CodeComment25pxIndent">// [NUM_SITE] return values</p>
+<p class="Code25pxIndent"><span class="CodePink">average</span>(dataName, start, stop);</p>
+<p class="Code25pxIndent"><span class="CodePink">groupgetresults</span>(results, size);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">dataName</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Address of a string referencing a named data work 
+ area.</p></td>
+</tr>
+
+<tr>
+	<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+	<td style="width: 70%;" width="70%"><p class="TableTextProto">Maximum length is 15 characters. Data name is truncated without warning.</p>
+    </td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">start</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Sample number to serve as the first sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="TableCode">stop</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Sample number to serve as the last sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<h4>Single Site</h4>
+<p class="Normal-Indent"><span class="CourierSpan">retVal</span>:&#160;Average 
+ value of data contained in <span class="CourierSpan">dataName</span>.</p>
+<p class="Normal-Indent">&#160;</p>
+<h4>Multisite</h4>
+<p class="Normal-Indent"><span class="CourierSpan">retVal</span>: Average value of data contained in <span class="CourierSpan">dataName</span> for the first site (normally not used). Additional data can be obtained in RESULTS_STR using <span class="CourierSpan"><a href="../MS_Group_Utilities/groupgetresults.html">groupgetresults()</a></span>.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLE</h2>
+
+<p>See <a href="absval.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF"
+face="Courier New">absval()</font></a> 
+ or <a href="blockread.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF"
+face="Courier New">blockread()</font></a> 
+ example.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility performs an average calculation on data stored in the 
+ work area named <span class="CourierSpan">dataName</span> between 
+ <span class="CourierSpan">start</span> and <span class="CourierSpan">stop</span>. The average 
+ is computed as the sum of the data divided by the number of points in 
+ the data. This can be expressed as:</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Equations/average_equation.jpg" alt="image" /></p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">dataName</span> is a grouped work 
+ area, this utility performs the operation on data for every 
+ resource in the group and puts the results in the utility buffer space 
+ that <span class="CourierSpan"><a href="../MS_Group_Utilities/groupgetresults.html">groupgetresults()</a></span> returns.</p>
+
+<p>&#160;</p>
+
+<p>Note that <a href="peak.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF"
+face="Courier New">dsppeak()</font></a> 
+ and <a href="average.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF"
+face="Courier New">dspaverage()</font></a> 
+ are the only DSP Data Analysis functions (that is, those with "dsp" 
+ as a prefix) that allow retrieval of a single value by setting start equal to stop. All 
+ non-DSP Data Analysis functions allow start to be equal to stop.</p>
+
+<p>&#160;</p>
+
+<p>This utility accepts the USE_ACCUM manifest constant. This 
+ allows the use of distinct input values amongst each member in a group. See <a href="../MS_Group_Utilities/groupsetaccumulator.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF"
+face="Courier New">groupsetaccumulator()</font></a> 
+ for details.</p>
+
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">Calls to <span class="CodePink">dspaverage</span><span class="CourierSpan">()</span> 
+ work properly on an offline station if data has been imported into 
+ the DSP work area using the <span class="CourierSpan"><a href="dspreada.html">dspreada()</a></span>, <span class="CourierSpan"><a href="dspreadb.html">dspreadb()</a></span>, 
+ or <span class="CourierSpan"><a href="dsppaste.html">dsppaste()</a></span> utilities.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="Normal-Indent">2.0&#160;[2013A GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

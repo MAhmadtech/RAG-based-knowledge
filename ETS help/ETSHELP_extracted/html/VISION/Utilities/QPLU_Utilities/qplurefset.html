@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplurefset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplurefset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplurefset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+.style1 {color: #660000}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qplurefset</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr style="vertical-align:top;">
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qplurefset</span>(), refmode, ret, pin;</p></td>
+  </tr>
+<tr style="vertical-align:top;">
+    <td><p class="TableCode">double</p></td>
+    <td><p class="TableCode">vref1force, vref2force, cmforce;</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qplurefset</span>(<span class="CodeGray">pin</span>, refmode, vref1force, vref2force, 
+cmforce);<br />&#160;</p>
+ <p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr style="vertical-align:top;">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pin</p></td>
+    <td colspan="2"><p class="TableTextProto">The QPLU pin to program.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 10%;" width="10%"><p>&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 1023 or 1024 &#8211; 32767 for groups of pins.<br />
+    -1 sets all QPLU pins.<br />&#160;</p></td>
+  </tr>
+<tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">refmode</p></td>
+    <td colspan="2"><p class="TableTextProto">The mode for the QPLU pins' Reference1 and Reference2 DACs.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are as follows:</p>  
+      <p class="TableText25pxIndentProto"><span class="CourierSpan">QPLU_OFF</span> = -1<br />
+      <span class="CourierSpan">QPLU_FV</span> = 0<br />&#160;</p></td>
+  </tr>
+<tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">vref1force</p></td>
+    <td colspan="2"><p class="TableTextProto">The value to force in volts for the Reference1 DAC.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are &#177;11.5&#160;V or<br />
+<span class="CourierSpan">QPLU_NOCHANGE</span> = -999.0.<br />&#160;</p></td>
+  </tr>
+<tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">vref2force</p></td>
+    <td colspan="2"><p class="TableTextProto">The value to force in volts for the Reference2 DAC.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are &#177;11.5&#160;V or<br />
+<span class="CourierSpan">QPLU_NOCHANGE</span> = -999.0.<br />&#160;</p></td>
+  </tr>
+<tr style="vertical-align:top;">
+    <td rowspan="2"><p class="TableCode">cmforce</p></td>
+    <td colspan="2"><p class="TableTextProto">The value to force in volts for the Common Mode DAC.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p class="TableTextProto">Valid values are &#177;11.5&#160;V or<br />
+<span class="CourierSpan">QPLU_NOCHANGE</span> = -999.0.</p></td>
+  </tr>
+</table>
+<p class="Util-Text">&#160;</p>
+<p class="Util-Text">&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table style="background-color: #ffffff;
+				margin-left: .25in;
+				border-collapse: collapse;">
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1662</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Specified QPLU pin is not in test system.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1663</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid QPLU pin or group number.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1693</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">refmode</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1694</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">vref1force</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1695</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">vref2force</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1696</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">cmforce</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1671</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">QPLU pins in the group are not in the same state.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Test Function: Test1</p>
+
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC Test1</span>(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+
+<p class="CodeBlack">{</p>
+
+<p class="Code25pxIndent"><span class="CodePink">qplurefset</span>(<span class="CodeRed">0</span>, 
+ QPLU_FV, <span class="CodeRed">4</span>.<span class="CodeRed">096</span>, <span class="CodeRed">0</span>.<span class="CodeRed">000</span>, <span class="CodeRed">2</span>.<span class="CodeRed">048</span> / DUTBD_GAIN);</p>
+
+<p class="CodeBlack">&#160;</p>
+
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));&#160;&#160; <span class="CodeGreen">// Return w/status</span></p>
+ <p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+</td>
+</tr>
+</table>
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S1		0</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S2		1</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S3		2</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> QPLU_S4		3</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(GP_QPLU, <span class="CodeBrick">&quot;GP_QPLU&quot;</span>, <span class="CodeBrick">&quot;QPLU%d, QPLU%d, QPLU%d, QPLU%d&quot;</span>,                          QPLU_S1, QPLU_S2, QPLU_S3, QPLU_S4);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE1</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S1);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE2</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S2);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE3</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S3);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE4</span>, <span class="CodeBrick">&quot;QPLU%d&quot;</span>, QPLU_S4);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> DSIndex, <span class="CodeBlue">LPCTSTR</span> TestLabel)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">qplurefset</span>(GP_QPLU, QPLU_FV, <span class="CodeRed">4</span>.<span class="CodeRed">096</span>, <span class="CodeRed">0</span>.<span class="CodeRed">000</span>, <span class="CodeRed">2</span>.<span class="CodeRed">048</span> / DUTBD_GAIN);</p>
+<p class="Code25pxIndent">&#160;</p>
+
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));&#160;&#160;<span class="CodeGreen">// Return w/status</span></p>
+
+<p class="CodeBlack">} <span class="CodeGreen">// 
+ END_ETS_PRGFLOW_FUNC</span></p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets the mode and forcing values for the Reference1, Reference2, 
+ and Common Mode DACs on a QPLU pin.</p>
+
+<p>&#160;</p>
+
+<p>Setting the <span class="CourierSpan">pin</span> parameter 
+ in the range of 0 &#8211; 1023 programs a single QPLU pin. If <span class="CourierSpan">pin</span> 
+ is in the range of 1024 &#8211; 32767, then it represents a group number that 
+ has been programmed using a <a href="../MS_Group_Utilities/groupset.html"><span class="CourierSpan">groupset()</span></a> call. All QPLU pins in the group that are present in the tester and members of an active site are programmed. Use <a href="../../Functions/Multisite_Functions/msGroupSite.html"><span class="CourierSpan">msGroupSite()</span></a> to assign QPLU pins to sites. Setting <span class="CourierSpan">pin</span> 
+to -1 programs all QPLU pins.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">refmode</span> parameter 
+ specifies the state for the reference DACs. Because of the QPLU's 
+ hardware design, the reference DACs must be in the same state (<span class="CourierSpan">QPLU_OFF</span> or 
+ <span class="CourierSpan">QPLU_FV</span>). The conditions 
+ for these states are as follows:</p>
+
+<div class="table" align="center">
+<table class="Definition" style="width: 600px;">
+<col style="width: 35%;" />
+<col style="width: 65%;" />
+        <tr>
+          <td class="DefCell" style="width: 35%;">
+            <p class="TableCode">QPLU_OFF</p>
+          </td>
+          <td class="DefCell" style="width: 65%;">
+            <p class="TableTextProto">In this mode, 
+ DACs are programmed to a safe state, and the reference output relays are opened.</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="DefCell">
+            <p class="TableCode">QPLU_FV</p>
+          </td>
+          <td class="DefCell">
+            <p class="TableTextProto">In this mode, 
+ DACs are programmed to the desired force values, and the reference output relays 
+ are closed.</p>
+          </td>
+        </tr>
+      </table>
+</div>
+
+<p>The <span class="CourierSpan">QPLU_NOCHANGE</span> setting provides a way around the reference DAC state restriction, allowing you to program the DACs to different values. You can use the <span class="CourierSpan">QPLU_NOCHANGE</span> define for any forcing values to 
+ indicate that the DAC should not be changed, which allows you to change as 
+ many or as few DACs as desired.</p>
+
+<p>&#160;</p>
+
+<p>You can use <span class="CodePink">qplurefset</span><span class="CourierSpan">()</span> to program the Common Mode DAC after calling <span class="CourierSpan"><a href="qplumode.html">qplumode()</a></span> to put the QPLU channel into either the <span class="CourierSpan">QPLU_DIFFERENTIAL</span> or <span class="CourierSpan">QPLU_FIXED</span> mode. See <span class="CourierSpan"><a href="qplumode.html">qplumode()</a></span> 
+ for details on these modes of operation.<br />
+ <br />
+ Forcing values specified for the voltage references and the Common Mode DAC do not take into account DUT board gain and offset that are specified using <a href="qplumode.html"><span class="CourierSpan">qplumode()</span></a>.<br />
+ <br />
+ In the examples above, VREF1 is forcing 4.096&#160;V, and VREF2 is forcing 0.000&#160;V.&#160; The Common Mode DAC is forcing 2.048 / <span class="CourierSpan">DUTBD_GAIN</span> to get a common mode voltage of 2.048&#160;V at the DUT input.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.1 [EV 2015A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

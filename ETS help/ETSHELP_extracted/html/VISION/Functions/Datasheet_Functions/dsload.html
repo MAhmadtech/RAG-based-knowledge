@@ -1,0 +1,254 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>DSLoad( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="DSload" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="DSload"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">DSLoad</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">DSLoad</span>(), status;</p></td></tr>
+
+<tr valign="middle">
+<td><p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">filename;</p></td></tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">DSLoad</span>(filename);</p>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">filename:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">A character pointer to the name of the datasheet file 
+ to be used by the test program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>&#160;</p></td></tr>
+</table>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>:&#160;Zero if 
+ DataSheet was found and the variables were successfully initialized. Nonzero 
+ otherwise.</p>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">///////////////////////////////////////////////////////////</p>
+  <p class="CodeComment">// Declare Product DataSheet Variables to be used in </p>
+  <p class="CodeComment">// the program.</p>
+  <p class="CodeComment">//</p>
+  <p class="CodeComment">//{{AFX_ETS_PRODUCT_DATASHEET_VARIABLES</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_INT, TestNmbr, <span class="CodeBrick">"Test Number"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_INT, SubTestNmbr, <span class="CodeBrick">"Subtest Number"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_CHAR, DLogDesc, <span class="CodeBrick">"Datalog Description"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_DOUBLE, HiLim, <span class="CodeBrick">"High Limit"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_DOUBLE, LoLim, <span class="CodeBrick">"Low Limit"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_DOUBLE, DFormat, <span class="CodeBrick">"Data Format"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_CHAR, Units, <span class="CodeBrick">"Units"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_CHAR, LoFBin, <span class="CodeBrick">"Low Fail Bin"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; DECLARE_PDS_VARIABLE(PDS_CHAR, HiFBin, <span class="CodeBrick">"High Fail Bin"</span>);</p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">//}}AFX_ETS_PRODUCT_DATASHEET_VARIABLES</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>()</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">/////////////////////////////////////////////////////////</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Load an alternate Product DataSheet file.</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">//</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span> (<span class="CodePink">DSLoad</span>(<span class="CodePink">GetTestMainVariable</span>(DS_FILE)))</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">"Could Not Initialize DataSheet !!"</span>, </p>
+  <p class="Code75pxIndent">MB_OK | MB_ICONSTOP); </p>
+  <p class="Code75pxIndent"><span class="CodeBlue">return</span> FALSE;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; }</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">}</p>
+  </td>
+</tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 3.0</p>
+
+<p class="Util-Text">&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p><span class="CodePink">DSLoad</span><span class="CourierSpan">()</span> loads Product DataSheet Files 
+ during test program initialization. The 
+ Test Executive framework automatically calls this function before <a href="../Test_Control_Functions/UserInit.html"><span class="CourierSpan">UserInit()</span></a>. Call 
+ this function in <span class="CodePink">UserInit</span><span class="CourierSpan">()</span> again if a 
+ different DataSheet is required other than the default contained in 
+ the project initialization file.</p>
+
+<p style="text-align: justify;">&#160;</p>
+
+<p><span class="CodePink">DSLoad</span><span class="CourierSpan">() </span>reads in the Documentation block, 
+ Binning block and the Test Information block sections of the Product 
+ DataSheet File specified by filename. While 
+ reading in the Test Information Block, <span class="CourierSpan">DSLoad()</span> 
+ error checks the contents of the DataSheet against each variable declared 
+ in the PDS Variable Declaration Map in the source code. If 
+ errors occur, they are sent to the ETS Message Handler, and the function 
+ returns FAILURE.<br />
+<br />
+The PDS Variable Map Declaration Section in the source code contains one 
+ or more DECLARA_PDS_VARIABLE macros. The 
+ DECLARE_PDS_VARIABLE macro is defined in the TESTMAIN.H file as follows:</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p class="CodeBlack">DECLARE_PDS_VARIABLE(type, name, description)<br />&#160;</p>
+
+<p>Where:</p>
+
+<p class="Util-Text"><span class="CourierSpan">type</span>&#160;= the type 
+ of variable being declared.<br />
+This parameter must be one of the following ETS variable types:<br />
+PDS_INT&#160;&#8211; Integer<br />
+PDS_LONG&#160;&#8211; Long Integer<br />
+PDS_DOUBLE&#160;&#8211; Double<br />
+PDS_CHAR&#160;&#8211; Character Array<br />
+PDS_UNITS&#160;&#8211; Units Character Array<br />
+PDS_REMARK&#160;&#8211; Remark or Comment Variable<br />&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">name</span>&#160;= the name 
+ of the variable array to be used in the program. This 
+ is the actual variable to be filled in by <span class="CourierSpan">DSLoad()</span>.<br />&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">description</span>&#160;= a 
+ constant character pointer that contains a brief description of the variable 
+ being declared.<br />&#160;</p>
+
+<p><span class="CodePink">DSLoad</span><span class="CourierSpan">()</span> checks for the existence of 
+ every variable in the PDS variable map in the DataSheet file being loaded. If there 
+ is not a match between variable name, variable description, and variable 
+ size/row count in the DataSheet, <span class="CodePink">DSLoad</span><span class="CourierSpan">()</span> 
+ fails.<span class="CourierSpan"><br />
+<br />
+</span><span class="CodePink">DSLoad</span><span class="CourierSpan">()</span> can be called multiple times in succession in a test 
+ program, but returns run-time errors if called after datalogging 
+ a DUT. ETS 
+ recommends calling <span class="CourierSpan">DSLoad()</span> once early 
+ in the program if desired, usually in <span class="CodePink">UserInit</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datasheet_functions.html">Back to Datasheet Functions</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

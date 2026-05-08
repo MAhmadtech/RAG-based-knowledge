@@ -1,0 +1,327 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Configuration Menu</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+</head>
+
+
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+<h4>Configuration Menu</h4>
+<p>&#160;</p>
+
+<h5>Boards</h5>
+<p>From the <span style="font-style: italic;">Configuration</span> menu, 
+ you can designate tester resources that are to be calibrated or checked. The menu 
+ lists resources that can be calibrated, along with their positions, 
+ board numbers, and date and time of last calibration. The 
+ default is to calibrate and check all calibratable boards.</p>
+
+<p>&#160;</p>
+
+<p>Select the resources to be programmed by moving the mouse to the 
+ line corresponding to the desired resource and left-clicking to toggle 
+ the desired operation (CAL, CHECK, or CAL and CHECK) The 
+ operations to be performed are indicated by a check mark in the corresponding 
+ column. <br />
+<br />
+A resource can also be identified as new in this menu by clicking in the 
+"New" column on the line corresponding to the desired resource. You are prompted to enter the new board's revision and serial number.</p>
+<p>&#160;</p>
+<p>When using a Calibration DIB other than the ASM4731, the selection box for calibration and check of a QMS resource may be disabled (depending on options set by the Shell Preferences). If the QMS is disabled (as shown in Figure 1 below), you must use an ASM4731 Focus Cal DIB for calibration and check of any QMS instruments in the test system. See <a href="../Shell/Shell_Settings_Tab.html">Shell Preferences - Shell Settings - Calibration Settings</a> for more information on this Shell Preference. The &quot;Cal DIB&quot; column lists the calibration DIB last used to calibrate the QMS Resource. &quot;Unknown&quot; appears when QMS calibration factors are set to default in CalEdit. This column is blank for all other resources.</p>
+
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Calibration/Calibration_Boards_Screen_QMSs_Disabled.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Configure Board Screen for General Cal DIB</p>
+</div>
+
+<p>&#160;</p>
+
+<p>Figure 1 shows the Configure Board window when you are using a Cal DIB other than the ASM4731. When using the ASM4731 Cal DIB, the resource list is reduced to show only the QMS resources (as in Figure 2).</p>
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Calibration/Calibration_Boards_Screen_Only_QMSs.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 2 &#8211; Configure Board Screen for ASM4731 Cal DIB</p>
+</div>
+<p>&#160;</p>
+<p>In addition to the &quot;CHECK&quot; and &quot;CAL&quot; selections for each resource, there are two optional check boxes: &quot;Check before CAL&quot; and &quot;CAL only if Check fails&quot;. These options are used to change the behavior of the calibration process during the first lap of calibration.</p>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Calibration/Calibration_Boards_Screen.png" alt="Calibration Board Dialog" /> </p>
+<p class="CenteredFigureLabel">Figure 2 &ndash; Board Check Options</p>
+
+<p>These two options only apply to resources with the &quot;CAL&quot; box checked. If the &quot;CAL&quot; checkbox is unchecked, these optional commands are ignored.</p>
+
+<p>When the configuration programming is complete, click <span style="font-weight: bold;">OK</span> to return to the main menu.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h5>&quot;Check before CAL&quot; Option</h5>
+<p>When this option is enabled, a pre-calibration check is run during lap 1 before calibration is run.</p>
+<p>&#160;</p>
+
+<p class="NOTEnew"><strong>&gt;&gt; NOTE: If a resource's &quot;Check&quot; box and &quot;Check before CAL&quot; are checked, a check process is also run after calibration. See the table at the end of this topic for a list of calibration behaviors that occur when the &quot;Check&quot; and &quot;Check before CAL&quot; options are enabled.</strong></p>
+<p>&#160;</p>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Calibration/CalibrationSetupDiag_Check-Before-CAL.png" alt="Check Before CAL Option" /> </p>
+<p class="CenteredFigureLabel">Figure 3 &ndash; &quot;Check before CAL&quot; Option</p>
+
+<br />
+
+<p>In the example above, the APU in slot 9 will be checked before CAL is run and then checked again after calibration. The SPU100 in slot 7 will be checked before CAL is run but not after calibration.<br />&#160;</p>
+<p>&#160;</p>
+<h5>&quot;CAL only if Check fails&quot; Operation:</h5>
+<p> When enabled, this option reads the results of the &quot;Check before CAL&quot; pre-calibration check that was executed during the first lap.</p>
+<ul>
+  <li class="basic">If the pre-calibration check passes, both the lap 1 calibration and check after calibration (if &quot;Check&quot; was enabled) are skipped for the passing resource.</li>
+  <li class="basic">If the pre-calibration check fails, the resource is calibrated. If &quot;Check&quot; is enabled for the resource, a post-cailibration check is also executed.</li>
+</ul>
+
+<p class="NOTEnew"><strong>&gt;&gt; NOTE: When &quot;CAL only if Check fails&quot; is enabled, even though a resource's &quot;Check&quot; box is selected, no additional check process is run if the pre-calibration check passes during lap 1.</strong></p>
+<p>&#160;</p>
+
+<p>In the example below, the SPU-100 in slot 26 will be checked before CAL is run. If the pre-calibration check fails, the SPU-100 will be calibrated and checked again. If the pre-calibration check passes, no additional action is taken.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Calibration/CalibrationSetupDiag_CAL_If_Ck_Fails.png" alt="CAL only if Check Fails Option" /> </p>
+<p class="CenteredFigureLabel">Figure 4 &ndash; "CAL only if Check fails" Option</p>
+
+
+<p>&#160;</p>
+
+<p>If an invalid combination of check boxes is selected, the software automatically modifies the other checkbox to maintain a valid combination. (See the table below for valid combinations.)</p>
+
+<p class="NOTEnew"><strong>&gt;&gt; NOTE: "Check before CAL" and &quot;CAL only if Check fails&quot; options are incompatible with the command line option "looponcal". If the command line option "looponcal" is present, the &quot;Check before CAL&quot; and &quot;CAL only if Check fails&quot; options are ignored.</strong></p>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5>"Check before CAL" and "CAL only if Check fails" Usage</h5>
+<p>The following table lists the calibration operation based on the combination of selected actions for a given resource: &quot;CAL&quot;, &quot;Check&quot;, &quot;Check before CAL&quot;, and &quot;CAL only if Check fails&quot;.</p>
+
+
+<a name="CAL_PROG_OPTIONS_TABLE" id="CAL_PROG_OPTIONS_TABLE" />
+<div align="center">
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 800px;" width="800">
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="60%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%">
+<p class="TableHeadProto">&quot;CAL&quot;</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">&quot;Check&quot;</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">&quot;Check before CAL&quot;</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">&quot;CAL only if Check fails&quot;</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 60%;"
+width="60%"><p class="TableHeadProto">Resulting Operation</p></th>
+</tr>
+
+
+<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableTextProto">Resource is calibrated </p>
+  <p class="TableTextProto">No post-calibration check performed</p></td>
+</tr>
+
+<tr>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableTextProto">Resource is checked. </p>
+  <p class="TableTextProto">No calibration performed.</p>
+  <p class="TableTextProto">No post-calibration check performed</p></td>
+</tr>
+
+<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableTextProto"><strong>Default setting</strong></p>
+  <p class="TableTextProto">Resource is calibrated</p>
+  <p class="TableTextProto">Post calibration check performed</p></td>
+</tr>
+<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableTextProto">Pre-calibration check is performed </p>
+  <p class="TableTextProto">Resource is calibrated </p>
+  <p class="TableTextProto">Post calibration check is performed</p></td>
+</tr>
+<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X*</p></td>
+<td class="basicell"><p class="TableTextProto">Pre-calibration check is performed </p>
+  <p class="TableTextProto">If check fails, resource is calibrated </p>
+  <p class="TableTextProto">If check passes, no calibration is performed </p>
+  <p class="TableTextProto">Post calibration check is performed only on failing resources </p></td>
+</tr>
+<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableTextProto">Pre-calibration check is run</p>
+  <p class="TableTextProto">Resource is calibrated</p>
+  <p class="TableTextProto">No post calibration check is performed</p></td>
+</tr>
+
+<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X*</p></td>
+<td class="basicell"><p class="TableTextProto">Pre-calibration check is run </p>
+  <p class="TableTextProto">If check fails, resource is calibrated</p>
+  <p class="TableTextProto">If check passes, no calibration is performed</p>
+  <p class="TableTextProto">No post-calibration check is performed</p></td>
+</tr>
+<tr>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X*</p></td>
+<td class="basicell"><p class="TableTextProto">Resource is checked</p>
+<p class="TableTextProto">No calibration is performed</p>
+  <p class="TableTextProto">&quot;Check before CAL&quot; and &quot;CAL only if Check Fails&quot; options are ignored If &quot;CAL&quot; is not enabled.</p></td>
+</tr>
+<!--<tr>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">X</p></td>
+<td class="basicell"><p class="TableHeadProto">&#160;</p></td>
+<td class="basicell"><p class="TableHeadProto">X*</p></td>
+<td class="basicell"><p class="TableTextProto"><strong>Invalid combination</strong></p>
+  <p class="TableTextProto">Software will automatically select &quot;Check before CAL&quot; to create a valid combination.</p></td>
+</tr>
+ -->
+</table>
+</div>
+
+<p><em>*The "CAL only if Check fails" option is only valid when "Check before CAL" is enabled. The software automatically enables "Check before CAL" if "CAL only when Check fails" is enabled.</em></p>
+<br />
+
+<p>For each new AutoCalibration window startup, &quot;Check before CAL&quot; and &quot;CAL only if Check fails&quot; are unchecked by default.&#160; </p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5>Log Output (Datalogging) Option</h5>
+<p>This command allows you to direct the data produced by the &quot;Check&quot; 
+ operation to an output device. The 
+ default selection is OFF. The 
+ choices are as follows:</p>
+
+<ul>
+	<li class="basic">Log to Screen 
+ &#8211; Directs output to the screen</li>
+	
+	<li class="basic">Log to Printer 
+ &#8211; Directs output to the system printer</li>
+	
+	<li class="basic">Log to File 
+ &#8211; Requests a file name and then writes output to the named 
+ file for later review</li>
+</ul>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Calibration_Options.html">Back to Calibration Options </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 [EV 2014B]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

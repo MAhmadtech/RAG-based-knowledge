@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 15C: VI2K Power Amp Relay Tests</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 value="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Test 15C: VI2K 
+ Power Amp Relay Tests</h2>
+
+<p>&#160;</p>
+
+<h3>Goal:</h3>
+
+<p class="Normal-Indent">To test the functionality of the HV and LV amplifier 
+ input and output relays.&#160;&#160;This 
+ diagnostic will be performed on all levels.</p>
+
+<h3>Description:</h3>
+
+<p class="Normal-Indent">This test forces 10&#160;V using the appropriate 
+ amplifier then closes the shunt 0&#160;V relay to temporarily disable 
+ the voltage loop amplifier control.&#160;&#160;After this relay has settled, 
+ the amplifier relay to test is opened.&#160;&#160;After 
+ this relay has settled, the shunt 0&#160;V relay will be opened to re-enable 
+ the voltage loop control.&#160;&#160;If 
+ a voltage is measured, we conclude that the input relay is shorted.&#160;&#160;Next, 
+ we close the shunt 0&#160;V relay again, close the amplifier relay to 
+ test, and open the shunt 0&#160;V relay.&#160;&#160;If 
+ we do not measure a voltage we conclude that the relay is stuck open.<br />
+<br />
+This test is performed on both amplifier input and output relays.&#160;&#160;This 
+ test is performed on all test levels.&#160;&#160;If 
+ any of the above tests fail, a global variable will be set to inhibit 
+ further testing of the VI-2000.</p>
+
+<h3>Coverage:</h3>
+
+<p class="Normal-Indent">This test checks the following relays:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				width: 250px;"
+		width="250"
+		cellspacing="0">
+<col style="width: 100px;" />
+<col style="width: 150px;" />
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">Relay</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="150">
+<p class="TableHeadProto">Description</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="100">
+<p class="TableTextCenterProto">K18</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="150">
+<p class="TableTextProto">HV Amp Input Relay</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="100">
+<p class="TableTextCenterProto">K14</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="150">
+<p class="TableTextProto">HV Amp Output Relay</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="100">
+<p class="TableTextCenterProto">K17</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="150">
+<p class="TableTextProto">LV Amp Input Relay</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextCenterProto">K15</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="150">
+<p class="TableTextProto">LV Amp Output Relay</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_15_vi_2000.html">Back to Test 15 - VI-2000</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_15D_VI2K_Interlock_Relay_Test.html">TEST 15D - VI2K Interlock Relay Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

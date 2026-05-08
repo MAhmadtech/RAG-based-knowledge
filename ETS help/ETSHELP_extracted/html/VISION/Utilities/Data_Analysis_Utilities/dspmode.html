@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dspmode( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dspmode" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dspmode"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dspmode</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0" style="width: 550px;" width="550">
+<col width="25%" />
+<col width="75%" />
+
+<tr>
+<td style="width: 25%;"	width="25%">
+<p class="TableCode">int</p></td>
+<td style="width: 75%;"	width="75%">
+<p class="TableCode"><span class="CodePink">dspmode</span>(), status, pos_pin_group, ResourceType, mode;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">dspmode</span>(pos_pin_group, ResourceType, <span class="CodeGray">mode</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos_pin_group</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">The position, pin, or group number.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p>&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">ResourceType</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The type of DSP-based resource to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">DSP_SP100 = 1<br />
+DSP_HPU = 4<br />
+DSP_SP112 = 7<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">mode</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The mode setting for the DSP in <span class="CourierSpan">ResourceType</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid modes for the SPU-100, SPU-112, or HPU are as follows: </p>
+<!--(TABLE)===================================-->
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+margin-left: 25px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 250px;"
+width="250"
+		cellpadding="2"
+        cellspacing="0">
+  <col width="70%" />
+  <col width="30%" />
+
+  <tr valign="top">
+    <td class="basicell" style="width: 70%;" width="70%"><p class="TableTextProto">SP100_OFF, HPU_OFF, SP112_OFF</p></td>
+    <td class="basicell" style="width: 30%; border-left-style: none;" width="30%"><p class="TableTextCenterProto">-1</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">SP100_ON, HPU_ON, SP112_ON</p></td>
+    <td class="basicell" style="border-left-style: none;"><p class="TableTextCenterProto">0</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">SP100_VON, HPU_VON, SP112_VON</p></td>
+    <td class="basicell" style="border-left-style: none;"><p class="TableTextCenterProto">1</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">SP100_ION, HPU_ION, SP112_ION</p></td>
+    <td class="basicell" style="border-left-style: none;"><p class="TableTextCenterProto">2</p></td>
+    </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CHECK_IF_VALID_DSP</p></td>
+    <td class="basicell" style="border-left-style: none;"><p class="TableTextCenterProto">3</p></td>
+    </tr>
+</table>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p><span class="CourierSpan">status</span>: 
+ </p>
+
+<p style="margin-left: 50px;">When <span class="CourierSpan">mode</span> 
+ equals CHECK_IF_VALID_DSP:</p>
+
+<p style="margin-left: 75px;">SUCCESS (0) if DSP option is available<br />
+FAILURE (-1) if DSP option is not available <br />
+nonzero (fatal error number) on some other error</p>
+
+<p style="margin-left: 50px;">In all other modes:</p>
+
+<p style="margin-left: 75px;">SUCCESS (0) if OK<br />
+nonzero (fatal error number) upon error</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+ <h4>Single Resource</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// check if the DSP option is available on the SPU-100 
+ in slot 32. <br />
+// If it is available, enable the Voltage DSP.</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span>( <span class="CodePink">dspmode</span>(32, DSP_SP100, CHECK_IF_VALID_DSP) == SUCCESS)</p>
+<p class="CodeBlack">{</p>
+<p class="Code50pxIndent"><span class="CodePink">dspmode</span>(32, DSP_SP100, SP100_VON);</p>
+<p class="CodeBlack">}</p>
+</td></tr>
+</table>
+
+ <h4>Grouped Resource</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Resources were grouped in UserInit using the define 
+ GPR_PIN0 =500<br />
+ // and the groupset() utility.<br />
+// Check if the DSP option is available on the SPU-100 Group. <br />
+// If it is available, enable the Voltage DSP.</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span>( <span class="CodePink">dspmode</span>(GPR_PIN0, DSP_SP100, CHECK_IF_VALID_DSP) == SUCCESS)<br />
+{</p>
+<p class="Code50pxIndent"><span class="CodePink">dspmode</span>(GPR_PIN0, DSP_SP100, 
+ SP100_VON);</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.01g</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan">dspmode()</span> 
+ utility maximizes the efficiency of a DSP resource in terms of execution 
+ time and memory management by eliminating various sources of overhead when 
+ setting up the DSP. Because 
+ the DSP mode must be set before a measurement is taken, the ability of <span class="CourierSpan">dspmode()</span> to set different DSP modes quickly helps you obtain the efficiency of 
+ the DSP processor and lets you use DSP-based utilities in a post process. You can 
+ change back and forth between modes while a test program is running. To change modes, call <span class="CourierSpan">etsinit()</span> 
+ to reset each resource to its default mode.<br />
+<br />
+Descriptions of mode settings are particular to the <span class="CourierSpan">ResourceType</span>.<br />&#160;</p>
+
+<h5>For SPU-100, SPU-112, and HPU:</h5>
+
+<p class="Normal-Indent">If enabled, measurement data is DMA'd directly to 
+ the DSP during <span class="CourierSpan">xxxmv()</span>'s, 
+ <span class="CourierSpan">xxxmi()</span>'s, 
+ digitizations, and any pattern-based VI control testing.</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				margin-top: 5px;"
+		cellspacing="0">
+<col style="width: 150px;" />
+<col style="width: 50px;" />
+<col style="width: 400px;" />
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableTextProto">SP100_OFF, HPU_OFF, SP112_OFF</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 450px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="450">
+<p class="TableTextProto">This mode turns off both the voltage and the current 
+ functionality of the DSP. Use it in situations where the DSP is not being used at all. No 
+ DSP memory management or DMA control is done when this mode is in effect. This is 
+ the default mode for the SPU-100 and HPU.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p>&#160;</p></td>
+<td style="width: 400px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="400">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableTextProto">SP100_ON, HPU_ON, SP112_ON</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 450px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="450">
+<p class="TableTextProto">This mode turns on both the voltage and the current 
+ functionality of the DSP. Use it in situations where the DSP is being used for both voltage and 
+ current measurements. DSP 
+ memory management and DMA control are done on voltage and current measurements 
+ when this mode is in effect.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p>&#160;</p></td>
+<td style="width: 400px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="400">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableTextProto">SP100_VON, HPU_VON, SP112_VON</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 450px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="450">
+<p class="TableTextProto">This mode turns on only the voltage functionality of 
+ the DSP. Use it in situations where the DSP is being used for voltage measurements 
+ only. DSP 
+ memory management and DMA control are done on only voltage measurements 
+ when this mode is in effect.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 400px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="400">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableTextProto">SP100_ION, HPU_ION, SP112_ION</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 450px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="450">
+<p class="TableTextProto">This mode turns on only the current functionality of 
+ the DSP. Use it in situations where the DSP is being used for current measurements 
+ only. DSP 
+ memory management and DMA control are done on only current measurements 
+ when this mode is in effect.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 400px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="400">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableTextProto">CHECK_IF_VALID_DSP:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 450px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="450">
+<p class="TableTextProto">Since the DSP is a purchase option for the SPU-100 and 
+ HPU, you may want to know if the option is available before trying 
+ to use it. Use 
+ this parameter to find out if the DSP option is available on a particular 
+ SPU-100 or HPU. The 
+ return value of the function is SUCCESS if the DSP option is available 
+ or FAILURE is it is not available. If 
+ '<span class="CourierSpan">pos_pin_group</span>' 
+ is a group number, SUCCESS is returned only if all SPUs or HPUs in the 
+ group have the DSP option available. Contact 
+ ETS Support for more information on the DSP option.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 400px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="400">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+<p class="NOTE--Text">NOTE: For SPU-100s, SPU-112s, and HPUs, a <span class="CourierSpan">blockread()</span> 
+ is not required after digitizing when the DSP functionality is enabled 
+ using <span class="CourierSpan">dspmode()</span>. 
+ Measurement 
+ data is DMA'd directly to the DSP and is immediately available for <span class="CourierSpan">namearray()</span> once 
+ the measurement is complete. In this case, use one of the following values as the <span class="CourierSpan">ResourceType</span> when calling <span class="CourierSpan">namearray()</span>:</p>
+<p class="NOTE--Text" style="margin-left: 25px;">NAMEARRAY_SP100_VADC_DSP<br />
+NAMEARRAY_SP100_IADC_DSP<br />
+NAMEARRAY_SP112_VADC_DSP<br />
+NAMEARRAY_SP112_IADC_DSP<br />
+NAMEARRAY_HPU_VADC_DSP<br />
+NAMEARRAY_HPU_IADC_DSP</p>
+<p class="NOTE--Text">Also NOTE: For SPU-112s, the DSP is always available.</p>
+<p class="NOTE--Text">A <span class="CourierSpan">blockread()</span> 
+ is required when the DSP functionality is not available or is disabled 
+ using <span class="CourierSpan">dspmode()</span>. 
+ 
+  &#160;
+
+ In these 
+ cases, use one of the following values as the <span class="CourierSpan">ResourceType</span> when calling <span class="CourierSpan">namearray()</span>:</p>
+<p class="NOTE--Text" style="margin-left: 25px;">NAMEARRAY_SP100_VADC<br />
+NAMEARRAY_SP100_IADC<br />
+NAMEARRAY_HPU_VADC<br />
+NAMEARRAY_HPU_IADC</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">5.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

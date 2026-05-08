@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplucutcal( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplucutcal" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplucutcal"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+.style1 {font-family: "Courier New", Courier, monospace}
+
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qplucutcal</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				border-spacing: 0px;"
+		cellspacing="0">
+  <col style="width: 150px;" />
+  <col style="width: 450px;" />
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150"><p class="TableCode">int</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450"><p class="TableCode"><span class="CodePink">qplucutcal</span>() status, pin, numsamples, dmm_addr, gain, NumOfErrArrayEntries;</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150"><p class="TableCode">double</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450"><p class="TableCode">sampledelay, *error;</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"><p class="TableCode">LPCTSTR</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"><p class="TableCode">name, ReadFile;</p></td>
+  </tr>
+  
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">qplucutcal</span>(<span class="CodeGray">pin</span>, 
+  <span class="CodeGray">name</span>, <span class="CodeGray">numsamples</span>, 
+  <span class="CodeGray">sampledelay</span>, <span class="CodeGray">error</span>, 
+  <span class="CodeGray">dmm_addr=</span>METERA_3458, <span class="CodeGray">gain=</span>QPLU_USE_SERVOSET_GAIN, 
+  <span class="CodeGray">NumOfErrArrayEntries=</span>NULLPTR, <span class="CodeGray">ReadFile</span>=NULL);<br />
+&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+ <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="200"><p class="CodeBlack"
+	style="margin-right: 0px;">pin</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"><p class="TableTextProto">The QPLU pin to program.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto">Valid range is 0 &#8211; 1023.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="200"><p class="CodeBlack"
+	style="margin-right: 0px;">name</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The name of the loaded CUT table to calibrate.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto">An empty string (&quot;&quot;) is accepted and is the default value used if this parameter is not set.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="200"><p class="CodeBlack"
+	style="margin-right: 0px;">numsamples</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">
+The number of samples to average before returning a result.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto">Valid range is 1 &#8211; 262144.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"
+	style="margin-right: 0px;">sampledelay</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The time in &#181;s to delay between each sample.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid range is 2 &#8211; 10000.</p></td>
+  </tr>
+  <tr>
+   <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"
+	style="margin-right: 0px;">error</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">A pointer to an array of doubles, which is used to return the change in reading between <span class="CourierSpan"><span class="CodePink">qplucutcal</span>()</span> calls, that is, an array containing the differences between what was just measured by the DMM and what is in the cal table.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Only differences for unique codes in the table are returned.<br />
+ The size of the array must be as large as the calibrated CUT table.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"
+	style="margin-right: 0px;">dmm_addr</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The GPIB address of the 3458 multimeter.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid values are as follows:</p>
+    <p class="TableText25pxIndentProto">METERA_3458 = -2<br />
+METERB_3458 = -1<br />
+1 &#8211; 32</p></td>
+  </tr>
+  <tr>
+     <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"
+	style="margin-right: 0px;">gain</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The gain of the difference amplifier.<br />
+This parameter is optional and defaults to QPLU_USE_SERVOSET_GAIN if not set.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid values are as follows:</p>
+      <p class="TableText25pxIndentProto">QPLU_USE_SERVOSET_GAIN = -1<br />
+        QPLU_1X = 0<br />
+        QPLU_10X = 1<br />
+        QPLU_100X = 2</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"
+	style="margin-right: 0px;">NumOfErrArrayEntries</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">A pointer to an integer that returns the number of entries or elements in the error array.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">This parameter is optional, and defaults to NULLPTR if not set.</p></td>
+  </tr>
+  
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 200px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"
+	style="margin-right: 0px;">ReadFile</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">A pointer to a character string containing the full path and name of a file where pre-existing calibration data can be read.<br />
+If the file does not exist, then the <span class="CodePink">qplucutcal</span><span class="CourierSpan">()</span> utility creates a file with the specified name and stores calibration data there.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">This parameter is optional and defaults to NULL if not used, which means the calibration data is calculated.</p></td>
+  </tr>
+  
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table style="background-color: #ffffff;
+				margin-left: 25px;
+				border-collapse: collapse;">
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1662</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Specified QPLU pin is not in test system.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1663</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid QPLU pin or group number.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1704</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid CUT <span class="CourierSpan">name</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1713</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">numsamples</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1714</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">sampledelay</span> 
+ time parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1792</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">dmm_addr</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1690</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">gain</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1706</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">CUT table not found.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1664</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Heap allocation error.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextRightProto">1782</p></td>
+<td style="width: 25px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Pedestal voltage table search failure.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 700px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+  <col style="width: 100%;" />
+  <tr valign="top">
+    <td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%"><p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel)</span></p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodePink">qplucutcal</span>(<span class="CodeRed">0</span>, <span class="CodePurple">"Selected"</span>, <span class="CodeRed">1280</span>, <span class="CodeRed">130.0</span>, NULL, METER, QPLU_USE_SERVOSET_GAIN);<br />
+      &#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));&#160;&#160; <span class="CodeGreen">// Return w/status</span></p>
+      <p class="CodeBlack">} <span class="CodeGreen">// 
+      END_ETS_PRGFLOW_FUNC</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 600px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+  <col style="width: 100%;" />
+  <tr valign="top">
+    <td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%"><p class="Normal-Indent">&#160;N/A</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility calibrates a user-supplied table of pedestal voltages. 
+ Calibration requires a 3458 multimeter, and you must 
+ connect the meter inputs to the QPLU pin. The table of pedestal 
+ voltages is calibrated and then stored in the QPLU pins' calibration 
+ table. These calibration values are temporary and are not stored 
+in the QPLU pins' calibration EEPROM.</p>
+
+<p>&#160;</p>
+
+<p>One calibration table is stored per CUT table. Each CUT table 
+ holds its own unique calibration data. Thus, you should calibrate all CUT tables, 
+ even if tables overlap. However, if overlapping tables use a different 
+ path into the device under test, calibration data is unique for each path. 
+ Use the <a href="qplucutselect.html" class="Style1">qplucutselect()</a> utility to set the cal table in which data is to be stored for each 
+ calibration.</p>
+ <p>&#160;</p>
+ <p>You can also use this utility to read an existing calibration data file. If the <span class="CourierSpan">ReadFile</span> parameter contains the full path to a file containing calibration data, new calibration values are not calculated. Instead, calibration values are read from the file. If the file name provided does not exist, new calibration values are calculated and stored in the file given in the <span class="CourierSpan">ReadFile</span> parameter.</p>
+<p>&#160;</p>
+<p><span class="CourierSpan">ReadFile</span> is only used when in Engineering mode. In Operator mode, calibration data is always calculated.</p>
+
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [2011A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

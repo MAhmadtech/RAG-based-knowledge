@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>SVF File Format, The</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>SVF File Format</h1>
+
+<p>&#160;</p>
+
+<p>This introduction to SVF is not intended to supplement reading the complete 
+ SVF specification. Rather, it is intended to give an overview of Eagle's 
+ extensions of the specification. The 
+ETS extensions are a superset of the specification.</p>
+
+<p>SVF is a concise file format. The 
+ complete language consists of fourteen keywords. As 
+ such, a limited number of rules are related to the specification. The following 
+ are the syntactical statement rules that are relevant to the ETS extension 
+ of the specification:</p>
+
+<ul>
+	
+	<li class="basic">Statements 
+ are freeform, beginning with a keyword followed by parameters, and terminated 
+ with a semicolon (;).</li>
+	
+	<li class="basic">Statements 
+ can begin anywhere on a line and can be strung one after the other on 
+ the same line separated by semicolons (;).</li>
+	
+	<li class="basic">Up to 256 characters are allowed per line, but statements can span multiple 
+ lines. Although 
+ Eagle's implementation does not have this limitation, you should follow the specification to assure conformity.</li>
+	
+	<li class="basic">SVF is not 
+ case sensitive.</li>
+	
+	<li class="basic">Scan data 
+ in brackets is also freeform, with "( 101Z&#160;&#160;0001 
+ )" treated the same as "(101Z0001)". (Note the differences in spacing, 
+ including before and after the brackets.)</li>
+	
+	<li class="basic">All words 
+ (including commands and parameters) end with a whitespace. A 
+ whitespace is defined as any one of the following characters:</li>
+</ul>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 400px;
+				x-cell-content-align: Center;
+				border-spacing: 0px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				background-color: #c0c0c0;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		bgcolor=#C0C0C0
+		width="400">
+<col style="width: 25%;">
+<col style="width: 75%;">
+
+<tr valign="middle">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="25%">
+<p class="TableHeadProto">Character</p></td>
+<td style="width: 75%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="75%">
+<p class="TableHeadProto">Description</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;"
+	bgcolor=#FFFFFF
+	width="25%">
+<p class="TableTextCenterProto">" "</p></td>
+<td style="width: 75%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor=#FFFFFF
+	width="75%">
+<p class="TableTextProto">Space</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;"
+	bgcolor=#FFFFFF
+	width="25%">
+<p class="TableTextCenterProto">","</p></td>
+<td style="width: 75%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor=#FFFFFF
+	width="75%">
+<p class="TableTextProto">Comma</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;"
+	bgcolor=#FFFFFF
+	width="25%">
+<p class="TableTextCenterProto">"\t"</p></td>
+<td style="width: 75%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor=#FFFFFF
+	width="75%">
+<p class="TableTextProto">Tab</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor=#FFFFFF
+	width="25%">
+<p class="TableTextCenterProto">&lt;cr&gt;</p></td>
+<td style="width: 75%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #ffffff;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor=#FFFFFF
+	width="75%">
+<p class="TableTextProto">Carriage return or line feed, that is &#8211; a new line</p></td></tr>
+</table>
+</div>
+<ul>
+	
+	<li class="basic">Scan data 
+ can span across lines. Embedded white space and carriage returns are 
+ legal.</li>
+	
+	<li class="basic">Scan pin 
+ names are declared according the IEEE 1492 specification: TCK, TDO, TDI, 
+ TMS, and optionally TRST. You 
+ can change these names after importing an SVF file.</li>
+	
+	<li class="basic">You can use 
+ an exclamation point (!) or a pair of back-slashes (//) to add comments 
+ or to comment out lines of code.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<p class="SectionRevisionHead"><a href="Importing_SVF_Files.html">Back to Importing SVF Files</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="SVF_File_Import_Procedure.html">The Import Procedure </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

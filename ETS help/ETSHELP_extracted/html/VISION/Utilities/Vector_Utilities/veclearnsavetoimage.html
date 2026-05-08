@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>veclearnsavetoimage( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="veclearnsavetoimage" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="veclearnsavetoimage"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">veclearnsavetoimage</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="CodeBlack">int&#160; veclearnsavetoimage(), ret;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">veclearnsavetoimage</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<p class="Util-Text">none</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; FAILURE.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 425px;"
+		width="425"
+		cellspacing="0">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeBlack"><span class="CodeBlue">#define</span><span class="CourierSpan"> ANY_TAG <span class="CodeRed">1</span></span></p>
+  <p class="CodeComment">// Load in tag  where the Receiver is in Learn mode</p>
+  <p class="CodeBlack"><span class="CodePink">vecload</span><span class="CourierSpan">(ANY_TAG);</span></p>
+  <p class="CodeComment">// Select the tag </p>
+  <p class="CodeBlack"><span class="CodePink">vecselect</span><span class="CourierSpan">(ANY_TAG);</span></p>
+  <p class="CodeBlack"><span class="CodePink">mclkstart</span><span class="CourierSpan">(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</span></p>
+  <p class="CodeBlack"><span class="CodePink">mclkstop</span><span class="CourierSpan">();</span></p>
+  <p class="CodeComment">// Save off  Receiver RAM to computer image</p>
+  <p class="CodeBlack"><span class="CodePink">veclearnsavetoimage</span><span class="CourierSpan">();</span></p>
+  <p class="CodeComment">// Save off  computer image to a File</p>
+  <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">dsssave</span><span class="CourierSpan">(<span class="CodeBrick">"learn.vec"</span>);</span></p>
+  <p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility reads learned data from the RCVs RAM into the Selected 
+ Tag's computer image.&#160;&#160;Once this utility has been called a <span class="CourierSpan">dsssave() </span>can be used to transfer the entire 
+ <span class="CourierSpan">dssload()</span>'d *<span class="CourierSpan">.VEC 
+ </span>file along with the learned data to a new *<span class="CourierSpan">.VEC 
+ </span>file.&#160;&#160;This utility should be called after a <span class="CourierSpan">mclkstop()</span>.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Vector_utilities.html">Back to the Vector Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,546 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>apu12setwhereat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="apu12setwhereat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="apu12setwhereat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">apu12setwhereat</span>( )</h1>
+
+<h2>&#160;</h2>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">apu12setwhereat</span>() ret, pin;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">start1, stop1, start2, stop2;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">level1, level2;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">threshold1, threshold2;</p></td></tr>
+
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">apu12setwhereat</span>(<span class="CodeGray">pin</span>, start1, stop1, threshold1, <span class="CodeGray">level1</span>, start2= -1, stop2= -1, threshold2=0.0, 
+ level2=APU12_BELOW_THRESH);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pin</p></td>
+<td colspan="2" rowspan="1"><p class="TableTextProto">The APU-12 pin to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 479 or 024 &#8211; 32767 for groups of 
+ pins. -1 sets all APU-12 pins.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">start1</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Sample number to serve as the first sample in the first 
+ whereat search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid range is 1 to APU12_DGTZ_FULLRANGE = 32768.</p>
+<p class="TableTextProto">If <span class="CourierSpan">start1</span> 
+ is set to -1, then the first whereat search is not used.</p>
+<p class="TableTextProto">The USE_ACCUM constant is valid for this parameter. It 
+ takes the <span class="CourierSpan">start</span> 
+ element of the ACCUMULATOR_STR structure.</p>
+<p class="TableTextProto">See <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator( )</a></span>.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">stop1</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Sample number to serve as the last sample in the first 
+ whereat search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid range is 1 to APU12_DGTZ_FULLRANGE = 32768.</p>
+<p class="TableTextProto">If <span class="CourierSpan">stop1</span> 
+ is set to -1, then the first whereat search is not used.</p>
+<p class="TableTextProto">The USE_ACCUM constant is valid for this parameter. It 
+ takes the <span class="CourierSpan">stop</span> 
+ element of the ACCUMULATOR_STR structure.</p>
+<p class="TableTextProto">See <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator( )</a></span><br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">threshold1</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The value to be located in the data for the first whereat 
+ search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Is in volts or mA depending on the measure 
+ mode.</p>
+<p class="TableTextProto">The USE_ACCUM constant is valid for this parameter. It 
+ takes the <span class="CourierSpan">value1</span> 
+ element of the ACCUMULATOR_STR structure.</p>
+<p class="TableTextProto">See <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator( )</a></span>.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">level1</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Whether the search value is to be found above or below 
+ the threshold1 value.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid values are APU12_BELOW_THRESH=0, APU12_ABOVE_THRESH=1.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">start2</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Sample number to serve as the first sample in the second 
+ whereat search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid range is 1 to APU12_DGTZ_FULLRANGE = 32768.</p>
+<p class="TableTextProto">If <span class="CourierSpan">start2</span> 
+ is set to -1, then the second whereat search is not used.</p>
+<p class="TableTextProto">The USE_ACCUM constant is valid for this parameter. It 
+ takes the <span class="CourierSpan">value5</span> 
+ integer element of the ACCUMULATOR_STR structure.</p>
+<p class="TableTextProto">See <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator( )</a></span>.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">stop2</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Sample number to serve as the last sample in the second 
+ whereat search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid range is 1 to APU12_DGTZ_FULLRANGE = 32768.</p>
+<p class="TableTextProto">If <span class="CourierSpan">stop2</span> 
+ is set to -1, then the second whereat search is not used.</p>
+<p class="TableTextProto">The USE_ACCUM constant is valid for this parameter. It 
+ takes the <span class="CourierSpan">value6</span> 
+ integer element of the ACCUMULATOR_STR structure.</p>
+<p class="TableTextProto">See <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator( )</a></span> for details.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">threshold2</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The value to be located in the data for the second 
+ whereat search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Is in volts or mA depending on the measure 
+ mode.</p>
+<p class="TableTextProto">The USE_ACCUM constant is valid for this parameter. It 
+ takes the <span class="CourierSpan">value2</span> 
+ element of the ACCUMULATOR_STR structure.</p>
+<p class="TableTextProto">See <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator( )</a></span> for details.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">level2</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Whether the search value is to be found above or below 
+ the threshold1 value.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid values are APU12_BELOW_THRESH=0, APU12_ABOVE_THRESH=1.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<p><span class="CourierSpan">ret</span>:</p>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p>See the <a href="../Misc_Utilities/onerr.html" class="CourierSpan">onerr()</a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Force a static voltage on APU12 pin 0 and digitize the current.</p>
+<p class="CodeBlack"><span class="CodePink">apu12set</span>(0, APU12_FV, 5.0, APU12_10V, APU12_10MA, APU12_PIN_TO_VI);</p>
+<p class="CodeBlack"><span class="CodePink">apu12adcmode</span>(0, APU12_MI_1X, 1);<br />&#160;</p>
+<p class="CodeComment">// Set up the whereat functionality to find the value at 1.5 mA.</p>
+<p class="CodeBlack"><span class="CodePink">apu12setwhereat</span>(0, 10, 30, 1.5, APU12_BELOW_THRESH);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Connect the clock to the APU12 pin. The MCU frequency and mode</p>
+<p class="CodeComment">// has already been set up in UserInit.</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Apu12_0&quot;</span>);<br />&#160;</p>
+<p class="CodeComment">// Create a sequence to digitize 100 points.</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;seq1&quot;</span>, <span class="CodeBrick">&quot;100 on&quot;</span>);<br />&#160;</p>
+<p class="CodeComment">// Run the pattern.</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;seq1&quot;</span>, <span class="CodePurple">NULL</span>);<br />&#160;</p>
+<p class="CodeComment">// Get the sample point number where 1.5 mA was found 
+ in the digitized data.</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">sample</span> = <span class="CodePink">apu12getwhereat</span>(0, APU12_THRESHOLD1);<br />&#160;</p>
+<p class="CodeComment">// Disable the whereat search:</p>
+<p class="CodeBlack"><span class="CodePink">apu12setwhereat</span>(0, -1, -1, 1.5, APU12_BELOW_THRESH);<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">RESULTS_STR <span class="CodeGray">results1</span>[<span class="CodePurple">NUM_SITES</span>], <span class="CodeGray">results2</span>[<span class="CodePurple">NUM_SITES</span>];</p>
+<p class="CodeBlack"><span class="CodePink">groupset</span>(1800, <span class="CodeBrick">&quot;ICC GP&quot;</span>, <span class="CodeBrick">&quot;Apu12_0, Apu12_12&quot;</span>);<br />&#160;</p>
+<p class="CodeComment">// Force a static voltage on the APU12 group and digitize the current.</p>
+<p class="CodeBlack"><span class="CodePink">apu12set</span>(1800, APU12_FV, 5.0, APU12_10V, APU12_10MA, APU12_PIN_TO_VI);</p>
+<p class="CodeBlack"><span class="CodePink">apu12adcmode</span>(1800, APU12_MI_1X, 1);<br />&#160;</p>
+<p class="CodeComment">// Set up the whereat functionality to find values at 1.5 mA and 3.0 mA.</p>
+<p class="CodeBlack"><span class="CodePink">apu12setwhereat</span>(1800, 10, 30, 1.5, APU12_BELOW_THRESH, 50, 75, 3.0, APU12_ABOVE_THRESH);<br />&#160;</p>
+<p class="CodeComment">// Connect the clock to the APU12 pins.</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Group1800&quot;</span>);<br />&#160;</p>
+<p class="CodeComment">// Create a sequence to digitize 100 points.</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;seq1&quot;</span>, <span class="CodeBrick">&quot;100 on&quot;</span>);<br />&#160;</p>
+<p class="CodeComment">// Run the pattern.</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;seq1&quot;</span>, <span class="CodePurple">NULL</span>);<br />&#160;</p>
+<p class="CodeComment">// Get the sample point number where 1.5 mA was found in the digitized data.</p>
+<p class="CodeBlack"><span class="CodePink">apu12getwhereat</span>(1800, APU12_THRESHOLD1);</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results1</span>, <span class="CodePurple">NUM_SITES</span>);<br />&#160;</p>
+<p class="CodeComment">// Get the sample point number where 3.0 mA was found in the digitized data.</p>
+<p class="CodeBlack"><span class="CodePink">apu12getwhereat</span>(1800, APU12_THRESHOLD2);<br />&#160;</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results2</span>, <span class="CodePurple">NUM_SITES</span>);<br />&#160;</p>
+<p class="CodeComment">// Disable the whereat search:</p>
+<p class="CodeBlack"><span class="CodePink">apu12setwhereat</span>(1800, -1, -1, 1.5, APU12_BELOW_THRESH, -1, -1, 3.0, APU12_ABOVE_THRESH);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">apu12setwhereat</span><span class="CourierSpan">()</span> 
+ utility programs the hardware whereat functionality for the specified 
+ APU-12 pin. With the <span class="CourierSpan"><a 
+ href="apu12getwhereat.html">apu12getwhereat()</a></span> utility, this 
+ approximates the functionality of the <span class="CourierSpan"><a 
+ href="../Data_Analysis_Utilities/whereat.html">whereat()</a></span> Data 
+ Analysis utility without the overhead of transferring raw data from the 
+APU-12 resource to the computer.</p>
+<p class="NOTE--Text">NOTE: Because the whereat function on the APU-12 is a firmware operation that is performed on-the-fly, samples are processed as they are taken (not saved to a work area). Therefore, unlike the <span class="CourierSpan"><a 
+ href="../Data_Analysis_Utilities/whereat.html">whereat()</a></span> Data Analysis utility, you cannot perform the whereat in reverse order.<br />
+&#160;</p>
+<p>If the <span class="CourierSpan">pin</span> 
+ parameter is in the range of 0 &#8211; 479, a single APU-12 pin is programmed 
+ if it is in the tester. If 
+ <span class="CourierSpan">pin</span> is in 
+ the range of 1024 &#8211; 32767, it represents a group number that was
+ set using the <span class="CourierSpan"><a href="../MS_Group_Utilities/groupset.html">groupset()</a></span> call. All 
+ APU-12 pins in the group that are in the tester and are members 
+ of an active site are programmed. Use 
+ the <span class="CourierSpan"><a href="../../Functions/Multisite_Functions/msGroupSite.html">msGroupSite()</a></span> TestMain function to assign APU-12 pins to sites. If 
+ <span class="CourierSpan">pin</span> is -1, 
+ then all APU-12 pins in the tester are programmed.<br />&#160;</p>
+
+<p>Each APU-12 pin can be programmed with two independent whereat search 
+ values:</p>
+
+<ul>
+  <li class="basic">The first whereat search uses the <span class="CourierSpan">start1</span> and <span class="CourierSpan">stop1</span> parameters as sample point numbers to define a search window in the digitized data. The <span class="CourierSpan">threshold1</span> 
+ parameter is the threshold value for the first whereat that is entered as either volts or mA depending on the measure mode of the APU-12 pin. The <span class="CourierSpan">level1</span> parameter specifies whether the sample point to be found for the first whereat should 
+ be above or below the threshold value.</li>
+	
+	<li class="basic">The second whereat search is defined by the <span class="CourierSpan">start2</span>, <span class="CourierSpan">stop2</span>, <span class="CourierSpan">threshold2</span> and <span class="CourierSpan">level2</span> parameters. All of 
+ these parameters are optional and are only programmed if you are doing a second search. The operation of these parameters is the same as for their counterparts in the first whereat search.</li>
+</ul>
+
+<p class="NOTE--Text">NOTE: The two whereat searches are completely independent. The first 
+ search does not need to be found before the second search value is found.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CodePink">apu12setwhereat</span><span class="CourierSpan">()</span> utility stores the whereat settings for each APU-12 pin with 
+ the appropriate search values. When a pattern is run with <span class="CourierSpan"><a href="../MCLK_Utilities/mclkstart.html">mclkstart()</a></span>, <span class="CourierSpan"><a href="../MCU_Utilities/mcustart.html">mcustart()</a></span>, or <span class="CourierSpan"><a href="../MCU_Utilities/mcurun.html">mcurun()</a></span>, the APU-12 pin 
+ that is in a digitizing mode is also programmed with the appropriate whereat search parameters. During the digitizing session, the APU-12 hardware scans digitized data from the <span class="CourierSpan">start</span> 
+ data point for the specified measured value, up to and including the <span class="CourierSpan">stop</span> data point.</p>
+
+<p>&#160;</p>
+
+<p>If the <span class="CourierSpan">level</span> 
+ parameter is set to APU12_BELOW_THRESH, then the sample point number of 
+ the first measured sample that is below the <span class="CourierSpan">threshold</span> 
+ value is returned. If 
+ <span class="CourierSpan">level</span> 
+ is set to APU12_ABOVE_THRESH, then the sample point number of 
+ the first measured sample that is above the threshold value is returned. After the 
+ digitizing run, use the <span class="CourierSpan"><a href="apu12getwhereat.html">apu12getwhereat()</a></span> utility to return 
+ the sample point number where the value was found in the data.<br />&#160;</p>
+
+<p>To disable the whereat search, call <span class="CodePink">apu12setwhereat</span><span class="CourierSpan">()</span> 
+ with the <span class="CourierSpan">start</span> 
+ and <span class="CourierSpan">stop</span> values 
+ set to -1. Do 
+ not attempt to disable the whereat search by simply turning off the APU-12 
+ digitizer. If later utility calls enable the ADC again, the whereat 
+ search will still be in force unless it has been specifically disabled.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: Each whereat search returns only one sample point 
+ number for each search, not the entire array of digitized data.</p>
+
+<p>&#160;</p>
+
+<p>Figure 1 shows an example whereat search using both whereat search values.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Drawings/Plots_and_Charts/apu12setwhereat_thresholds.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Example Whereat Search<br />&#160;</p>
+
+<h5>Example:</h5>
+<p>If the whereat search is programmed as follows, the returned values will be Result1 and Result2:</p>
+
+<p class="Code50pxIndent"><span class="CodePink">apu12setwhereat</span>(<span class="CodeGray">pin</span>, 10, 200, 5.0, APU12_BELOW_THRESH, 400, 600, 2.0, APU12_ABOVE_THRESH);<br />&#160;</p>
+
+<p>In the above example, <span class="CourierSpan">level1</span> 
+ was set to APU12_ABOVE_THRESH, thus Result1 would be the first sample 
+ point in the first whereat search window (10).<br />
+&#160;</p>
+
+<p>You can use this utility to define whereat search values for 
+ multiple APU-12 pins. The settings are remembered for each pin. Then, 
+ when the APU-12 pin is selected for digitizing using the <span class="CourierSpan"><a 
+ href="apu12adcmode.html">apu12adcmode()</a></span> utility and run using <span class="CourierSpan"><a href="../MCLK_Utilities/mclkstart.html">mclkstart()</a></span>, <span class="CourierSpan"><a 
+ href="../MCU_Utilities/mcustart.html">mcustart()</a></span>, or <span class="CourierSpan"><a 
+ href="../MCU_Utilities/mcurun.html">mcurun()</a></span>, the appropriate 
+ whereat values are programmed in the hardware for the digitizing APU-12 
+ pin.<br />&#160;</p>
+
+<p>This utility accepts the USE_ACCUM constant for <span class="CourierSpan">start1</span>, 
+ <span class="CourierSpan">stop1</span>, <span class="CourierSpan">threshold1</span>, <span class="CourierSpan">start2</span>, <span class="CourierSpan">stop2</span>, 
+ and <span class="CourierSpan">threshold2</span>, allowing the use of distinct input values for each member 
+ in a group. See 
+ <span class="CourierSpan"><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator()</a></span> 
+ for more information.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="APU-12_Utilities.html">Back to 
+ Analog Pin Unit 12 (APU-12) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber">5.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

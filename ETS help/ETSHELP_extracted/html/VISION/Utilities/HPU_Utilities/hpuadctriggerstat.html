@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hpuadctriggerstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hpuadctriggerstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hpuadctriggerstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hpuadctriggerstat</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hpuadctriggerstat</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pos;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hpuadctriggerstat</span>(pos);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of the pin to be programmed. Grouping is not allowed for this utility.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">The name is a string defined in the Pin Map Editor (PME). If you are not using the PME to map your pins, then the default value format is HPU_#, where # is the pin number defined in config.ets. No default value.<br />
+  &#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>:&#9;The 
+ status of the last triggered event. See 
+ table below.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 500px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="Normal-Indent">See <span class="CourierSpan"><a href="hpuadctrigger.html">hpuadctrigger()</a></span>.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility returns the status of the last HPU triggered event. The 
+ return value is positive and represents the number of samples available 
+ for a successfully triggered event. If 
+ an error occurred during the event, the value is negative and represents 
+ an error code.</p>
+
+<p>&#160;</p>
+
+<p>The following is a list of possible conditions and the appropriate return 
+ values.</p>
+ 
+ <p>&#160;</p>
+
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				float: aligncenter;
+				width: 70%;"
+		cellspacing="0"
+		width="70%">
+<col style="width: 25%;" />
+<col style="width: 75%;" />
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="25%">
+<p class="TableHeadProto">Return</p></td>
+<td style="width: 75%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="75%">
+<p class="TableHeadProto">Condition</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="25%">
+<p class="TableTextCenterProto">&gt;0</p></td>
+<td style="width: 75%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75%">
+<p class="TableTextProto">A trigger occurred and hold-off, pretrigger and posttrigger 
+ counters reached Terminal Count. The 
+ return value equals the number of samples available.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 75%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75%">
+<p class="TableTextProto">No trigger occurred, yet the hold-off and pretrigger 
+ counter did reach terminal count. The 
+ programmed trigger point was never reached and no errors occurred. No 
+ data available.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">-1</p></td>
+<td style="width: 75%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75%">
+<p class="TableTextProto">A trigger occurred, but the posttrigger counter never 
+ reached Terminal Count. Not 
+ enough clocks after the trigger point. Use 
+ a <span class="CourierSpan">blockread()</span> 
+ with -1 to view any data that was acquired.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">-2</p></td>
+<td style="width: 75%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75%">
+<p class="TableTextProto">No trigger occurred, and the pretrigger counter never 
+ reached Terminal Count. Not 
+ enough clocks to get past the hold-off count plus presample count. No 
+ data available.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">-3</p></td>
+<td style="width: 75%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75%">
+<p class="TableTextProto">No trigger occurred, and the hold-off counter never 
+ reached Terminal Count. Not 
+ enough clocks to get past the hold-off count. No 
+ data available.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">-4</p></td>
+<td style="width: 75%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75%">
+<p class="TableTextProto">Utility fatal error occurred when calling this utility. No data 
+ available.</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>These defines from the <span class="CourierSpan">cdef500d.h</span> header file are available:</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-top: 5px;"
+		cellspacing="0">
+<col />
+<col />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;">
+<p class="TableHeadLeftProto">HP_NOT_TRIGGERED</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"><p class="TableHeadLeftProto">HP_POST_TRIGGER_TC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">-1</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadLeftProto">HP_PRE_TRIGGER_TC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">-2</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadLeftProto">HP_HOLD_OFF_TC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">-3</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadLeftProto">HP_FATAL_ERROR</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">-4</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h3>Getting Triggered Data</h3>
+
+<p class="Normal-Indent">Retrieve data from a triggered event using <span class="CourierSpan">hpuadctriggerstat()</span> 
+ and <span class="CourierSpan">blockread()</span>. The utility 
+ <span class="CourierSpan">hpuadctriggerstat()</span> 
+ returns either the number of points in the triggered event (if positive) 
+ or a trigger error code (if negative). Use 
+ <span class="CourierSpan">blockread()</span> 
+ and <span class="CourierSpan">namearray()</span> 
+ for successful triggered events.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">If a Post-Trigger Terminal Count error occurred, 
+ retrieve any data available using a <span class="CourierSpan">blockread()</span> 
+ of -1 and <span class="CourierSpan">namearray()</span>. A <span class="CourierSpan">blockread()</span> of -1 
+ returns the number of samples (if any) in the failed triggered event.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">The <span class="CourierSpan">namearray()</span> 
+ <span class="CourierSpan">ResourceType</span> 
+ parameter decides whether voltage data or current data is placed in the 
+ work area.</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-top: 5px;"
+		cellspacing="0">
+<col />
+<col />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadProto"><span class="CourierSpan">namearray()</span>s 
+ '<span class="CourierSpan">ResourceType</span>'</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadProto">work area</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">NAMEARRAY_HPU_VADC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">contains voltage data</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">NAMEARRAY_HPU_IADC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">contains current data</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<ul>
+	
+	<li class="basic">Using a grouped 
+ <span class="CourierSpan">hpuadctriggerstat()</span> 
+ or <span class="CourierSpan">blockread()</span> 
+ is not allowed when in trigger mode.</li>
+	
+	<li class="basic">A <span class="CourierSpan">blockread()</span> 
+ of -1 on a HPU does not have the same time penalty that other resources 
+ may have.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hpu_utilities.html">Back to High Power Unit (HPU-25/100) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

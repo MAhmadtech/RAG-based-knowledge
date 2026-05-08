@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40H: Start/Stop Input Holdoff Function Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 value="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Test 40H: Start/Stop 
+ Input Holdoff Function Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the holdoff function of the 'start' and 'stop' inputs 
+ of each TMU.<br />
+<br />
+First, the 'stop' holdoff is tested.&#160;&#160;The TMU is put in 
+ timer mode with the 'start' channel connected to the QTMU's on-board diagnostic circuit at 
+ the positive slope with 0 holdoff and 0 retrigger holdoff.&#160;&#160;The 
+ 'stop' channel is connected to the same diagnostic signal with a negative slope 
+ and the holdoff is moved from 0 to 10 in steps of one.&#160;&#160;The 
+ TMU is auto-armed to take 3000 samples and the diagnostic circuit is run in 
+ burst mode at 312&#160;kHz for 2048 pulses.&#160;&#160;The <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmumt.html">qtmumt()</a></span> call will always return FLT_MAX, 
+ but <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmustat.html">qtmustat()</a></span> is called to check how 
+ many points it actually read.&#160;&#160;The expected number of points 
+ is (2048 / (HoldOff + 1)).&#160;&#160;The value of the points is also 
+ checked to be (100.0 * (HoldOff * 2 + 1))&#160;nsec.<br />
+&#160;</p>
+
+<p class="CenteredText" style="margin-top: 0.0; margin-bottom: 0.0;">&#160;<img src="../../../../Graphics/Drawings/Plots_and_Charts/Diag_Test_Signals/Test_40H_Signal.jpg" alt="image" /><br />
+&#160;</p>
+
+<p>Next, the 'start' holdoff is tested.&#160;&#160;Each TMU is put 
+ in timer mode with the 'stop' channel connected to the diagnostic circuit at 
+ the negative slope with 0 holdoff and 0 retrigger holdoff.&#160;&#160;The 
+ 'start' channel is connected to the same diagnostic signal with a positive 
+ slope and the holdoff is moved from 0 to 10 in steps of one.&#160;&#160;The 
+ TMU is auto-armed to take 3000 samples and the diag. circuit is run in 
+ burst mode at 312&#160;kHz for 2048 pulses.&#160;&#160;The <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmumt.html">qtmumt()</a></span> call will always return FLT_MAX 
+ but <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmustat.html">qtmustat()</a></span> is called to check how 
+ many points it actually read.&#160;&#160;The expected number of points 
+ is (2048 / (HoldOff + 1)).&#160;&#160;The value of the points is also 
+ checked to be 100&#160;nsec.<br />
+&#160;</p>
+
+<p class="CenteredText" style="margin-top: 0.0; margin-bottom: 0;">&#160;<img src="../../../../Graphics/Drawings/Plots_and_Charts/Diag_Test_Signals/Test_40H_Signal2.jpg" alt="image" /> </p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40I_Direct_Start_Stop_and_Arm_Signal_Test.html">Test 40I: Direct Start, Stop and Arm Signal Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

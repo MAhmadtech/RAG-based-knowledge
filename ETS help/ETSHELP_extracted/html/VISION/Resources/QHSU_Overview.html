@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>QHSU Overview</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+<link href="../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>QHSU Introduction</h2>
+
+<p>&#160;</p>
+
+<p>The QHSU, designed to test analog and mixed-signal devices, consists 
+ of two dual-channel high-speed signal analyzers, which cover the 0 Hz 
+ to 50 MHz frequency range. Each dual-channel signal analyzer is 
+ fully independent and can be configured to source and measure. 
+ Each analyzer has a dedicated DSP and a microcoded AWG engine. 
+ With each dual channel analyzer, you can simultaneously source 
+ two separate waveforms and measure two incoming signals. Thus, 
+ with one resource board you can source and measure four different 
+ signals simultaneously, providing capability to test up to four sites in 
+ parallel.<br />&#160;</p>
+
+<p>The QHSU's two channels use the same clock source 
+ and can be operated alone or under pattern sequencer (PSQ) control for 
+ simultaneous I/O operation. Sampling under PSQ control, allows digitizing 
+ to be turned on and off at specific times relative to the outgoing signal. 
+ This ability is useful for synchronized testing. 
+ Each measurement channel has a self-trigger option. This 
+ option, similar to an oscilloscope trigger, allows measurements and 
+ AWG sequences to be triggered by an incoming test signal.<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h4>Signal Sourcing</h4>
+
+<p>Each source channel has the following features:</p>
+
+<ul>
+	
+	<li class="basic">512 words 
+ of PSQ RAM. One PSQ instruction can define a single contiguous waveform 
+ of any size</li>
+	
+	<li class="basic">1 Meg of 
+ pattern RAM</li>
+	
+	<li class="basic">Two AWG DAC 
+ choices: 16-bit, 50 Msps and 14-bit, 160 Msps</li>
+	
+	<li class="basic">One shared sine wave, 
+ 12-bit, 300 MHz DDS</li>
+	
+	<li class="basic">14-tap attenuator, 
+ 0 to -66 dB in 4 and 6 dB steps</li>
+	
+	<li class="basic">Six low-pass 
+ filter choices</li>
+	
+	<li class="basic">50-&#937; source 
+terminated, differential output buffer</li>
+</ul>
+
+<p>Each signal source pin can be driven by a 14-bit AWG (Arbitrary Waveform 
+ Generator) or a 16-bit AWG, covering the frequency range of 0 to 40&#160;MHz. 
+ In addition, each channel can produce sine wave signals up to 100 MHz 
+ with the use of an onboard DDS (one per analyzer). The dual-range 
+ AWG is designed for optimal high frequency performance, using a specialized 
+ multiplexed 14-bit DAC with sample rates up to 160 Msps and a precision 
+ 16-bit DAC with sample rates up to 50 Msps. The sine wave output 
+ is provided using a DDS-based 300 Msps, 12-bit DAC.<br />&#160;</p>
+
+<p>The QHSU generates arbitrary waveforms using a microcoded 
+ pattern sequencer (PSQ). One megaword of memory is available for 
+ storing large amounts of signal data. The pattern sequencer effectively 
+ expands the available signal memory by allowing loops, jumps, and subroutines 
+ in the memory space. <br />&#160;</p>
+
+<p>A unique case exists when using the 14-bit DAC. 
+ As mentioned earlier, the 14-bit DAC is a multiplexed (or double data 
+ rate) DAC. Two signal values (28 bits) are clocked into the DAC 
+ at half of the output frequency. For example, if the AWG clock is 
+ set to 160 MHz, the PSQ and pattern memory is clocked at 80 MHz. 
+ The measure channels are also clocked at 80 MHz, or some lower rate 
+ controlled by the PSQ.<br />
+<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h4>Signal Measurement</h4>
+
+<p>Each measure channel has the following features:</p>
+
+<ul>
+	
+	<li class="basic">1 Meg of 
+ capture RAM</li>
+	
+	<li class="basic">Two ADC choices: 
+ 16-bit, 1 Msps and 14-bit, 80 Msps</li>
+	
+	<li class="basic">Stand-alone 
+ and AWG-PSQ controlled measurement capabilities.</li>
+	
+	<li class="basic">Differential 
+ or single-ended signal capture capability</li>
+	
+	<li class="basic">Three termination 
+ selections: high impedance, 50 &#937; to system ground, and 100 &#937; differential</li>
+	
+	<li class="basic">Self-trigger 
+ option for oscilloscope-style triggering<br />&#160;</li>
+</ul>
+
+<p>Each 
+ measure channel has a 14-bit, 80 Msps A/D and a 16-bit, 1 Msps A/D (selectable 
+ using programming commands), five anti-alias filter selections, and 
+ ten gain settings. One 
+ megaword of capture memory is available for storing large amounts of 
+ sample data.<br />&#160;</p>
+
+<p>The 
+ QHSU has two identical signal analyzers. The 
+ <a href="QHSU_Block_Diagram.html">QHSU block diagram</a> shows the architecture 
+ of a single analyzer. Each 
+ analyzer has two source channels and two measurement channels. All 
+ four channels share a common main clock. Selections 
+ for the main clock source are system PCLK (0 &#8211; 33 MHz), local DDS 100 
+ kHz &#8211;100 MHz), local PLL (100 MHz &#8211; 160 MHz), or external clock (160 MHz 
+ maximum).<br />&#160;</p>
+
+<p>Measurement 
+ samples can be captured using the main clock directly or under AWG pattern 
+ sequencer (AWG-PSQ) control. Each 
+ AWG pattern step can be programmed to trigger a measurement. Although 
+ the QHSU resides in the Floating Resource Cage, it is permanently parked. There is no option to float this resource.<br />
+<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h4>Signal Processing</h4>
+
+<p>Each analyzer contains a dedicated DSP for "true parallel" 
+ data processing. This eliminates lengthy data transfer times and 
+ other bottlenecks commonly associated with processing large amounts of 
+ data. The Eagle Vision Software Suite provides a robust function 
+ library for easy multisite coding.<br />
+<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h4>Target Applications</h4>
+
+<ul>
+	
+	<li class="basic">Video filters</li>
+	
+	<li class="basic">ADSL front-end 
+ devices</li>
+	
+	<li class="basic">In-system 
+ programmable analog devices</li>
+	
+	<li class="basic">Analog-to-digital 
+ converters</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="QHSU.html">Back to Quad High-Speed Signal Unit (QHSU) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="QHSU_Features.html">Features </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2007.2.5.67]<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

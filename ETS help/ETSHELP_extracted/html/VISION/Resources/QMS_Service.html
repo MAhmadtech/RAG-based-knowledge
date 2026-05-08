@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>ETS-88/800 Service - QMS/QMS-T</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-ANGE-TH80-QMSQMSTSERV0" />
+<meta name="Microsoft.Help.F1" content="QMS/QMS-T Service" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(stylesheet Link - will need to adjust according to topic location)======================-->
+
+<link href="../../../style/MST/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<h2>Quad Measurement System (QMS/QMS-T) Service</h2>
+<ul>
+<li class="basic"><a href="#QMS_SERVICE_OVERVIEW">Overview</a></li>
+<li class="basic"><a href="#QMSTROUBLE">Troubleshooting</a></li>
+</ul>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="QMS_SERVICE_OVERVIEW" id="QMS_SERVICE_OVERVIEW" />Overview</h3>
+<p>The
+Quad Measurement System (QMS or QMS-T) is a four channel high precision AC/DC
+voltage measurement resource. This four channel resource resides in the FR
+Cage. A second variety of the QMS known as the Dual Measurement System (DMS)
+is also available. The two resources are identical except for the DMS having
+two less channels. On the DMS resource, channels 1 and 3 will not be
+installed. </p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/QMS/QMS-ASM1632_Photo.jpg" align="middle" alt="qmsboard" />
+<p class="CenteredFigureLabel">Figure 1 &#8211; Quad Measurement System (QMS) Board</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p>The QMS resource functions properly in any slot of the
+FR Cage. A TCB resource must be installed to allow ISO-COMM communication to
+both the even and odd side of the slot position.</p>
+<p>&#160;</p>
+<p>Figure
+2 shows a block diagram of a single quad measurement system channel. Control
+and pattern clock signals originate on the ISO-COMM resource located in the
+Digital Card Cage. These digital control signals are shared between two
+channels. Channels 0 and 1 are controlled by the even side ISO-COMM channel,
+while channels 2 and 3 are controlled by the odd side ISO-COMM channel.</p>
+<p>&#160;</p>
+<p>The
+QMS is a two-wire resource, as shown in the block diagram of the channel. The
+input high side corresponds to the force high connection of a four-wire
+floating resource. The input low side corresponds to the force low
+connection of a four-wire floating resource.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/QMS-QMS-T/QMS_Block_Diagram.png" alt="qmsblk" />
+<p class="CenteredFigureLabel">Figure 2 &#8211; QMS Block Diagram</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<div class="figure" align="center">
+<a name="QMS_PINOUT" id="QMS_PINOUT" />
+<table class="borderless" cellpadding="2" cellspacing="0" style="border: hidden;
+border-style: hidden;
+border-width: 0px;
+border-collapse: collapse;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 0px;
+margin-right: 0px;
+width: 700px;" width="700">
+<col width="30%" />
+<col width="70%" />
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;" width="30%">
+<p class="TableTextProto">The
+19 kHz AC(<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>) Rail
+supplies power to the QMS or DMS (see <a href="../88/Service/Chp3-IndividualResources.html#19KHZACSUPPLY">19 kHz AC<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>
+Power Supply</a>). The onboard transformers and power supplies provide the isolation necessary to
+allow the four measurement systems to float independent of each other.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">The
+TCB supplies control and clock signals to the QMS. The ISO-COMM communication
+originates at the ISO-COMM section of the TCB (see <a href="../88/Service/Chp3a-DigitalResources.html#TCB">TCB resource service</a>) or SIU-UCU and travels
+through the backplane to the QMS.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">To check the QMS connections, measure continuity from the
+QMS connection to its corresponding connection on the application board. Application
+board locations are defined in <a href="../88/System/Chp4-AppBdSignalDefs.html">Application Board Signal Definitions</a>.</p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;" width="70%"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Resource_Pinouts/QMS_Pinout.png" align="middle" alt="qmspin" /></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; QMS Pinout</p>
+</td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<h4><a name="QMSTROUBLE" id="QMSTROUBLE" />QMS Troubleshooting</h4>
+
+<p>This
+resource requires no periodic maintenance. Troubleshooting should be performed
+for diagnosis of test system problems only.</p>
+
+<p>&#160;</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+<p class="TableCaption">Table 1 &#8211; QMS Troubleshooting Procedures</p>
+
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 750px;"
+width="750"
+cellpadding="2"
+cellspacing="0">
+  <col width="20%" />
+  <col width="25%" />
+  <col width="55%" />
+  <tr valign="middle">
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:20%;" width="20%"><p class="TableHeadProto">Symptom</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">Possible Cause</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:55%;" width="55%"><p class="TableHeadProto">Solution</p></th>
+  </tr>
+  <tr valign="middle">
+    <td rowspan="5" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">QMS resource is not seen by system</p></td>
+    <td class="basicell"><p class="TableTextProto">ISO-COMM cable is not connected</p></td>
+    <td class="basicell"><p class="TableTextProto">Check ISO-COMM cable connection to the ISO-COMM<br />
+      resource.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">AC Rail fuse is blown</p></td>
+    <td class="basicell"><p class="TableTextProto">Check AC Rail fuse and replace if necessary.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">19 kHz power supply is powered down.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check that the power switch for the 19 kHz power supply is engaged and that power is being supplied to the AC Rail.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">QMS resource is faulty.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check QMS in a known good position. Replace QMS if it is not seen by the system using the eRAIDE lconfig utility.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">ISO-COMM resource is faulty.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Swap ISO-COMM resource if another is available. If not, move the QMS to a known good position. Replace the QMS if it is not seen using the eRAIDE lconfig utility.</p></td>
+  </tr>
+   <tr valign="middle">
+    <td rowspan="2" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">QMS measurement errors</p></td>
+    <td class="basicell"><p class="TableTextProto">View the messages of the message handler to see that the QMS is not using Default calibration data</p></td>
+    <td class="basicell"><p class="TableTextProto">Use the ETS CALEDIT program and select the &quot;Auto&quot;<br />
+      check box for the QMS position. If there are still measurement errors, calibrate the QMS resource.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Calibration data is corrupt.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Calibrate the QMS resource.</p></td>
+  </tr>
+     <tr valign="middle">
+    <td rowspan="4" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">QMS fails diagnostics</p></td>
+    <td class="basicell"><p class="TableTextProto">Calibration data problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Using the calibration program, place the QMS in DEFAULT calibration and rerun the diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">QMS needs repair.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace or swap QMS with a known good QMS.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Test head connection problem (These usually cause continuity failures of the QMS diagnostic)</p></td>
+    <td class="basicell"><p class="TableTextProto">Use <a href="#QMS_PINOUT">Figure 3</a> to verify the input path of the QMS Check continuity to the connections listed for failing pin or pins. Check for open as well as shorted connections. Use an unwired application board if possible when checking connections.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">ISO-COMM failure</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Replace the ISO-COMM resource.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">QMS fails diagnostics<br />
+      with many digitizer<br />
+      errors, may also cause<br />
+      other resources or the<br />
+      ISO-COMM test to fail.</p></td>
+    <td class="basicell"><p class="TableTextProto">Both ISO-COMM channels are not operating for the QMS</p></td>
+    <td class="basicell"><p class="TableTextProto">Verify that both ISO-COMM channels are operating for<br />
+      each QMS or DMS resource installed in the system. Also<br />
+      check that the lconfig utility indicates the correct<br />
+      number and locations of the installed pins.</p></td>
+  </tr>
+ 
+ 
+</table>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="../88/Service/Chp3b-FloatingResources.html">Back to ETS-88 Floating Resources Service</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

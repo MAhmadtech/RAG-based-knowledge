@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>HDLSot( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="HDLSot" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="HDLSot"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">HDLSot</span>( )</h1>
+
+<h2>DECLARATIONS:&#160;</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="CodeBlack">HDLSot();</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="CodeBlack">*siteMap;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">sitesRdy = <span class="CodePink">HDLSot</span>(siteMap);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">siteMap:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">A pointer to an array of integers (assumed to be MS_MAX_SITES 
+ in length) to be filled in with the ready sites.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text"><span class="CourierSpan">sitesRdy</span>: 
+ An integer number of sites that are ready to test, or '0' if no sites 
+ are active.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<p class="CodeComment">// This example shows how to override 
+ the HDLSot()</p>
+
+<p class="CodeComment">// function in an application program called NewHDLSim.<br />&#160;</p>
+
+<p class="CodeComment">// The following line of code must be added to 
+ the NewHDLSim.h</p>
+
+<p class="CodeComment">// file inside the CNewHDLSim class</p>
+
+<p class="CodeBlack">int <span class="CodePink">HDLSot</span>(<span class="CodeBlue">int</span> *siteMap);<br />
+&#160;</p>
+
+<p class="CodeComment">// The following function should be put in the NewHDLSim.cpp 
+ file</p>
+
+<p class="CodeBlack">int CNewHDLSim::<span class="CodePink">HDLSot</span>(<span class="CodeBlue">int</span> *siteMap)</p>
+
+<p class="CodeBlack">{</p>
+
+<p class="CodeComment">// NOTE: The array in the test program should be 
+ declared to be</p>
+
+<p class="CodeComment">// MS_MAX_SITES in length. Failure 
+ to do so may cause unexpected</p>
+
+<p class="CodeComment">// behavior.</p>
+
+<p class="CodeComment"><br />
+// To Do: Add custom code here.<br />&#160;</p>
+
+<p class="CodeComment">// Call the driver's HDLSot() function.</p>
+
+<p class="CodeBlack">CTestMain::<span class="CodePink">HDLSot</span>(siteMap);</p>
+
+<p class="CodeBlack">}</p>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.06</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The internal <span class="CourierSpan">HDLSot()</span> 
+ function determines which test sites (if any) are ready for testing. If 
+ any sites have been detected as ready the application program <span class="CourierSpan">OnSot()</span> 
+ function is called with the input parameter set to HANDLER_SOT (-2). 
+ <br />&#160;</p>
+
+<p>Commonly, one site is not to be ready when others are. Consider 
+ wafer-probed applications, for example. Sites 
+ whose probes are placed over fiduciary, fringe, or ugly die are not to 
+ be tested, while other surrounding sites are testable. Test 
+ applications that use handler-manipulated DUTs can expect less than a 
+ full set of active sites when the end of a lot is reached or when the 
+ handler runs out of input devices.<br />&#160;</p>
+
+<p>An application program can determine valid sites 
+ that were returned from the internal <span class="CourierSpan">HDLSot()</span> 
+ function call. The 
+ following code is an example of how to do this:</p>
+ 
+ <p>&#160;</p>
+
+<p class="ode-Autocolor" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;"><span class="CodeBlue">int</span> CNewHDLSim::<span class="CodePink">OnSot</span>(<span class="CodeBlue">int</span> SotValue)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">unsigned</span> <span class="CodeBlue">int</span> sitesReady[MS_MAX_SITES];</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">int</span> numsitesReady = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; MSINFO msInfo;</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Call msstat() to get the site count and valid sites information</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">msstat</span>(&amp;msInfo);</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Fill the sitesReady array with valid sites information</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// and count the number of valid sites</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">for</span>(<span class="CodeBlue">int</span> sites = <span class="CodeRed">0</span>; sites &lt; msInfo.sites; sites++)</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+<p class="Code75pxIndent">sitesReady[sites] = msInfo.valid[sites];</p>
+<p class="Code75pxIndent">numsitesReady++;</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; }</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">return</span> SotValue;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="internal_driver_interface_functions.html">Back to Internal Driver Interface Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

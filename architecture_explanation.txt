@@ -1,0 +1,37 @@
+========================================================================
+TERADYNE TEST PROGRAM PIPELINE - ARCHITECTURE & MODULARITY
+========================================================================
+
+The Phase 4 Program Pipeline Generation was designed with strict 
+modularity in mind. This ensures that the codebase can handle test plans 
+that change day-to-day without requiring code modifications.
+
+PIPELINE STEPS (Executed sequentially by main_pipeline.py)
+------------------------------------------------------------------------
+
+1. core/test_plan_parser.py
+   - Reads the raw XML of `Test_Plan.docx` to avoid heavy dependencies like `python-docx`.
+   - Dynamically scans the document for blocks matching "Test Method" or "Objective".
+   - Modularity: It is not hardcoded to look for "Test A" or "Test B". If the document contains 2 tests, it extracts 2. If it contains 50, it extracts 50.
+   - Detects the phrase "use already generated code" and flags the block for code reuse rather than AI generation.
+
+2. core/pipeline_generator.py
+   - Orchestrates the creation of the `.cpp` files.
+   - For tests flagged for reuse, it uses `_reuse_base_code()` to scaffold a template.
+   - For all other tests, it generates a highly contextual prompt using `prompt_builder.py` and feeds it to the `LLMClient`.
+   - Modularity: The `LLMClient` uses the official `anthropic` SDK but natively supports environment variable overrides (`ANTHROPIC_BASE_URL`, `ANTHROPIC_MODEL`). This allows the team to swap AI providers (e.g., from Claude 4.5 Sonnet to Kimi) on the fly without breaking the pipeline.
+   - It strips "Thinking Blocks" out of the AI response to ensure only pure C++ code is written to the file.
+
+3. core/shell_updater.py
+   - Scans the Base Program directory for the main `.cpp` flow file and the `.pds` file.
+   - Dynamically injects the `ETS_PRGFLOW_FUNC` prototypes for however many `.cpp` files were generated in Step 2.
+   - Appends the new methods to the `[Test Order]` block in the `.pds` file.
+
+4. core/header_updater.py
+   - Scans the freshly generated C++ code from Step 2 using Regex to find all newly assigned variables.
+   - Filters out standard C++ keywords (int, float, for, while).
+   - Injects the newly discovered variables into `global_vars.h` so the Teradyne compiler doesn't throw "undeclared variable" errors.
+
+5. core/validator_extension.py
+   - Scans the `/Lessons learned/` directory.
+   - If historical bug rules (`.txt` files) exist, it cross-references the generated `.cpp` files against those rules to ensure old mistakes are not repeated.

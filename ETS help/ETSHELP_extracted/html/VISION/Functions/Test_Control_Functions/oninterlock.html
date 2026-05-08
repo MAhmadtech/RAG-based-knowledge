@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>OnInterlock( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="OnInterlock" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="OnInterlock"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">OnInterlock</span>(&#160;)</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px; border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td><p class="TableCode">BOOL</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">retval, OnInterlock();</p></td></tr>
+
+<tr>
+<td><p class="TableCode">ULONG</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">intlocks;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">OnInterlock</span>(intlocks);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">intlocks:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">A bitmapped value containing the state of each interlock 
+ in the test system.<br />
+The value corresponds to the <span class="CourierSpan">INTLOCK_FAILURE</span> 
+ enum defined in the testmain.h file.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text"><span class="CourierSpan">retval:</span>&#160;The user-qualified 
+ interlock check. \<span class="CourierSpan"><br />
+TRUE </span>= interlocks passed<br />
+<span class="CourierSpan">FALSE</span> = interlocks failed</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp::<span class="CodePink">OnInterlock</span>(ULONG intlocks)</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">///////////////////////////////////////////////</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Check for the Left Matrix Interlock</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">//</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>(intlocks &amp; INTERLOCK_LMAT)</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">"Check to make sure DUT board is secure"</span>);</p>
+  <p class="Code75pxIndent"><span class="CodeBlue">return</span> FALSE;&#160;<span class="CodeGreen">// Fail the interlock check</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; }</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">return</span> TRUE;</p>
+  <p class="CodeBlack">}</p>
+ </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2.17</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This routine lets you add additional information about an interlock 
+ failure based on user-specific DUT board hardware. It 
+ also lets you fail the interlock check based on user-specific hardware 
+ setups.</p>
+
+<p>&#160;</p>
+
+<p>This function is called automatically each time the software 
+ checks the interlock. The 
+ interlock is checked before each DUT tested, before the call to your <span class="CourierSpan">OnTestStartup()</span> routine. The 
+ parameter passed in is a bitmapped value containing the state of all interlocks 
+ in the ETS Test head. Its 
+ values are taken from the <span class="CourierSpan">INTERLOCK_FAILURE</span> 
+ enum defined in testmain.h as follows:</p>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/////////////////////////////////////////////////</p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// INTERLOCK_FAILURES enum. Used with the</p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// OnInterlock function to determine which</p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// interlocks have failed.</p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">//</p>
+  <p class="CodeBlack"><span class="CodeBlue">typedef</span> <span class="CodeBlue">enum</span> interlock_failure_t</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_SATISFIED&#160;= <span class="CodeRed">0x00</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_LMAT&#160;= <span class="CodeRed">0x01</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_RMAT&#160;= <span class="CodeRed">0x02</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_HSVS&#160;= <span class="CodeRed">0x04</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_VI2K&#160;= <span class="CodeRed">0x08</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_MCM&#160;= <span class="CodeRed">0x10</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_MCM_DUTPWR&#160;= <span class="CodeRed">0x20</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_MAT8X8&#160;= <span class="CodeRed">0x40</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_MCU = <span class="CodeRed">0x80</span>,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; INTERLOCK_MCU_DUTPWR = <span class="CodeRed">0x100</span>,</p>
+  <p class="CodeBlack">} INTERLOCK_FAILURES;</p>
+  <p class="CodeComment">&#160;</p>
+<p class="CodeBlack">&#160;</p></td>
+</tr>
+</table>
+
+<p class="CodeComment">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_control_functions.html">Back to Test Control Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

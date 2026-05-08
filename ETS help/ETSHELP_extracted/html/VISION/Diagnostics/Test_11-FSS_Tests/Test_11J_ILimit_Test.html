@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 11J: ILimit Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 11J: ILimit Test</h2>
+
+<p>&#160;</p>
+
+<p>(Note that this test runs in -bench mode only.)</p>
+
+<p>&#160;</p>
+
+<p>This test checks the current limiting nature of the FSS by forcing a sufficiently large voltage with a 100&#160;&#937; resistor such that a current will be generated at the output of the FSS greater than the present range will allow.</p>
+
+<ul>
+	
+	<li class="basic">Connect 100&#160;&#937; resistor to output of FSS</li>
+	
+	<li class="basic">For both DRV and FV output 
+ modes, perform the following sequence of tasks.&#160;&#160;Only one range is used 
+ since the ilimit circuit is the same on all ranges.</li>
+</ul>
+
+<h4>FSS 2000: 100&#160;mA range</h4>
+
+<ul>
+	
+	<li class="basic">Force voltages from 8 to 
+ 15&#160;V through the 100&#160;&#937; load resistor. 
+ Measure the output voltage and read the current limit bit (FSS AWG PRELOAD 
+ register).</li>
+	
+	<li class="basic">Compare the forced voltages 
+ from 8 to 10 to the measured voltages and check to see if the corresponding 
+ current limit bit is high, (not in ilimit).</li>
+	
+	<li class="basic">For voltages from 11 to 15&#160;V, 
+ compare them to 11.0 (clamp) and make sure that the current limit bit 
+ is low.</li>
+	
+	<li class="basic">Repeat the above tasks for 
+ negative forcing voltages.</li>
+</ul>
+
+<h4>FSS 2010: 20&#160;mA range</h4>
+
+<ul>
+	
+	<li class="basic">Force voltages from 0.5 to 
+ 4&#160;V through the 100&#160;&#937; load resistor. 
+ Measure the output voltage and read the current limit bit (FSS AWG PRELOAD 
+ register).</li>
+	
+	<li class="basic">Compare the forced voltages 
+ from 0.5 to 2 to the measured voltages and check to see if the corresponding 
+ current limit bit is high, (not in ilimit).</li>
+	
+	<li class="basic">For voltages from 2.5 to 
+ 4&#160;V, compare them to 2.5&#160;V (clamp) and make sure that the current 
+ limit bit is low (set).</li>
+	
+	<li class="basic">Repeat the above 
+ tasks for negative forcing voltages.</li>
+</ul>
+
+<p>This test is the same for all levels of diagnostics.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11_Floating_Signal_Source_Boards_FSS.html">Back to Test 11 - Floating Signal Source Boards (FSS)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11K_VMeter_Test.html">Test 11K: VMeter Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

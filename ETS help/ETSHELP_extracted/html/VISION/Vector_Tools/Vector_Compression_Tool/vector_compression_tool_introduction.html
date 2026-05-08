@@ -1,0 +1,221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Vector Compression Tool Introduction</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Introduction<span class=FootnoteReference> to the Vector Compression 
+ Tool</span></h2>
+
+<p>Eagle Test System's Vector Compression Tool provides a method for compressing 
+ digital vector files to decrease their size and improve their performance 
+ The Vector Compression Tool is integrated into the Eagle Vision Software 
+ Suite's Vector Editor and works without the need for user intervention. After you select a few options, the tool runs, and the you only need 
+ to save the resulting file once compression is complete.</p>
+
+<p>&#160;</p>
+
+<p>The Compression Tool also allows you to decompress 
+ (expand) loops and subroutines into linear vector sets to aid in debugging 
+ devices. The Compression Tool walks through a vector test and 
+ flattens the vectors, thus eliminating subroutines and loops. 
+ This is referred to as linearizing a vector set. </p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h3><a name="Compression_Tool_Features"></a>Compression Tool Features</h3>
+
+<p>The Compression Tool includes the following features:<br />&#160;</p>
+
+<ul>
+	
+	<li class="basic">Supports 
+ existing and new vector files for all DPU types</li>
+	
+	<li class="basic">Maintains 
+ vector integrity, i.e. does not change the order of vectors sent to a 
+ device</li>
+	
+	<li class="basic">Automatically 
+ compresses identical consecutive vectors to bursts</li>
+	
+	<li class="basic">Creates vector 
+ subroutines by looking for patterns in tests</li>
+	
+	<li class="basic">Recognizes 
+ and maintains all PSQ instructions, timing sets, etc.</li>
+	
+	<li class="basic">Supports 
+ DDR and serial mode</li>
+	
+	<li class="basic">Compresses 
+ single tests, complete sheets, multiple sheets, or entire vector files</li>
+	
+	<li class="basic">Can identify 
+ a test from the start of a label or step number to the first halt or step 
+ number</li>
+	
+	<li class="basic">Compressed 
+ vectors can replace the original sheet or be written to a new sheet</li>
+	
+	<li class="basic">Vectors that 
+ contain calls or labels can optionally be preserved; that is, subroutines 
+ and subroutine calls on the original sheet are not changed</li>
+	
+	<li class="basic">Can be set 
+ up to write vector step information, original step comments, and the vector 
+ count to the comment column of new vectors</li>
+	
+	<li class="basic">Capable of 
+ flattening whole Vector Editor sheets, or individual parts thereof</li>
+	
+	<li class="basic">Can be set 
+ up to write status and statistics information to the message handler</li>
+	
+	<li class="basic">Compression 
+ can be halted at any time</li>
+	
+	<li class="basic">Intuitive 
+ interface with tooltips for buttons and other features</li>
+	
+	<li class="basic">Executes 
+ automatically, without user intervention</li>
+</ul>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Vector_Compression_Defined"></a>Vector Compression Defined</h4>
+
+<p>Due to the large number of vectors required for today's devices, vector 
+ files can become extremely large. The number of steps in each vector 
+ may also be extremely large, sometimes larger than the vector memory storage 
+ size available to run them. Vector data compression reduces the 
+ number of steps required to run the vectors.</p>
+
+<p>&#160;</p>
+
+<p>Vector pattern sequences (series of two or more 
+ vectors that repeat two or more times) are always redundant, and thus 
+ are one area of a vector file on which the Compression Tool focuses. 
+ Even though a vector file may only have a few different pattern sequences, 
+ the redundancy in these sequences may result in a very large file 
+ size.</p>
+ 
+ <p>&#160;</p>
+ 
+<p> Vector data compression closely examines the sequence of patterns, 
+ and optimizes the vector memory to put these common sequences in loops, 
+ bursts, subroutines and other vector-memory-supported pattern repetition 
+ instructions. This has the affect of reducing the number 
+ of unique steps or vectors needed, thereby reducing vector file size and 
+ load time.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Vector_Compression_Benefits"></a>Vector Compression Benefits</h4>
+
+<p>The primary benefit of compression is reduction 
+ of file size. This allow digital tests that would previously not fit into 
+ vector memory to be reduced to a manageable size and allows more vectors 
+ to fit in vector memory. In addition, vector loads that 
+ can fit into vector memory can be optimized to fit with a smaller footprint. 
+ A side benefit of this is easier file maintenance and management and 
+ faster vector memory loading times.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool.html">Back to the Vector Compression Tool</a></p><p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool_terminology.html">Vector Compression Tool Terminology</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2007B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

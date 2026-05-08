@@ -1,0 +1,1242 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>configcheck( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+<xml>
+  <MSHelp:Keyword Index="F" Term="configcheck" />
+  <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+  <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+  <MSHelp:Attr Name="DocSet" Value="configcheck"/>
+  <MSHelp:Attr Name="DevLang" Value="C++"/>
+  <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<link href="file://///ORANGE/DepartmentalStorage/product_development/Technical_Documentation/Private/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">configcheck</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">configcheck</span>(), ResourceType, pos_pin, ret;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">configcheck</span>(ResourceType, pos_pin);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="1" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">ResourceType</p></td>
+<td rowspan="1"
+	colspan="1">
+<p class="TableTextProto">The resource type. See table below for valid values.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">pos_pin</p></td>
+<td colspan="1"
+	rowspan="1">
+<p class="TableTextProto">Optional. An ISO-COMM position or a pin number. Typically -1 means all boards or all pins, but exceptions are listed in the &quot;Notes&quot; column of the table below. The couting method for this parameter depends on the type of resource and emulation mode available for that resource.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>The Resource Type column lists enumerated values used in <span class="CourierSpan"><span class="CodePink">configcheck</span><span class="CourierSpan">()</span></span>, <span class="CourierSpan"><span class="CodePink">calcheck</span><span class="CourierSpan">()</span></span>, and <span class="CourierSpan"><span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span></span>. These values are in <span class="CourierSpan">\ets\inc\cdef500d.h</span>. The Availability column notes the test platform support for each resource type. The Value column lists the integer value associated with the enumerated value listed in the Resource Type column. The Notes column indicates unique characteristics of the Resource Type value used in the call. </p>
+<p>&#160;</p>
+<p>The Return Values for <span class="CourierSpan"><span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span></span> Utility columns list both the hardware ID returned in RAIDE and the <span class="CourierSpan">configXxxBrdReturn</span> field value returned in the <span class="CourierSpan">getboardinfo_str</span> data structure. The <span class="CourierSpan">configXxxBrdReturn</span> field value is based on the hardware ID, the hardware type, and other internal tests. When reviewing the hardware ID, these utilities may return emulated substitute boards or pins as the specified resource type value. For example, the call <span class="CourierSpan"><span class="CodePink">configcheck</span>(CONFIG_SPU100, -1)</span>counts both SPU-100 and SPU-112 physical boards as valid SPU-100 resources types. For test systems with Test Head Control Boards (TCBs), these utilities look for individual board components, such as MCU, ICOM, and CBIT64, not independent physical boards.</p>
+<p>&#160;</p>
+
+<table class="proto" style="margin-top: 5px; margin-left: 25px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 1200px;"
+width="1200"
+		cellpadding="2"
+        cellspacing="0">
+  <col width="20%" />
+  <col width="3%" />
+  <col width="3%" />
+  <col width="3%" />
+  <col width="3%" />
+  <col width="3%" />
+  <col width="25%" />
+  <col width="20%" />
+  <col width="20%" />
+  <tr valign="middle">
+    <th rowspan="2" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 20%;" width="20%"> <p class="TableHeadProto">Resource Type for <span class="TableHeadLeftProto"><span class="CodePink">configcheck</span><span class="CourierSpan">()</span></span>, <span class="TableHeadLeftProto"><span class="CodePink">calcheck</span><span class="CourierSpan">()</span></span>, and <span class="TableHeadLeftProto"><span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span></span> Utilities</p></th>
+    <td class="basicell" colspan="4" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;"><p class="TableHeadProto">Availability</p></td>
+    <th rowspan="2" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 3%;" width="3%"> <p class="TableHeadProto">Value</p></th>
+    <th rowspan="2" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;" width="25%"> <p class="TableHeadProto">Notes</p></th>
+    <td class="basicell" colspan="2" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;"><p class="TableHeadProto">Return Values for <span class="TableHeadProto"><span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span></span> Utility</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell" style="border-bottom-color: #666666; width: 3%;
+border-bottom-width: 3px; background-color:#CC0000;" width="3%"><p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Software/Utility_Description_Figures/configcheck_88_tech.png" width="20" height="100" alt="image" /></p></td>
+    <td class="basicell" style="border-bottom-color: #666666; width: 3%; border-bottom-width: 3px; background-color:#00FF00;" width="3%"><p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Software/Utility_Description_Figures/configcheck_200-300_tech.png" width="20" height="100" alt="image" /></p></td>
+    <td class="basicell" style="border-bottom-color: #666666; width: 3%; border-bottom-width: 3px; background-color:#003399;" width="3%"><p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Software/Utility_Description_Figures/configcheck_364-600_tech.png" width="20" height="100" alt="image" /></p></td>
+    <td class="basicell" style="border-bottom-color: #666666; width: 3%; border-bottom-width: 3px; background-color:#FFCC33;" width="3%"><p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Software/Utility_Description_Figures/configcheck_500Fam_tech.png" width="20" height="100" alt="image" /></p></td>
+    <th rowspan="1" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 1px;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 20%;" width="20%" ><p class="TableHeadProto">Hardware ID in RAIDE</p></th>
+    <th rowspan="1" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 1px;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 20%;" width="20%" ><p class="TableHeadProto">configXxxBrdReturn Field Value in getboardinfo_str Data Structure</p></th>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1</p></td>
+    <td class="basicell"><p class="TableTextProto">Only odd ISO-COMM numbers are valid.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU_ID (APU-8 HW)<br />
+    APU_ID (APU-10 HW)</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU_BRD<br />
+      CONFIG_APU10_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">2</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> uses APU-8 or APU-10 pin numbering.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU_ID (APU-8 HW)<br />
+    APU_ID (APU-10 HW)<br />
+    APU12_ID<br />
+    APU12A_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU_BRD<br />
+    CONFIG_APU10_BRD<br />
+    CONFIG_APU12_BRD<br />
+    CONFIG_APU12A_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU10_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">50</p></td>
+    <td class="basicell"><p class="TableTextProto">Only APU-10 boards are valid.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU_ID (APU-10 HW)</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU10_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU10_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">51</p></td>
+    <td class="basicell"><p class="TableTextProto">APU-8 boards are not valid. <span class="CourierSpan">pos_pin</span> uses APU-10 or APU-12 pin numbering.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU_ID (APU-10 HW)<br />
+    APU12_ID<br />
+    APU12A_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU10_BRD<br />
+    CONFIG_APU12_BRD<br />
+    CONFIG_APU12A_BRD</p></td>
+  </tr>
+    <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">59</p></td>
+    <td class="basicell"><p class="TableTextProto"> APU12A_ID boards are invalid.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU12_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">60</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> uses APU-12 pin numbering.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU12_ID<br />
+    APU12A_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12_BRD<br />
+    CONFIG_APU12A_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12A_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">82</p></td>
+    <td class="basicell"><p class="TableTextProto">Only APU12A_ID boards are valid.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU12A_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12A_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12A_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">83</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> uses APU-12 pin numbering.</p></td>
+    <td class="basicell"><p class="TableTextProto">APU12A_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_APU12A_BRD</p></td>
+  </tr>
+    <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_CBIT64</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">31</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1.</p></td>
+    <td class="basicell"><p class="TableTextProto">CBITBRD_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_CBIT64</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_CIB_BRD</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">66</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">CIB_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_CIB_BRD</p></td>
+  </tr> 
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DAAU_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">77</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">DAAU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DAAU_PIN</p></td>
+  </tr>  
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DHVR</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">3</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">DHVR_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DHVR</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPS</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">16</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">DPS_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPS</p></td>
+  </tr>  
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">35</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">DPU_ID<br />
+      DPU16_ID<br />
+      DPU16_8M_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU8_BRD<br />
+      CONFIG_DPU16_BRD<br />
+      CONFIG_DPU16_8M_BRD</p></td>
+  </tr>   
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">36</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> uses native mode pin numbering (DP0-DP15 for DPU-8 or IO0-IO32 for DPU-16) based on the physical board's position in the test head, unless the DPU-16 is in emulation mode. In this case, <span class="CourierSpan">pos_pin</span> uses the DPU-8 pin numbering (DP0-DP15) for the DPU-16. DPU-8 and DPU-16 hardware cannot be used in the same test at the same time.</p></td>
+    <td class="basicell"><p class="TableTextProto">DPU_ID<br />
+      DPU16_ID<br />
+      DPU16_8M_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU8_BRD<br />
+      CONFIG_DPU16_BRD<br />
+      CONFIG_DPU16_8M_BRD</p></td>
+  </tr>
+    <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU8_BRD</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">54</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">DPU_ID </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU8_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU16_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">55</p></td>
+    <td class="basicell"><p class="TableTextProto">DPU16_ID and DPU16_8M_ID boards are valid.</p></td>
+    <td class="basicell"><p class="TableTextProto">DPU16_ID </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU16_BRD</p></td>
+  </tr>  
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU16_8M_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">79</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">DPU16_8M_ID </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DPU16_8M_BRD</p></td>
+  </tr> 
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DRV256K</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">17</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">DRV256_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DRV256K</p></td>
+  </tr>   
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DRV64K</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">18</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">DRV_ID </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DRV64K</p></td>
+  </tr>  
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DUAL_LOOP</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">41</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">DUAL_LOOP_ID<br />
+    RTP_ID_DUAL</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DUAL_LOOP<br />
+    CONFIG_DUAL_LOOP</p></td>
+  </tr>   
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_DVI</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">19</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Up to one board is returned. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">DVI_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_DVI</p></td>
+  </tr>  
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_FSS2000</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">4</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">FSS2000_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_FSS2000</p></td>
+  </tr> 
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_FSS2010</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">5</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">FSS2010_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_FSS2010</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_GATEDRIVER</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">42</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">GD_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_GATEDRIVER</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_GPRLYS_PIN</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">32</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">GPR_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_GPRLYS_PIN</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HCMUX</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">70</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">HCMUX_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_HCMUX</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HOAL</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">6</p></td>
+    <td class="basicell"><p class="TableTextProto">If the board is not ISO-COMM based, then <span class="CourierSpan">pos_pin</span> must be -1. If board is ISO-COMM based, then <span class="CourierSpan">pos_pin</span> must match that exact position.</p></td>
+    <td class="basicell"><p class="TableTextProto">HOAL_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_HOAL</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HPU</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">58</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">HPU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_HPU</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HPUBOOSTER</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">69</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">HPU_BOOSTER_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_HPUBOOSTER</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HSDU_CHAN</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">56</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">HSDU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_HSDU_CHAN</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HVMAT_L</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">28</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported.</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported.</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_HVMAT_R</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">29</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported.</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported.</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_ICOM</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">7</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> is an ISO-COMM number. <span class="CodePink">configcheck</span>(CONFIG_ICOM, -1) returns the number of supported ISO-COMM positions. <span class="CodePink">getboardinfo</span>(CONFIG_ICOM, -1) returns the number of supported banks from eight ISO-COMM positions.</p></td>
+    <td class="basicell"><p class="TableTextProto">ISO_COM_ID<br />
+      ICOMM64T_ID
+    </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_ICOM<br />
+      CONFIG_ICOM</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_IVFR</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">61</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">ICOM_VIA_FR_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_IVFR</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_LIB</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">20</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Up to one board is returned. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">LIB_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_LIB</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT11x16_L</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">37</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">MAT11x16_ID_L<br />
+      DUAL_MAT11x16_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT11x16_L<br />
+      CONFIG_MAT11x16_L</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT11x16_R</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">38</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">MAT11x16_ID_R<br />
+    DUAL_MAT11x16_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT11x16_R<br />
+CONFIG_MAT11x16_L</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT8x8_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">8</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">MAT8x8_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT8x8_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT8x8_INPIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">9</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">MAT8x8_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MAT8x8_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MCLK</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">21</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">MCB_ID<br />
+      MCM_ID<br />
+      MCS_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MCLK<br />
+    CONFIG_MCLK<br />
+    CONFIG_MCLK</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MCU</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">33</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1.</p></td>
+    <td class="basicell"><p class="TableTextProto">MCU_ID<br />
+      MCU300_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MCU<br />
+    CONFIG_MCU</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MCU_CDB</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">34</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">MCU_CDB_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MCU_CDB</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_MPU</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">10</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">MPU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_MPU</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_PCU_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">75</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">configcheck</span>(), <span class="CodePink">getboardinfo</span>(), or <span class="CodePink">calcheck</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">PCU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_PCU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_PMCU</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">30</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">PMCU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_PMCU</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_PMU</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">22</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">PMU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_PMU</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_PMUX</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">43</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">configcheck</span>(), <span class="CodePink">getboardinfo</span>(), or <span class="CodePink">calcheck</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">PMUX_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_PMUX</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_PSU6030</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">81</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">PSU6030_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_PSU6030</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_PXI_CAGE</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">76</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">configcheck</span>(), <span class="CodePink">getboardinfo</span>(), or <span class="CodePink">calcheck</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">PXI_1100_ID<br />
+      PXI_1800_ID
+    </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_PXI_CAGE<br />
+    CONFIG_PXI_CAGE</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">48</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QHSU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">49</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QHSU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_RF_BRD</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">67</p></td>
+    <td class="basicell"><p class="TableTextProto">Uses internal tests to determine valid resources.</p></td>
+    <td class="basicell"><p class="TableTextProto">QHSU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_RF_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_RF_PIN</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">68</p></td>
+    <td class="basicell"><p class="TableTextProto">Uses internal tests to determine valid resources.</p></td>
+    <td class="basicell"><p class="TableTextProto">QHSU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QHSU_RF_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QLM</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">63</p></td>
+    <td class="basicell"><p class="TableTextProto">Uses internal tests to determine valid resources</p></td>
+    <td class="basicell"><p class="TableTextProto">RTP_ID_QLM</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QLM</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMS_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">11</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QMS_ID<br />
+      QMS_ID_T</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMS_BRD<br />
+    CONFIG_QMST_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMS_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">12</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QMS_ID<br />
+QMS_ID_T</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMS_BRD<br />
+CONFIG_QMST_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMST_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">71</p></td>
+    <td class="basicell"><p class="TableTextProto">QMS board must have turbo feature.</p></td>
+    <td class="basicell"><p class="TableTextProto">QMS_ID_T</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMST_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMST_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">72</p></td>
+    <td class="basicell"><p class="TableTextProto">QMS board must have turbo feature.</p></td>
+    <td class="basicell"><p class="TableTextProto">QMS_ID_T</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QMST_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QOM</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">62</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">RTP_ID_QOM</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QOM</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QPLU_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">64</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QPLU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QPLU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QPLU_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">65</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QPLU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QPLU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QTMU_BRD</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">39</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QTMU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QTMU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_QTMU_PIN</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">40</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">QTMU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_QTMU_BRD</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RCV256K</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">23</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">RCV256_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RCV256K</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RCV64K</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">24</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">RCV_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RCV64K</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RF3000</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>*&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">44</p></td>
+    <td class="basicell"><p class="TableTextProto">Applies to the BT-2000 platform. <span class="CourierSpan">pos_pin</span> = -1 is not supported.</p></td>
+    <td class="basicell"><p class="TableTextProto">RF3_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RF3000</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RF6MEAS</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>*</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">53</p></td>
+    <td class="basicell"><p class="TableTextProto">Applies to the BT-2000 platform. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">RF6MEAS_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RF6MEAS</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RF6SRC</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>*</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">52</p></td>
+    <td class="basicell"><p class="TableTextProto">Applies to the BT-2000 platform. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">RF6SRC_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RF6SRC</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RFSRC_COMB</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>*</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">45</p></td>
+    <td class="basicell"><p class="TableTextProto">Applies to the BT-2000 platform. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">RFSRC_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RFSRC_COMB</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_RTP</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">46</p></td>
+    <td class="basicell"><p class="TableTextProto">QOM and QLM boards are valid. <span class="CodePink">getboardinfo</span>() does not differentiate between these boards in the return data.</p></td>
+    <td class="basicell"><p class="TableTextProto">RTP_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_RTP</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPEC_CAGE</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">78</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> = -1 is not supported.<br />
+    <span class="CourierSpan">pos_pin</span> = 1 is SPEC_CAGE_A.<br />
+    <span class="CourierSpan">pos_pin</span> = 2 is SPEC_CAGE_B.<br />
+    <span class="CourierSpan">pos_pin</span> = 3 is SPEC_CAGE_A and B.<br />
+    Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">SPEC_CAGE_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPEC_CAGE</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU100</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">13</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">SP1_ID<br />
+      SP112_ID
+    </p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU100<br />
+      CONFIG_SP112</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU112</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">73</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">SP112_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_SP112</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_SP112BOOSTER</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">74</p></td>
+    <td class="basicell"><p class="TableTextProto">Only even ISO-COMM numbers are valid.</p></td>
+    <td class="basicell"><p class="TableTextProto">SP112_BOOSTER_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_SP112BOOSTER</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU250</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">57</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">SPU250_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU250</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU500</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">14</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">SPU5_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_SPU500</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_TMU</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">25</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">TMU_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_TMU</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_TMUX</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">26</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">TMUX_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_TMUX</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_VI2K</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">47</p></td>
+    <td class="basicell"><p class="TableTextProto">Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">VI2K_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_VI2K</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_WCU</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#00FF00;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">15</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">WCU_ID<br />
+    WCU200_ID<br />
+    WCUR1_ID<br />
+    WCU16K_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_WCU<br />
+    CONFIG_WCU<br />
+    CONFIG_WCU<br />
+    CONFIG_WCU16K</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_WCU16K</p></td>
+    <td class="basicell" style="background-color:#CC0000;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#003399;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">80</p></td>
+    <td class="basicell"><p class="TableTextProto">&nbsp;</p></td>
+    <td class="basicell"><p class="TableTextProto">WCU16K_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_WCU16K</p></td>
+  </tr>
+  <tr valign="top">
+    <td class="basicell"><p class="TableTextProto">CONFIG_XCBIT</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFFFFF;"><p>&#160;</p></td>
+    <td class="basicell" style="background-color:#FFCC33;"><p>&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">27</p></td>
+    <td class="basicell"><p class="TableTextProto"><span class="CourierSpan">pos_pin</span> must be -1. Not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">()</span>.</p></td>
+    <td class="basicell"><p class="TableTextProto">XCBIT_ID</p></td>
+    <td class="basicell"><p class="TableTextProto">CONFIG_XCBIT</p></td>
+  </tr>    
+</table>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">0 -- The <span class="CourierSpan">ResourceType</span> at <span class="CourierSpan">pos_pin</span> 
+ position does not exist in tester.</p>
+
+<p class="Normal-Indent">Nonzero -- The number of resources of the specified type.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeGray">ret</span> = <span class="CodePink">configcheck</span>(<span class="CodePurple">CONFIG_DVI</span>);</p>
+<p class="CodeComment">// ret = 1: A DVI resource is in the tester; ret = 0: DVI is not present.</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeGray">ret</span> = <span class="CodePink">configcheck</span>(<span class="CodePurple">CONFIG_APU_PIN</span>, 
+ 15);</p>
+<p class="CodeComment">// ret = 1: APU pin 15 is present; ret = 0: APU pin 
+ 15 does not exist.</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeGray">ret</span> = <span class="CodePink">configcheck</span>(<span class="CodePurple">CONFIG_FSS</span>);</p>
+<p class="CodeComment">// ret = 2: 2 FSS resources are in the system; ret 
+ = 0: no FSS in the test system.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan"><span class="CodePink">configcheck</span><span class="CourierSpan">()</span></span> utility checks if a resource of the specified 
+ type and pin or ISO-COMM position exists in the tester. If 
+ <span class="CourierSpan">pos_pin</span> is a negative number, <span class="CourierSpan"><span class="CodePink">configcheck</span><span class="CourierSpan">()</span></span> returns the number 
+ of resources present of the specified type. The 
+ return value is 1 if the resource exists or 0 if the resource 
+ does not exist.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back 
+ to Miscellaneous Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">10.0 (EV 2015A[2015.1.2.IR1])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

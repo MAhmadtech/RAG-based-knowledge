@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 41H: PSQ Trigger Clock Source-Clocking</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 41H: PSQ Trigger Clock Source-Clocking</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that each MCU channel can be source-clocked from the 
+ PSQ trigger clock in a DPU pattern.&#160;&#160;It checks MCU channels 0 and 1 by 
+ connecting the clock channel's output to the direct inputs of a QTMU via 
+ the diag. board. </p>
+
+<p>&#160;</p>
+
+<p>The QTMU is put into the EventCounter mode, and the 'start' channel 
+ is connected to the direct input.&#160;&#160;A pattern is run that generates six 
+ MCU trigger clocks.&#160;&#160;The TMU is read to check that it got six edges.&#160;&#160;Then, 
+ the TMU is put into Frequency Analysis mode and the same pattern is run 
+ again.&#160;&#160;This time, the TMU is read and each value is checked to make sure 
+ it happened at the correct time in the pattern. </p>
+
+<p>&#160;</p>
+
+<p>Next, the test checks MCU channels 2 through 15 by using the clock edge 
+ counter on the diag. board.&#160;&#160;Each MCU channel is tied to the diag. board 
+ counter and put into the CLKPSQ Source mode.&#160;&#160;A pattern runs that generates 
+ six MCU trigger clocks, and the diag. board counter is read to make sure 
+ it is '6.' </p>
+
+<p>&#160;</p>
+
+<p>Finally, the test connects each MCU channel to the diag. board counter 
+ and runs a pattern that doesn't generate any MCU trigger clocks.&#160;&#160;The diag. 
+ board counter is read and checked to be '0.'</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_41_digital_integration_test.html">Back to Test 41 - Digital Integration Test</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_41I_DPU_High_Voltage_Attenuator_Path_Test.html">Test 41I: DPU High Voltage Attenuator Path Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

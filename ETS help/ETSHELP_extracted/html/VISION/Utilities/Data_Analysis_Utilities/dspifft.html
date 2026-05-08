@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>ifft( ), dspifft( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="ifft" />
+   <MSHelp:Keyword Index="F" Term="dspifft" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="ifft"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">ifft</span>( ), <span class="CodePink">dspifft</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">ifft() <span style="font-family: Arial, sans-serif; color: #000000;">or</span> 
+ dspifft(), status, points;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">RealInName, ImagInName, RealOutName, ImagOutName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">dspifft</span>(RealInName, ImagInName, RealOutName, ImagOutName, <span class="CodeGray">points</span>);<br />&#160;</p>
+
+<p class="NOTE--Text">NOTE: For DPU-16, QHSU, and SPU-112 DSPs, a call to <span class="CourierSpan">dspgenffttwids()</span> 
+ is required before any <br />
+FFT-related utility calls. See the examples below for clarification.<br />
+Also see the <span class="CourierSpan"><a 
+ href="dspgenffttwids.html">dspgenffttwids()</a></span> help topic for more 
+ examples and details.<br />
+This requirement does not apply to host FFT processes or FFT-related utilities.</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">RealInName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing an existing named source 
+ work area filled <br />
+with real inputs.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">ImagInName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing an existing named source 
+ work area filled <br />
+with imaginary inputs.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">RealOutName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing a destination work 
+ area where the real portion <br />
+of the results go.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">ImagOutName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing a destination work 
+ area where the imaginary <br />
+portion of the results go.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">points</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Number of points in the IFFT.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">For <span class="CourierSpan">dspifft()</span>, 
+ valid values are as follows:</p>
+<p style="margin-left: 144px; text-indent: -120px;">For QMS, SPU-100, HPU: 
+ 256, 512, 1024, 2048, or 4096.</p>
+<p style="margin-left: 144px; text-indent: -120px;">For DPU-16, QHSU, SPU-112: 64, 
+ 128, 256, 512, 1024, 2048, 4096, 8192, <br />
+or 16384.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>:&#160;&#160;SUCCESS 
+ (0) if OK; nonzero (fatal error number) on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Example 1: For HPU, QMS, and SPU-100 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 666px;"
+		cellspacing="0"
+		width="666">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Compute a 1024 point IFFT on the data set called 
+ "RealInput", "ImagInput" <br />
+// and store the real and imaginary results in "RealOut" and 
+ "ImagOut" </p>
+<p class="CodeBlack"><span class="CodePink">dspifft</span> ("RealInput", "ImagInput", "RealOut", "ImagOut", 
+ <span class="CodeRed">1024</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Example 2: For QHSU and SPU-112 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Suppose group '1000' was formed by QHSU-0, QHSU-1 
+ and QHSU-2</p>
+<p class="CodeComment">// Call dspgenffttwids(), normally in UserInit(), only once</p>
+<p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_QHSU, <span class="CodeRed">1000</span>, <span class="CodePurple">FFT_1K</span>|<span class="CodePurple">FFT_4K</span>|<span class="CodePurple">FFT_16K</span>, 
+ <span class="CodePurple">REAL_FFT</span> );<br />&#160;</p>
+<p class="CodeComment">// Later in the test, compute a 1k IFFT on group 
+ '1000' and <br />
+// store real and imaginary results in "Real_1k" and "Imag_1k"</p>
+<p class="CodeBlack"><span class="CodePink">dspifft</span>("RealInput", 
+ "ImagInput", "Real_1k", "Imag_1k", <span class="CodeRed">1024</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Example 3: For DPU-16 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 650px;"
+		cellspacing="0"
+		width="650">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Suppose group 'myGrp' was formed by DPU-16's site0, 
+ site1 and site16<br />
+// Call dspgenffttwids(), normally in UserInit(), only once</p>
+<p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_DPU16, "myGrp", <span class="CodePurple">FFT_1K|FFT_4K|FFT_16K, 
+ REAL_FFT, MS_ALL</span>);<br />&#160;</p>
+<p class="CodeComment">// Later in the test, compute a 16k IFFT on group 
+ 'myGrp' and store<br />
+// real and imaginary results in "Real_16k" and "Imag_16k"</p>
+<p class="CodeBlack"><span class="CodePink">dspifft</span>("RealInput", 
+ "ImagInput", "Real_16k", "Imag_16k", <span class="CodeRed">16384</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.03a</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility computes the points, point radix-2 Inverse 
+ Fast Fourier Transform of the input data and stores the real and imaginary 
+ results. The 
+ input is a complex floating point array of <span class="CourierSpan">points</span> 
+ size. </p>
+
+<p>&#160;</p>
+
+<p>Normally, you use this routine on data obtained from a <span class="CourierSpan">dspfft()</span> function to recreate a signal in 
+ the time domain. You 
+ can also use it to filter out unwanted frequency components and proceed 
+ with further analysis in the time domain. </p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">3.2 [2014B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,559 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>mcuconnect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="mcuconnect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="mcuconnect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">mcuconnect</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">mcuconnect</span>() retval, channel;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">resources;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">retval = <span class="CodePink">mcuconnect</span>(channel, <span class="CodeGray">resources</span>, ...);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">channel</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A clock channel to connect the specified resources 
+ to.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid channels:</p>
+<p class="TableText25pxIndentProto">MCU_CH0 = 0 to MCU_CH15 = 15<br />
+MCU_CHLOFF = -2<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">resources</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A constant character pointer containing a list of resources 
+ to connect to the specified <span class="CourierSpan">channel</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<p style="margin-bottom: 1px;"><span class="CourierSpan">status:</span></p>
+<!--(Table)=========================================================-->
+<table class="util_returns" style="margin-top: 0px;" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<h4>Single Resource Example 1</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">//PROGRAM A MASTER CLOCK CHANNEL TO CLOCK AN APU'S DIGITIZER.</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment">// Program the MAIN Frequency source to 25 MHz</p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span>(MCU_MAIN, <span class="CodeRed">25.0</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Channel 0 will be in Clock mode at 100 kHz, ClkA is connected to MCU_MAIN by default.</p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span>(MCU_CH0, MCU_CLK, <span class="CodeRed">250</span>, MCU_CLKA, MCU_TRIGNORMAL, <span class="CodeRed">0</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(MCU_CH0, <span class="CodeBrick">"Seq 1"</span>, <span class="CodeBrick">"CLEAR, 1024 On"</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(MCU_CH0, <span class="CodeBrick">"Seq 2"</span>, <span class="CodeBrick">"500 On, 24 Off, 500 On"</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(MCU_CH0, <span class="CodeBrick">"Apu0"</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Program APU pin 0 to force 5 V and to digitize current.</p>
+<p class="CodeBlack"><span class="CodePink">apuset</span>( <span class="CodeRed">0</span>, APU_FV, <span class="CodeRed">5.0</span>, APU_10V, APU_10MA, PIN_TO_VI );</p>
+<p class="CodeBlack"><span class="CodePink">apuadcmode</span>(<span class="CodeRed">0</span>, APU_MI, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set Timeout to 15 ms, pattern should finish in 10 ms.</p>
+<p class="CodeBlack"><span class="CodePink">mcutimeout</span>(<span class="CodeRed">15000</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcustart</span>(<span class="CodeBrick">"Seq 1"</span>, NULL);</p>
+<p class="CodeBlack"><span class="CodePink">mcustop</span>( );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Move 1024 data points from APU FIFOs to computer memory</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">blockread</span>(<span class="CodeRed">0</span>, <span class="CodeRed">1024</span>);</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"Current 1"</span>, NAMEARRAY_APUPINADC, <span class="CodeRed">0</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Now run it again with a different sequence.</p>
+<p class="CodeBlack"><span class="CodePink">mcustart</span>(<span class="CodeBrick">"Seq 2"</span>, NULL);</p>
+<p class="CodeBlack"><span class="CodePink">mcustop</span>( );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// move 1000 data points from APU FIFOs to computer memory</p>
+<p class="CodeBlack"><span class="CodePink">blockread</span>(<span class="CodeRed">0</span>, <span class="CodeRed">1000</span>);</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"Current 2"</span>, NAMEARRAY_APUPINADC, <span class="CodeRed">0</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Single Resource Example 2</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// CLOCK AN APU AWG WITH A FREE RUNNING CLOCK ON CHANNEL 2.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Load a sine wave into an APU's AWG RAM.</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> sin_pattern[<span class="CodeRed">500</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> i = <span class="CodeRed">0</span>; i &lt; <span class="CodeRed">500</span>; i++)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// 1MHz clock rate / 500 samples = 2 kHz sine wave</p>
+<p class="Code25pxIndent">sin_pattern[i] = <span class="CodeRed">10.0</span> * sin((<span class="CodeBlue">double</span>) (i * (PI / <span class="CodeRed">180</span>)));</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodePink">apuawgloader</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Sin wave"</span>, APU_FI, APU_10V, APU_10MA, sin_pattern, <span class="CodeRed">500</span>);</p>
+<p class="CodeBlack"><span class="CodePink">apuset</span>(<span class="CodeRed">0</span>, APU_FIAWG, <span class="CodeRed">0.0</span>, APU_10V, APU_10MA, PIN_TO_VI);</p>
+<p class="CodeBlack"><span class="CodePink">apuawgselect</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Sin wave"</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Connect Clock channel 2 to apu pin 0</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(MCU_CH2, <span class="CodeBrick">"Apu0"</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Program the AUX Frequency source to 40 MHz</p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span>(MCU_AUX, <span class="CodeRed">40.0</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Make sure ClkB is connected to the AUX freq source</p>
+<p class="CodeBlack"><span class="CodePink">mcuclksource</span>(MCU_CLKB, MCU_AUX);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Start channel 2 in Free Running mode at 1 MHz.</p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span>(MCU_CH2, MCU_FREERUN, <span class="CodeRed">40</span>, MCU_CLKB);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Clock channel 2 is now running.</p>
+<p class="CodeComment">// Wait 10 ms.</p>
+<p class="CodeBlack"><span class="CodePink">lwait</span>(<span class="CodeRed">10000</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Now stop all Free Running clocks.</p>
+<p class="CodeBlack"><span class="CodePink">mcustop</span>(MCU_STOPFREERUN);</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility connects or disconnects one or more resources to the specified 
+ clock channel. If 
+ this routine is called while the clocks are already running, a utility 
+ error is returned. If 
+ the channel parameter is MCU_CH0 &#8211; MCU_CH15, the specified resources are 
+ connected to that clock channel. If 
+ the channel parameter is equal to MCU_CHLOFF, then the specified resources 
+ are disconnected from any clock channels they are connected to. It 
+ is NOT an error to try to disconnect a resource that is not already connected. 
+ There will just be no action on that resource.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">resources</span> parameter is a constant 
+ character string in which only certain keywords are accepted. Any other 
+ characters or words return a utility error. 
+ Acceptable keywords are as follows:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 450px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="450">
+<col width="30%" />
+<col width="10%" />
+<col width="30%" />
+<col width="30%" />
+
+<tr valign="middle">
+<td class="basicell" style="width: 30%;" width="30%">
+<p class="TableTextCenterProto">&quot;APU0&quot;</p></td>
+<td class="basicell" style="width: 10%;" width="10%">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell" style="width: 30%;" width="30%">
+<p class="TableTextCenterProto">&quot;APU255&quot;</p></td>
+<td class="basicell" style="width: 30%;" width="30%">
+<p class="TableTextProto">APU or <br />
+APU-10 pins*</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;APU12_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;APU12_1023&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">APU-12 pins*</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;DHVR0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;DHVR255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;FSS0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;FSS255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;GROUP256&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;GROUP32767&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;HPU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;HPU255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;ICOM0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;ICOM255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">ISO-COMM <br />
+connections</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;MPU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;MPU255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+  <td class="basicell">
+  <p class="TableTextCenterProto">&quot;QHSU0&quot;</p></td>
+  <td class="basicell">
+  <p class="TableTextCenterProto">up to</p></td>
+  <td class="basicell">
+  <p class="TableTextCenterProto">&quot;QHSU255&quot;</p></td>
+  <td class="basicell">
+  <p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;QMS0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;QMS127&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">QMS pins*</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;RTP0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;RTP255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;SP100_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;SP100_255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">&quot;SP112_0&quot;</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">up to</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">&quot;SP112_255&quot;</p></td>
+  <td class="basicell"><p class="TableTextProto">&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;SP250_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;SP250_255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;SP500_0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;SP500_255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;WCU0&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">up to</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;WCU255&quot;</p></td>
+<td class="basicell">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;ALL&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="TableTextProto">All pins in <br />
+the test system</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextCenterProto">&quot;OFF&quot;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="TableTextProto">No pins<br />
+(disconnect all pins)</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="NOTE--Text">*NOTE:<br />
+The APU keyword specifies APU pin numbers. If 
+ an APU pin is connected to a clock channel, the seven other pins on the 
+ same APU board are also connected to the same clock channel.<br />
+<br />
+QMS pins are also specified as pin numbers. If 
+ a QMS pin is connected to a clock channel, the adjacent pin is also connected 
+ to the same clock channel.<br />
+<br />
+If an APU-12 pin is connected to a clock channel, the other five APU-12 
+ pins on that bank are also connected to the same clock channel.</p>
+
+<p>&#160;</p>
+
+<p>Some examples of resources character strings:</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">"FSS0 - FSS3"</p>
+
+<p class="Normal-Indent">"Apu0, Apu8"</p>
+
+<p class="Normal-Indent">"Group1000"</p>
+
+<p class="Normal-Indent">"ICOM0 - ICOM5"</p>
+
+<p>&#160;</p>
+
+<p>Spaces, commas, hyphens, and lower-case letters in the string are valid. Keywords 
+ are checked to ensure that the specified resource is in the test head. For example, 
+ if "FSS0" is specified and no FSS board is at channel 
+ 0, a utility error is returned. Another 
+ example that returns an error is if "WCU3" is specified and 
+ a different resource, such as a FSS, is at channel 3. If 
+ the "-" is used to specify a range, the two keywords in the 
+ range must be a multiple board resource such as the FSS or WCU. The 
+ "ALL" keyword connects all available resources to the specified 
+ clock channel. The 
+ "OFF" keyword disconnects all resources that are currently 
+ connected to the specified clock channel.</p>
+
+<p>&#160;</p>
+
+<p>The "GROUP" keyword specifies groups of resources that have 
+ been set up with the utility <a href="../MS_Group_Utilities/msgroup.html"><span class="CourierSpan">msgroup()</span></a> 
+ or <a href="../MS_Group_Utilities/groupset.html"><span class="CourierSpan">groupset()</span></a>. All 
+ resources in the group are connected to the specified clock channel. If the 
+ group number is invalid, a utility error is returned.</p>
+
+<p>&#160;</p>
+
+<p>This utility takes a variable parameter list much like <span class="CourierSpan"><span class="CodePink">sprintf</span>()</span> does, which allows for simple formatting of string parameters. An 
+ example of how to use this syntax is as follows:<br />&#160;</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="Code25pxIndent"><span class="CodeBlue">#define</span> I_DIGITIZE 4</p>
+<p class="Code50pxIndent"><span class="CodePink">mcuconnect</span>(MCU_CH0, <span class="CodeBrick">&quot;WCU%d&quot;</span>, I_DIGITIZE);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="MCU_utilities.html">Back to Master Clock Unit (MCU) Utilities</a></p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">5.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.</p> 
+</body>
+</html>

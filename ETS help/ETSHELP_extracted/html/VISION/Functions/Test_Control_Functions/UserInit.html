@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>UserInit( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="UserInit" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="UserInit"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">UserInit</span>(&#160;)</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="CodeBlack">BOOL&#160; UserInit(void);</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">UserInit</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<p class="Util-Text">none</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p> 
+ Returning a value of FALSE(0) exits the test program and returns you 
+ to either the Shell or Developer Studio (depending on which tool was used 
+ to invoke the application).</p>
+
+<p> 
+ Returning a value of TRUE(1) continues running the test program and 
+ proceeds to the Test Executive "Main" screen (which includes 
+ the Run, Controls, View Summary, and Exit buttons).</p>
+
+<p> 
+ Returning a value of '2' continues running the test program and proceeds 
+ to the Test Executive "Test" screen (which includes the Test, 
+ Quit, and Special Test buttons).</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack"
+	style="color: #000000;">{</p>
+<p class="CodeBlack"
+	style="margin-left: 75px; color: #000000;"><span class="CodeBlue">char</span> 
+ <span class="CodeGray">tmpbuf</span>[<span class="CodePurple">_MAX_PATH</span>];</p>
+<p class="CodeBlack"
+	style="margin-top: 0;
+			margin-bottom: 0;
+			margin-left: 75px;">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">///////////////////////////////////////////////</p>
+<p class="CodeComment" style="margin-left: 75px;">// Setup and Initialize the Datasheet in 
+ the <br />
+// Test Program</p>
+<p class="CodeComment" style="margin-left: 75px;">//</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span style="color: #800000;">strcpy</span><span 
+ style="color: #000000;">(</span><span class="CodeGray">tmpbuf</span>, 
+ <span class="CodePink">GetTestMainVariable</span><span style="color: #000000;">(DS_FILE));</span></p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodeBlue">if</span> 
+ <span style="color: #000000;">(</span> <span class="CodePink">DSinit</span><span 
+ style="color: #000000;">(</span> <span class="CodeGray">tmpbuf</span>, 
+ <span style="color: #000000;">dsformat))</span></p>
+<p class="CodeBlack"
+	style="margin-left: 75px; color: #000000;">{</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodePink">etsMessageBox</span><span 
+ style="color: #000000;">(</span><span style="color: #000080;">"Could 
+ Not Initialize DataSheet !!"</span>, MB_OK | MB_ICONSTOP<span style="color: #000000;">);</span></p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodeBlue">return</span> 
+ FALSE;</p>
+<p class="CodeComment" style="margin-left: 100px;">// Abort Run of UserApp.DLL and<br />
+// exit TestExecutive</p>
+<p class="CodeBlack"
+	style="margin-left: 75px; color: #000000;">}</p>
+<p class="CodeBlack"
+	style="margin-top: 0;
+			margin-bottom: 0;
+			margin-left: 75px;">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">//////////////////////////////////////////////////</p>
+<p class="CodeComment" style="margin-left: 75px;">// Set up and Initialize Operator Instructions</p>
+<p class="CodeComment" style="margin-left: 75px;">//</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodePink">SetOperatorInstruction</span><span 
+ style="color: #000000;">(1,</span> <span style="color: #000080;">"Enable 
+ Handler"</span><span style="color: #000000;">);</span></p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodePink">SetOperatorInstruction</span><span 
+ style="color: #000000;">(2,</span> <span style="color: #000080;">"For 
+ Handler Status type &lt;F4&gt;"</span><span style="color: #000000;">);</span></p>
+<p class="CodeBlack"
+	style="margin-top: 0;
+			margin-bottom: 0;
+			margin-left: 75px;">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">///////////////////////////////////////////////</p>
+<p class="CodeComment" style="margin-left: 75px;">// Set up and Initialize General Purpose 
+ <br />
+// Switches and integers</p>
+<p class="CodeComment" style="margin-left: 75px;">//</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodePink">SetGlobalSwitchName</span><span 
+ style="color: #000000;">(GP2,</span> <span style="color: #000080;">"General 
+ Purpose ON/OFF Switch#2:"</span><span style="color: #000000;">);</span></p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodePink">SetGlobalIntegerName</span><span 
+ style="color: #000000;">(GPI1,</span> <span style="color: #000080;">"General 
+ Purpose Integer Switch#1:"</span><span style="color: #000000;">);</span></p>
+<p class="CodeBlack"
+	style="margin-top: 0;
+			margin-bottom: 0;
+			margin-left: 75px;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodeBlue">return</span> 
+ TRUE;</p>
+<p class="CodeComment" style="margin-left: 75px;">// Returning FALSE aborts loading of 
+ test</p>
+<p class="CodeComment" style="margin-left: 75px;">// program and exits Test Executive.</p>
+<p class="CodeBlack"
+	style="color: #000000;">}</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The TestMain module calls the <span class="CourierSpan">UserInit()</span> 
+ function once near the beginning of test execution, after initializing 
+ all Global variables and Global Switches. <span class="CourierSpan">UserInit()</span> is 
+ called before the program responds to user input from the mouse or keyboard.</p>
+
+<p>&#160;</p>
+
+<p>In the skeleton <span class="CourierSpan">UserInit()</span> function supplied 
+ by Eagle Test, you have the option to set up data sheet initialization, 
+ operator instructions in the test menu, and names for General 
+ Purpose Switches and integers. Also, <span class="CourierSpan">UserInit()</span> 
+ is where most tester initialization is done. Functions 
+ that are required to occur only during the initialization phase of the 
+ test procedure should be placed here.</p>
+
+<p>&#160;</p>
+
+<p>Returning FALSE from this function aborts execution of the Test 
+ Executive and returns control to either the main ETS Shell or to the developer, 
+ depending on which environment initiated the application.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_control_functions.html">Back to Test Control Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>Utility Description Revision:</h2>
+
+<p class="Normal-Indent">2.0</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

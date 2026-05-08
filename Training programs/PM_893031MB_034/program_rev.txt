@@ -1,0 +1,453 @@
+TM_893031MB_008		6/2/20		First release		JDear
+
+TM_893031MB_009		6/12/20		KTIONGSON
+	- Copy of TM_893031MB_008
+	- Fixed datalog errors on post continuity test.
+	- Changed VDS_LOW_1 AWG threshold to fix test 95.31-34 Vds_OCP_Outx_LS_Vbb12_Posttrim issue.
+	- PLL_Posttrim reading offset on site 3 failing at the upper limit, test is CAS, limit adjusted temporarily for site 3 only.
+	  	Test 22.138 PLL_Posttrim changed FT/CILL limit to 3.6 Mhz.
+	  	Test 22.140 CAS_PLL_Motor_Frequency changed FT/CILL limit to 27 kHz.
+	  	Test 22.141 PLL_Posttrim_Reference changed limit to 3.5 MHz.
+	- FT limits changed on Pre and Post Continuity test.
+	- FT limits changed on BG_trim simulations. 
+	- Updated RDSon and VDS_monitor test blocks.
+
+TM_893031MB_010		7/01/20		KTIONGSON
+	- Copy of TM_893031MB_009
+	- Changed Dead_time/slew tests thresholds.
+	
+PM_893031MB_000		7/03/20		KTIONGSON
+	- Copy of TM_893031MB_010
+	- First production released program.
+	
+TM_893031MB_011		7/03/20		KTIONGSON
+	- Copy of TM_893031MB_010
+	- Updated Misc_Funtions.cpp.
+	- Updated RDSON test block.
+	- Changed some few continuity test limits.
+
+TM_893031MB_012		7/20/20		Coach
+	- Copy of TM_893031MB_011
+	- Updated continuity test limits FVMI for 32ET. 
+	
+TM_893031MB_013		7/20/20		Coach
+	- Copy of TM_893031MB_012
+	- Updated limit Tslew_LSon_A_Code8
+
+TM_893031MB_014		7/21/20		Coach
+	- Copy of TM_893031MB_013
+	- Updated continuity test limits FVMI for 32ET. 
+	
+TM_893031MB_015		7/21/20		Coach
+	- Copy of TM_893031MB_014
+	- Updated continuity test limits FVMI for 32ET. 
+
+TM_893031MB_016		7/22/20		Coach
+	- Copy of TM_893031MB_015
+	- Fixed TSD FOR COLD FOR 32ET.
+	
+PM_893031MB_001		7/23/20		Coach
+	- Copy of TM_893031MB_016
+	- Release for production.
+
+
+PM_893031MB_002		9/11/20		JDear
+	- Copy of PM_893031MB_001	
+	- Performed TTR to reduce test time from ~14.5 sec to ~10.5 sec, quad site
+                           
+PM_893031MB_006_TTR		3/11/21		DOblea/JDear
+	- Copy of PM_893031MB_002 	
+	- Include program changes in Rev02 to Rev06 
+		PM_893031MB_002		10/14/20		Eldelacruz
+			1. Direct copy of PM_893031MB_001
+			2. Removed TTL from handler selection
+
+		PM_893031MB_003		01/15/21		RCorvera
+			1. Direct copy of PM_893031MB_002
+			2. Corrected the datalogging of delta offstate leakage tests then set new limits.
+			3. Adjusted some offstate leakage test parameters due to marginality.
+
+		EM_893031MB_004	01/21/21		RCorvera
+			1.Direct copy of E/PM_893031MB_003
+			2.Widened limits of Delta offstate leakage tests. Offstate Leakage test is newly released on this device.
+			  Review/SPAT will be done after 6 fab lots.
+
+
+		EM_893031MB_005	01/23/21		RCorvera
+			1.Direct copy of E/PM_893031MB_004.
+			2.Update program limit for test 925.46 NEG_LLL_DELTA_post_p13_VBB1_fvmi
+
+		EM_893031MB_006	01/24/21		RCorvera
+			1.Direct copy of E/PM_893031MB_005.
+			2.Relax lower limit on AMB and cold CI for test# 1.50 OS_pre_PAD_R_25uA.
+				CI AMB LL FROM 56 TO 44 KOHMS
+				CI COLD LL FROM 100 TO 68
+	-Include new CAS 11885
+
+PM_893031MB_006_TTR2		3/11/21		DOblea/JDear
+	-Copy of TM_893031MB_006_TTR
+	-Fix repeatability issue at BG and PLL Trim
+
+PM_893031MB_007			4/20/21		DOblea/JDear
+	-Copy of TM_893031MB_006_TTR2	
+	-Production Release
+	-Changed limits of the FF parameters:
+		1. test# 22.139:PLL_Trimmed_vs_Target at CI_cold(UL) from 100kHz to 150kHz 
+		2. test# 95.5:HS_Gatescreen_Delta_I at FT_hot(LL) from -15uA to -0.5uA, (UL) from 15uA to 0.5uA || CI_hot(LL) from -20uA to -0.55uA, (UL) from 20uA to 0.55uA
+		3. test# 95.11:LS_Gatescreen_Delta_I at FT_hot(LL) from -15uA to -0.5uA, (UL) from 15uA to 0.5uA || CI_hot(LL) from -20uA to -0.55uA, (UL) from 20uA to 0.55uA
+		4. test#925.5:POS_LLL_post_p13_VBB1_fvmi at CI-Amb(UL) from 110.067uA to 119.388uA
+		5. test#925.11:POS_LLL_OS_post_p18_VBB2_fvmi at CI-Amb(UL) from 107.997uA to 120.3uA
+		6. test#1.14:OS_post_p19_OUTC_fimv at CI-Amb(UL) from 108.465uA to 131.72uA	
+		7. test#925.20:POS_LLL_OS_post_p19_OUTC_fvmi at CI-Cold(UL) from 12.225uA to 13.963uA
+		8. test#1.7:POS_LLL_pre_p14_LSS1_fvmi at CI-Cold(UL) from 113.318uA to 122.116uA
+		9. test#925.18:POS_LLL_OS_post_p12_OUTA_fvmi at CI-Cold(UL) from 12.145uA to 13.549uA
+
+GM_893031MB_007A		4/27/21		DOblea
+	-Copy of PM_893031MB_007	
+	-Open the limits for the ff parameters at FT options only(FT-Hot, FT-Amb, and FT-Cold)
+		1. test# 10.16: EE_CHECK_Reg_9
+		2. test# 10.17: EE_CHECK_Reg_10
+		3. test# 10.18: EE_CHECK_Reg_11
+		4. test# 10.19: EE_CHECK_Reg_12
+		5. test# 10.20: EE_CHECK_Reg_13
+		6. test# 10.21: EE_CHECK_Reg_14
+		
+GM_893031MB_007B		4/28/21		DOblea
+	-Copy of PM_893031MB_007	
+	-Relax limit at CI_Cold(LL) of test#  50.47: VBB40V_Comp_OutB_90PCT_OFFSET from -75mV to -95mV
+	
+
+PM_893031MB_008		5/07/21		DOblea/Eldelacruz
+	-Copy of GM_893031MB_007B.
+	- Release as Production Program.
+	
+GM_893031MB_008A		5/07/21		DOblea/Eldelacruz
+	-Copy of PM_893031MB_008
+	-Relax limit at CI_Cold(LL) of test#  50.44: VBB40V_Comp_OutB_10PCT_OFFSET from -75mV to 90mV
+
+PM_893031MB_009			6/16/21		DOblea
+	-Copy of GM_893031MB_008A
+	-Production Release
+	
+
+TM_893031MB_017			8/26/21		J.Villanueva
+ -A direct copy of PM_893031MB_009
+ -Increase force voltage from 1V to 1.5V for T1.34/T925.29 (CP1 fvmi pre/post offstate leakage tests) due to marginality at LL.
+ -Relax some offstate leakage tests to improve CPK
+ -Change limits of T95.11_LS_Gatescreen_Delta_I: FT HOT (LL) from  -0.5uA to -0.7uA, (UL) from  0.5uA to 0.7uA and CI HOT(LL) from  -0.55uA to -0.75uA, (UL) from 0.55uA to 0.75uA
+ 
+TM_893031MB_018			9/1/21		J.Villanueva
+ -A direct copy of TM_893031MB_017
+ -Enable AIC in the program
+ -Enable cable swap check in the program
+ -Added alphanumeric password for CAS Check
+ -Remove EEPROM_Block_Erase at EE_Check test block to avoid erasing of X-coordinate/other metadata.
+ -Relax upper limits of non-CAS tests to further improve CPK (T35.50, T35.51, T97.33)
+ -Change trim target from 1200mV to 1250mV for OCP to improve CPK  of T95.50_CAS_Iocp_OutA_LS_VBB12_posttrim at cold. 
+ 
+TM_893031MB_019			9/23/21		J.Villanueva
+ -A direct copy of TM_893031MB_018
+ - Relaxed LL of (95.47-49)Vds_OCP_Outx_LS_Vbb12_Trimmed_vs_Target at room and cold to accommodate the shift with new OCP target.
+ 
+ 
+PM_893031MB_010			9/24/21		J.Villanueva
+ -A direct copy of TM_893031MB_019
+
+TM_893031MB_020			9/30/21		P.saycon
+-Add condition for ET package =1V for T1.34/T925.29 (CP1 fvmi pre/post offstate leakage tests) due to marginality at HL.
+
+
+TM_893031MB_021 to 023		10/06/21	P.saycon
+-Adjust limits
+
+PM_893031MB_011    		    10/15/21	P.saycon
+-direct copy of TM_893031MB_023 , to be used as Production program
+
+PM_893031MB_012    		    11/29/21	R.Olivarez
+-Modified program to APL capability. Changed AD from 110 to 111.
+
+PM_893031MB_013    		    11/29/21	M.Bronozo
+-Updated CAS 11885
+a. Changed Register 10 from 0x480D to 0x080D
+b. Changed Register 14 from 0x148D to 0x158D
+c. Changed LL of test 900.49 EE_Prog_Readback_Reg_10 from 18444 to 2061 (CAS EEPROM Value update for 11885)
+d. Changed UL of test 900.53 EE_Prog_Readback_Reg_14 from 5261 to 5517 (CAS EEPROM Value update for 11885)
+e. Changed LL of test 10.17 EE_Prog_Readback_Reg_10 from 18444 to 2061 (CAS EEPROM Value update for 11885)
+f. Changed UL of test 10.21 EE_Prog_Readback_Reg_14 from 5261 to 5517 (CAS EEPROM Value update for 11885)
+-Relax limit at CI_AMB(UL) of test#  1.34: POS_LLL_OS_pre_p1_CP1_fvmi from 2.627uA to 5.000uA (NON-CAS)
+-Relax limit at CI_AMB(UL) of test#  925.29:POS_LLL_OS_post_p1_CP1_fvmi from 2.682uA to 5.000uA (NON-CAS)
+
+PM_893031MB_014    		    12/27/21	J.SanGabriel
+-Updated CAS 12119
+a. Copy of PM_893031MB_013
+b. Changed Register 10 from 0x080D to 0x480D
+c. Changed Register 14 from 0x158D to 0x148D
+
+PM_893031MB_015    		    03/24/22	J.SanGabriel
+-Updated CAS 12119
+a. Copy of PM_893031MB_014
+b. Changed Register 09 from 0x005D to 0x0055.
+c. Changed Register 10 from 0x480D to 0x080D.
+
+
+E/PM_893031MB_016    		    09/24/22	   A.Ranches/J.Dear
+
+a. Direct copy of PM_893031MB_015 
+b. Change the rising start value of VBB_UVLO AWG Pattern from 3.8V to 4.0V 
+c. Adjust trim target at HOT FT From 170 to 172 to improve tailing parts at CI Hot and CI Amb for T#25.85 CAS_TSD_Rise_Temp_Posttrim LL.
+	Then adjust T#25.85 CAS_TSD_Rise_Temp_Posttrim UL from 175C to 184.5C to accomodate trim target adjustment at HOT FT.
+d. Tightened the following parameters to containment for OCP failures at CI testing.
+	T#95.50 CAS_Iocp_OutA_LS_Vbb12_Posttrim (T95.51 at PDS) LL from 5.05V to 5.45V 
+	T#95.52	CAS_Iocp_OutC_LS_Vbb12_Posttrim (T95.54 at PDS) LL from 5.05V to 5.45V
+	T#95.98	CAS_Iocp_OutA_HS_Vbb12_Posttrim                 LL from 5.05V to 5.2V
+	T#95.101 CAS_Iocp_OutC_HS_Vbb12_Posttrim				LL from 5.05V to 5.2V
+e. Relaxed the following Non CAS parameters
+	T#50.47 VBB40V_Comp_OutB_90PCT_OFFSET
+		COLD CI LL from -95mV to -110mV
+		AMB  CI LL from -75mV to -110mV
+	T#18.43 BG_Trimmed_vs_Target
+		COLD CI UL from 10mV to 12mV
+		AMB  CI UL from 9mV to 12mV
+	T#21.26 IBias_ZTC_Trimmed_vs_Target
+		COLD CI UL from 400nA to 500nA
+		AMB  CI UL from 400nA to 500nA
+	T#22.139 PLL_Trimmed_vs_Target
+		COLD CI UL from 150kHz to 200kHz
+		AMB  CI UL from 100kHz to 200kHz
+
+
+E/PM_893031MB_017    		    10/21/22	   A.Ranches/J.Dear
+
+a. Direct copy of PM_893031MB_016
+b. Adjusted CI COLD LL to collect tailing IOCP parts for evaluation.
+	T#95.50 CAS_Iocp_OutA_LS_Vbb12_Posttrim (T95.51 at PDS) LL from 5A to 5.1A
+
+
+TM_893031MB_027					1/11/23			Z. Bennett
+
+a. Direct copy of PM_893031MB_017
+b. Created Cold InLine CI, Ambient CI Add Pass Selections
+c. Reduced Cold FT program to Contact, Supply Leakage, RDSON, and VDS Threshold blocks.
+		Skipped T#95.56 LSS_Comp_OutA_wrt_BG_Vbb12_Posttrim in Cold FT; need BG measurement (skipped BG_Trim.cpp block) for test calculation
+		
+E/PM_893031MB_019    		    3/3/23	   A.Ranches/Z.Benett
+
+a. Direct copy of TM_893031MB_027
+b. Moved APU shutoff before log result to address T5.25 failure at SUPPLY LEAKAGE.CPP resulting to
+	Test Executive Error. 
+c. Aligned Op Codes to APL limits selection.
+d. Fixed limits selection of HOT testing.
+e. Changed the following limits for COLD FT LL
+	T1.26 OS_pre_p1_CP1_fimv from	-0.81 V to -0.90 V
+	T1.28 OS_pre_p9_FG_fimv			-0.81 V to -0.90 V	
+	T1.29 OS_pre_p15_CTAP_fimv		-2.34 V to -2.60 V
+	T1.38 OS_pre_p2_CP2_fimv		-0.81 V to -0.90 V
+	T1.40 OS_pre_p8_FF1_fimv		-0.81 V to -0.90 V
+	T1.41 OS_pre_p20_VCP_fimv		-0.81 V to -0.90 V
+	T925.21 OS_post_p1_CP1_fimv		-0.81 V to -0.90 V
+	T925.23 OS_post_p9_FG_fimv		-0.81 V to -0.90 V
+	T925.24	OS_post_p15_CTAP_fimv	-2.34 V to -2.60 V
+	T925.33 OS_post_p2_CP2_fimv		-0.81 V to -0.90 V
+	T925.35 OS_post_p8_FF1_fimv		-0.81 V to -0.90 V
+	T925.36 OS_post_p20_VCP_fimv	-0.81 V to -0.90 V
+f. Changed the folliwing limits for AMB CI
+	T25.86 TSD_Rise_Temp_Trimmed_vs_Target	(NonCAS)	LL from -5 degC to -7 degC
+	T1.34 POS_LLL_OS_pre_p1_CP1_fvmi		UL from 5uA to 6uA
+	T925.29	POS_LLL_OS_post_p1_CP1_fvmi		UL from 5uA to 6uA
+	T85.72 Tslew_LSon_C_Trimmed_vs_Target	UL from 50 nsec to 65 nsec
+	T85.75 Tslew_HSon_C_Trimmed_vs_Target	UL from 50 nsec to 65 nsec
+g. Changed CI HOT UL of IDDQ tests (T30.210 - T30.359) from 1000nA to 575nA 
+h. Changed FT HOT UL of IDDQ tests (T30.210 - T30.359) from 1000nA to 560nA
+
+E/PM_893031MB_020    		    3/14/23	   A.Ranches/N.Lobaton/M.Batalla
+
+a. Direct copy of EM_893031MB_019
+b. Fixed APL error at line25 (MISC.cpp) due to mismatch "Op Description" and APL test code for 6206 operation.
+
+E/PM_893031MB_021    		    3/26/23	   A.Ranches
+
+a. Direct copy of PM_893031MB_020
+b. Relaxed the following nonCAS non critical parameters to improve yield in,
+	COLD FT
+	T925.29	POS_LLL_OS_post_p1_CP1_fvmi LL from 1.421uA to 1.000uA
+	T5.25	CTAP_to_OUTA_Resistor UL from 65 kOhms to 70 kOhms
+	T5.26	CTAP_to_OUTA_Resistor UL from 65 kOhms to 70 kOhms
+	T5.27	CTAP_to_OUTA_Resistor UL from 65 kOhms to 70 kOhms
+	T5.28	CTAP_to_OUTX_Worst_Matching_Pct UL from 1pct to 2.8pct
+	COLD CI
+	T5.25	CTAP_to_OUTA_Resistor UL from 70 kOhms to 75 kOhms
+	T5.26	CTAP_to_OUTA_Resistor UL from 70 kOhms to 75 kOhms
+	T5.27	CTAP_to_OUTA_Resistor UL from 70 kOhms to 75 kOhmS
+c. Changed the hardbin assignment of SBIN7 from HBIN8 TO HBIN7 to seperate actual Bin7 parts from other rejects.
+
+TM_893031MB_028    		    5/2/23	   Y.Qu
+
+a. Direct copy of PM_893031MB_21.
+b. Add containment tests for COMP 6469
+	T35.6/7/8 OutX_Voltage_COMP_6469
+	T35.9/10/11 OutX_Peak_Check_COMP_6469
+	
+TM_893031MB_29    		    6/16/23	   A.Ranches
+
+a. Direct copy of TM_893031MB_28.
+b. Change the threshold for OutA and OutC peak voltage from 10 to 2.
+	T35.9/11 OutX_Peak_Check_COMP_6469.
+
+E/PM_893031MB_022    		    7/27/23	   A.Ranches
+
+a. Direct copy of TM_893031MB_029.
+b. Released to production.		
+
+E/PM_893031MB_023    		    9/12/23	   M.Lopena, M.Franco
+
+a. Direct copy of PM_893031MB_022.
+b. Relaxed the following parameter to improve yield:
+	HOT FT: 925.46	NEG_LLL_DELTA_post_p13_VBB1_fvmi LL  from -4.5 uA to -6.4 uA
+			925.50  NEG_LLL_DELTA_OS_post_p18_VBB2_fvmi LL from -4.5 uA TO -6.4uA
+			925.74 POS_LLL_DELTA_OS_post_p20_VCP_fvmi UL from 4.8 TO 6.4
+			
+	HOT CI: 925.46	NEG_LLL_DELTA_post_p13_VBB1_fvmi LL from -5 uA to -6.9 uA
+			925.50  NEG_LLL_DELTA_OS_post_p18_VBB2_fvmi LL from -5 uA to -6.9 uA
+			925.74 POS_LLL_DELTA_OS_post_p20_VCP_fvmi UL from 5 TO 6.9
+			
+E/PM_893031MB_024    		    10/26/23	   A.Ranches
+
+a. Direct copy of PM_893031MB_023.
+b. Relaxed the following parameter to improve retest rate and yield:
+												FT HOT LL			CI HOT LL
+T#		Parameters						Units	From		To		From		To
+1.20	NEG_LLL_OS_pre_p12_OUTA_fvmi	uA		-38.409		70.0	-41.831		-75.0
+1.21	NEG_LLL_OS_pre_p15_OUTB_fvmi	uA		-41.157		70.0	-44.923		-75.0
+1.22	NEG_LLL_OS_pre_p19_OUTC_fvmi	uA		-42.872		70.0	-46.869		-75.0
+925.15	NEG_LLL_OS_post_p12_OUTA_fvmi	uA		-44.102		70.0	-48.01		-75.0
+925.16	NEG_LLL_OS_post_p15_OUTB_fvmi	uA		-49.047		70.0	-53.614		-75.0
+925.17	NEG_LLL_OS_post_p19_OUTC_fvmi	uA		-50.993		70.0	-55.848		-75.0
+30.210-30.359	IDDQ State XXX			mV		 560.0		600.0	 575.0		 615.0
+
+PM_893031MB_026					3/13/24		Z.Bennett/A.Ranches
+
+a. Copy of PM_893031MB_024
+b. Incorporate below revision,
+		
+		PM_893031MB_025    		    1/30/24	   A.Ranches / Nick
+		a. Direct copy of PM_893031MB_024.
+		b. Adjust upper limit of T21.21 IBias_Trim_Code from 7.0 Code to 15 Code at all temps.
+
+
+c. Modified Reduced Cold Pass for Reduced Ambient Pass
+d. Added following 100mA current level RDSon tests for Ambient FT pass only
+
+T#15.6-8		RDSon_OutX_Src_100mA_VBB5p5V
+T#15.9-11		RDSon_OutX_Snk_100mA_VBB5p5V
+
+T#15.27-29		CAS_RDSon_OutX_Src_100mA_VBB12V
+T#15.30-32		CAS_RDSon_OutX_Snk_100mA_VBB12V
+
+d. Added EE_Check block for die traceability in production.
+e. Relax the AMB FT UL of the following parameters:
+	T#1.34 POS_LLL_OS_pre_p1_CP1_fvm	    fr 2.572uA to 5uA
+	T#925.29 POS_LLL_OS_post_p1_CP1_fvmi	fr 2.628uA to 5uA
+f. Changed below limits for below EEprom parameters.
+	T#10.2 EE_CHECK_CAS_selected Tri Temp FT and CI LL from 0 to 1
+	T#10.4 EE_CHECK_Wafer_Number Tri Temp FT and CI LL from 0 to 1 UL from 64 to 25
+	T#10.5 EE_CHECK_X_Coordinate Tri Temp FT and CI LL from 0 to 1 UL from 256 to 53
+	T#10.6 EE_CHECK_Y_Coordinate Tri Temp FT and CI LL from 0 to 1 UL from 256 to 70
+	
+TM_893031MB_030					4/9/24		A.Ranches
+
+a. Direct copy of PM_893031MB_026.
+B. Released program for the transition of 893031 new product flow.
+
+TM_893031MB_031					4/13/24		A.Ranches
+
+a. Direct copy of TM_893031MB_030.
+b. Revert back T#10.2 EE_CHECK_CAS_selected LL from 1 to 0 for HOT FT only.
+c. Changed T900.34 EE_PROG_Readback_CAS_selected for HOT FT LL from 0 to 1.
+d. Removed "Test" characters from limit selection of AMB FT and CI to prevent APL issue.
+
+PM_893031MB_027					4/13/24		A.Ranches
+
+a. Direct copy of TM_893031MB_031 to be released as "P".
+
+PM_893031MB_028					6/08/24		R.Rodriguez
+
+Change limits for tests 8500001-8500004
+Move tests 3500006-3500011 to be tested after EEPROM Programming and apply limits change for tests 3500006-3500008.
+
+PM_893031MB_029					9/2/24		A.Ranches
+
+a. Changed UL & LL of T#925.52 POS_LLL_DELTA_OS_post_p18_VBB2_fvmi in FT AMB.
+   From +5uA & -5uA to +8uA & -8uA to improve Yield and Cpk.
+
+
+PM_893031MB_030					12/16/24		YQu/RLRodriguez
+
+a. Added Code 7 and Code 8 Delta tests for COMP 8745
+b. Added Slew Rate Code Checks tests
+c. Enabled OutB slew rate and prop delay tests. 
+
+
+
+GM_893031MB_030A				3/25/25		JOrilla/JSalvatierra
+
+a. Direct copy from PM_893031MB_030
+b. Adjust limit of the ff NON-CAS parameters of eeprom code 7 and 8 delta calculation at COLD CI and AMB CI
+	1. TP. 8500061 Tslew_Hson_A_CodeDelta   COLD CI LL from -10nsec to -20nsec and UL from 100nsec to 120nsec and AMB CI LL from 21nsec to -20nsec 
+	2. TP. 8500091 Tslew_Hson_B_CodeDelta   LL from 9.8nsec to -20nsec and UL from 90nsec to 120nsec and AMB CI LL from 33nsec to -20nsec
+	3. TP. 8500113 Tslew_Hson_C_CodeDelta   LL from 0nsec to -20nsec and UL from 102nsec to 120nsec and AMB CI LL from 0nsec to -20nsec
+
+
+
+PM_893031MB_031				       5/20/25		JOrilla/RCruta
+
+1.) Widened the following delta test limits of CI Room and CI Cold temp on A, B and C driver channels. 
+See TP ID#730 for limits change details.
+
+8500059,8500089,8500111  Tslew_LSon_"A" "B" "C"_CodeDelta
+8500060,8500090,8500112  Tslew_LSoff_"A" "B" "C"_CodeDelta
+8500061,8500091,8500113  Tslew_HSon_"A" "B" "C"_CodeDelta
+8500062,8500092,8500114  Tslew_HSoff_"A" "B" "C"_CodeDelta
+
+2.) Remove unbins (-1) to comply with the new requirements. ETS Program Checker.
+
+3.) Swapped "Total RDS(ON)" tests FTROOM and CIROOM Low Limit from (150mohm,175mohm) to (175mohm,150mohm) respectively due to CI is thigher than FT room.
+CAS SUM RDS(ON) is only 300mohm typical at room. Changes has no yield impact based on historical distributions, no quality risk.
+
+PM_893031MB_032					8/29/25		A.Ranches
+
+a. Direct copy of PM_893031MB_031.
+b. Released program to collect rejects in various containment tests.
+c. Modified bin assignments of the the following parameters:
+	- Change the loBin and hiBin of below parameters from 22 to 40.
+		T#85.3 Tslew_HSon_B_Pretrim
+		T#85.59 Tslew_LSon_A_CodeDelta
+		T#85.60 Tslew_LSoff_A_CodeDelta
+		T#85.61 Tslew_HSon_A_CodeDelta
+		T#85.62 Tslew_HSoff_A_CodeDelta
+		T#85.89 Tslew_LSon_B_CodeDelta
+		T#85.90 Tslew_LSoff_B_CodeDelta
+		T#85.91 Tslew_HSon_B_CodeDelta
+		T#85.92 Tslew_HSoff_B_CodeDelta
+		T#85.111 Tslew_LSon_C_CodeDelta
+		T#85.112 Tslew_LSoff_C_CodeDelta
+		T#85.113 Tslew_HSon_C_CodeDelta
+		T#85.114 Tslew_HSoff_C_CodeDelta
+   - Aligned the loBin and hiBin of below parameters from 8 to 40 then changed the HBin of Sbin40 from 24 to 20.
+		T900.138 OutA_Peak_Check_COMP_6469
+		T900.139 OutB_Peak_Check_COMP_6469
+		T900.140 OutC_Peak_Check_COMP_6469
+   - Updated SoftBin40 description.
+   
+
+PM_893031MB_033					10/4/25		A.Ranches
+
+a. Direct copy of PM_893031MB_032.
+b. Relaxed T#1.50 OS_pre_PAD_R_25uA HOT FT UL from 185.891kOhm to 371kOhm to improve yield as per OEE Action Item.
+   Also relaxed CI HOT limit from 204.4801kOhm to 390kOhm to maintain existing GB.
+   
+PM_893031MB_034					1/17/26		A.Ranches
+
+a. Direct copy of PM_893031MB_033.
+b. Applied SPAT in HOT FT limits.
+			
+	

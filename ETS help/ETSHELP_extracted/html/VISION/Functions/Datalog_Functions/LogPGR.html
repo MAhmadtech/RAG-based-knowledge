@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogPGR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogPGR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogPGR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogPGR</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="CodeBlack">int		LogPGR(), Direction;</p>
+<p class="CodeBlack"> STDF_PGR*	pPGRrec;</p>
+<p class="CodeBlack"> ULONG64	FieldID;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">RetValue = <span class="CodePink">LogPGR</span>(Direction, pPGRrec, FieldID);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Direction:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">The operation that will run. Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_SET</p>
+      <p class="TableTextProto">STDF_GET</p>
+      <p class="TableTextProto">STDF_CLEAR</p>
+      <p class="TableTextProto">STDF_RESET </p>
+      <p class="TableTextProto">STDF_GETESTVALUES.</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pPGRrec:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">A pointer to an instance of STDF_PGR, a structure containing Pin Group Record (PGR) data. The "stdfstructures.h" file defines STDF_PGR.</p>
+    <p class="TableTextProto">This parameter cannot be null when using STDF_GET, STDF_GETVALUES or STDF_CLEAR, but it can be null when using STDF_SET and STDF_RESET.</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">FieldID:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The PGR fields on which the function will run.</p>
+    <p class="TableTextProto">Contains PGR_ALL_FIELDS by default or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">PGR_GRP_INDX</p>
+      <p class="TableTextProto">PGR_INDX_CNT</p>
+      <p class="TableTextProto">PGR_PMR_INDX</p>
+      <p class="TableTextProto">PGR_ALL_FIELDS</p>
+    </td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">SUCCESS or FAILURE. Many conditions can lead to failure, including:</p>
+<ul>
+  <li class="basic"> An invalid <span class="CourierSpan">Direction</span> parameter (see the domain list above).</li>
+  <li class="basic">A NULL structure pointer with STDF_GET, STDF_GETETSVALUES or STDF_CLEAR.</li>
+  <li class="basic">Computer hardware failure.</li>
+</ul>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Example 1: All Fields Set with Only Stack Allocation</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">/// stack allocations</p>
+  <p class="CodeBlack">STDF_PGR&#160;&#160; PGRrec;</p>
+  <p class="CodeBlack">LPTSTR GroupName = <span class="CodeBrick">"Vcc_Pins"</span>;</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span><span class="CourierSpan"> <span class="CodeBlue">short</span> pmr_indx[<span class="CodeRed">3</span>] = {<span class="CodeRed">10</span>,<span class="CodeRed">20</span>, <span class="CodeRed">30</span>};</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">/// Populate structure.</p>
+  <p class="CodeBlack">PGRrec.grp_indx = <span class="CodeRed">1969</span>;&#160; <span class="CodeGreen">// identifier</span></p>
+  <p class="CodeBlack">PGRrec.grp_nam&#160; = GroupName;</p>
+  <p class="CodeBlack">PGRrec.grp_nam_size = strlen(GroupName) + <span class="CodeRed">1</span>; <span class="CodeGreen">// + 1 is for the \0.</span></p>
+  <p class="CodeBlack">PGRrec.indx_cnt = <span class="CodeRed">3</span>;</p>
+  <p class="CodeBlack">PGRrec.pmr_indx = pmr_indx;&#160; &#160;&#160;&#160;&#160;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodePink">LogPGR</span><span class="CourierSpan">(STDF_SET, &amp;PGRrec);</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// automatic stack deallocations</p>
+  <p class="CodeBlack">&#160;</p>
+  </td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Example 2: All Fields Get with Heap Allocation</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack">STDF_PGR PGRrec; <span class="CodeGreen">// Stack allocation of the struct itself.</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Clear the structure we have just allocated. This NULLs "gpr_name".</p>
+  <p class="CodeBlack"><span class="CodePink">LogPGR</span><span class="CourierSpan">(STDF_CLEAR, &amp;PGRrec);</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// the PGR identified by the year of the first moon landing </p>
+  <p class="CodeBlack">PGRrec.grp_indx = <span class="CodeRed">1969</span>;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Get sizes.</p>
+  <p class="CodeComment">//&#160;&#160;&#160;&#160; </p>
+  <p class="CodeComment">// A NULL "gpr_name" tells "LogPGR()" to return "gpr_name_size".</p>
+  <p class="CodeBlack"><span class="CodePink">LogPGR</span><span class="CourierSpan">(STDF_GET, &amp;PGRrec, PGR_GRP_NAM | PGR_INDX_CNT);&#160; </span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">/// Now that we have sizes, let's make heap allocations.</p>
+  <p class="CodeBlack">PGRrec.grp_nam&#160; = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[PGRrec.grp_nam_size];</p>
+  <p class="CodeBlack">PGRrec.pmr_indx = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span>[PGRrec.indx_cnt];</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Now get everything in the latest PGR.</p>
+  <p class="CodeBlack"><span class="CodePink">LogPGR</span><span class="CourierSpan">(STDF_GET, &amp;PGRrec);</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// Code to use PGRrec goes here.</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">/// Deallocate heap memory to avoid a memory leak.</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span><span class="CourierSpan"> [] PGRrec.grp_nam;</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span><span class="CourierSpan"> [] PGRrec.pmr_indx;</span></p>
+  <p>&#160;</p>
+  </td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Example 3: All Fields Get with Only Stack Allocation</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack" style="margin-bottom: .0001pt"><span style="font-family:'Courier New'; font-size:9.0pt; color:green; ">// stack allocations</span></p>
+<p class="CodeBlack">STDF_PGR PGRrec;</p>
+<p class="CodeBlack"><span class="CodeBlue">char</span><span class="CourierSpan"> GroupName[<span class="CodeRed">255</span>]; </span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// We know, from application-specific considerations, that</p>
+<p class="CodeComment">// pmr_indx has 5 or fewer elements.</p>
+<p class="CodeBlack"><span class="CodeBlue">unsigned</span><span class="CourierSpan"> <span class="CodeBlue">short</span> pmr_indx[<span class="CodeRed">5</span>];</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// the PGR identified by the year of the first moon landing</p>
+<p class="CodeBlack">PGRrec.grp_indx = <span class="CodeRed">1969</span>;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/// Add pointers.</p>
+<p class="CodeBlack">PGRrec.grp_nam&#160; = GroupName;</p>
+<p class="CodeBlack">PGRrec.pmr_indx = pmr_indx;&#160; &#160;&#160;&#160;&#160;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/// Add size info.</p>
+<p class="CodeBlack">PGRrec.grp_nam_size = <span class="CodeRed">255</span>;</p>
+<p class="CodeBlack">PGRrec.indx_cnt = <span class="CodeRed">5</span>;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">LogPGR</span><span class="CourierSpan">(STDF_GET, &amp;PGRrec);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Code to use PGRrec goes here.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// automatic stack deallocations</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+<p>This function only works if you select &quot;STDF V4 Datalog Format&quot; in the <a href="../../Shell/TECP_Datalogging_Options_Window.html">Datalog Options</a> settings of the ETS Test Executive Control Panel.</p>
+<p>&#160;</p>
+<p>This function creates STDF Pin Group Records (PGRs) and performs related operations. The <span class="CourierSpan">Direction</span> parameter tells this function which operations to perform.</p>
+<p>&#160;</p>
+<p>If the <span class="CourierSpan">Direction</span> parameter is STDF_SET, this function takes information from the structure in the <span class="CourierSpan">pPGRrec</span> parameter and makes or overrides the information called "memory PGR" that is written at the end of each DUT and is stored in the computer's RAM until the end of a DUT, when it is flushed to disk. STDF datalogging must be enabled before any STDF records are output by the ETS software.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_GET, this function takes the information memory PGR "grp_indx" fields that match the structure pointed to by the <span class="CourierSpan">pPGRrec</span> parameter. If the <span class="CourierSpan">pPGRrec</span> parameter is null, an STDF_SET is equivalent to a reset.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_RESET and the <span class="CourierSpan">FieldID</span> parameter is set to PGR_ALL_FIELDS, this function removes all memory PGR from the computer's RAM. If the <span class="CourierSpan">FieldID</span> parameter refers to individual fields, this function invalidates those fields in the memory PGR. Performing an STDF_RESET does not do anything to the STDF Pin Group Records that are on your computer's hard drive.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_CLEAR, this function clears the structure in the <span class="CourierSpan">pPGRrec</span> parameter. It sets all data fields to zero and all pointer fields to NULL. STDF_CLEAR does not affect any existing overrides; it only affects the structure that is passed into the function call.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTES:</p>
+<ul>
+  <li class="basic"> Since the PGR is a header record, <span class="CourierSpan">LogPGR()</span> should be called from <span class="CourierSpan">UserInit()</span>.</li>
+  <li class="basic">The ETS Shell does not produce PGRs unless you have the <span class="CourierSpan">LogPGR(STDF_SET,...)</span> call.</li>
+  <li class="basic">A <span class="CourierSpan">LogPGR(STDF_SET,...)</span> call must come before any <span class="CourierSpan">LogPGR(STDF_GET,...)</span> calls.</li>
+  <li class="basic">You must set "indx_cnt" and "pmr_cnt" together.</li>
+  <li class="basic">"gpr_nam_size" controls many operations on "gpr_nam." In an STDF_SET," gpr_nam_size" tells this function how many input characters are valid. In an STDF_GET, "gpr_nam_size" tells this function how much memory the user has allocated.</li>
+  <li class="basic">Every "memory PGR" you create appears in the final log file, unless you do a reset with PGR_ALL_FIELDS, before the first iteration of the test loop.</li>
+  <li class="basic">In the most cases of an STDF_GET, you need two rounds of memory allocation:
+    <ul>
+      <li class="level2">Allocate space for an instance of STDF_PGR.</li>
+      <li class="level2">Allocate space for data containers in STDF_PGR pointer fields.</li>
+    </ul>
+  </li>
+  <li class="basic">Once you allocate STDF_PGR, you can call this function to retrieve "indx_cnt" and "grp_nam_size". You only use "indx_cnt" and "grp_nam_size" in the second round of allocation.</li>
+  <li class="basic">&quot;grp_nam&quot; and "pmr_indx" are pointer fields. They are sized to hold the memory addresses of data, not actual data. To get "grp_nam," you must allocate space for an STDF string and put the starting address of your allocated space in "grp_nam". To get "pmr_indx," you must allocate space for an array of unsigned shorts and put the starting address of your allocated space in "pmr_indx." </li>
+  <li class="basic">You can allocate memory on the heap or on the stack. Stack allocations are significantly easier, but you must know the maximum size of the data at compile time.</li>
+  <li class="basic">All normal (non-STDF D-strings) STDF strings store their size in one byte. The biggest number in one byte is 255. Therefore, a stack allocation of 255 bytes can hold any normal STDF string.</li>
+  <li class="basic">Stack allocation of "pmr_indx" works when some factor in the test application itself limits the size of "pmr_indx." For example, in Example 3, when you set the memory PGR for "grp_num == 1969," you made "pmr_indx" point to 5 pieces of data. You can use this knowledge to get the PGR data for "grp_num == 1969" after the 5-element stack allocation, as shown in Example 3.</li>
+  <li class="basic">Code Example 2 uses stack allocations and makes a set. Example 3 uses heap allocations and makes a get. Example 1 is like the second, but uses size knowledge to make stack allocations.</li>
+  <li class="basic">The STDF_CLEAR value nulls all pointers, whether you need them or not. Since heap allocations want non-null pointers for de-allocation, watch the use of STDF_CLEAR to avoid memory leaks.</li>
+  <li class="basic">Never do an STDF_CLEAR after any heap allocation and STDF_CLEAR will not cause memory leaks. Example 1 shows a safe use of <span class="CourierSpan">LogPGR(STDF_CLEAR...)</span>.</li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.4&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

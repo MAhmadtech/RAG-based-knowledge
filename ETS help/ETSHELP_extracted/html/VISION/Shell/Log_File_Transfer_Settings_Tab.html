@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Shell Preferences - Log File Transfer Settings Tab</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+<h4>Log File Settings Tab</h4>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="Normal-Indent">The Log File Transfer Settings window (see Figure 
+ 1) lets you determine where to send datalog files after execution 
+ of a test program in the Test Executive. Settings displayed on this page are stored on a per-project basis. Changes 
+ made here affect the currently loaded project when the Shell is in the 
+ System Engineer mode only.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_LogFileSettingsTab.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Shell Preferences - Log File 
+ Transfer Settings Tab<br />&#160;</p>
+
+<p class="Normal-Indent">This dialog lets you set up the following datalog 
+ transfer options:</p>
+
+<ul>
+	
+<li class="basic"><strong>Append 
+ Time and Date Stamp to Log File Names</strong> &#8211; Appends a datalog file's creation time and date stamp to the end of 
+ the file before the extension. For 
+ example, say a datalog file has the name Wafer001. Selecting 
+ this switch creates the following name:</li>
+</ul>
+
+<p class="Normal-Indent-More"><span style="font-weight: bold;">Wafer001_ETShms_mdy.log</span> (for ETS 
+ datalog files)<span style="font-weight: bold;"><br />
+Wafer001_ETShms_mdy.std_#</span> (for 
+ STDF datalog files)</p>
+
+<p class="Normal-Indent-More">Where...</p>
+
+<p class="Normal-Indent-More">hms = The hour, minute, and second at which 
+ the datalog file was created.</p>
+
+<p class="Normal-Indent-More">mdy = The 2-digit month code, followed by the 
+ day, and 4-digit year.</p>
+
+<p class="Normal-Indent-More"># = A value taken from the environment variable 
+ TSTR (for STDF files only.<br />
+&#160;</p>
+
+<p class="Normal-Indent-More">Therefore, a file created on January 12, 1998 at 
+ 10:35.13 A.M. named Wafer001 would have the following file names generated:<br />&#160;</p>
+
+<p class="Normal-Indent-More"><span style="font-weight: bold;">Wafer001_ETS103513_01121998.log</span> (ETS datalog 
+ file)<span style="font-weight: bold;"><br />
+Wafer001_ETS103513_01121998.std_1</span> (STDF 
+ datalog file) </p>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<ul>
+	
+<li class="basic"><strong>Send 
+ Log Files to Project Folder</strong> &#8211; Transfers datalog 
+ files created during execution of a test program to the project's 
+ application directory. The 
+ ETS Shell always generates the raw datalog files in the \ets\work directory 
+ on the local hard drive. As 
+ a result, datalog files must always be transferred to another 
+ directory for storage. By 
+ default, for System Engineer logins, this directory is the application 
+ directory where the source code resides. When 
+ this switch is set, the ETS Shell automatically transfers datalog 
+ files to the application directory.<br />&#160;</li>
+	
+<li class="basic"><strong>Send 
+ Log Files to Other Folder</strong> &#8211; Specifies an alternate 
+ location to transfer the datalog files to. Both 
+ this switch and the Send Log Files to Project Folder switch can be checked. In that 
+ case, two copies of the datalog files are created, one in the project 
+ directory and one in the alternate directory.
+ <br />
+ <br />
+ <strong>NOTE: the alternate directory must exist 
+ beforehand or the files remain in the transfer queue indefinitely. See the 
+ Queue Settings Page section for datalog file queuing options.</strong><br />
+ &#160;</li>
+
+<li class="basic"><strong>Log 
+ File Name Collision Options</strong> &#8211; This section controls the default 
+ handling of file name collisions during the transfer process. A 
+ file name collision occurs during the transfer process when a file in 
+ the transfer queue shares the same file name as an already existing file 
+ in the destination directory. File 
+ name collisions could be a serious problem due to loss of data 
+ by overwriting datalog files. ETS 
+ provides the following methods of automatically handling this type of error condition:</li>
+</ul>
+ 
+<ul>
+	
+<li class="basic" style="margin-left: 75px;"><strong>Display 
+ File Name Collision Prompt Dialog</strong> &#8211; Displays the dialog box shown in Figure 4 when a name collision 
+ occurs. The 
+ box displays the name and destination folders in conflict and allows 
+ you to take action on the collision. This 
+ dialog box includes the following options:
+
+<ul>
+	
+	<li class="level2"><strong>Replace</strong>: Overwrites 
+ the existing file with the one in the datalog transfer queue.</li>
+ 
+	<li class="level2"><strong>Skip</strong>: Postpones 
+ transfer of the file, keeping the file in the datalog transfer queue. The next 
+ time that datalog files are to be transferred, and there is a naming collision 
+ with this file, you are again prompted with how to handle this file.</li>
+	
+	<li class="level2"><strong>Delete</strong>: Removes the 
+ file from the transfer queue. It 
+ does not delete the existing file located in the destination directory.</li>
+	<li class="level2"><strong>Rename</strong>: Displays a file 
+	 dialog box showing the contents of the destination directory. This 
+	 allows you to rename the file being transferred or the existing file 
+	 in the target directory. By 
+	 default, ETS appends a time and date stamp to the file to be transferred 
+	 and places it in the edit field of the file dialog box.</li>
+</ul>
+</li>
+</ul>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/FileNameCollision.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; File Name Collision Prompt Dialog<br />&#160;</p>
+
+<ul>
+	
+  <li class="basic" style="margin-left: 75px;"><strong>Overwrite 
+ Existing File</strong> &#8211; Automatically overwrites the existing 
+ file with the one to be transferred. It 
+ does not prompt you if a file name collision event occurs.</li>
+	
+	<li class="basic" style="margin-left: 75px;"><strong>Rename 
+ File Being Transferred</strong> &#8211; Automatically renames 
+ the file being transferred by appending the file's creation time and date 
+ stamp to the end of the file before the extension as described in Append 
+ Time and Date stamp section earlier. You are not prompted in the event of a file name collision.</li>
+	
+	<li class="basic" style="margin-left: 75px;"><strong>Rename 
+ Existing File</strong> &#8211; Automatically renames the existing 
+ file in the destination directory by appending its time and date stamp 
+ to the end of the file before the extension. You are not prompted in the event of a file name collision. <br />&#160;</li>
+</ul>
+
+<p>Use the <a href="Operator_Settings_Tab.html">Operator Settings tab</a> to set the log file transfer settings for operators.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell_Preferences.html">Back to Shell Preferences</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Operator_Settings_Tab.html">Operator Settings Tab</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.0 [EV 2014B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

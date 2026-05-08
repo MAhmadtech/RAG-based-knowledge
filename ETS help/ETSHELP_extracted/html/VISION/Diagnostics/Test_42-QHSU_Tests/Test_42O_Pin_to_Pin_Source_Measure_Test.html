@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 42O: Pin-to-Pin Source/Measure Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 42O: Pin-to-Pin Source/Measure Test</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+	
+	<li class="basic">Filter Module 
+ and Converter Module (per pin).</li>
+	
+	<li class="basic">The Diagnostic 
+ Board.</li>
+</ul>
+
+<p>&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+	
+	<li class="basic">Run at all 
+ levels.<br />&#160;</li>
+</ul>
+
+<p><span style="font-size: 11.0pt;">This test checks that one pin can serve 
+ as a source for the other pin on an ISO-COMM channel, using common PLCOCK 
+ and DDS clock sources.&#160; It also checks that a pin can serve as a 
+ source for another pin &#8211; either on the same QHSU or another QHSU on the 
+ tester &#8211; using two separate DDS clock sources.&#160; The test also verifies 
+ that the QHSU utilities can correctly address two separate pins on two 
+ different ISO-COMM channels using both source and measure utilities.&#160; 
+ </span></p>
+
+<p>&#160;</p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; The first part of 
+ this test forces a 16-bit AWG pattern on the test pin, measures it on 
+ the adjacent ISO-COMM pin using a 14-bit ADC, and verifies that the correct 
+ number of data points was collected.&#160; Then, the test forces the 14-bit 
+ AWG pattern with DDS clocks on the test pin, and measures the received 
+ data on the adjacent ISO-COMM pin, again using a 14-bit ADC with the same 
+ DDS clock.</span></p>
+
+<p>&#160;</p>
+
+<p><span style="font-size: 11.0pt;">&#160;&#160;&#160; The second part 
+ of the test forces a DDS sine wave (requiring the DDS clock on the test 
+ pin), and measures the data on a separate receive pin on another ISO-COMM 
+ channel, using a 14-bit ADC with its own DDS clock running.&#160; The 
+ received voltage amplitude and frequency are compared to the source voltage 
+ and frequency to validate the tests.&#160; The compare data is calculated 
+ using both host and DSP utilities to ensure compatibility.</span></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_42_-_Quad_High_Speed_Signal_Unit_QHSU.html">Back to Test 42 &#8211; Quad High Speed Signal Unit (QHSU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_42P_PSQ_AWG_Pattern_Test.html">Test 42P: PSQ / AWG Pattern Test</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

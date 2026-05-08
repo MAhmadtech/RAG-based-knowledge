@@ -1,0 +1,3065 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBASK</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBASK" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBASK"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBASK</span></h1>
+
+<p class="Util-Descript">Board-Level/Device-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Return information about software configuration parameters.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibask (int ud, int option, int *value)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibask (ud%, option%, value%)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = ilask (ud%, option%, value%)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;Interface or 
+ device unit descriptor</p>
+
+<p class="Util-Text"><span class="CourierSpan">option</span>&#160;Selects the 
+ configuration item whose value is being requested</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text"><span class="CourierSpan">value</span>&#160;Current value 
+ of the selected configuration item</p>
+
+<p class="Util-Text"><span class="CourierSpan">Function Return</span>&#160;The 
+ value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">ibask</span> returns the current value of various 
+ configuration parameters for the specified interface or device.&#160;&#160;The current 
+ value of the selected configuration item is returned in the integer value. 
+ Tables&#160;4 and&#160;5 list the valid configuration parameter options 
+ for ibask.</p>
+
+<h2>Possible Errors</h2>
+
+<p class="Util-Text"><span class="CourierSpan">EARG</span>&#160;<span class="CourierSpan">option</span> is not a valid configuration parameter. 
+ Refer to the <span class="CourierSpan">ibask</span> options listed in Tables 
+ 4 and 5.</p>
+
+<p class="Util-Text"><span class="CourierSpan">ECAP</span>&#160;<span class="CourierSpan">option</span> is not supported by the driver or 
+ the interface is not configured correctly.</p>
+
+<p class="Util-Text"><span class="CourierSpan">EDVR</span>&#160;Either <span class="CourierSpan">ud</span> is invalid or the NI-488.2 driver is not 
+ installed.</p>
+
+<p class="Util-Text"><span class="CourierSpan">EOIP</span>&#160;Asynchronous 
+ I/O is in progress.</p>
+
+<p>Table 4 lists the options you can use with ibask when <span class="CourierSpan">ud</span> is an interface descriptor or an</p>
+
+<p>interface index.</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 588px;
+				margin-left: 1.80pt;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0"
+		width="588">
+
+<tr valign="top">
+<td colspan="3"
+	style="width: 588px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	bgcolor="#C0C0C0" width="588">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Table&#160;4 
+ - </span><span style="font-weight: bold;"><span class="CourierSpan">ibask</span></span><span 
+ style="font-weight: bold;"> Board Configuration Parameter Options</span></p></td>
+
+</tr>
+
+<tr valign="top">
+<td rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Option<br />
+(Constant)</span></p></td>
+<td colspan="2"
+	style="width: 414px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="414">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Returned Information</span></p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Value</span></p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableHeadProto">Description</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaAUTOPOLL</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="336">
+<p class="TableTextProto">Automatic serial polling is disabled.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">Automatic serial polling is disabled.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">For more information about serial polling, refer to 
+ the NI-488.2 online help.&#160;&#160;For 
+ instructions on accessing the online help, refer to the Using the NI-488.2 
+ Documentation section in About This Manual.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaCICPROT</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The CIC protocol is disabled.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The CIC protocol is enabled.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">For more information about device-level calls and bus 
+ management, refer to the NI-488.2 online help.&#160;&#160;For 
+ instructions on accessing the online help, refer to the Using the NI-488.2 
+ Documentation section in About This Manual.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaDMA</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The interface does not use DMA for GPIB transfers.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The interface uses DMA for GPIB transfers.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibdma</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaEndBitIsNormal</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The END bit of <span class="CourierSpan">ibsta</span> 
+ is set only when EOI or EOI plus the EOS character is received.&#160;&#160;If the 
+ EOS character is received without EOI, the END bit is not set.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The END bit is set whenever EOI, EOS, or EOI plus EOS 
+ is received.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+<td style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaEOSchar</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The current EOS character of the interface.&#160;&#160;Refer to 
+ <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaEOScmp</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">A 7-bit compare is used for all EOS comparisons.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">An 8-bit compare is used for all EOS comparisons.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaEOSrd</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The EOS character is ignored during read operations.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">Read operation is terminated by the EOS character.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaEOSwrt</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The EOI line is not asserted when the EOS character 
+ issent during a write operation.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The EOI line is asserted when the EOS character is</p>
+<p class="TableTextProto">sent during a write operation.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaEOT</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The GPIB EOI line is not asserted at the end of a write 
+ operation.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">EOI is asserted at the end of a write.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeot</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaHSCableLength</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">High-speed (HS488) data transfer is disabled.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">1 to 15</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">High-speed (HS488) data transfer is enabled.&#160;&#160;<br />
+The number returned represents the number of meters of GPIB cable in your 
+ system.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The number returned represents the number of meters 
+ of GPIB cable in your system.&#160;&#160;Refer to the NI-488.2 online help for information 
+ about high-speed (HS488) data transfer.&#160;&#160;For instructions on accessing 
+ the online help, refer to the Using the NI-488.2 Documentation section 
+ in About This Manual.</p></td>
+</tr>
+
+<tr style="height: 0px;"
+	valign="top">
+<td style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaIst</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The individual status (ist) bit of the interface.</p></td>
+</tr>
+
+<tr style="height: 0px;"
+	valign="top">
+<td style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaPAD</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The current primary address of the interface.&#160;&#160;Refer 
+ to <span class="CourierSpan">ibpad</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaPP2</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The interface is in PP1 mode remote parallel poll configuration.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The interface is in PP2 mode local parallel poll</p>
+<p class="TableTextProto">configuration.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">For more information about parallel polls, refer to 
+ the NI-488.2 online help.&#160;&#160;For instructions on accessing the online help, 
+ refer to the Using the NI-488.2 Documentation section in About This Manual.</p></td>
+</tr>
+
+<tr style="height: 0px;"
+	valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaPPC</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The current parallel poll configuration information 
+ of the interface.&#160;&#160;</p></td>
+</tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibppc</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaPPollTime</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The interface uses the standard duration (2&#160;&#181;s) when 
+ conducting a parallel poll.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">1 to 17</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The interface uses a variable length duration when 
+ conducting a parallel poll.&#160;&#160;The 
+ duration values correspond to the <span class="CourierSpan">ibtmo</span> 
+ timing values.</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaReadAdjust</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">Read operations do not have pairs of bytes swapped.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">one</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Read operations have each pair of bytes swapped.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p><span class="CourierSpan">IbaRsv</span></p></td>
+<td colspan="2"
+	style="width: 414px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="414">
+<p>The current serial poll status byte of the interface.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p><span class="CourierSpan">IbaSAD</span></p></td>
+<td colspan="2"
+	style="width: 414px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="414">
+<p>The current secondary address of the interface.&#160;&#160;Refer to <span class="CourierSpan">ibsad</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaSC</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The interface is not the GPIB System Controller.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The interface is the System Controller.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibrsc</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaSendLLO</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The GPIB LLO command is not sent when a device is put 
+ online<span class="CourierSpan">ibfind</span> or <span class="CourierSpan">ibdev</span>.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">The LLO command is sent.</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaSRE</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="336">
+<p class="TableTextProto">The interface does not automatically assert the GPIB 
+ REN line when it becomes the System Controller.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p class="TableTextProto">The interface automatically asserts REN when it becomes 
+ the System Controller.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibrsc</span> 
+ and <span class="CourierSpan">ibsre</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="4"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p><span class="CourierSpan">IbaTIMING</span></p></td>
+<td colspan="2"
+	style="width: 414px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="414">
+<p>The current bus timing of the interface.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">1</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p>Normal timing (T1 delay of 2&#160;&#181;s).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">2</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="78">
+<p>High speed timing (T1 delay of 500 ns).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">3</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="78">
+<p>Very high speed timing (T1 delay of <br />
+350&#160;ns).</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="174">
+<p><span class="CourierSpan">IbaTMO</span></p></td>
+<td colspan="2"
+	style="width: 414px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="414">
+<p>The current timeout period of the interface.&#160;&#160;Refer to <span class="CourierSpan">ibtmo</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 174px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="174">
+<p style="font-family: 'Courier New';">IbaWriteAdjust</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="78">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 336px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="336">
+<p class="TableTextProto">Write operations do not have pairs of bytes swapped.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">one</p></td>
+<td style="width: 78px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="78">
+<p class="TableTextProto">Write operations have each pair of bytes swapped.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>Table&#160;5 lists the options you can use with <span class="CourierSpan">ibask</span> 
+ when <span class="CourierSpan">ud</span> is a device descriptor or a device 
+ index.</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 679px;
+				margin-left: 1.80pt;
+				border-spacing: 0px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0"
+		width="679">
+
+<tr valign="top">
+<td colspan="3"
+	style="width: 679px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	bgcolor="#C0C0C0" width="679">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Table 5</span> 
+ - <span class="CourierSpan">ibask</span> <span style="font-weight: bold;">Device 
+ Configuration Parameter Options</span></p></td>
+
+</tr>
+
+<tr valign="top">
+<td rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Option<br />
+(Constant)</span></p></td>
+<td colspan="2"
+	style="width: 540px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="540">
+<p class="TableTextCenterProto"><span style="font-weight: bold;">Returned Information</span></p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableHeadProto">Value</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableHeadProto">Description</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p><span class="CourierSpan">IbaBNA</span></p></td>
+<td colspan="2"
+	style="width: 540px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="540">
+<p class="TableTextProto">The index of the GPIB access interface used by the 
+ given device descriptor.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p><span class="CourierSpan">IbaEOSchar</span></p></td>
+<td colspan="2"
+	style="width: 540px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="540">
+<p class="TableTextProto">The current EOS character of the device.&#160;&#160;Refer 
+ to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaEOScmp</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="467">
+<p class="TableTextProto">A 7-bit compare is used for all EOS comparisons.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">An 8-bit compare is used for all EOS comparisons.</p></td></tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaEOSrd</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">The EOS character is ignored during read operations.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">Read operation will be terminated by the EOS character.</p></td></tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaEOSwrt</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">The EOI line is not asserted when the EOS character 
+ is sent during a write operation.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">The EOI line is asserted when the EOS character is 
+ sent during a write.</p></td></tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeos</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaEOT</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">The GPIB EOI line is not asserted at the end of a write 
+ operation.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">EOI is asserted at the end of a write.</p></td></tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibeot</span>.</p></td>
+</tr>
+
+<tr style="height: 0px;"
+	valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaPAD</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">The current primary address of the device.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibpad</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaReadAdjust</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="467">
+<p class="TableTextProto">Read operations do not have pairs of bytes swapped.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">one</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="467">
+<p class="TableTextProto">Read operations have each pair of bytes swapped.</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaREADDR</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="467">
+<p class="TableTextProto">No unnecessary addressing is performed between device-level 
+ read and write operations.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="467">
+<p class="TableTextProto">Addressing is always performed before a device-level 
+ read or write operation.</p></td></tr>
+
+<tr style="height: 0px;"
+	valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p style="font-family: 'Courier New';">IbaSAD</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">The current secondary address of the device.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Refer to <span class="CourierSpan">ibsad</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p><span class="CourierSpan">IbaSPollTime</span></p></td>
+<td colspan="2"
+	style="width: 540px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="540">
+<p class="TableTextProto">The length of time the driver waits for a serial poll 
+ response when polling the device.&#160;&#160;The length of time is represented by 
+ the <span class="CourierSpan">ibtmo</span> timing values.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p><span class="CourierSpan">IbaTMO</span></p></td>
+<td colspan="2"
+	style="width: 540px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="540">
+<p class="TableTextProto">The current timeout period of the device.&#160;&#160;Refer to 
+ <span class="CourierSpan">ibtmo</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="138">
+<p><span class="CourierSpan">IbaUnAddr</span></p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="467">
+<p class="TableTextProto">The GPIB commands Untalk (UNT) and Unlisten (UNL) are 
+ not sent after each device-level read and write operation.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">non-zero</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="73">
+<p class="TableTextProto">The UNT and UNL commands are sent after each</p>
+<p class="TableTextProto">device-level read and write.</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="2"
+	style="width: 138px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="138">
+<p><span class="CourierSpan">IbaWriteAdjust</span></p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="73">
+<p class="TableTextProto">zero</p></td>
+<td style="width: 467px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;"
+	width="467">
+<p class="TableTextProto">Write operations do not have pairs of bytes swapped.</p></td></tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">one</p></td>
+<td style="width: 73px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="73">
+<p class="TableTextProto">Write operations have each pair of bytes swapped.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

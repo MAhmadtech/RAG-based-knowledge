@@ -1,0 +1,946 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38T: Serial Pattern Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38T: Serial Pattern Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">PSQ 
+ Module</li>
+ 
+<li class="basic">PEM 
+ Modules</li>
+ 
+<li class="basic">Diagnostic 
+ DUT Board &#8211; DDR Serial Tests</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test verifies the Serial mode for DPU-16 boards.&#160; It tests 
+ both Single Data Rate and Double Data Rate Serial pins. &#160;Testing 
+ Double Data Rate pins requires a Diagnostic DUT Board.&#160; All tests 
+ are run with the Serial direction set to MSB first.&#160; There are no 
+ Serial LSB first tests, or mixtures of MSB and LSB directions.</p>
+
+<p>&#160;</p>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing the incorrect number of failures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ &quot;DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt; &lt;pattern 
+ frequency&gt; Failure Count</span>&quot;</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing unexpected failures or an incorrect failure 
+ generates the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ &quot;DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Fail Data @STEP&lt;step&gt;</span>&quot;</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing the incorrect number of captures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ &quot;DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Capture Count</span>&quot;</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing incorrect or unexpected capture data generates 
+ the following errors:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ &quot;DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;CaptData@STEP&lt;step&gt;</span>&quot;</p>
+
+<p>&#160;</p>
+
+<p>This test contains four subtests:</p>
+
+<p>&#160;</p>
+
+<h4>Single Data Rate (Serial Tests) &#8211;</h4>
+
+<p class="Normal-Indent">This test checks the Single Data Rate Serial mode 
+ of operation of DPU-16 boards.&#160; It runs a simple pattern forcing 
+ passes and failures.&#160; The pattern is run with a master clock frequency 
+ of 50&#160;MHz and a vector divide of 10, for a 5&#160;MHz vector rate.&#160; 
+ Patterns are run using the DPIN_RZ (return to zero) format, with Drive 
+ levels of 5.0, 0.0, and Receive levels of 4.0, 1.0.&#160; This test runs 
+ seven patterns as described below.&#160; For tests a, b, c and d, the 
+ output relays are forced open.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>A &#8211; INandOUT Serial 2 &#8211; Even Master Pins</h5>
+
+<p class="Normal-Indent">This test runs eight IN and OUT Serial pins in 
+ parallel: 0, 2, 4, 6, 8, 10, 12, and 14, forcing passes and failures.&#160; 
+ This checks the ability to run INandOUT Serial dual-mode pins starting 
+ with even master pins.&#160; When the test executes successfully, it generates 
+ six failures and eight captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>B &#8211; INandOUT Serial 2 &#8211; Odd Master Pins</h5>
+
+<p class="Normal-Indent">This test runs seven IN and OUT Serial pins in 
+ parallel: 1, 3, 5, 7, 9, 11, and 13, forcing passes and failures.&#160; 
+ This checks the ability to run INandOUT Serial dual-mode pins starting 
+ with odd master pins.&#160; When the test executes successfully, it generates 
+ six failures and eight captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>C &#8211; INandOUT Serial 8</h5>
+
+<p class="Normal-Indent">This test runs two INandOUT Serial pins in parallel: 
+ 0 and 8, forcing passes and failures.&#160; This checks the ability to 
+ run INandOUT Serial eight-mode pins.&#160; When the test executes successfully, 
+ it generates 10 failures and 16 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>D &#8211; INandOUT Serial 16</h5>
+
+<p class="Normal-Indent">This test runs one INandOUT Serial-16 pin, forcing 
+ passes and failures.&#160; This checks the ability to run one INandOUT 
+ Serial 16 pin per DPU-16 board.&#160; When the test executes successfully, 
+ it generates 18 failures and 32 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>E &#8211; IN to OUT (L8 &#8211; H8) Serial 3</h5>
+
+<p class="Normal-Indent"><u><i>This 
+ test only runs if a Diagnostic DUT Board is detected.</i></u>&#160; 
+ This tests four Serial-3 pins, forcing out the lower numbered pins and 
+ into the upper numbered pins.&#160; It uses the connections scheme provided 
+ by the Diagnostic DUT Board as shown in the table below.&#160; If there 
+ is no Diagnostic DUT Board, this test is skipped.&#160; </p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 250px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="250">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Drive</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Receive</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 0</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 9</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 4</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 13</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">The test forces passes and failures.&#160; This 
+ test checks the Drive- and Receive-only Serial-3 pins.&#160; When this 
+ test executes successfully, it generates nine failures and 12 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>F &#8211; IN to OUT (H8 &#8211; L8) Serial 3</h5>
+
+<p class="Normal-Indent"><u><i>This 
+ test only runs if a Diagnostic DUT Board is detected.</i></u>&#160; 
+ This tests four Serial-3 pins, forcing out the higher numbered pins and 
+ into the lower numbered pins.&#160; It uses the connections scheme provided 
+ by the Diagnostic DUT Board as shown in the table below.&#160; If there 
+ is no Diagnostic DUT Board, this test is skipped.&#160; </p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 250px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="250">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Drive</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Receive</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 9</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 13</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 4</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">The test forces passes and failures.&#160; This 
+ test checks the Drive- and Receive-only Serial 3 pins.&#160; When this 
+ test executes successfully, it will generate nine failures and 12 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>G &#8211; INOUT Serial 7</h5>
+
+<p class="Normal-Indent"><u><i>This 
+ test only runs if a Diagnostic DUT Board is detected.</i></u>&#160; 
+ This test runs two pins in INOUT Serial-7 mode.&#160; It utilizes the 
+ Diagnostic DUT Board pin connections described above to test this mode.&#160; 
+ The pins used for this test are: IO0, and IO9.</p>
+
+<p class="Normal-Indent-More">&#160;</p>
+
+<p class="Normal-Indent">In the first half of a pattern run, the Pin IO0 
+ is driving, while pin IO9 is receiving.&#160; Halfway through running 
+ a pattern, the modes of the pins change &#8211; IO9 becomes the Driver and pin 
+ IO0 becomes the Receiver.<br />
+<br />
+The test forces passes and failures, checking the INOUT Serial-7 pins.&#160; 
+ When this test executes successfully, it generates 32 failures and 56 
+ captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4>Single Data Rate (Serial &#8211; Differential Tests) &#8211;</h4>
+
+<p class="Normal-Indent">This test checks the Single Data Rate Differential 
+ &#8211; Serial Mode of operation of DPU-16 boards.&#160; Differential Serial 
+ Mode is a Drive-only pin mode.&#160; This test uses one Differential Serial 
+ Mode Drive pin and one Serial Receive-only pin.&#160; All pins in this 
+ test are set to the Serial 6 mode of operation.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">These tests require a Diagnostic DUT Board to run.&#160; 
+ If one is not present, the test is skipped.&#160; This test requires the 
+ following DUT board channel interconnects:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 250px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="250">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Drive</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Receive</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 0</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 9</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 1</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 8</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test runs a simple pattern, forcing passes and 
+ failures.&#160; The pattern is run with a master clock frequency of 50&#160;MHz 
+ and a vector divide of 10, for a 5&#160;MHz vector rate.&#160; Patterns 
+ are run using the DPIN_RZ (return to zero) format, with Drive levels of 
+ 5.0, 0.0, and Receive levels of 4.0, 1.0.&#160; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test includes the following subtests:<br />&#160;</p>
+
+<h5>A &#8211; Drive Low, Receive High</h5>
+
+<p class="Normal-Indent">This test uses places pin IO0 into Differential 
+ Serial-6 Drive-only, and pin IO9 in Serial-6 Receive-only.&#160; The test 
+ then forces passes, failures, and captures.&#160; When the test runs successfully, 
+ it generates 14 failures and 24 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>B &#8211; Drive Low, Receive High &#8211; Inverted</h5>
+
+<p class="Normal-Indent">This test places pin IO0 in into Differential 
+ Serial-6 Drive-only mode, and pin IO8 into Serial-6 Receive-only mode.&#160; 
+ Differential Mode uses two pins &#8211; IO0, and IO1 &#8211; to drive a differential 
+ signal.&#160; In this case, IO0 has the non-inverted Drive signal, and 
+ IO1 has the inverted Drive signal.&#160; As shown in the table above, 
+ IO0 is connected to IO9 and IO1 to IO8.&#160; Pin IO8 is then checked 
+ to test the ability to drive the inverted Differential Serial signal.&#160; 
+ This test forces passes, failures and captures.&#160; When the test runs 
+ successfully, it generates 14 failures and 24 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>C &#8211; Drive High, Receive Low</h5>
+
+<p class="Normal-Indent">This test is essentially the same test as test 
+ a) above, except that IO8 is now the Differential Serial-6 Drive-only 
+ pin, and IO1 is the Serial-6 Receive-only pin.&#160; This test forces 
+ passes, failures, and captures.&#160; When the test runs successfully, 
+ it generates 14 failures and 24 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>D &#8211; Drive High, Receive Low &#8211; Inverted</h5>
+
+<p class="Normal-Indent">This test is essentially the same test as test 
+ b) above, except that IO8 is now the Differential Serial-6 Drive-only 
+ pin, and IO0 is the inverted Serial-6 Receive-only pin.&#160; This test 
+ forces passes, failures, and captures.&#160; When the test runs successfully, 
+ it generates 14 failures and 24 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4>Double Data Rate (Serial Tests) &#8211;</h4>
+
+<p class="Normal-Indent">This test checks out the Double Data Rate (DDR) Serial 
+ capability of DPU-16 boards.&#160; It runs a simple pattern, forcing passes 
+ and failures.&#160; The pattern is run with a master clock frequency of 
+ 50&#160;MHz, and a vector divide of 10, for a 5&#160;MHz vector rate.&#160; 
+ Patterns are run using the DPIN_NF (no format) format with Drive levels 
+ of 3.0, 0.0, and Receive levels of 1.75, 1.25.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">These tests use two pins (IO3 and IO10) in Serial-4 
+ MSB mode of operation.&#160; There are no tests for LSB or mixed LSB/MSB 
+ Serial mode of operation.&#160; This 
+ test includes the following subtests:</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>A &#8211; Serial-4 IN to OUT &#8211; Low to High</h5>
+
+<p class="Normal-Indent">This test sets up IO3 as a Serial Drive-only 
+ pin and IO10 as Serial Receive-only pin.&#160; This test checks the ability 
+ to have Drive- and Receive-only DDR pins.&#160; The test forces passes, 
+ failures, and captures.&#160; When run successfully, the test generates 
+ eight failures and eight captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>B &#8211; Serial-4 IN to OUT &#8211; High to Low</h5>
+
+<p class="Normal-Indent">This test sets up IO10 as a Serial Drive-only 
+ pin and IO3 as Serial Receive-only pin.&#160; As with test a), this test 
+ also checks the ability to have Drive- and Receive-only DDR pins.&#160; 
+ The test forces passes, failures, and captures.&#160; When run successfully, 
+ the test generates eight failures and eight captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>C &#8211; Serial-4 INOUT</h5>
+
+<p class="Normal-Indent">This test combines the two previous tests into 
+ one test.&#160; In the first half of a pattern run, the IO3 pins are driving 
+ while the IO10 pins are receiving.&#160; Halfway through running a pattern, 
+ the modes of the pins change &#8211; IO10 pins become the Drivers and IO3 pins 
+ become the Receivers.&#160; When run successfully, the test generates 
+ 40 failures and 64 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4>Double Data Rate (Serial &#8211; Differential Tests) &#8211;</h4>
+
+<p class="Normal-Indent">This test checks the Double Data Rate Differential 
+ Serial mode of operation of DPU-16 boards.&#160; Differential Serial Mode 
+ is a Drive-only pin mode.&#160; This test uses one Differential Serial 
+ mode Drive pin and one Serial Receive-only pin.&#160; All pins in this 
+ test are set to Serial-4 mode of operation.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test requires a Diagnostic DUT Board to run.&#160; 
+ If one is not present, the test is skipped.&#160; This test requires the 
+ following DUT board channel interconnects:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 250px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="250">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Drive</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">Receive</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 3</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">IO 10</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 2</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">IO 11</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test runs a simple pattern, forcing passes and 
+ failures.&#160; The pattern is run with a master clock frequency of 50&#160;MHz, 
+ and a vector divide of 10, for a 5&#160;MHz vector rate.&#160; Patterns 
+ are run using the DPIN_NF (no format) format with Drive levels of 3.0, 
+ 0.0, and Receive levels of 1.75, 1.25.&#160; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test includes the following subtests:<br />&#160;</p>
+
+<h5>A &#8211; Drive Low, Receive High</h5>
+
+<p class="Normal-Indent">This test places pin IO2 into Differential Serial-4 
+ Drive-only, and pin IO11 in Serial-4 Receive-only.&#160; The test then 
+ forces passes, failures, and captures.&#160; When run successfully, the 
+ test generates 36 failures and 36 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>B &#8211; Drive Low, Receive High &#8211; Inverted</h5>
+
+<p class="Normal-Indent">This test places pin IO2 in into Differential 
+ Serial-4 Drive-only mode, and pin IO8 into Serial-6 Receive-only mode.&#160; 
+ Differential mode uses two pins &#8211; IO2, and IO3 &#8211; to drive a differential 
+ signal.&#160; In this case, IO2 has the non-inverted Drive signal, and 
+ IO3 has the inverted Drive signal.&#160; As shown in the table above, 
+ IO2 is connected to IO11 and IO3 to IO10.&#160; Pin IO10 is checked to 
+ test the ability to drive the inverted Differential Serial signal.&#160; 
+ This test forces passes, failures and captures.&#160; When run successfully, 
+ the test generates 36 failures and 64 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>C &#8211; Drive High, Receive Low</h5>
+
+<p class="Normal-Indent">This test is essentially the same test as test 
+ a) above, except that IO10 is now the Differential Serial-4 Drive-only 
+ pin and IO3 is the Serial-4 Receive-only pin.&#160; This test forces passes, 
+ failures, and captures.&#160; When run successfully, the test generates 
+ 36 failures and 64 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5>D &#8211; Drive High, Receive Low &#8211; Inverted</h5>
+
+<p class="Normal-Indent">This test is essentially the same test as test 
+ b) above, except that IO10 is now the Differential Serial-4 Drive-only 
+ pin, and IO2 is the inverted Serial-4 Receive-only pin.&#160; This test 
+ forces passes, failures, and captures.&#160; When run successfully, the 
+ test generates 36 failures and 64 captures.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AC_Tests_DPU_16.html">Back to DPU-16 
+ AC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.1 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

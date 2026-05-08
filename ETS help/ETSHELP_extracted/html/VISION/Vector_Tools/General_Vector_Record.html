@@ -1,0 +1,356 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>General Vector Record</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h4 value="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">General Vector 
+ Record</h4>
+
+<p>&#160;</p>
+
+<p>The format of a general vector record is:</p>
+
+<p class="Normal-Indent"><span class="CourierSpan">nnn:</span></p>
+
+<p class="Normal-Indent"><span class="CourierSpan">cccccc cccccccc (pp)ddd (pp)rrr 
+ (pp-gg)m</span></p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p><font style="font-family: Arial;"
+							face=Arial>The variables are defined as follows:</font></p>
+
+<p class="Normal-Indent"><span class="CourierSpan">'nnn'</span></p>
+
+<p class="Normal-Indent">is a step number. If nnn is not present, then the 
+ next sequential step is programmed. The 
+colon (:) must always be present.</p>
+
+<p class="Normal-Indent"><span class="CourierSpan">'c'</span></p>
+
+<p class="Normal-Indent">is pin card data. Characters "0," "1," or "Z" are taken as driver data, characters "L," "H" or "X" are taken as receiver 
+data.</p>
+
+<p class="Normal-Indent"><span class="CourierSpan">'pp' and 'gg'</span></p>
+
+<p class="Normal-Indent">are tester channel numbers. The syntax "(pp-gg)m" 
+ causes the compiler to place the data "m" in all fields pp through gg 
+inclusive.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>As a record is scanned from left to right, fields are programmed in 
+ ascending order starting at Channel 0. Use 
+ the parenthesized field numbers to modify the order or skip fields. Fields 
+that are not programmed in a record are copied from the proceeding step.</p>
+
+<p>&#160;</p>
+
+<p>The following example shows how the fields are filled.</p>
+
+<p>Source record:</p>
+
+<p class="Normal-Indent"><span class="CourierSpan">10: 110 (0)XXX (16)ZZZ (16)LLH</span></p>
+
+<p><span class="CourierSpan">Result:</span></p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 550px;
+				border-spacing: 0px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="550">
+<col style="width: 50px;" />
+<col style="width: 150px;" />
+<col style="width: 50px;" />
+<col style="width: 50px;" />
+<col style="width: 50px;" />
+<col style="width: 150px;" />
+<col style="width: 50px;" />
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="7"
+	style="width: 550px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="550">
+<p class="TableCode">For step 10:</p></td>
+
+
+
+
+
+</tr>
+
+<tr valign="top">
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">31</p></td>
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="150">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">Pair 1</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">16</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">&#160;</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">15</p></td>
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="150">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">Pair 0</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">0</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">D1</p></td>
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="150">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">- - - - - - - -</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">ZZZ</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">&#160;</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">D1</p></td>
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="150">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">- - - - - - - - !</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			x-cell-content-align: center;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle"
+	width="50">
+<p class="TableCode"
+	style="text-align: center;"
+	align="center">011</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">(<span class="CourierSpan">- -</span> indicates 
+ that data is copied from the preceding step.)</p>
+
+<p>&#160;</p>
+
+<p>Steps must be programmed in ascending order, but not all steps must 
+ be programmed. If 
+ a number of steps are left unprogrammed, the last programmed step is replicated 
+ up to the next programmed step.<br />
+<br />
+Spaces can be used freely in the input records as they have no significance 
+ to the compiler.</p>
+
+<p>Comments can be imbedded in source statements by bracketing them with 
+ dollar signs ($). For 
+example:</p>
+
+<p class="CodeBlack"><br />
+157: (17)101 <span style="color: #008000;">$ This is a comment $</span> 
+ 010 (32) HLH LHL<br />&#160;</p>
+
+<p>Records can be continued by appending a back-slash character (\) to 
+ the end of the line to be continued.</p>
+
+<p class=NOTE--Text
+	style="margin-bottom: 0;">NOTE: The program for step zero is used as 
+ the initial driver data. Data that is not initialized defaults to zero. 
+</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="VIC_Files.html">Back to VIC Files</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Compiler_Directives.html">Compiler Directives</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

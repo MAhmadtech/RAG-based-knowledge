@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 11W: Output Interaction Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 11W: Output Interaction Test</h2>
+
+<ul>
+	
+	<li class="basic">Runs the 
+ same for all levels of diagnostics.</li>
+</ul>
+
+<p>This test checks for any output interactions on the FSS (UUT) by using 
+ the FSS channel located next to it.&#160;&#160;The 
+ primary purpose of this test is to check for slow-releasing relays on 
+ both the high and low side of the UUT, but it can help diagnose other 
+ problems as well.<br />&#160;</p>
+
+<p>The test performs the steps described below twice for each UUT.&#160;&#160;During 
+ the first iteration, the low side relays are tested by grounding the high 
+ side of the two FSS channels, and tying the low sides together.&#160;&#160;The 
+ second iteration checks the high side relays by tying the high sides together, 
+ and the low sides together. <br />&#160;</p>
+
+<p>The following steps are done during each iteration:</p>
+
+<ol>
+	
+	<li class="numbered">Force 1V on the 
+ UUT. </li>
+	
+	<li class="numbered">Verify that the 
+ 1V is present by measuring it with the UUT. </li>
+	
+	<li class="numbered">Turn the UUT OFF. 
+ </li>
+	
+	<li class="numbered">Force 6V with the 
+ other FSS channel. </li>
+	
+	<li class="numbered">Quickly measure 
+ current with the other channel. </li>
+	
+	<li class="numbered">If the UUT's output 
+ relays are truly opened, the other channel should measure very close to 
+ zero current. </li>
+	
+	<li class="numbered">If the UUT's output 
+ relays are slow to release, or if some other interaction is going on, 
+ the other channel will read some real current flow. </li>
+	
+	<li class="numbered">Look through the 
+ data acquired by the other channel and see if it ever does get close to 
+ zero current. </li>
+	
+	<li class="numbered">If the data does 
+ go to zero current, measure the time it took to get there.</li>
+</ol>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11_Floating_Signal_Source_Boards_FSS.html">Back to Test 11 - Floating Signal Source Boards (FSS)</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

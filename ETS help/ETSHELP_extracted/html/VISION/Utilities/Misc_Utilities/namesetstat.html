@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>namesetstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="namesetstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="namesetstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">namesetstat</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">namesetstat</span>(), resource, num, size, status;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">NAMESET_STR</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode">name[];</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">namesetstat</span>(resource, num, name, size);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">resource</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The type of resource.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"	width="70%">
+<p class="TableTextProto">Valid values are described below. -1 returns all names.</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">num</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The position, pin, or channel of the named resource.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid range depends on the resource type as described 
+ below.<br />
+-1 returns all names of the specified resource type.</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">name</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to an array that is filled with the 
+ naming information. </p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">NULLPTR is accepted.</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The array size of the name structure array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">The number of names placed in the <span class="CourierSpan">name</span> 
+array.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility returns naming information that has been set up by calls 
+to <span class="CourierSpan"><span class="CodePink">nameset</span>()</span>.</p>
+
+<p class="NOTE--Text">NOTE: See the <span class="CourierSpan"><a href="nameset.html">nameset()</a></span> description for valid values 
+ for the <span class="CourierSpan">resource</span> 
+ and <span class="CourierSpan">num</span> 
+parameters.</p>
+
+<p>&#160;</p>
+
+<p>The NAMESET_STR is defined in the <span class="CourierSpan">cdef500d.h</span> header file. Each 
+ array element of this structure is filled with the appropriate 
+ data for each resource that has been named. The 
+ <span class="CourierSpan">size</span> parameter is the array element size 
+ of <span class="CourierSpan">name</span>. For example, if <span class="CourierSpan">name</span> were defined as:</p>
+
+<p class="Code50pxIndent">NAMESET_STR name[8];<br />
+&#160;</p>
+
+<p>The call to <span class="CourierSpan"><span class="CodePink">namesetstat</span>()</span> will look like 
+ this:</p>
+
+<p class="Code50pxIndent"><span class="CodePink">namesetstat</span>(NAME_FSS, -1, name, 8);<br />
+&#160;</p>
+
+<p>Both <span class="CourierSpan">resource</span> and <span class="CourierSpan">num</span> can be specified as -1. If 
+ <span class="CourierSpan">resource</span> is -1, then <span class="CourierSpan">num</span> is ignored and all defined names 
+ are returned. If 
+ <span class="CourierSpan">num</span> is -1, then all defined 
+ names for the resource specified are returned.<br />
+<br />
+If the number of names to be returned is less than the <span class="CourierSpan">size</span> 
+ parameter, the <span class="CourierSpan">name</span> array is terminated 
+ by a -1 in the first field. The 
+ return value of this utility indicates how many names were put into the 
+ name array. If 
+ <span class="CourierSpan">name</span> is a NULLPTR, the return value 
+ still indicates how many names are available for the specified <span class="CourierSpan">resource</span> and <span class="CourierSpan">num</span>.<span 
+ style="margin-bottom: 0;"><br />
+<br />
+A call to <span class="CourierSpan"><span class="CodePink">etsinit</span>()</span> clears all assigned 
+names.</span></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back to Miscellaneous Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

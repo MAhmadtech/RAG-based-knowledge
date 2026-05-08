@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>cbita_open( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="cbita_open" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="cbita_open"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">cbita_open</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				border-spacing: 0px;
+				margin-top: 5px;
+				width: 600px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="CodeBlack">cbita_open(), rcbits, status;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">cbita_open</span>(rcbits);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				border-spacing: 0px;
+				width: 800px;
+				margin-top: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 650px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">rcbits</p></td>
+<td style="width: 650px;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="650">
+<p class="TableTextProto">A word that represents a logical operation to perform 
+ to CBIT0 through CBIT15.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">status</span>:&#160;0 = 
+ relays were set successfully. Other 
+ = a failing condition.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				width: 575px;"
+		width="575"
+		cellspacing="0">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: None;
+			border-top-width: 0px;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-bottom-width: 0px;
+			border-left-style: none;"
+	width="100%">
+<p class="CodeComment">/* Set relay control line CBIT1 high. Let the other 
+ lines alone. */</p>
+<p class="CodeBlack"><span class="CodeGray">status</span> = <span class="CodePink">cbita_open</span>(<span class="CodeRed">2</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The difference between this utility and <span class="CourierSpan">cbita_set()</span> is what the bits of the parameter <span class="CourierSpan">rcbits</span> do. Setting 
+ a bit of <span class="CourierSpan">rcbits</span> to 1 sets that relay control 
+ line to logic HIGH. Setting 
+ a bit to 0 has no effect on that control line. The 
+ LSB of <span class="CourierSpan">rcbits</span> corresponds to CBIT0, 
+ and the MSB corresponds to CBIT15. See the utility <a href="cbita_set.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF" face="Courier New">cbita_set()</font></a> 
+ for information on the parameter <span class="CourierSpan">status</span>.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="c_bits_utilities.html">Back to C-Bits Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

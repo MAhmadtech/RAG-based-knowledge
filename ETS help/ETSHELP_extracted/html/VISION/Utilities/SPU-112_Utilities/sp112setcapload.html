@@ -1,0 +1,698 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>sp112setcapload( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sp112setcapload" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sp112setcapload"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Style Sheet)===================================================-->
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sp112setcapload</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">sp112setcapload</span>(), status, 
+ pos, mode, vrange, irange, SetcaploadIrange;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">force, transition_time;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">sp112setcapload</span>( pos, mode, force, vrange, irange, transition_time, SetcaploadIrange );</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pos:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="650">
+<p class="TableTextProto">The SPU-112 to set. &#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 63 for all testers except the ETS-600 
+ where the valid range is 0 &#8211; 255. &#160;<br />
+Value of -1 sets all SPU-112s. &#160;<br />
+If grouping is used, <span class="CourierSpan">'pos'</span> (which becomes 
+ a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">mode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="650">
+<p class="TableTextProto">The mode in which to put the SPU.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:</p>
+<p class="TableText25pxIndentProto">SP_OFF = -1,<br />
+SP_DRV_16BIT = 6,<br />
+SP_DRV_18BIT = 7,<br />
+SP_FV = 1,<br />
+SP_FI = 2,<br />
+SP_FV_HC = 14,<br />
+SP_FI_HC = 15.</p>
+<p class="NOTE--Text">NOTE: When transitioning from OFF to FV, call this 
+ utility with 'value' set to 0.0 first &#8211; to set the forced voltage to 0 
+ V &#8211; then call it a second time to apply the actual desired voltage.&#160;&#160;This 
+ will help minimize any overshoot voltage spikes above the desired voltage 
+ level. &#160;<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">force:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">The final value to be forced &#8211; </p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">in <span style="font-weight: bold;">V</span> for SP_DRV_16BIT, 
+ SP_DRV_18BIT, SP_FV, and SP_FV_HC mode,<br />
+or<br />
+in <span style="font-weight: bold;">mA</span> for SP_FI and SP_FI_HC mode. 
+ &#160;<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">vrange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="650">
+<p class="TableTextProto">The voltage range to use. &#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid '<span class="CourierSpan">vrange</span>'s 
+ are as follows:</p>
+<p class="TableText25pxIndentProto">For <span style="font-weight: bold;">Driver</span> 
+ modes &#8211;</p>
+<p class="TableTextProto" style="margin-left: 50px;">SP_30V = 1 <br />
+or<br />
+SP_10V = 2.</p>
+<p class="TableText25pxIndentProto">For <span style="font-weight: bold;">V/I</span> 
+ modes &#8211;</p>
+<p class="TableTextProto" style="margin-left: 50px;">SP_100V = 0,<br />
+SP_30V = 1,<br />
+or<br />
+SP_10V = 2.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">irange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="650">
+<p class="TableTextProto">The current range to use. &#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid '<span class="CourierSpan">irange</span>'s are as follows:</p>
+<p class="TableTextProto"
+	style="font-weight: bold; margin-left: 25px;">For the 100 Volt Range 
+ &#8211;</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">SP_500MA = 7,<br />
+SP_100MA = 9,<br />
+SP_10MA = 1,<br />
+SP_1MA = 2,<br />
+SP_100UA = 3,<br />
+SP_10UA = 4,<br />
+SP_1UA = 15.</p>
+<p class="TableTextProto"
+	style="font-weight: bold; margin-left: 25px;">For the 30 Volt Range 
+ &#8211;</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">SP_12A = 16,<br />
+SP_1A = 6,<br />
+SP_100MA = 9,<br />
+SP_10MA = 1,<br />
+SP_1MA = 2,<br />
+SP_100UA = 3,<br />
+SP_10UA = 4,<br />
+SP_1UA = 15.</p>
+<p class="TableTextProto"
+	style="font-weight: bold; margin-left: 25px;">For the 10 Volt Range 
+ &#8211;</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">SP_12A = 16,<br />
+SP_2A = 5,<br />
+SP_200MA = 8,<br />
+SP_20MA = 10,<br />
+SP_2MA = 11,<br />
+SP_200UA = 12,<br />
+SP_20UA = 13,<br />
+SP_2UA = 14.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="10"
+	style="width: 150px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">transition_time:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="650">
+<p class="TableTextProto">The time in msec to transition exponentially from the 
+ previous force value to the new value. &#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td colspan="1"
+	rowspan="9"
+	style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">The minimum transition time is computed as follows:</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="SmallTableTextProto">&#160;&#160;5 points * the speed of an internal 
+ ETS utility called <span class="CourierSpan">fastipow</span> 
+ * the number of SPU channels to set</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">This is typically 5 * 7&#160;&#181;sec * the number of SPU 
+ channels to set.</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">The maximum transition time is computed as follows:</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="SmallTableTextProto">&#160;&#160;12144 points * the speed of an internal 
+ ETS utility called <span class="CourierSpan">fastipow</span> 
+ * the number of SPU channels to set</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">This is typically 12144 * 7&#160;&#181;sec * the number 
+ of SPU channels to set.</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+
+
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto"
+	style="font-weight: bold;">NOTE: These min and max transition times 
+ will vary with the number of channels in a group to be set.<br />
+For example:<span><font style="font-family: 'Courier New'; font-weight: normal;"
+						face="Courier New"><br />
+spusetcapload()</font></span> of 1 channel will have a typical min delay 
+ of&#160;35&#160;&#181;sec.<span><font style="font-family: 'Courier New'; font-weight: normal;"
+									face="Courier New"><br />
+spusetcapload()</font></span> of 4 channels will have a typical min delay 
+ of 140&#160;&#181;sec.<br />&#160;</p></td></tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">SetcaploadIrange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="650">
+<p class="TableTextProto">Optional.&#160; An alternate current range to use when changing SPU-112 voltage ranges on the fly. </p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:</p>
+<ul>
+<li class="basic">For all voltage ranges:
+<ul>
+<li class="level2">SP_SETCAPLOAD_USE_DEFAULT_IRANGE = -1</li>
+</ul>
+</li>
+<li class="basic">For the 100 V range:
+<ul>
+<li class="level2">SP_500MA = 7</li>
+<li class="level2">SP_100MA = 9</li>
+<li class="level2">SP_10MA = 1</li>
+<li class="level2">SP_1MA = 2</li>
+<li class="level2">SP_100UA = 3</li>
+<li class="level2">SP_10UA = 4</li>
+<li class="level2">SP_1UA = 15</li>
+</ul>
+</li>
+<li class="basic">For the 30 V range:
+<ul>
+<li class="level2">SP_1A = 6</li>
+<li class="level2">SP_100MA = 9</li>
+<li class="level2">SP_10MA = 1</li>
+<li class="level2">SP_1MA = 2</li>
+<li class="level2">SP_100UA = 3</li>
+<li class="level2">SP_10UA = 4</li>
+<li class="level2">SP_1UA = 15</li>
+</ul>
+</li>
+<li class="basic">For the 10 V range:
+<ul>
+<li class="level2">SP_2A = 5</li>
+<li class="level2">SP_200MA = 8</li>
+<li class="level2">SP_20MA = 10</li>
+<li class="level2">SP_2MA = 11</li>
+<li class="level2">SP_200UA = 12</li>
+<li class="level2">SP_20UA = 13</li>
+<li class="level2">SP_2UA = 14</li>
+</ul>
+</li>
+</ul>
+<p class="TableTextProto">For more information, see the <a href="../../Resources/SPU_Best_Practices.html#SetcaploadIrange">New Optional Parameter <span class="CourierSpan">SetcaploadIrange</span></a> section in the SPU-100 and SPU-112 Best Practices.</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p>status: </p>
+
+<p class="Normal-Indent">0 = operation successful, nonzero (fatal error code) 
+ = failure. </p>
+
+<p class="Normal-Indent">Please refer to the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes 
+ and their meanings.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeComment">// Set the SPU-112 in position 24 up to force 75V 
+ in the 100mA<br />
+// and measure the current. &#160;Transition the output from 0 to<br />
+// 75 volts in 30&#160;msec.</p>
+<p class="CodeBlack"><span class="CodePink">sp112setcapload</span>( 
+ 24, <span class="CodePurple">SP_FV</span>, 75.0, <span class="CodePurple">SP_100V</span>, 
+ <span class="CodePurple">SP_100MA</span>, 30 );</p>
+<p class="CodeBlack"><span class="CodeGray">current</span> = 
+ <span class="CodePink">sp112mi</span>( 24, <span class="CodePurple">SP_MV_1X</span>, 
+ <span class="CodePurple">SP_MI_1X</span>, 100, 20 );</p>
+<p>&#160;</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeComment">// Resources were grouped in UserInit using the define 
+ GPR_PIN0 =500<br />
+// and the groupset() utility</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment">// Set the SPU-112 group up to force 75V 
+ in the 100mA and measure<br />
+// the current. &#160;Transition the output from 0 to 75&#160;V in 30&#160;msec.</p>
+<p class="CodeBlack"><span class="CodePink">sp112setcapload</span>( 
+ GPR_PIN0 , <span class="CodePurple">SP_FV</span>, 75.0, <span class="CodePurple">SP_100V</span>, 
+ <span class="CodePurple">SP_100MA</span>, 30 );</p>
+<p class="CodeBlack"><span class="CodeGray">current</span> 
+ = <span class="CodePink">sp112mi</span>( GPR_PIN0 , <span class="CodePurple">SP_MV_1X</span>, 
+ <span class="CodePurple">SP_MI_1X</span>, 100, 20 );</p>
+<p>&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p style="margin-bottom: 0;">This utility is the same as <span class="CourierSpan">sp112set()</span> except that the output exponentially 
+ transitions from the previous force value to the new value in <span class="CourierSpan">'transition_time'</span> milliseconds on the SPU-112 
+ channel(s) specified by <span class="CourierSpan">'pos'</span>. </p>
+
+<p>&#160;</p>
+<p>For additional SPU-112 programming rules and recommendations, see the <a href="../../Resources/SPU_Best_Practices.html">SPU Best Practices</a>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Smart_Pin_Unit_100V_12A_SPU-112_Utilities.html">Back 
+ to the Smart Pin Unit 100V / 12A (SPU-112) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.1 [EV 2015A-IR1]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

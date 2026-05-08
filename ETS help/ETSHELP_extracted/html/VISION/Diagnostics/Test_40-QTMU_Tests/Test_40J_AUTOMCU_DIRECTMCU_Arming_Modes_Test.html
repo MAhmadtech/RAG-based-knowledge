@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40J: AUTOMCU/DIRECTMCU Arming Modes Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 40J: AUTOMCU/DIRECTMCU Arming Modes Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that the AUTOMCU and DIRECTMCU arming modes of each 
+ TMU only arm the TMU during a <span class="CourierSpan"><a href="../../Utilities/MCU_Utilities/mcustart.html">mcustart()</a></span> 
+ call. <br />
+<br />
+MCU channel 2 is connected to each TMU's direct arming path on the 
+ diagnostic DUT board.&#160;&#160;The 'start' and 'stop' inputs of each TMU are 
+ connected to the QTMU's on-board diagnostic circuit running at 1&#160;MHz.&#160;&#160;The 
+ TMU is put in AUTOMCU arming mode, and <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmumt.html">qtmumt()</a></span> 
+ is called before <span class="CourierSpan"><a href="../../Utilities/MCU_Utilities/mcustart.html">mcustart()</a></span>.&#160;&#160;FLT_MAX 
+ is expected here.&#160;&#160;Then, <span class="CourierSpan"><a href="../../Utilities/MCU_Utilities/mcustart.html">mcustart()</a></span> is called to run a sequence 
+ on channel 2, and the TMU is checked to make sure it makes a measurement.<br />
+<br />
+Next, the TMU is put in DIRECTMCU arming mode and <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmumt.html">qtmumt()</a></span> is called before <span class="CourierSpan"><a href="../../Utilities/MCU_Utilities/mcustart.html">mcustart()</a></span> to make sure the TMU returns FLT_MAX.&#160;&#160;The diagnostic 
+ circuit is then turned off, <span class="CourierSpan"><a href="../../Utilities/MCU_Utilities/mcustart.html">mcustart()</a></span> is called to run a sequence on channel 2 to arm the TMU, and <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmustat.html">qtmustat()</a></span> is called to make sure the TMU 
+ is armed.&#160;&#160;Then, the diag. circuit is turned back on at 1&#160;MHz 
+ and the TMU is checked to make sure it makes a measurement.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40K_Edge_and_Level_Arming_Modes_Test.html">Test 40K: Edge and Level Arming Modes Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

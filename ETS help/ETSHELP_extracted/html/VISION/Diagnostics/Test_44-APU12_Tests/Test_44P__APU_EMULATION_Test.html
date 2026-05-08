@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 44P: APU EMULATION Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 44P: APU EMULATION Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks various APU utilities with an APU-12 board to ensure 
+ that APU emulation mode works.&#160;&#160;This 
+ test only runs on diagnostic level 3, and does not use the diagnostic 
+ board.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>First, a check is done that APU utilities are locked out when the pin 
+ is in APU-12 native mode.&#160;&#160;An 
+ <span class="CourierSpan">apu12set()</span> 
+ is made to the first pin on the board.&#160;&#160;Utility 
+ errors are disabled, and a call to <span class="CourierSpan">apuset()</span> 
+ is made to this pin and the error code is checked that it is 1603 &#8211; "This 
+ APU-12 board is in APU-12 native mode."&#160;&#160;An 
+ <span class="CourierSpan">apu12init()</span> 
+ is done to the board to reset.</p>
+
+<p>&#160;</p>
+
+<p>Then, a check is done that the APU-12 utilities are locked out when 
+ a pin is in APU emulation mode.&#160;&#160;An 
+ <span class="CourierSpan">apuset()</span> is 
+ made to the first pin on the board.&#160;&#160;Utility 
+ errors are disabled, and a call to <span class="CourierSpan">apu12set()</span> 
+ is made and the error code is checked that it is 1601 &#8211; "This APU-12 
+ board is in APU emulation mode."</p>
+
+<p>&#160;</p>
+
+<p>Next, each pin on the bank that has a mapped APU pin is checked that 
+ it can be put into a FV mode, and MV and MI can be done with APU utilities.&#160;&#160;Each APU-12 
+ board is mapped to APU pins in the following fashion:</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Diagnostics/Test44P_Table.png" alt="image" /></p>
+
+<p>An <span class="CourierSpan">apuset()</span> 
+ is run on each pin to FV 15 volts, then the high side output relays are 
+ opened and the high side F/S relay is closed.&#160;&#160;The 
+ low side output relay is opened, and the low side F/S relay and low side 
+ park relays are closed.&#160;&#160;The 
+ 15K Home load is also closed for the pin.&#160;&#160;An 
+ <span class="CourierSpan">apumv()</span> and 
+ <span class="CourierSpan">apumi()</span> are 
+ done on the pin and results checked for proper values.</p>
+
+<p>&#160;</p>
+
+<p>Next, an AWG/Digitize test is done to the board with the APU utilities.&#160;&#160;An AWG 
+ pattern is loaded into the first pin on the board with the <span class="CourierSpan">apuawgloader()</span> 
+ call.&#160;&#160;The 
+ master clock is setup, and the <span class="CourierSpan">mcuconnect()</span>/<span class="CourierSpan">mclkchannel()</span> call 
+ is made with the APU keyword.&#160;&#160;The 
+ pattern is run and <span class="CourierSpan">blockread()</span> 
+ and <span class="CourierSpan">namearray()</span> 
+ are called with APU syntax.&#160;&#160;The 
+ digitized results are checked for proper values.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_44_-_analog_pin_unit_12_apu-12.html">Back to Test 44 - Analog Pin Unit 12 (APU-12)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_44Q__NOISE_Test.html">Test 44Q: NOISE Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

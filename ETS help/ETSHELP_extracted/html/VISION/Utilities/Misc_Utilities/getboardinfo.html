@@ -1,0 +1,1031 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>getboardinfo( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="getboardinfo" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="getboardinfo"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">getboardinfo</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">getboardinfo</span>(), ResourceType, pos_pin, DimOfReturnData, ret;</p></td></tr>
+<tr><td><p class="CodeBlack"
+	style="margin-right: 0px;">CALSTATUS_STR</p></td> 
+<td><p class="TableCode">returnDataPtr[DimOfReturnData];</p> </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">getboardinfo</span>(ResourceType, pos_pin , returnDataPtr, CountReturnData);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 900px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">ResourceType</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The enum name of the resource type.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">See<a href="configcheck.html"> configcheck()</a> for enumerated values. Note that some resources are not supported.<br />
+Reference <span class="CourierSpan">\ets\inc\cdef500d.h</span>. Note that ResourceType = CONFIGCHECK_ALL is not supported.</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">pin_pos</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+  <p>The position or pin number to be analyzed.</p>
+</td>
+</tr>
+
+<tr valign="top">
+<!-- -->
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Pin values are mapped to boards for status reporting. -1 reports all resources of the <span class="CourierSpan">ResourceType</span>.<br />
+</p></td></tr>
+
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">returnDataPtr</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+  <p>A pointer to the first array element provided by the application, for the utility to fill in data.</p>
+</td>
+</tr>
+
+<tr valign="top">
+  <td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;">&#160;</td>
+  <td style="width: 575px;"><p class="TableTextProto">Can be NULL. </p></td>
+</tr>
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">The array is of the following structure:</p>
+<p class="TableCode">struct {</p>
+<p class="TableCode">typedef struct getboarinfo_str {</p>
+<p class="TableCode" style="margin-left: 25px;"> int &#160; structRevision;&#160; &#160; &#160; <span class="CodeGreen">// Revision of the structure</span><br />
+int &#160; isBoardCalibrated; &#160; <span class="CodeGreen">// Return value is more than true false. TRUE/ FALSE</span><br />
+int &#160; configXxxBrdReturn;&#160; <span class="CodeGreen">// Integer indicating board type based on CONFIG_xxx_BRD</span><br />
+int &#160; brdSerNum; &#160; &#160; &#160; &#160; &#160; <span class="CodeGreen">// Board serial #</span><br />
+int &#160; brdRevNum; &#160; &#160; &#160; &#160; &#160; <span class="CodeGreen">// Board revision #</span><br />
+int &#160; autoCalBrdSn;&#160; &#160; &#160; &#160; <span class="CodeGreen">// Calibration board serial #</span><br />
+int &#160; autoCalPgmRev; &#160; &#160; &#160; <span class="CodeGreen">// Calibration program revision # (Year of software release)</span><br />
+time_t&#160; autoCalDate; &#160; &#160; &#160; <span class="CodeGreen">// Last autocal data</span><br />
+int &#160; calTemp; &#160; &#160; &#160; &#160; &#160; &#160; <span class="CodeGreen">// Temperature C * 10. (1 implied decimal place.)</span><br />
+int &#160; scheduledSelfCalRev; &#160; <span class="CodeGreen">// Self Calibration program revision</span><br />
+ time_t&#160; scheduledSelfCalDate;&#160; <span class="CodeGreen">// Last self calibration date</span><br />
+int &#160; isocomPositionNum; &#160; <span class="CodeGreen">// Floating resource (logical) ISOCOMM number.</span><br />
+int &#160; digCardCagePositionNum;<br />
+&#160; <span class="CodeGreen">// Digital card cage (logical) board's hardware slot number.</span><br />
+ int &#160; resourceLogicalIndex; <br />
+&#160; <span class="CodeGreen"> // Resource's name board's index. Example DPU-&lt;resource_dig_num&gt;</span><br />
+int &#160; resourceData1; &#160; &#160; &#160; <span class="CodeGreen">// Resource dependent extra information.</span></p>
+<p class="TableCode">}GETBOARDINFO_STR;; &#160; &#160; &#160; &#160; &#160; <span class="CodeGreen">// Reference cdef500d.h</span> 
+</p><br />
+</td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">CountReturnData</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+  <p>The array size of <span class="CourierSpan">returnDataPtr[ ]</span></p>
+</td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">&#160;</p>
+</td></tr>
+
+
+</table>
+
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">If <span class="CourierSpan">ret</span> is positive and <span class="CourierSpan">returnDataPtr</span> is not NULL, the value of <span class="CourierSpan">ret</span> represents the number of (half) boards being reported.
+If <span class="CourierSpan">ret</span> is positive and <span class="CourierSpan">returnDataPtr</span> is NULL, the value of <span class="CourierSpan">ret/</span> is the dimension needed for all return data.</p>
+<p class="Normal-Indent">If <span class="CourierSpan">ret</span> is 0, there is no data to be returned. This may be because there are no qualifying boards or there is a (fatal) error.</p>
+
+<p class="Normal-Indent"><span class="CourierSpan">returnDataPtr[ ]</span> is filled with available data for the resource type. Data is filled in starting at <span class="CourierSpan">returnDataPtr[0]</span> to <span class="CourierSpan">returnDataPtr[ret-1]</span>, if <span class="CourierSpan">ret</span> is positive. If the value of <span class="CourierSpan">ret</span> is zero, <span class="CourierSpan">returnDataPtr[ ]</span> values are indeterminate.</p>
+<p class="Normal-Indent">Not every resource has valid data for each field to be returned. For example, some resources are not calibrated, and therefore there is no calibration time, cal board serial number, and so on to report.</p>
+<p>&#160;</p>
+<p style="margin-left: 100px;"><span class="CourierSpan">GETBOARDINFO_STR</span> data description:</p>
+
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;
+				margin-top: 5px;
+                margin-left: 100px;
+				border-spacing: 0px;
+				width: 500px;"
+		width="400"
+		cellspacing="0">
+<col style="width: 150px;" />
+<col style="width: 100px;" />
+<col style="width: 250px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor= "#C0C0C0"
+	width="150">
+<p class="TableHeadProto">GETBOARDINFO_STR's<br />Item</p></td>
+<td style="width: 100px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	width="100">
+<p class="TableHeadProto">Default<br />Value</p></td>
+<td style="width: 250px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	width="250">
+<p class="TableHeadProto">Notes</p></td></tr>
+
+<tr valign="middle">
+<td style=" border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">structRevision</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">N/A</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">GETBOARDINFO_STR's revision number is set at the compile time of the application.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">autocalibrated </p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Is the board running using calibrated data?<br />
+0 = FALSE is uncalibrated.<br />
+1 = TRUE is calibrated.<br />
+Other values are reserved.<br />
+Same logical result as calcheck (CONFIG_xxx_BRD, pos_pin)</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">configXxxBrdReturn </p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Resource&rsquo;s hardware ID value, mapped to cdef500d.h enum configcheck_e values. A reported value could be CONFIG_APU_BRD.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">brdSerNum</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">The s/n of the board (if known by software). (Same value that &quot;Cal Edit&quot; displays.) </p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">autoCalBrdSn</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">autoCalBrdSn (cal board s/n) is unavailable and is left as the default value.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">autoCalPgmRev</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Software release year that was used for auto calibration of the board. Same value that &quot;Cal Edit&quot; displays.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">autoCalDate</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">AUTO_CAL last successfully ran on that board. Same value that &quot;Cal Edit&quot; displays.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">calTemp</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">-1000</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Temperature of a sensor for the board being reported. If multiple sensors are available, the main board of the resource is the first choice to be reported. Units: Temperature in C * 10.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">scheduledSelfCalRev</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Self Calibration program revision.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">scheduledSelfCalDate</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0L</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Data scheduled self cal ran for that board.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">isocomPositionNum; </p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">-1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Logical ISO-COMM position number if the resource is ISO-COMM based.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">digCardCagePositionNum </p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">-1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Digital card cage physical board hardware slot number. </p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">resourceLogicalIndex </p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">-1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">For the digital card cage, the logical position. Examples, DPU0, DPU1, and so on.</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableCode">resourceData1 </p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextCenterProto">0</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="TableTextProto">Resource-dependent extra information.</p></td></tr>
+</table>
+<p>&#160;</p>
+
+
+<p style="margin-left: 25px;"><strong>Notes</strong></p>
+<p style="margin-left: 50px;">For some calibration stacks, and if the board does not have an internal temperature sensor, cal_temp may be the temperature of a cal stack's internal temperature measurement meter. However, this may be nonexistent.<br /><br />
+For the QMS, if the AUTO CAL's cal_date is more recent (a larger number) than <span class="CourierSpan">scheduledselfcaldate</span>, the <span class="CourierSpan">scheduledselfcaldate</span> and <span class="CourierSpan">scheduledselfcalrev</span> is irrelevant.<br /><br />
+ <span class="CourierSpan"><span class="CodePink">getboardinfo</span>()</span> only reports on boards that are physically in a slot, with data associated to that slot. If a board is uncalibrated, and there is other valid "lib" stored data for that slot, "Cal Edit" may display the data (for a different board type).
+</p>
+
+
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				margin-left: 25px;
+				border-spacing: 0px;
+				width: 500px;"
+		width="500px"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<!--<p class="CodeComment">/* &#160; */</p>
+ -->
+
+<p class="CodeBlack"><span class="CodeBlue">int</span> ret;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> errorNum;</p>
+<p class="CodeBlack">GETBOARDINFO_STR returnDataPtr[10];</p>
+<p class="CodeBlack"><span class="CodePink">GetLastEtsUtilError</span>(); <span class="CodeGreen">&#160; // Clean out prior error, if any.</span></p>
+<p class="CodeBlack">ret = <span class="CodePink">getboardinfo</span>(CONFIG_APU_BRD, -1 , returnDataPtr, _countof(returnDataPtr));</p>
+<p class="CodeBlack">errorNum = <span class="CodePink">GetLastEtsUtilError</span>();&#160; <span class="CodeGreen">// Defined in util.h.</span></p>
+<p class="CodeBlack"><span class="CodeBlue">if</span> (errorNum &gt; 0)</p>
+<p class="CodeBlack">{</p>
+
+<p class="Code25pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">&quot;There was an error.\n&quot;</span>);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">else if</span> (ret == 0)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">&quot;There are no APU boards.\n&quot;</span>);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">else if</span> (ret &gt; 0)</p> 
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (returnDataPtr[0].isBoardCalibrated == TRUE)</p>
+<p class="Code50pxIndent"><span class="CodePink">etsprintf</span> (<span class="CodeBrick">&quot;APU in position %d is calibrated.\n&quot;</span>,returnDataPtr[0].isocomPositionNum);</p>
+<p class="CodeBlack">}</p>
+
+ 
+ 
+ 
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2014A</p>
+
+<p>&#160;</p>
+
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility checks if a resource of the specified type and <span class="CourierSpan">pin_pos</span> exists in the tester. It reports the calibration status and details about the resource.</p>
+<p>&#160;</p>
+
+<p>When a <span class="CourierSpan">ResourceType</span> is a valid CONFIG_xxx_BRD type resources request, <span class="CourierSpan">pin_pos</span> is used to select the resources to be checked. (For ISO-COMM based resources, the status is for the resource being reported. For example, APU-12 has two possible report entries per physical board.)</p>
+<p>&#160;</p>
+
+<p>When the <span class="CourierSpan">ResourceType</span> value is a valid CONFIG_xxx_PIN request, the <span class="CourierSpan">pin_pos</span> value is used to identify the CONFIG_xxx_BRD type resources that are assigned the <span class="CourierSpan">pin_pos</span> value.</p>
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">returnDataPtr</span> return data is organized by resource, not by pin. A given resource in a single position is reported once.</p>
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">pos_pin</span> is -1, all resources qualifying (matching) for the <span class="CourierSpan">ResourceType</span> are reported.</p>
+<p>&#160;</p>
+
+<p>If <span class="CodePink">configcheck</span><span class="CourierSpan">(ResourceType, pos_pin)</span> reports emulation boards in its return, <span class="CodePink">getboardinfo</span><span class="CourierSpan">(ResourceType, pos_pin, ...)</span> also reports the emulation boards. However, returnDataPtr[x] -&gt; configXxxBrdReturn value matches the physical board.</p>
+<p>&#160;</p>
+
+<p class="Normal-Indent"><strong>Example:</strong> An SPU-100 can be emulated by an SPU-112. A command of <span class="CodePink">getboardinfo</span><span class="CourierSpan">(CONFIG_SPU100_BRD,-1)</span> also report any CONFIG_SPU112_BRDs, as returnDataPtr[] -&gt; configXxxBrdReturn = CONFIG_SPU112_BRD.</p>
+<p>&#160;</p>
+
+<p class="Normal-Indent"><strong>SPECIAL CASE:</strong> CONFIG_ICOM is a pin type command, but is also used for returnDataPtr[ ]-&gt; configXxxBrdReturn</p>
+<p>&#160;</p>
+
+<p>If <span class="CodePink">getbordinfo</span><span class="CourierSpan">(ResourceType, pos_pin,...)</span> does not exist for the <span class="CourierSpan">pos_pin value</span>, no fatal errors are returned. However, it is more restrictive than <span class="CodePink">configcheck</span><span class="CourierSpan">(&#8211;,pos_pin..)</span> in that <span class="CourierSpan">pos_pin</span> cannot be less than -1. (A utility error is returned.).</p>
+<p>&#160;</p>
+
+<p>The utility was written for ETS-364, ETS-600, and ETS-88 testers. The following options are not supported by <span class="CodePink">getboardinfo</span><span class="CourierSpan">(ResourceType, ...)</span>. Unsupported <span class="CourierSpan">ResourceType</span> values return (ret = 0) without error.</p>
+<p>&#160;</p>
+<p>The following are not supported by EV software:</p>
+<ul>
+<li class="basic">CONFIG_CIB_BRD</li>
+<li class="basic">CONFIG_DPS</li>
+<li class="basic">CONFIG_DRV256K</li>
+<li class="basic">CONFIG_DRV64K</li>
+<li class="basic">CONFIG_DVI</li>
+<li class="basic">CONFIG_GATEDRIVER</li>
+<li class="basic">CONFIG_HVMAT_L</li>
+<li class="basic">CONFIG_HVMAT_R</li>
+<li class="basic">CONFIG_LIB</li>
+<li class="basic">CONFIG_MCLK</li>
+<li class="basic">CONFIG_PMCU</li>
+<li class="basic">CONFIG_PMU</li>
+<li class="basic">CONFIG_PMUX</li>
+<li class="basic">CONFIG_RCV256K</li>
+<li class="basic">CONFIG_RCV64K</li>
+<li class="basic">CONFIG_TMUX</li>
+<li class="basic">CONFIG_TMU</li>
+<li class="basic">CONFIG_XCBIT</li>
+</ul>
+
+<p>&#160;</p>
+
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back to Miscellaneous Utilities</a></p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 [2014A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

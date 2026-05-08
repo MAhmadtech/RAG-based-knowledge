@@ -1,0 +1,541 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Making a Customer DLL</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================--></head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Making a Customer DLL</h1>
+
+<p>&#160;</p>
+
+<h4><a href="Making_a_Customer_DLL.html#CreateProject">Create a Project</a></h4>
+
+<h4><a href="Making_a_Customer_DLL.html#BuildCustomerLibrary">Build Customer 
+ Library</a></h4>
+
+<h4><a href="Making_a_Customer_DLL.html#BuildTestAppToConsume">Build Test 
+ Application to "Consume" Customer Library</a></h4>
+
+<h4><a href="Making_a_Customer_DLL.html#CompleteCode">Complete Code</a></h4>
+
+<h2>&#160;</h2>
+
+
+<hr align="left" width="75%" size="3px" />
+
+
+<h2><a name="CreateProject"></a>Create a Project</h2>
+
+<p>From the Shell main screen, select <span style="font-style: italic;">Project 
+ - New</span>. Create 
+ a project for the Customer Library.</p>
+
+<p>The recommended naming convention is as follows:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 10px;
+				margin-bottom: 10px;
+				x-cell-content-align: Center;
+				width: 500px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;"
+	width="50%">
+<p class="TableTextRightProto">Family:</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;"
+	width="50%">
+<p class="TableTextProto">LIBRARIES</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="50%">
+<p class="TableTextRightProto">Sub-Family:</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="50%">
+<p class="TableTextProto">AppsUtils</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="50%">
+<p class="TableTextRightProto">Project Name:</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="50%">
+<p class="TableTextProto">&lt;CompanyAcronym&gt;lib</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="BuildCustomerLibrary"></a>Build the Customer Library</h2>
+
+<p>To develop and build a Customer Library, click the <span style="font-weight: bold;">Develop</span> 
+ button to enter the development environment (Visual C++).</p>
+
+<ol>
+<li class="numbered">Select the ResourceView tab and edit the Version page.</li>
+<li class="numbered">Click the FileView tab to create or select the 
+ Library's header file for editing. By 
+ convention, it is named &lt;CompanyAcronym&gt;lib.h. Since 
+ this Library header file does not need to contain the automatically generated 
+ TestMain constructs, you can remove them. The 
+ Library header file contains "shared" #defines, function prototypes, 
+ and (while not recommended) variables that are common to the Library 
+ and the code using the Library. Add 
+ code near the beginning of the file as follows:</li>
+</ol>
+
+<p class="Code75pxIndent">#ifdef &lt;CompanyAcronym&gt;LIB_DLL</p>
+
+<p class="CodeComment75pxIndent">// export all definitions within</p>
+
+<p class="Code75pxIndent">#define &lt;CompanyAcronym&gt;DLL _declspec( 
+ dllexport )</p>
+
+<p class="Code75pxIndent">#else</p>
+
+<p class="CodeComment75pxIndent">// import all definitions within</p>
+
+<p class="Code75pxIndent">#define &lt;CompanyAcronym&gt;DLL _declspec( 
+ dllimport )</p>
+
+<p class="Code75pxIndent">#endif<br />&#160;</p>
+
+<p class="Normal-Indent">Although you should avoid having functions visible outside the Customer 
+ Library, you can do this. Any 
+ definition for a function that is to be visible must be preceded by the new keyword &lt;CompanyAcronym&gt;DLL. Use this 
+ keyword in the header file in prototypes for all Customer Library functions. Any 
+ declaration for a variable that is to be visible outside a Customer 
+ Library must also be preceded by the new keyword. Use 
+ this keyword in the header file in the variable declarations. (Do not 
+ use 'extern.')<br />
+<br />
+Note that special techniques are required when initializing variables in 
+ the declaration, since a 'dllexport' variable cannot be initialized. The 
+ header file must conditionally compile one of two variable declarations, 
+ depending on whether the build is for creation of the Library or 
+ the use of it. For 
+ initialized variables, add code as follows:</p>
+
+<p class="Code75pxIndent">#ifdef &lt;CompanyAcronym&gt;LIB_DLL</p>
+
+<p class="Code100pxIndent">&lt;CompanyAcronym&gt;DLL datatype&#160;&#160;variableName 
+ = INIT_VALUE;</p>
+
+<p class="Code75pxIndent">#else</p>
+
+<p class="Code100pxIndent">&lt;CompanyAcronym&gt;DLL datatype&#160;&#160;variableName;</p>
+
+<p class="Code75pxIndent">#endif</p>
+
+<ol start="3">
+<li class="numbered">Enclose the &quot;code&quot; portion 
+ of the header file in statements as follows:</li>
+</ol>
+
+<p class="Code75pxIndent">#ifndef &lt;CompanyAcronym&gt;lib_h</p>
+
+<p class="Code75pxIndent"><span class="CodeBlue">#define</span> &lt;CompanyAcronym&gt;lib_h</p>
+
+<p class="Code75pxIndent">&#160;&#160;:</p>
+
+<p class="Code75pxIndent">&#160;&#160;:</p>
+
+<p class="Code75pxIndent">#endif<br />&#160;</p>
+
+<p class="Normal-Indent">This protects 
+ the contents of the file from generating errors if it is inadvertently 
+included in your source code more than once.</p>
+
+<ol start="4">
+<li class="numbered">Select the Library's "main" source file for edit: &lt;CompanyAcronym&gt;lib.cpp. TestMain 
+ has created this file to host a test application. Since 
+ our Customer Library is not actually an application, remove all of the 
+ code except the heading comment block and the <span class="CodeBlue">#include</span> 
+ statement block (also leaving in the WIN32_LEAN_AND_MEAN #define). Update 
+ fields of the comment block as appropriate. This 
+ file can serve as the host for the Customer.</li>
+
+<li class="numbered">Select the <em>Project 
+ - Settings</em> menu command. In 
+ the pop-up, select "All Configurations" from the Settings for: 
+ drop-down. Click 
+ the C/C++ tab. In 
+ the "Preprocessor definitions:" text box, create the preprocessor "switch" 
+ that the header file uses to determine whether functions or variables 
+ are to be exported or imported:<br />
+<br />
+<em>&lt;CompanyAcronym&gt;</em>LIB_DLL<br />
+<br />
+Separate this entry from any others already in the line with a comma. When 
+ finished, click <strong>OK</strong>.</li>
+
+<li class="numbered">Select <em>Project - Settings</em> 
+ again from the main development screen. In 
+ the pop-up, select "All Configurations" from the Settings for: 
+ drop-down. Click 
+ the Custom Build tab as shown below. You may need to use the arrow buttons 
+ to scroll the tab bar to find it.</li>
+</ol>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Test_Program_Development/ScrollArrows_to_CustomBuildTab.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Scrolling to the Custom Build Tab</p>
+<p>&#160;</p>
+<p class="Normal-Indent">In the Description field, enter something 
+ similar to the following:</p>
+
+<p class="CenteredText">Distributing &lt;CompanyAcronym&gt;lib.DLL 
+ files...</p>
+
+<p class="Normal-Indent">In the "Commands" window, enter the 
+ following (replacing '<span class="CourierSpan">&lt;CompanyAcronym&gt;</span>' 
+ with your company):</p>
+
+<p class="Code75pxIndent">echo Copying $(InputPath) to $(ProjDir)</p>
+<p class="Code75pxIndent">copy $(InputPath) $(ProjDir) &gt;NUL</p>
+<p class="Code75pxIndent">echo Copying $(InputPath) to \ets\bin...</p>
+<p class="Code75pxIndent">copy $(InputPath) \ets\bin &gt;NUL</p>
+<p class="Code75pxIndent">echo Copying $(InputDir)\$(TargetName).lib to \ets\lib...</p>
+<p class="Code75pxIndent">copy $(InputDir)\$(TargetName).lib \ets\lib &gt;NUL</p>
+<p class="Code75pxIndent">echo Copying header file &lt;CompanyAcronym&gt;lib.h to \ets\inc...</p>
+<p class="Code75pxIndent">copy $(ProjDir)\ &lt;CompanyAcronym&gt;lib.h \ets\inc &gt;NUL<br />&#160;</p>
+
+<p class="Normal-Indent">When finished, click <strong>OK</strong>.</p>
+
+<ol start="7">
+<li class="numbered">You are now ready to design and build the Customer 
+ Library functions. You 
+ can place some or all of the source code in &lt;CompanyAcronym&gt;lib.cpp, 
+ or you can add several source modules to the project. Once the project is successfully compiled and built, the three files needed 
+ by the consumer of the Library are automatically distributed as follows:</li>
+</ol>
+
+<p class="Normal-Indent"
+	style="margin-left: 78px;"><span style="font-weight: bold; font-style: italic;">&lt;CompanyAcronym&gt;</span><span 
+ style="font-weight: bold;">lib.dll</span> is placed in <span style="font-weight: bold;">\ets\bin</span> 
+ <span style="font-weight: bold; font-style: italic;"><br />
+&lt;CompanyAcronym&gt;</span><span style="font-weight: bold;">lib.lib</span> 
+ is placed in <span style="font-weight: bold;">\ets\lib</span> <span style="font-weight: bold; font-style: italic;"><br />
+&lt;CompanyAcronym&gt;</span><span style="font-weight: bold;">lib.h</span> 
+ is placed in <span style="font-weight: bold;">\ets\inc</span></p>
+
+<p class="NOTE--Text"
+	style="margin-left: 50px;
+			margin-right: 50px;
+			margin-top: 10px;
+			margin-bottom: 10px;">NOTE: Any previous versions of the library 
+ are overwritten by a successful build. Be 
+ sure to back up the library before rebuilding if you want to maintain 
+ a version trail.</p>
+ <p>&#160;</p>
+ <p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="BuildTestAppToConsume"></a>Build Test Application to Consume the 
+ Customer Library</h2>
+
+<p>To develop and build a test application that consumes the Customer 
+ Library in the Shell development environment (Visual C++), do the following:</p>
+
+<ol>
+<li class="numbered">Create the test application as usual.</li>
+<li class="numbered">In the <span class="CodeBlue">#include</span> block, add the following statement if it is not already in the block:</li>
+</ol>
+<p class="Code75pxIndent"><span class="CodeBlue">#include</span> &lt;CompanyAcronym&gt;lib.h<br />&#160;</p>
+<p class="Normal-Indent">The 
+ header file communicates all shared information to the test application, 
+ including library function prototypes, any #defines that might be useful, 
+ and (while not recommended) any variables to be accessible to the application.</p>
+<ol start="3">
+<li class="numbered">Select Project - Settings from the main development 
+ screen. In 
+ the pop-up, select "All Configurations" from the Settings for: 
+ drop-down. Click 
+ the Link tab. In 
+ the "Object/Library modules:" text box, enter the Library table of contents 
+ filename for the Customer Library:<br />
+<br />
+&lt;CompanyAcronym&gt;lib.lib<br />
+<br />
+Separate this entry from any others already in the line with a space. When 
+ finished, click <strong>OK</strong>.</li>
+
+<li class="numbered">You are now ready to develop your test program 
+ using the functions, #defines, and variables in the Customer Library. Any tester 
+ that is to support the use of the resultant test application must at least 
+ have the following:<br />
+<br />
+&lt;CompanyAcronym&gt;lib.dll<br />
+<br />
+in the tester's "\ets\bin" directory.</li>
+</ol>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="CompleteCode"></a>Complete Code</h2>
+
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				margin-left: 25px;
+				width: 650px;"
+		cellspacing="0"
+		width="650">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeComment">/**********************************************************************************</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;Source title:&#160;&#160;&#160;&#160;&#160;SBKlib.H*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;main header file for the User Library&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Written by:&#160;&#160;&#160;&#160;&#160;nnnnn n. nnnnn&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;Last Modified by:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Date:&#160;&#160;&#160;&#160;&#160;mm/dd/yy&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Current Rev:&#160;&#160;&#160;&#160; r.rr&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Description:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;Revision History:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;mm/dd/yy r.rr &#160;&#160;&#160;&#160;- Original coding.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;**********************************************************************************/</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">#ifndef SBKlib_h<br />
+  #define SBKlib_h<br />
+  <br />
+  #ifdef SBKLIB_DLL</p>
+<p class="CodeComment" style="margin-left: 75px;">// export all definitions within</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">#define SBKDLL _declspec(dllexport)</p>
+<p class="CodeBlack">#else</p>
+<p class="CodeComment" style="margin-left: 75px;">// import all definitions within</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">#define SBKDLL _declspec(dllimport)</p>
+<p class="CodeBlack">#endif<br />&#160;</p>
+<p class="CodeComment">// Library global function prototypes...</p>
+<p class="CodeBlack">SBKDLL int funcReturningInt(int parm1);</p>
+<p class="CodeBlack">SBKDLL char *funcReturningString(int parm1);</p>
+<p class="CodeBlack">SBKDLL double funcReturningFloat(double parm1, double parm2);<br />&#160;</p>
+<p class="CodeComment">// Library global variables...</p>
+<p class="CodeComment">/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br />
+* NOTE: * * To view these variables while debugging, you must specify the 
+ context in<br />
+* the watch-window. Specifically, 
+ the format of the context-specifier is<br />
+* of the form:<br />
+*<br />
+* {,,dll-name}variable-name<br />
+*<br />
+* For example, to view the variable &lt;sharedInt&gt; that has been declared 
+ in (and<br />
+* dllexport'd from) the "SBKlib" DLL, you would enter:<br />
+*<br />
+* {,,SBKlib}sharedInt<br />
+*<br />
+* in the watch window for your test-application.<br />
+*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br />
+*/<br />
+<br />
+// uninitialized variable</p>
+<p class="CodeBlack">SBKDLL double sharedDouble;<br />
+#if SBKLIB_DLL<br />&#160;</p>
+<p class="CodeComment">// initialized variable</p>
+<p class="CodeBlack">SBKDLL int sharedInt = 55; <br />
+#else<br />
+SBKDLL int sharedInt;<br />
+#endif<br />&#160;</p>
+<p class="CodeComment">// SBKlib_h</p>
+<p class="CodeBlack">#endif</p></td></tr>
+</table>
+
+&#160; 
+
+<p class="CodeBlack">&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				margin-left: 25px;
+				width: 650px;"
+		cellspacing="0"
+		width="650">
+  <col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeComment">/**********************************************************************************</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;Source title:&#160;&#160;&#160;&#160;&#160;SBKlib.H*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;main header file for the User Library&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Written by:&#160;&#160;&#160;&#160;&#160;nnnnn n. nnnnn&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;Last Modified by:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Date:&#160;&#160;&#160;&#160;&#160;mm/dd/yy&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Current Rev:&#160;&#160;&#160;&#160; r.rr&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Description:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;Revision History:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;mm/dd/yy r.rr &#160;&#160;&#160;&#160;- Original coding.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment">&#160;**********************************************************************************/</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment">// Exclude rarely-used stuff from Windows headers</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> WIN32_LEAN_AND_MEAN<br />
+<span class="CodeBlue">#include</span> &lt;windows.h&gt;<br />
+<span class="CodeBlue">#include</span> &lt;stdlib.h&gt;<br />
+<span class="CodeBlue">#include</span> &lt;stdio.h&gt;<br />
+<span class="CodeBlue">#include</span> &lt;float.h&gt;<br />
+<span class="CodeBlue">#include</span> &lt;math.h&gt;<br />
+<br />
+<span class="CodeBlue">#include</span> "port500d.h"<br />
+<span class="CodeBlue">#include</span> "cdef500d.h"<br />
+<span class="CodeBlue">#include</span> "util.h"<br />
+<span class="CodeBlue">#include</span> "gpib500d.h"<br />
+<span class="CodeBlue">#include</span> "config.h"<br />
+<span class="CodeBlue">#include</span> "testmain.h"<br />
+<span class="CodeBlue">#include</span> "SBKlib.h"<br />&#160;</p>
+<p class="CodeComment">// Library global function prototypes...</p>
+<p class="CodeBlack">SBKDLL int funcReturningInt(int parm1)<br />
+{</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">if(parm1 &lt; sharedInt) return( -1 );</p>
+<p class="CodeBlack">else if(parm1 &gt; sharedInt) return(1);</p>
+<p class="CodeBlack">else return(0);<br />
+}<br />
+<br />
+SBKDLL char *funcReturningString(int parm1)<br />
+{<br />
+static int cnt = 0;<br />
+static char buf[48];<br />
+<br />
+sharedInt = parm1;<br />
+sprintf(buf, "This function has been called %d times", ++cnt);<br />
+<br />
+return(buf);<br />
+}<br />
+<br />
+SBKDLL double funcReturningFloat(double parm1, double parm2)<br />
+{<br />
+if(parm2 != 0.0)</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">sharedDouble = (parm1 / parm2);<br />&#160;</p>
+<p class="CodeBlack">return(parm1 * parm2);<br />
+}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="auxiliary_test_program_development_operations.html">Back to Auxiliary Test Program Development Operations Overview</a></p>
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Per_Site_Retest.html">Per-Site Retest</a>
+</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2011B GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

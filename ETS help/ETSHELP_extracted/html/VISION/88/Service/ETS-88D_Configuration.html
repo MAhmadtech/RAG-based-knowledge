@@ -1,0 +1,866 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title)=========================================================-->
+<title>ETS-88D Configuration Guide</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-ANGE-THIS-ETS88DCONFIG" />
+<meta name="Microsoft.Help.F1" content="ETS-88D Configuration" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(Stylesheet Link)======================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &#60;Ctrl-F&#62; to find text on this page]</p>
+<p>&#160;</p>
+
+<a name="88DCONFIGUIDETOP" id="88DCONFIGUIDETOP" />
+<h1>ETS-88D Configuration Guide</h1>
+<p class="CenteredText"><strong>Applies to the Following Tester Models:</strong></p>
+    <p class="CenteredText">ETS-88D</p>
+ 
+ <p>&#160;</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<!--(Table)=========================================================-->
+<table id="System_TOC" class="proto" cellpadding="2" cellspacing="0" style="width: 500px;"
+	width="500">
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%">
+<p class="TableHeadProto">Section</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 70%;"
+width="70%"><p class="TableHeadProto">Content Description</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#INTRO">Introduction</a></p></td>
+<td class="basicell">
+<p class="TableTextProto"><a href="#RELATEDDOCS">Related System Documentation</a></p>
+<p class="TableTextProto"><a href="#CONFIGOVERVIEW">Configuration Overview</a></p>
+</td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#GENERALTESTERSETUP">General ETS-88D Tester Setup</a></p></td>
+<td class="basicell"><p class="TableTextProto"><a href="#SAFETYCONSIDERATIONS">General Safety and Operation Considerations</a></p>
+  <p class="TableTextProto"><a href="#LEARNMORE">Learning More</a></p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#SYSTEMRESOURCES">System Resources</a></p></td>
+<td class="basicell"><p class="TableTextProto"><a href="#RESOURCESINTRO">Introduction</a></p>
+  <p class="TableTextProto"><a href="#TESTHEADRESOURCES">Test Head Resources</a></p>
+</td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#SOFTWARE">System Software</a></p></td>
+<td class="basicell"><p class="TableTextProto"><a href="#SWINTRO">Introduction</a></p>
+  <p class="TableTextProto"><a href="#OPSYS">Operating Systems</a></p>
+  <p class="TableTextProto"><a href="#LANGS">Languages</a></p>
+  <p class="TableTextProto"><a href="#DEVENVIRO">Development Environment</a></p>
+  <p class="TableTextProto"><a href="#UTILS">ETS Utilities</a></p>
+  </td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#APPDXACONNSANDPINOUTS">Appendix A &#8211; Connectors and Pinouts</a></p></td>
+<td class="basicell"><p class="TableTextProto"><a href="#IEEE48GPIB">User Interface Panel Connectors &#8211; IEEE-488 Connector</a></p>
+  <p class="TableTextProto"><a href="#FANPOWERCBL0123">Fan Power External Connector (CBL0123)</a></p>
+  <p class="TableTextProto"><a href="#HPUHIGHICBL0125G">HPU High Current 4 to 1 D-Sub (CBL0125G)</a></p>
+  <p class="TableTextProto"><a href="#TRUH2HCBL0127G">TRU Harting to Harting (CBL0127G)</a></p>
+  <p class="TableTextProto"><a href="#RG58MHVCBL0129G">RG58, MHV, Male-Male, 15FT (CBL0129G)</a></p>
+  <p class="TableTextProto"><a href="#DB15CBL0141G">DB15 Male/Male, SHLD, 15FT (CBL0141G)</a></p>
+</td>
+</tr>
+
+<tr valign="middle">
+<td class="basicell"><p class="TableHeadLeftProto"><a href="#APPDXBCONFIGETS">Appendix B &#8211; config.ets</a></p></td>
+<td class="basicell"><p class="TableTextProto">File used for mapping ISO-COMM boards to actual FR cage positions, setting resource pin assignments, declaring what resources should be present in the test system, and setting scheduled self-calibration time intervals.</p></td>
+</tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2>1&#160; <a name="INTRO" id="INTRO" />Introduction</h2>
+
+<p>Welcome to the ETS-88D Test System. These test systems
+offer you cost-effective, high voltage component test solutions. Eagle Test
+Systems, Inc. (ETS) wants you to be successful with this equipment. Our
+application department exists to serve you. Please call with any questions you
+have. (See <a href="#LEARNMORE">Learning More</a> for contact information.)</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Photos/Systems/ETS-88/ETS-88D_Mainframes.png" alt="testsysblk"/></p>
+<p class="CenteredFigureLabel">Figure&#160;1 &#8211; ETS-88D Test System</p>
+</div>
+<p>The following topics are available:</p>
+<ul>
+<li class="basic"><a href="#RELATEDDOCS">Related System Documentation</a></li>
+<li class="basic"><a href="#CONFIGOVERVIEW">Configuration Overview</a></li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" style="height:2px; width: 50%;" />
+<h3>1.1&#160; <a name="RELATEDDOCS" id="RELATEDDOCS" />Related System Documentation</h3>
+
+<p>This Help topic is intended to be a reference to assist you in
+developing and running test programs on the ETS-88D Test System. It contains
+information on all hardware and software for the standard configuration of the
+tester.</p>
+<p>&#160;</p>
+<p>See the Table of Contents for an overview of
+this topic, and use the Index to locate information on specific topics. For
+information on the system computer, peripherals, operating system, and the
+Visual C++ test development environment, refer to their respective manuals or help files. For information on maintaining or servicing
+your test system, see <a href="ETS-88_Service.html">Service</a>.&#160; For information on resources and standard
+configuration for your test system, <a href="../System/ETS-88_System.html">System</a>. For preventative maintenance
+procedures, see <em><font color="#003366">DOCP1031 &#8211; The ETS Preventative Maintenance
+Guide</font></em> (available on the <a href="http://support.teradyne.com">Teradyne Semiconductor Test eKnowledge</a> site).</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>1.1.1&#160; <a name="CPUOPSMTLS" id="CPUOPSMTLS" />Computer Operation Materials</h4>
+
+<p>The ETS-88D main console is an Intel-processor-based
+computer. Documentation associated with the ETS-88D main console includes the following:</p>
+<ul>
+<li class="basic">Visual C++ OnLine Help</li>
+
+
+<li class="basic">Printer operation manual</li>
+
+<li class="basic">Monitor operation manual</li></ul>
+
+<p>Any other manuals or material you receive with your
+test system are the result of purchasing some other option.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>1.1.2&#160; <a name="INSTALLREQS" id="INSTALLREQS" />System Installation Requirements</h4>
+
+<p>See <a href="../88Site_Guide.html">ETS-88 Site Guide</a> full test system installation requirements, including tester footprint diagrams.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" style="height:2px; width: 50%;" />
+<h3>1.2&#160; <a name="CONFIGOVERVIEW" id="CONFIGOVERVIEW" />Configuration Overview </h3>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>1.2.1&#160; <a name="CONFIGINTRO" id="CONFIGINTRO" />Introduction </h4>
+
+<p>The dual test&#160;heads of the ETS-88D tester are integrated
+into the mainframe cabinet. These test&#160;heads include an IEEE-488/GPIB bus
+interface, which allows them to be connected to and communicate with GPIB
+instruments. The test software provides high-level control of the hardware,
+and a great deal of hardware flexibility is available at the application board.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>1.2.2&#160; <a name="ARCHITECTUREOVERVIEW" id="ARCHITECTUREOVERVIEW" />Architecture Overview </h4>
+
+<h5>1.2.2.1&#160; Computer Console </h5>
+
+<p>Referring to Figure&#160;2, note that the standard
+configuration of the system computer consists of an Intel processor based
+computer with hard disk, DVD drive, keyboard, and color monitor. Other options
+are available on request.</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<img src="../../../../Graphics/Drawings/System_Components/Computer_black.png" alt="systcomp"/>
+<p class="CenteredFigureLabel">Figure&#160;2 &#8211; System Computer Architecture</p>
+</div>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h5>1.2.2.2&#160; Mainframe</h5>
+
+<p>The ETS-88D Test System is a Dual 1.5M mainframe tester
+with two mainframe cabinets. The primary mainframe contains all the power
+supplies for the test system, plus the dual test&#160;heads, which contain test system
+instruments. The auxiliary mainframe consists of two secondary power taps, a
+SPEC-II card cage and space for additional 19&quot; rack mount resources. </p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>1.2.3&#160; <a name="OPBOX" id="OPBOX" />Operator Box </h4>
+
+<p>The OP Box output is a RJ-45 cable connector that connects
+to the remote Operator Box. The Operator Box is a small (approx. 6 in by 4
+in), aluminum box that includes controls for remotely starting/stopping testing
+manually, or activating continuous testing. The Operator Box also includes a
+pair of LEDs that allow the box to serve as a remote status indicator. The
+other controls on the box are disabled by default and may be programmed though
+the test executive. The box includes a magnetic strip on the bottom panel that
+allows it to be placed on a vertical surface for convenience.&#160; </p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<img src="../../../../Graphics/Photos/System_Components/ETS-88/ETS-88_OpBox.jpg" alt="opbox"/>
+<p class="CenteredFigureLabel">Figure&#160;3 &#8211; Operator Box</p>
+</div>
+
+<p>&#160;</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<img src="../../../../Graphics/Drawings/System_Components/ETS-88/OP_BOX_Back_Panel.png" alt="opbox2"/>
+<p class="CenteredFigureLabel">Figure&#160;4 &#8211; Operator Box Back Panel</p>
+</div>
+<p>&#160;</p>
+<p>The Operator Box RJ-45 connector signal definitions
+and pin assignments are shown below.</p>
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<img src="../../../../Graphics/Drawings/System_Components/ETS-88/OP_BOX_RJ-45.png" alt="conpin"/>
+<p class="CenteredFigureLabel">Figure&#160;5 &#8211; OP BOX RJ-45 Connector Pin Orientation</p> 
+</div>
+
+<p>&#160;</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="TableCaption">Table 1 &#8211; OP BOX RJ-45 Connector Signal Definitions</p>
+<table class="proto" align="center" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 300px;"
+width="300"
+cellpadding="2"
+cellspacing="0">
+
+<col width="35%" />
+<col width="65%" />
+
+
+<tr valign="middle">
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:35%;" width="35%"><p class="TableHeadProto">Contact</p></th>
+    
+	<th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:65%;" width="65%"><p class="TableHeadProto">Signal</p></th>
+    
+	
+</tr>
+
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">1</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">+5 V</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">2</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">+5 V</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">3</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">PASS</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">4</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">FAIL</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">5</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">Spare</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">6</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">Start Of Test</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">7</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">AUX Switches</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">8</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">Ground</p></td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<h5>1.2.3.1&#160; Programming Example </h5>
+
+<p>
+The <a href="../../Utilities/Binning_Utilities/aux_util.html"><span class="CourierSpan">aux()</span></a> utility reads the auxiliary switches and controls the AUX
+lamp on the operator box. <br />
+The lamp is activated* according to the following values for the '<span class="CourierSpan">led</span>' parameter:</p>
+
+<p class="Normal-Indent">&#160;&#160;0 = OFF</p>
+<p class="Normal-Indent">&lt;0 = ON</p>
+<p class="Normal-Indent">&gt;0 = Unchanged</p>
+
+<p>&#160;</p>
+
+<p>Bits 0 through 3 of status are
+encoded as follows:</p>
+
+<p class="Normal-Indent">bit 0 = 1 if AUX switch 1 is on</p>
+
+<p class="Normal-Indent">bit 1 = 1 if AUX switch 2 is on</p>
+
+<p class="Normal-Indent">bit 2 = 1 if AUX switch 3 is on</p>
+
+<p class="Normal-Indent">bit 3 = 1 if AUX lamp was on before <a href="../../Utilities/Binning_Utilities/aux_util.html"><span class="CourierSpan">aux()</span></a> was called.</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">*For ETS-88 only</p>
+<p>&#160;</p>
+<p>There is no AUX lamp on the operator box for ETS-88&#59; however, the
+<a href="../../Utilities/Binning_Utilities/aux_util.html"><span class="CourierSpan">aux()</span></a> utility functions as if an AUX lamp were present. Hence, the same
+values for parameters '<span class="CourierSpan">led</span>' and '<span class="CourierSpan">status</span>' apply when programming the ETS-88 op
+box with <a href="../../Utilities/Binning_Utilities/aux_util.html"><span class="CourierSpan">aux()</span></a>.</p>
+
+
+
+<p><i>ETS-88 Eagle VISION Example:</i></p>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">int</span> CExample::<span class="CodePink">OnSot</span>(<span class="CodeBlue">int</span> SotValue)</p>
+
+<p class="CodeBlack">{</p>
+
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> ( <span class="CodePink">aux</span>( 0) == 1)    <span class="CodeGreen">//Print message if AUX switch 1 is depressed</span></p>
+
+<p class="Code50pxIndent"><span class="CodePink">etsMessageBox</span>( <span class="CodeBrick">&#34;Insert device in socket&#34;</span>, MB_OK )&#59;</p>
+
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> SotValue&#59;</p>
+
+<p class="CodeBlack">}</p>
+</td>
+</tr>
+</table>
+<p>&#160;</p>
+<p class="CenteredText"><strong><a href="#88DCONFIGUIDETOP">^ Back to the top</a></strong></p>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2>2&#160; <a name="GENERALTESTERSETUP" id="GENERALTESTERSETUP" />General ETS-88D Tester Setup </h2>
+
+<p>The setup procedure for a dual mainframe test system is as follows:</p>
+<ol>
+<li class="numbered">Connect the two mainframes together.</li>
+
+<li class="numbered">Connect dual mainframe interlocks and secondary power tap to the PDU
+connections.</li>
+
+<li class="numbered">Connect all SPEC-II wiring to the primary mainframe and test&#160;head
+wiring.</li>
+
+<li class="numbered">Install the resources (seat all boards firmly against the backplane,
+and connect each floating resource's power cord to the AC Rail).</li>
+
+<li class="numbered">Connect the High Current cables (if any MPUs or HPUs are installed).</li>
+
+<li class="numbered">Connect the QTMU cables between the QTMU and DPU-16 resources.</li>
+
+<li class="numbered">Connect the TCB(s) to the PC Interface Board(s) in the system
+computer.</li>
+
+<li class="numbered">Connect the MS Handler cables.</li>
+
+<li class="numbered">Connect the Operator Box.</li>
+
+<li class="numbered">Connect the ISO-COMM cables.</li>
+
+<li class="numbered">Connect the CIB to the QPLU (if one is installed).</li>
+
+<li class="numbered">Install the Digital Card Cage cover(s).</li></ol>
+
+<p>When a test&#160;head is being set up for the first time
+after shipment, the boards must be installed in the card cages, and seated
+properly against the backplane before power is applied. Access the card cages
+by opening the mainframe's rear door, and removing the cage covers.</p>
+<p>&#160;</p>
+<p>Images in the System Resources section below show the
+location of resources and cables in a dual test&#160;head for a typical
+configuration. Install TCBs before installing other boards.</p>
+
+<p>&#160;</p>
+
+<h4>2.1.2&#160; <a name="SAFETYCONSIDERATIONS" id="SAFETYCONSIDERATIONS" />General Safety and Operation Considerations </h4>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td style="width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" alt="Hazardous Voltages Symbol"/></p></td>
+<td style="width: 70%;"
+width="70%"><p class="TableHeadLeftProto">Hazardous Voltages are present inside the mainframe cabinet when powered.</p></td>
+ </tr>
+ <tr valign="middle">
+<td style="width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Symbols/Prevent_ESD.png" alt="Prevent ESD Symbol"/></p></td>
+<td style="width: 70%;"
+width="70%"><p class="BodyTextULTRATight">&#160;</p>
+<p class="TableHeadLeftProto">Observe precautions for handling static-sensitive devices when working with boards used in the test system. Use the ESD strap grounding point on the Power Switch/EMO Panel.</p>
+<p class="BodyTextULTRATight">&#160;</p></td>
+ </tr>
+  <tr valign="middle">
+<td style="width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../../Graphics/Drawings/Symbols/SEMI_HeavyObject.png" alt="Heavy Object Symbol"/></p></td>
+<td style="width: 70%;"
+width="70%"><p class="TableHeadLeftProto">CAUTION: Certain parts of the
+ ETS-88D test system exceed two-person lift capacity. If you are unsure of an
+  item's weight, use a proper lifting device (which meets national and local
+  safety standards) to be safe if transport is necessary.</p></td>
+ </tr>
+
+</table>
+
+</div>
+
+
+<p>&#160;</p>
+
+<h4>2.1.1&#160; <a name="LEARNMORE" id="LEARNMORE" />Learning More</h4>
+<p>The rest of this manual describes components
+  of the test system, including the following: instruments (force/measure devices, matrices, etc.), software, signals running through the tester, and connections. For more
+  information on getting started with your test system, see the ETS Software
+  help files, the tutorials on the Documentation CD that shipped with your
+  system software CD, and visit the <a href="http://www.teradyne.com">Teradyne Website</a> to access
+application notes and other useful documentation.</p>
+<p>&#160;</p>
+<p>If you still have questions after reading through
+  the available documentation, please contact ETS Product Support by any of
+the following means:</p>
+<p class="CenteredText"><strong>Eagle Test Systems, Inc.</strong></p>
+<p class="CenteredText">2200 Millbrook Drive<br />
+  Buffalo Grove, IL 60089<br />
+  World Wide Web: http://www.teradyne.com<br />
+  E-Mail: PSG_Helpdesk@teradyne.com<br />
+  Phone: (847) 367-8282<br />
+Fax: (847) 367-8640</p>
+<p>&#160;</p>
+<p class="CenteredText"><strong><a href="#88DCONFIGUIDETOP">^ Back to the top</a></strong></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2>3&#160; <a name="SYSTEMRESOURCES" id="SYSTEMRESOURCES" />System Resources </h2>
+
+<h3>3.1&#160; <a name="RESOURCESINTRO" id="RESOURCESINTRO" />Introduction </h3>
+
+<p>This section discusses the ETS-88/PM's hardware
+resources. These resources are described by:</p>
+<ol>
+<li class="basic">
+Function and features of hardware</li>
+
+<li class="basic">Interfacing hardware instgrument with application board</li>
+
+<li class="basic">Hardware specifications</li></ol>
+
+<p>Each description includes a programmer's block
+diagram and implementation notes for the practical application and use of each
+instrument. Figures 6 and 7 below show simplified block diagrams of the overall
+ETS-88 tester to show how all the insruments are related from a system
+perspective.</p>
+<p>&#160;</p>
+<p>For programming information, see <a href="../../Test_Program_Development/Introduction_to_Test_Program_Development.html">Test Program Development</a>.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>3.2&#160; <a name="TESTHEADRESOURCES" id="TESTHEADRESOURCES" />Test Head Resources</h3>
+
+<h4>3.2.1&#160; <a name="THRESGENERALINFO" id="THRESGENERALINFO" />General</h4>
+
+<p>The list of supported resources for ETS-88 test systems is in <a href="../../Resources/Resources_Help_Topics.html">Instrument Software Support Matrix</a>.</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Block_Diagrams/ETS-88/ETS-88_Block_Diagram-Dual_Site.png" alt="testsysblk"/></p>
+<p class="CenteredFigureLabel">Figure&#160;6 &#8211; ETS-88 Test System Block Diagram (Primary Mainframe)</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Block_Diagrams/ETS-88/ETS-88D_SystemConfig.png" alt="Secondary Mainframe Block Diagram" /></p>
+<p class="CenteredFigureLabel">Figure&#160;7 &#8211; ETS-88D Secondary Mainframe Configuration Block Diagram</p>
+</div>
+<p>&#160;</p>
+<p>The Test Head Interface Board, commonly known as
+the THIB, is located on the TCB (Test Head Control Board) as opposed to a
+stand-alone board that is found on an ETS-300/364/600. It is responsible for
+controlling the activities of the entire test&#160;head. The THIB controls
+test&#160;head operation and also handles the test&#160;head
+interfaces:</p>
+<ul>
+<li class="basic">Operator Box Interface</li>
+
+<li class="basic">Handler/Prober Interface</li>
+
+<li class="basic">IEEE-488 Interface</li></ul>
+
+<p>&#160;</p>
+
+<h4>3.2.2&#160; <a name="88DSYSTEMCONFIG" id="88SYSTEMCONFIG" />ETS-88D System Configuration</h4>
+
+<p>The ETS-88D, with it's dual mainframe can be configured
+with the following optional rack mount instrumentation:</p>
+<ul>
+<li class="basic">LCR Meter (20 Hz to 2 MHz)</li>
+
+<li class="basic">SPEC II</li>
+
+<li class="basic">TRU &#38; Kepco Power Supply (Thermal Resistance Unit  &#38;
+1.2kW power supply)</li></ul>
+
+<p>Cable routing for a typical
+configuration has been included below. This diagram represents only one possible configuration. Consult your local sale associate for additional information about configuring
+your ETS-88D Test System.</p>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><a href="../../../../Graphics/Drawings/System_Connections/ETS-88/88M_Dual_MainframeRear_Configured_R1.png"><img src="../../../../Graphics/Drawings/System_Connections/ETS-88/88M_Dual_MainframeRear_Configured_R1_small.png" alt="dual1.5"/></a></p>
+<p class="CenteredFigureLabel">Figure&#160;8 &#8211; ETS-88D System Configuration</p>
+<p class="TableCaption">[Click image for larger version]</p>
+</div>
+<p>&#160;</p>
+<h4>3.2.3&#160; <a name="USERINTERFACE" id="USERINTERFACE" />User Interface </h4>
+
+<p>A test program for a DUT usually does more than exercise
+the device and determine whether it passes or fails. Particularly in a
+production environment, the program must also recognize start-of-test signals,
+output an end-of-test signal, and communicate information to an operator,
+automatic handler, or external instrument. The ETS-88D features several ports
+that facilitate this exchange of information.</p>
+<p>All communication over test system ports is accomplished using calls to ETS-88D utilities. The ports are listed below, accompanied by the names of the applicable
+utilities:</p>
+
+<ul>
+<li class="basic">Operator Box - <a href="../../Functions/Test_Control_Functions/onsot.html"><span class="CourierSpan">onsot()</span></a>, <a href="../../Utilities/Binning_Utilities/bin.html"><span class="CourierSpan">bin()</span></a>, <a href="../../Utilities/Binning_Utilities/lbin.html"><span class="CourierSpan">lbin()</span></a>, <a href="../../Utilities/Binning_Utilities/aux_util.html"><span class="CourierSpan">aux()</span></a></li>
+<li class="basic">MS
+Handler Port – <a href="../../Utilities/Binning_Utilities/mshsotset.html"><span class="CourierSpan">mshsotset()</span></a>, <a href="../../Utilities/Binning_Utilities/mshhandler.html"><span class="CourierSpan">mshhandler()</span></a>,
+<a href="../../Utilities/Binning_Utilities/mshinit.html"><span class="CourierSpan">mshinit()</span></a>, <a href="../../Utilities/Binning_Utilities/bin.html"><span class="CourierSpan">bin()</span></a>, <a href="../../Utilities/Binning_Utilities/lbin.html"><span class="CourierSpan">lbin()</span></a></li>
+
+<li class="basic">GPIB
+Port – <a href="../../Utilities/GPIB_Utilities/gpib.html"><span class="CourierSpan">gpib()</span></a></li>
+</ul>
+
+<p style="margin-left: 25px; text-indent: 25px;">See <a href="#APPDXACONNSANDPINOUTS">Appendix A</a> for cable pinout diagrams.</p>
+
+<p>&#160;</p>
+
+<h4>3.2.4&#160; <a name="IMPLEMENTATIONNOTES" id="IMPLEMENTATIONNOTES" />Implementation Notes </h4>
+
+<p>A typical test program waits for a start signal to
+determine when to begin the next test. Thbe following sources can start a test:</p>
+<ul>
+<li class="basic">
+&#34;Start Test&#34; switch on the <a href="#OPBOX">Operator Box</a></li>
+
+<li class="basic">Handler test control line on the MS Handler port</li>
+
+<li class="basic">Console keyboard</li></ul>
+
+
+<p>You can use auxiliary switches on the operator box  to control the mode of a test program. For example, an auxiliary switch
+could be used to switch between &#34;stop on fail&#34; and &#34;continue
+after fail&#34; operation.</p>
+<p>&#160;</p>
+<p class="CenteredText"><strong><a href="#88DCONFIGUIDETOP">^ Back to the top</a></strong></p>
+
+<p>&#160;</p>
+<p>&#160;</p> 
+<hr align="left" width="75%" size="3px" />
+<h2>4&#160; <a name="SOFTWARE" id="SOFTWARE" />System Software </h2>
+
+<h3>4.1&#160; <a name="SWINTRO" id="SWINTRO" />Introduction  </h3>
+
+<p>The software environment for ETS-88D test systems is based on
+Windows XP (English) and serves as a cohesive interface between
+the operating system, and test system hardware.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">The ETS Family utilities have been written as
+extensions to the C++ language. With these utilities, the language can
+efficiently control the test&#160;head hardware. The ETS Debugger (or eRAIDE)
+is provided for verifying and controlling the state of the testing hardware
+while in the debug process. In the debugger, the ETS Family utilities can be
+directly executed through eRAIDE.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">This section of this help topic provides brief
+descriptions of the Windows environment and the Eagle Vision software. The operating system, languages, and programmer's tools are each
+fully documented in their respective manuals.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h3>4.2&#160; <a name="OPSYS" id="OPSYS" />Operating Systems </h3>
+
+<p>Windows XP provides many sophisticated capabilities. Because of this, you should become as familiar as possible with
+the operating system and its features. Most program development time
+is spent using Microsoft Visual Studio. Knowledge of shortcuts and
+additional features in Visual Studio helps reduce test development time.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+ 
+
+<h3>4.3&#160; <a name="LANGS" id="LANGS" />Languages</h3>
+
+<p>ETS software is based on C++, which comes standard
+with the ETS-88 test system as part of the Microsoft Visual Studio.</p>
+<p>&#160;</p>
+<p>Microsoft Visual Studio is used with the ETS Shell to perform the following test program development tasks:</p>
+<ol>
+<li class="numbered">Create and modify Visual Studio projects</li>
+
+<li class="numbered">Build test program DLL compile/link</li>
+
+<li class="numbered">Execute test program DLLs</li></ol>
+
+<p>The intermediate step of linking object files greatly enhances the capabilities of the language. Because of the LINK process, reusable modules of code written in C++ or other
+programming languages can be combined to form the final executable file. The
+linking operation provides a clean interface point for ETS Family
+utilities to be integrated into the programming language.</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>4.3.2&#160; <a name="CPP" id="CPP" />C++ Language </h4>
+
+<p>Eagle Test Systems has chosen C++ because of its power,
+portability, structure and flexibility. As a structured language,
+it is used to develop programs which are modular, such that a general purpose
+module can be used in multiple programs. This prevents duplication of
+development effort. For example, there may be a single module which performs
+an input leakage test on a pin and reports the results to a file. If properly
+set up, this module can be used for every test program which performs an input
+leakage test. General purpose modules can be made into function libraries to
+which all your programs have access.</p>
+
+
+
+<p>Compiler options accommodate direct control over many
+aspects of the compilation process and provide programmers access to useful
+compiler generated listings and interlistings. An extensive error warning and
+reporting system expedites program development with explicit diagnostic
+messages.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>4.4&#160; <a name="DEVENVIRO" id="DEVENVIRO" />Development Environment</h3>
+
+<p>Microsoft Visual Studio is a development
+environment that integrates the process of creating a program in C++ language. From Visual Studio, you have access to tools for editing,
+compiling, linking, building and debugging. This gives you the ability to do all of the following operations from one screen:</p>
+<ul>
+<li class="basic">Observe
+real-time execution of code</li>
+
+<li class="basic">Halt
+execution of a program at any point</li>
+
+<li class="basic">Examine
+the contents of variables</li>
+
+<li class="basic">View
+output from a program</li>
+
+<li class="basic">Edit
+changes and rebuild a program</li></ul>
+
+<p>Help is available for both Visual Studi and the Eagle Vision software suite from within Visual Studio to
+assist you with the details of the various processes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>4.5&#160; <a name="UTILS" id="UTILS" />ETS Family Utilities</h3>
+
+<h4>4.5.1&#160; <a name="UTILSTHEORYOFOPS" id="UTILSTHEORYOFOPS" />Theory of Operation</h4>
+
+<p>ETS Family utilities provide the software link between
+test&#160;head hardware and a test program. You access the utilities  through your C++ program and  configure them as an extension of the operating
+system. As soon as the test&#160;head is booted, ETS Family utilities are
+available for use from either a C++ program or the ETS Family Debugger/eRAIDE. 
+When you link your test program with the proper <span class="CourierSpan">util500.lib</span>,
+function calls in your program which use the utilities are given the
+information they need to find the called utility function.</p>
+<p>&#160;</p>
+<p>Having the utilities as a DLL provides substantial
+benefits. For example, when using the ETS Family Debugger, utilities execute with
+the same timing as they would during test execution. From a software
+maintenance standpoint, ETS Family utilities can be updated without
+requiring you to recompile or relink your programs.</p>
+<p>&#160;</p>
+<p>ETS Family utilities themselves provide various
+programming capabilities. Each aspect of the hardware can be controlled
+using these utilities. The <a href="../../Utilities/Utilities.html">Utilities</a> topics of this help file describe standard utilities in detail and
+provide examples of their use.</p>
+<p>&#160;</p>
+<p class="CenteredText"><strong><a href="#88DCONFIGUIDETOP">^ Back to the top</a></strong></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="APPDXACONNSANDPINOUTS" id="APPDXACONNSANDPINOUTS" />Appendix A &#8211; Connectors and Pinouts</h2>
+
+<h3>A.1&#160; <a name="IEEE48GPIB" id="IEEE48GPIB" />User Interface Panel Connectors  &#8211; IEEE-48 (GPIB) Connector</h3>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/GPIB_with_Pinout.png" alt="IEEE-48 Connector"/></p>
+<p class="CenteredFigureLabel">Figure A-1 &#8211; IEEE-488/GPIB Connector Pinout</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>A.2&#160; <a name="FANPOWERCBL0123" id="FANPOWERCBL0123" />Fan Power External Connector (CBL0123)</h3>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/CBL0123-Fan_Power_Ext_Connect.png" alt="CBL0123"/></p>
+<p class="CenteredFigureLabel">Figure A-2 &#8211; Fan Power External Connector</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>A.3&#160; <a name="HPUHIGHICBL0125G" id="HPUHIGHICBL0125G" />HPU High Current 4 to 1 D-Sub (CBL0125G)</h3>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/CBL0125G-HPU_High_I_4-to-1.png" alt="CBL0125G"/></p>
+<p class="CenteredFigureLabel">Figure A-3 &#8211; HPU High Current 4-to-1 D-Sub Connector</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>A.4&#160; <a name="TRUH2HCBL0127G" id="TRUH2HCBL0127G" />TRU Harting to Harting (CBL0127G)</h3>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/CBL0127G-TRU_Harting-to-Harting.png" alt="CBL0127G"/></p>
+<p class="CenteredFigureLabel">Figure A-4 &#8211; TRU Harting-to-Harting Connector</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>A.5&#160; <a name="RG58MHVCBL0129G" id="RG58MHVCBL0129G" />RG58, MHV, Male-Male, 15FT (CBL0129G)</h3>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/CBL0129G-RG58_MHV_Male-Male.png" alt="CBL0129G"/></p>
+<p class="CenteredFigureLabel">Figure A-5 &#8211; RG58, MHV, Male/Male Connector</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3>A.6&#160; <a name="DB15CBL0141G" id="DB15CBL0141G" />DB15 Male/Male, SHLD, 15FT (CBL0141G)</h3>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/CBL0141G-DB15_Male-Male.png" alt="CBL0141G"/></p>
+<p class="CenteredFigureLabel">Figure A-6 &#8211; DB15 Shielded Male/Male Connector</p>
+</div>
+<p>&#160;</p>
+<p class="CenteredText"><strong><a href="#88DCONFIGUIDETOP">^ Back to the top</a></strong></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+
+<h2><a name="APPDXBCONFIGETS" id="APPDXBCONFIGETS" />Appendix B &#8211; Standard  Config88.ets</h2>
+
+<p>One of the most important configuration files stored on
+the test system is the \ets\bin\config88.ets file. This file
+contains the following:</p>
+
+<ul>
+<li class="basic">Mapping of ISO-COMM boards to the actual FR cage positions being used</li>
+<li class="basic">Resource pin assignments</li>
+<li class="basic">Resource declarations that tell diagnostics where boards should be present in the test system</li>
+<li class="basic">Scheduled self-calibration time intervals</li>
+</ul>
+
+<p>You should only need to edit this file after
+purchasing a new ETS instrument. If you need to change this file, consult
+with the Applications department at Eagle before making any modifications.</p>
+<p>&#160;</p>
+<p>See <a href="../The_config-ets_File_88.html">config.ets file</a> for a sample config.ets file.</p>
+<p>&#160;</p>
+<p class="CenteredText"><strong><a href="#88DCONFIGUIDETOP">^ Back to the top</a></strong></p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="ETS-88_Service.html">Back to ETS-88 Service Overview</a></h5>
+<p class="BodyTextULTRATight">&#160;</p>
+<h5><a href="../System/ETS-88_System.html">Back to ETS-88 System Overview</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.1 (EV 2015A)</p>
+<p>&#160;</p>
+<p class="CenteredText">Windows, Visual C++, and Developer Studio are registered
+trademarks of </p>
+<p class="CenteredText">Microsoft<sup>&#174;</sup> Corporation in the US and/or other
+countries.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

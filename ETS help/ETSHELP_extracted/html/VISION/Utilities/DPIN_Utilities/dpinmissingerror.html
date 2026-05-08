@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dpinmissingerror( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dpinmissingerror" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dpinmissingerror"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dpinmissingerror</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col style="width:30%;" />
+<col style="width:70%;" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">dpinmissingerror</span>() mode, ret;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">ret</span> = <span class="CodePink">dpinmissingerror</span>(mode);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Determines whether to return a fatal error when a DPU-16 included in the <span class="CourierSpan">config.ets</span> file is missing from the tester.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">&#160;Valid values are as follows:</p>
+<ul>
+  <li class="basic">DPIN_MISSING_ERROR_DISABLE = 0 (Default)</li>
+  <li class="basic">DPIN_MISSING_ERROR_ENABLE  = 1</li>
+</ul></td></tr>
+
+
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<p><span class="CourierSpan">ret</span>:</p>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p>See the <a href="../Misc_Utilities/onerr.html" class="CourierSpan">onerr()</a> description for a list of error codes.</p>
+<p>&#160;</p>
+<h2>EXAMPLES</h2>
+<h4>Enabling Fatal Errors for Missing DPU-16 Boards</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp::UserInit(void)</p>
+<p class="CodeBlack">{</p>
+<p class="Code50pxIndent">:</p>
+<p class="CodeComment25pxIndent">// Set the variable to have missing DPU-16s return fatal errors.</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinmissingerror</span>(DPIN_MISSING_ERROR_ENABLE);</p>
+<p class="Code50pxIndent">:</p>
+<p class="Code25pxIndent">return TRUE;</p>
+<p class="CodeBlack">}</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<h4>Disabling Fatal Errors for Missing DPU-16 Boards</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp::UserInit(void)</p>
+<p class="CodeBlack">{</p>
+<p class="Code50pxIndent">:</p>
+<p class="CodeComment25pxIndent">// Set the variable to disable fatal errors for missing DPU-16s.</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinmissingerror</span>(DPIN_MISSING_ERROR_DISABLE);</p>
+<p class="Code50pxIndent">:</p>
+<p class="Code25pxIndent">return TRUE;</p>
+<p class="CodeBlack">} </p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Util-Text">Eagle Vision Rev. 2014B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">dpinmissingerror</span><span class="CourierSpan">()</span> utility determines whether missing DPU-16 boards produce fatal errors.</p>
+<ul>
+  <li class="basic">If <span class="CourierSpan">mode</span> is set to <span class="CourierSpan">DPIN_MISSING_ERROR_DISABLE</span>, then only alarms are returned when DPU-16 boards included in the <span class="CourierSpan">config.ets</span> file are missing from the tester. This is the default.</li>
+  <li class="basic">If <span class="CourierSpan">mode</span> is set to <span class="CourierSpan">DPIN_MISSING_ERROR_ENABLE</span>, then both alarms and fatal errors are returned when DPU-16 boards included in the <span class="CourierSpan">config.ets</span> file are missing from the tester.</li>
+</ul>
+<p>Call this utility only once in your test program, in <a href="../../Functions/Test_Control_Functions/UserInit.html"><span class="CourierSpan">UserInit()</span></a>, to set the mode for the entire run. Restarting the test program restores the mode to its default value of <span class="CourierSpan">DPIN_MISSING_ERROR_DISABLE</span>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Digital_Pin_Unit_DPIN_Utilities.html">Back to Digital Pin Unit (DPIN) Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [EV 2015A]</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

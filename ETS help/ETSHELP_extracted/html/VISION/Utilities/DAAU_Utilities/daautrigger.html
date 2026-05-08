@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>daautrigger( )</title>
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Keywords" content="daautrigger( )" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-5BB3-4A9C-B9F5-9DAAUTRIGGER" />
+<meta name="Microsoft.Help.F1" content="daautrigger" />
+<meta name="Microsoft.Help.TocParent" content="ETS_EV88-5BB3-4A9C-B9F5-9DADAAUUTILS" />
+<meta name="Microsoft.Help.TocOrder" content="1100" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="template" content="utility.htt" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="daautrigger" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="daautrigger"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">daautrigger</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">daautrigger</span>(), status, pin, pinmode, triggermode, timeout;</p></td>
+  </tr>
+  <tr valign="top">
+    <td><p class="TableCode">double</p></td>
+    <td><p class="TableCode">level1, level2;</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+<p class="Code25pxIndent">status = <span class="CodePink">daautrigger</span>(pin,&#160; pinmode, triggermode, timeout, level1, level2);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 700px;
+        margin-left: 50px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="700">
+  <col style="width: 150px;" />
+  <col style="width: 25px;" />
+  <col style="width: 525px;" />
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150"><p class="TableCode">pin</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"><p class="TableTextProto">&#160;The DAAU pin for which to set the trigger.</p></td>
+
+  </tr>
+  <tr valign="top">
+ 
+    <td colspan="1"
+	rowspan="1"
+	style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	rowspan="1"
+	style="width: 525px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="525"><p class="TableTextProto">Valid range is 0 &#8211; 15 or 256 &#8211; 32767 for groups of pins.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150"><p class="TableCode">pinmode</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Determines the mode for which the pin is to be triggered. External triggers use the trigger input. Self-triggering uses the analog input channel.</p></td>
+
+  </tr>
+  <tr valign="top">
+
+    <td colspan="1"
+	rowspan="1"
+	style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	rowspan="1"
+	style="width: 525px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="525"><p class="TableTextProto">The modes that can be triggered are as follows:
+      </p><table style="x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 385px;
+				margin-left: 25px;
+				margin-top: 5px;
+				float: alignleft;"
+		cellspacing="0"
+		width="385">
+        <col style="width: 175px;" />
+        <col style="width: 50px;" />
+        <col style="width: 150px;" />
+        <tr style="x-cell-content-align: center;"
+	valign="middle">
+          <td style="width: 175px;
+          padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"><p class="TableTextProto">DAAU_AWG</p></td>
+          <td style="width: 50px;
+          border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"><p class="TableTextCenterProto">= 0</p></td>
+          <td style="width: 150px;
+          padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Sets the AWG trigger.</p></td>
+        </tr>
+        <tr style="x-cell-content-align: center;"
+	valign="middle">
+          <td style="padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"><p class="TableTextProto">DAAU_MEASURE</p></td>
+          <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 1</p></td>
+          <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Sets the measure trigger.</p></td>
+        </tr>
+        <tr style="x-cell-content-align: center;"
+	valign="middle">
+          <td style="padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"><p class="TableTextProto">DAAU_MEASURE_SELF</p></td>
+          <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 2</p></td>
+          <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Sets the measure trigger to use itself.</p></td>
+        </tr>
+        <tr style="x-cell-content-align: center;"
+	valign="middle">
+          <td style="padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextProto">DAAU_AWG_MEASURE</p></td>
+          <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 3</p></td>
+          <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Sets both the AWG and measure triggers.</p></td>
+        </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150"><p class="TableCode">triggermode</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Determines the mode by which the pin is triggered.</p></td>
+
+  </tr>
+  <tr valign="top">
+ 
+    <td colspan="1"
+	rowspan="1"
+	style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	rowspan="1"
+	style="width: 525px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="525"><p class="TableTextProto">Trigger modes are as follows:</p>
+
+    <!--(Valid vrange Values Table)=========================================================-->
+      <table style="x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 385px;
+				margin-left: 25px;
+				margin-top: 5px;
+				float: alignleft;"
+		cellspacing="0"
+		width="385">
+          <col style="width: 175px;" />
+          <col style="width: 50px;" />
+          <col style="width: 150px;" />
+          <tr style="x-cell-content-align: center;"
+	valign="middle">
+            <td style="width: 175px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"><p class="TableTextProto">DAAU_RISING</p></td>
+            <td style="width: 50px;border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"><p class="TableTextCenterProto">= 0</p></td>
+            <td style="width: 150px;
+            padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Trigger on the rising edge.</p></td>
+          </tr>
+          <tr style="x-cell-content-align: center;"
+	valign="middle">
+            <td style="padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"><p class="TableTextProto">DAAU_FALLING</p></td>
+            <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 1</p></td>
+            <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Trigger on the falling edge.</p></td>
+          </tr>
+          <tr style="x-cell-content-align: center;"
+	valign="middle">
+            <td style="padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"><p class="TableTextProto">DAAU_OUT_OF_WINDOW</p></td>
+            <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 2</p></td>
+            <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Trigger on out of window, self-trigger mode only.</p></td>
+          </tr>
+          <tr style="x-cell-content-align: center;"
+	valign="middle">
+            <td style="padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextProto">DAAU_IN_WINDOW</p></td>
+            <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 3</p></td>
+            <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Trigger on out of window, self-trigger mode only.</p></td>
+          </tr>
+          <tr style="x-cell-content-align: center;"
+	valign="middle">
+            <td style="padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextProto">DAAU_AUTO-TRIGGER</p></td>
+            <td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"><p class="TableTextCenterProto">= 4</p></td>
+            <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"><p class="TableTextProto">Immediately start looking for the trigger.</p></td>
+          </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">timeout</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The time (in microseconds) allowed for completion of the AWG or measurement.</p></td>
+
+  </tr>
+  <tr valign="top">
+ 
+    <td colspan="1"
+	rowspan="1"
+	style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	rowspan="1"
+	style="width: 525px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid values are 1 &#8211; 10,000,000 (10 seconds).</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150"><p class="TableCode">level1</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The upper limit of a trigger in volts when applicable. If only one trigger level is needed, this parameter contains the definition of that trigger.</p></td>
+
+  </tr>
+  <tr valign="top">
+
+    <td colspan="1"
+	rowspan="1"
+	style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	rowspan="1"
+	style="width: 525px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="525"><p class="TableTextProto">Used only by DAAU_MEASURE_SELF.</p></td>
+  </tr>
+  <tr>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+    <td><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150"><p class="TableCode">level2</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The lower limit of a trigger in volts when using window triggering with DAAU_MEASURE_SELF.</p></td>
+
+  </tr>
+  <tr valign="top">
+
+    <td colspan="1"
+	rowspan="1"
+	style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	rowspan="1"
+	style="width: 525px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="525"><p class="TableTextProto">&#160;</p></td>
+  </tr>
+</table>
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--((( Returns Table )))++++++++++++++++++++++++++++++++++++++-->
+<p class="Normal-Indent">status: </p>
+<p class="Normal-Indent-More">0 = operation successful<br />
+  nonzero = failure</p>
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes.</p>
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Pin</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 700px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="700">
+  <tr valign="top">
+    <td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%"><p class="CodeBlack">&#160;
+      </p><p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodePink">daausourceset</span>(0, DAAU_DIFFERENTIAL, 102, DAAU_OUTPUT_ZERO);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(0, DAAU_AWG, DAAU_AUTO-TRIGGER, 10000, 1.0, 0.0);</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeComment50pxIndent">// Loads a pattern created in the AWG editor</p>
+      <p class="Code50pxIndent"><span class="CodePink">daauawgloader</span>(0, &quot;sine_1K&quot;, daau_10V, data,(sizeof(data)/sizeof(double)));</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasureset</span>(0, DAAU_DIFFERENTIAL, DAAU_10V, 102, DAAU_DC_COUPLED, 1000);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(0, DAAU_MEASURE_SELF, DAAU_RISING, 10000, 1.0, 0.0);</p>
+      <p>&#160;</p>
+      <p class="CodeComment50pxIndent">// Arm the measurement on daaurun()</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasurearm</span>(0, DAAU_ARM_DAAU_RUN);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+      <p class="CodeBlack">}</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">//Start the AWG pattern and the measurement</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaurun</span>( );</p>
+      <p class="Code50pxIndent"><span class="CodePink">namearray</span>(<span class="CodePurple">"&quot;DAAU_Data&quot;</span>, NAMEARRAY_DAAU_VADC, 0, 1);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">// Return w/status</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL)); </p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// END_ETS_PRGFLOW_FUNC</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h4>Grouped Pins</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 700px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="700">
+  <tr valign="top">
+    <td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%"><p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+        <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodePink">daausourceset</span>(300, DAAU_DIFFERENTIAL, 102, DAAU_OUTPUT_ZERO);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(300, DAAU_AWG, DAAU_AUTO-TRIGGER, 10000, 1.0, 0.0);</p>
+      <p>&#160;</p>
+      <p class="CodeComment50pxIndent">// Loads a pattern created in the AWG editor</p>
+      <p class="Code50pxIndent"><span class="CodePink">daauawgloader</span>(300, &quot;sine_1K&quot;,daau_10V, data,(sizeof(data)/sizeof(double)));</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasureset</span>(300, DAAU_DIFFERENTIAL, DAAU_10V, 102, DAAU_DC_COUPLED, 1000);</p>
+      <p class="Code50pxIndent"><span class="CodePink">daautrigger</span>(300, DAAU_MEASURE_SELF, DAAU_RISING, 10000, 1.0, 0.0);</p>
+      <p>&#160;</p>
+      <p class="CodeComment50pxIndent">// Arm the measurement on daaurun()</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaumeasurearm</span>(300, DAAU_ARM_DAAU_RUN);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+      <p class="CodeBlack">}</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeBlack">.</p>
+      <p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">//Start the WG pattern and the measurement</p>
+      <p class="Code50pxIndent"><span class="CodePink">daaurun</span>( );</p>
+      <p class="Code50pxIndent"><span class="CodePink">namearray</span>(<span class="CodePurple">&quot;DAAU_Data&quot;</span>, NAMEARRAY_DAAU_VADC, 300, 1);</p>
+      <p class="Code50pxIndent">...</p>
+      <p class="CodeComment50pxIndent">// Return w/status</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// END_ETS_PRGFLOW_FUNC</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility creates and sets the conditions for triggering. It allows the DAAU to be triggered for different modes of operation using different trigger methods.<br />
+  &#160;
+</p>
+<p>Triggering can be initiated onboard (self-trigger) or using an external trigger source.</p>
+<p>The use of the <span class="CourierSpan">level</span> parameters depends on the trigger mode:</p>
+<ul>
+<li class="basic">If using an external trigger source, the valid trigger modes are rising or falling edges, and the <span class="CourierSpan">level2</span> parameter is ignored.</li>
+<li class="basic">If using the self-trigger, the valid trigger modes are rising edges, falling edges, or window-based. If the trigger mode is not window-based, the <span class="CourierSpan">level2</span> parameter is ignored.</li>
+<li class="basic">If using auto-trigger mode, then level parameters are ignored.</li>
+</ul>
+<p>When both pins on a board are in the same mode (AWG or measure), a common trigger is required.<br />
+&#160;</p>
+<p class="NOTE--Text">NOTES:</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">This function does not update the source side of the hardware. It is only a setup for <a href="daauawgloader.html"><span class="CourierSpan">daauawgloader()</span></a>, which is the utility that actually updates the source side of the hardware.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">When the DAAU_AUTO_TRIGGER mode is selected, all trigger sources are valid.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">Both measure pins and both AWG pins on a DAAU must use the same trigger. If the measure pins are using DAAU_MEASURE_SELF, then the AWG pins must use DAAU_AUTO_TRIGGER.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">The external trigger is digital and triggers on either the rising or falling edge of the signal. There is no level.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">If setting a group to use the external trigger, the trigger line on all boards that include pins in that group must be connected.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">The time delay is greater before running a pattern or taking a measurement the first time a DAAU is used after being set up.</p>
+<p class="NOTE--Text" style="margin-left: 50px; text-indent: -20px;">&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Dual_Audio_Analyzer_Unit_DAAU_Utilities.html">Back to Dual Audio Analyzer Unit (DAAU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">4.0 [EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

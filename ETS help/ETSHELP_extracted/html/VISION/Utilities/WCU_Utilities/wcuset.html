@@ -1,0 +1,678 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>wcuset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="wcuset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="wcuset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">wcuset</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=toppx>
+<p class="CodeBlack"
+	style="margin-bottom: 0;">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">wcuset(), set, pos, mode;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top>
+<p class="CodeBlack"
+	style="margin-bottom: 0;">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">samrate, windowsize, windowmidpoint;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">wcuset</span>(pos, mode, samrate, windowsize, windowmidpoint)</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 850px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="850">
+<col style="width: 175px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="CodeBlack"
+	style="margin-right: 0px;">pos:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">WCU position to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 600px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="600">
+<p class="TableTextProto">Valid range is -1&#160;&#8211;&#160;63 for all testers except 
+ the ETS-600, where the valid range is -1&#160;&#8211;&#160;95 with reference 
+ to the ICOM position, or 256 &#8211; 32767 if a set of WCU-2220s or WCU-2220/16Ks has been grouped 
+ by <span class="CourierSpan">msgroup()</span>. 
+<p class="TableTextProto"><strong>NOTE: WCU-2220s cannot be grouped with WCU-2220/16Ks.</strong><br />
+  Value of -1 programs all WCUs in system.<br />
+  &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="CodeBlack"
+	style="margin-right: 0px;">mode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">The source to be connected to the particular WCUs input.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 600px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="600">
+<p class="TableTextProto">Valid values for the WCU-2220 and WCU-2220/16K are as follows:</p>
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				width: 350px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="350">
+<col style="width: 175px;" />
+<col style="width: 175px;" />
+
+<tr valign="top">
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="175">
+<p class="TableTextProto">WCU_CHAN1</p></td>
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">= 0 Pins 29-hi 31-lo</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="175">
+<p class="TableTextProto">WCU_CHAN1_75OHM</p></td>
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">= 1</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="175">
+<p class="TableTextProto">WCU_CHAN0</p></td>
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">= 2 Pins 3-hi 5-lo</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="175">
+<p class="TableTextProto">WCU_CHAN0_75OHM</p></td>
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">= 3</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="175">
+<p class="TableTextProto">WCU_GROUND</p></td>
+<td style="width: 175px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">= 4</p></td></tr>
+</table>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="CodeBlack"
+	style="margin-right: 0px;">samrate:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Sample rate in MHz.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 600px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="600">
+<p class="TableTextProto">Valid ranges for the WCU-2220 and WCU-2220/16K are 1 &#8211; 10&#160;MHz in 
+ 1&#160;MHz steps and 10 &#8211; 250&#160;MHz in 5&#160;MHz steps.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="175">
+<p class="CodeBlack"
+	style="margin-right: 0px;">windowsize:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">Size of sample window.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 600px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="600">
+<p class="TableTextProto">Valid values for the WCU-2220 and WCU-2220/16K are shown the table below.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="CodeBlack"
+	style="margin-right: 0px;">windowmidpoint:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Midpoint of sample window.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 600px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="600">
+<p class="TableTextProto">Valid values for the WCU-2220 and WCU-2220/16K are shown the table below.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ret</span>:&#160;0 = operation 
+ successful, non-zero = failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="500">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeComment">/* Set the  position #1 WCU-2220 to capture a waveform off a</p>
+  <p class="CodeComment"> direct connect on the DUT  board with a sampling rate of </p>
+  <p class="CodeComment">100&#160;MHz. The window size is 500&#160;V with  the midpoint at </p>
+  <p class="CodeComment">600&#160;V.&#160;This creates a window from 350&#160;V to  850&#160;V.&#160;Auto zero </p>
+  <p class="CodeComment">the WCU before digitizing and disable afterwards. */</p>
+  <p class="CodeBlack"><span class="CodePink">wcuautozero</span><span class="CourierSpan">(<span class="CodeRed">1</span>);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">ret = <span class="CodePink">wcuset</span>(<span class="CodeRed">1</span>, WCU_HV_INPUT, <span class="CodeRed">100</span>, <span class="CodeRed">500</span>, <span class="CodeRed">600</span>);</span></p>
+  <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">wcuautozero</span><span class="CourierSpan">(<span class="CodeRed">0</span>);</span></p>
+  <p class="CodeComment">&#160;</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This routine will set up the WCU to be ready to capture a waveform according 
+ to the your input parameters or turn the WCU off.&#160;&#160;Auto-zeroing 
+ will be performed if it is enabled via <span class="CourierSpan">wcuautozero()</span>.&#160;&#160;Invalid 
+ set-ups will be flagged as utility errors.</p>
+
+<p>&#160;</p>
+
+<p>When the WCU is terminated with 75&#160;<img src="../../../../Graphics/Drawings/Symbols/omega_supreme.png" width="12" height="10" alt="image" /> 
+ selected the maximum voltage allowable is 5&#160;V RMS.</p>
+
+<p>&#160;</p>
+
+<p style="margin-top: 0; margin-bottom: 0;">The following table shows valid 
+ values for the '<span class="CourierSpan">windowsize</span>' and '<span class="CourierSpan">windowmidpoint</span>' parameters:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="margin-top: 10px;
+				width: 340px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		width="340"
+        cellpadding="2"
+		cellspacing="0">
+
+<tr valign="top">
+<td style="width: 175px;
+border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="175">
+<p class="TableHeadProto">Selected<br />
+<span class="CourierSpan">windowmidpoint</span></p></td>
+<td style="width: 150px;
+border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="150">
+<p class="TableHeadProto">Selectable<br />
+<span class="CourierSpan">windowsize</span></p></td></tr>
+
+<tr valign="top">
+<td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextCenterProto">0&#160;V &#8211; 20&#160;V</p></td>
+<td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextCenterProto">0.2&#160;V &#8211; 20&#160;V</p></td></tr>
+
+<tr valign="top">
+<td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextCenterProto">20&#160;V &#8211; 200&#160;V</p></td>
+<td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextCenterProto">2&#160;V &#8211; 200&#160;V</p></td></tr>
+
+<tr valign="top">
+<td style="border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">200&#160;V &#8211; 2000&#160;V</p></td>
+<td style="border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextCenterProto">20&#160;V &#8211; 2000&#160;V</p></td></tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="wcu_utilities.html">Back to the Waveform Capture Unit (WCU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">3.0 [EV  2012A]</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

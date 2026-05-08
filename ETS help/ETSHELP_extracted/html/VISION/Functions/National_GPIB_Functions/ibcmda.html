@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBCMDA</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBCMDA" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBCMDA"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBCMDA</span></h1>
+
+<p class="Util-Descript">Board-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Send GPIB commands asynchronously.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibcmda (int ud, void *cmdbuf, long count)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibcmda (ud%, cmdbuf$)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = ilcmda (ud%, cmdbuf$, count&amp;)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;An interface 
+ unit descriptor</p>
+
+<p class="Util-Text"><span class="CourierSpan">cmdbuf</span>&#160;Buffer of 
+ command bytes to send</p>
+
+<p class="Util-Text"><span class="CourierSpan">count</span>&#160;Number of 
+ command bytes to send</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text">Function Return&#160;&#160;The value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">ibcmda</span> sends count bytes from <span class="CourierSpan">cmdbuf</span> over the GPIB as command bytes (interface 
+ messages).&#160;&#160;The number of command bytes transferred is returned in the 
+ global variable, <span class="CourierSpan">ibcntl</span>.&#160;&#160;Refer to Appendix 
+ A, Multiline Interface Messages, for a table of the defined interface 
+ messages.<br />
+<br />
+Command bytes are used to configure the state of the GPIB.&#160;&#160;They are not 
+ used to send instructions to GPIB devices.&#160;&#160;Use <span class="CourierSpan">ibwrt</span> 
+ to send device-specific instructions.&#160;&#160;The asynchronous I/O calls (<span class="CourierSpan">ibcmda, ibrda, ibwrta</span>) are designed so that 
+ applications can perform other non-GPIB operations while the I/O is in 
+ progress.&#160;&#160;Once the asynchronous I/O begins, further NI-488.2 calls are 
+ strictly limited.&#160;&#160;Any calls that would interfere with the I/O in progress 
+ are not allowed; the driver returns EOIP&#160;in this case.<br />
+<br />
+Once the I/O is complete, the application must resynchronize with the NI-488.2 
+ driver.&#160;&#160;Resynchronization is accomplished by using one of the following 
+ functions: </p>
+
+<p class="Util-Text"><span class="CourierSpan">ibwait</span>&#160;If the returned 
+ <span class="CourierSpan">ibsta</span> contains CMPL, the driver and application 
+ are resynchronized.</p>
+
+<p class="Util-Text"><span class="CourierSpan">ibstop</span>&#160;The I/O is 
+ canceled; the driver and application are resynchronized.</p>
+
+<p class="Util-Text"><span class="CourierSpan">ibonl</span>&#160;The I/O is 
+ canceled and the interface is reset; the driver and application are resynchronized.</p>
+
+<h2>Possible Errors</h2>
+
+<p class="Util-Text">EARG&#160;<span class="CourierSpan">ud</span> is valid 
+ but does not refer to an interface.</p>
+
+<p class="Util-Text">ECIC&#160;The interface is not Controller-In-Charge. 
+ For more information, refer to the NI-488.2 online help.&#160;&#160;For instructions 
+ on accessing the online help, refer to the Using the NI-488.2 Documentation 
+ section in About This Manual.</p>
+
+<p class="Util-Text">EDVR&#160;Either <span class="CourierSpan">ud</span> 
+ is invalid or the NI-488.2 driver is not installed.</p>
+
+<p class="Util-Text">ENEB&#160;The interface is not installed or is not properly 
+ configured.</p>
+
+<p class="Util-Text">ENOL&#160;No Listeners are on the GPIB.</p>
+
+<p class="Util-Text">EOIP&#160;Asynchronous I/O is in progress.</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

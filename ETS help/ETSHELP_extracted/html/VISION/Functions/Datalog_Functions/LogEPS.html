@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogEPS( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogEPS" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogEPS"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogEPS</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent" >int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;LogEPS(), command, TestNum, SubtestNum</p>
+
+<p>&#160;</p>
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span><span class="CourierSpan"> status = <span class="CodePink">LogEPS</span>(command, TestNum , SubtestNum);</span><span style="line-height:115%; "> </span></p>
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"><p class="TableTextProto">Valid values are as follows:</p></td>
+ 
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_GET: Performs no action, as there is no data in this record type.</p>
+      <p class="TableTextProto"> STDF_GETETSVALUES: Performs no action, as there is no data in this record type.</p>
+      <p class="TableTextProto"> STDF_SET: Creates an EPS (End Program Section Record) record.</p>
+    <p class="TableTextProto"> STDF_RESET: Removes all EPS (End Program Section Record) records and all BPS (Begin Program Segment) records.</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table
+		width="800"
+		cellspacing="0"
+		style="width: 840px;
+				x-cell-content-align: Center;">
+  <col style="width: 150px;" />
+  <col style="width: 690px;" />
+  <tr valign="top">
+    <td>
+<p class="TableCode">TestNum:</p></td>
+    <td width="690"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">If this parameter is not supplied, the current test and subtest number is used. This is equivalent to the test number as used in <span class="CourierSpan">GetTestMainVariable(TEST_NUMBER, ...;)</span>.</p>
+      <p class="TableTextProto">Because of the unique nature of this function among other STDF Override functions, it has a different calling interface. In cases where the default current test number is sufficient, this function can be called with just the command parameter.</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">SubtestNum:</p></td>
+    <td
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">If this parameter is not supplied, the current subtest number is used. This is equivalent to the subtest number as used in <span class="CourierSpan">GetTestMainVariable(SUBTEST_NUMBER, ...;)</span>.</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates the function has completed the requested action, even if some warnings were returned. Failure indicates some requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</p>
+
+<p>&#160;</p>
+<h2>EXAMPLES:</h2>
+
+<h4>Create New EPS Record for the Present Test/Subtest Number
+  <!--(Table)=========================================================-->
+</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack"><span class="CodePink">LogEPS</span><span class="CourierSpan">(STDF_SET);</span></p>
+</td></tr></table>
+<p>&#160;</p>
+<h4>Create New EPS Record for a Specified Test/Subtest Number </h4>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack"><span class="CodePink">LogEPS</span><span class="CourierSpan">(STDF_SET, <span class="CodeRed">2</span>, <span class="CodeRed">3</span>);</span></p>
+</td></tr></table>
+<p>&#160;</p>
+<h4>Remove All EPS and BPS Records for the Current Test/Subtest</h4>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack"><span class="CodePink">LogEPS</span><span class="CourierSpan">(STDF_RESET);</span></p>
+</td></tr></table>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>This function lets you create an End Program Segment Record (EPS) in the STDF file. This record type is intended to document the flow of test software, marking the execution of particular sections of a test application. EPS records should be paired with <a href="LogBPS.html">BPS</a> (Begin Program Segment) records. This function is intended to be called from inside the test functions of an application, either before, during, or after actual test results are logged, but before OnTestExit().</p>
+<p>&#160;</p>
+<p>This function uses a special interface with no data structure since the record contains no data, and therefore has no field specifier. To specify placement of this record, the parameter list has an optional test number and a subtest number. The test and subtest number come in three forms defined by two special constants, EPS_BEFORE_TESTING, EPS_AFTER_TESTING, and the actual test and subtest number. These special constants allow you to identify program sections used in setup code, or in posttest data analysis code. EPS records are written to the STDF file between the &quot;PIR...;PRR&quot; brackets, with all B/EPS_BEFORE_TESTING records first. Then B/EPS records of the specified test and subtest number are written just before the associated PRR (or MPR or FTR) of that test number, followed by B/EPS_AFTER_TESTING after the last PTR (or MPR or FTR). The B/EPS_BEFORE_TESTING and B/EPS_AFTER_TESTING records are always written to the file in the order that the calls to this function are made in the text program. The order of the BPS records that contain specific test and subtest numbers is dependent on the sorting of the test numbers; if no special sorting is requested, the order follows execution of the tests.</p>
+<p>&#160;</p>
+<p>If test and subtest numbers are omitted, the most recently executed test number is assumed. If a test or subtest number is explicitly provided but that test number does not exist, the EPS record is not written to the file and a warning is returned.</p>
+<p>&#160;</p>
+<p>Each EPS should be paired with a BPS, but it is legitimate to span types. (For example, a BPS of the BPS_BEFORE_TEST type can be terminated by an EPS of the EPS_AFTER_TEST type.) Warning messages are returned if BPS/EPS records are not properly paired, but the records are still sent to the STDF file. ETS has no control over how third party STDF analysis software processes such situations.</p>
+<p>&#160;</p>
+<p>Since this record type contains no data and therefore no structure, <span class="CourierSpan">LogEPS(STDF_RESET...)</span>resets all EPS records of all types. You cannot reset a single EPS record. Therefore, use EPS resets with caution.</p>
+<p>&#160;</p>
+<p>Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are found in the &quot;stdfstructures.h&quot; file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p>&#160;</p><p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">2.0&#160;[2008.2.2.21]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

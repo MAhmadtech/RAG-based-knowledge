@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Wizard Template File Format Example</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Wizard Template File Format Example</h1>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 600px;"
+		width="600"
+		cellspacing="0">
+<col width="100%;" />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeBlack">[MultiSite Function]</p>
+<p class="CodeComment">//////////////////////////////////////<br />
+  // Update test numbering information</p>
+<p class="CodeBlack"><span class="CodePink">SetTestNumber</span>( TestNmbr[DSIndex] );<span class="CodePink">SetSubTestNumber</span>( SubTestNmbr[DSIndex] );</p>
+<p class="CodeBlack">&#160; </p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Make connections<br />
+  // SAMPLE: hvmatonl( VinConnections );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Apply test condition<br />
+  // &#160;SAMPLE: fssset( GP_FSS, FSS_FV, Force[DSIndex],<br /> 
+  // &#160;FSS_100MA, FSS_NOCLAMP, FSS_NOCLAMP );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Take measurements<br />
+  // &#160;SAMPLE: fssmi( GP_FSS, 50, 300 );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Log the results</p>
+<p class="CodeBlack"><span class="CodePink">msLogResultAll</span>( DSIndex );</p>
+<p class="CodeBlack">&#160; </p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Clean Up Code<br />
+  // &#160;SAMPLE: fssset( GP_FSS, FSS_OFF, 0.0, FSS_100MA, <br />
+  // &#160;FSS_NOCLAMP, FSS_NOCLAMP );<br />
+  // &#160;&#160;hvmatclr();</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack"> <span class="CodeBlue">return</span>( <span class="CodePink">msSiteStat</span>( MS_ALL ) ); <span style="color: #008000;">// Return 
+  w/status</span></p>
+<p class="CodeBlack">
+  [SingleSite Function]</p>
+<p class="CodeBlack"> <span class="CodeBlue">int</span> FunctionPassFailFlag;</p>
+<p class="CodeBlack"> <span class="CodeBlue">double</span> result=<span class="CodeRed">0.0</span>;</p>
+<p class="CodeBlack">&#160; </p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">//////////////////////////////////////<br />
+  // Update test numbering information</p>
+<p class="CodeBlack"><span class="CodePink">SetTestNumber</span>( TestNmbr[DSIndex] );</p>
+<p class="CodeBlack"> <span class="CodePink">SetSubTestNumber</span>( SubTestNmbr[DSIndex] );</p>
+<p class="CodeBlack">&#160; </p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Make connections<br />
+  // &#160;SAMPLE: hvmaton( RMAT_FSS0H , R_VIN );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Apply test condition<br />
+  // &#160;SAMPLE: fssset( FSS0, FSS_FV, Force[DSIndex],<br /> 
+  // &#160;FSS_100MA, FSS_NOCLAMP, FSS_NOCLAMP );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Take measurements<br />
+  // &#160;SAMPLE: result = fssmi( FSS0, 50, 300 );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Log the results</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">FunctionPassFailFlag 
+ = <span class="CodePink">LogData</span>( DLogDesc[DSIndex], DFormat[DSIndex], LoLim[DSIndex], HiLim[DSIndex], 
+ result, Units[DSIndex] );</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">&#160;</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;"><span class="CodeBlue">if</span>( FunctionPassFailFlag 
+  == 1 )</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;"> <span class="CodePink">failbin</span>( HiFBin[DSIndex] );</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">&#160;</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;"><span class="CodeBlue">else if</span>( FunctionPassFailFlag 
+  == -1 ) </p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;"> <span class="CodePink">failbin</span>( LoFBin[DSIndex] );</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">&#160;</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;"><span class="CodeBlue">else if</span>( FunctionPassFailFlag 
+  == 2 )</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;"> <span class="CodePink">alarmbin</span>( 32 );</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">&#160; </p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">.</p>
+<p class="CodeBlack"
+	style="text-indent: -25px; margin-left: 75px;">&#160;</p>
+<p class="CodeComment">/////////////////////////<br />
+  // Clean Up Code<br />
+  // &#160;SAMPLE: fssset( GP_FSS, FSS_OFF, 0.0, <br />
+  // &#160;FSS_100MA, FSS_NOCLAMP, FSS_NOCLAMP );<br />
+  // &#160;&#160;hvmatclr();</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">return</span>(FunctionPassFailFlag);</p>
+<p class="CodeBlack">&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Wizards/eagle_test_systems_wizards.html">Back to Eagle Test Systems' Wizards</a></p>
+ 
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

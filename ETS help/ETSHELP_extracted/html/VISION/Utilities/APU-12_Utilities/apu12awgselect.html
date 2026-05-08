@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>apu12awgselect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="apu12awgselect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="apu12awgselect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">apu12awgselect</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;" width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"	width="70%">
+<p class="TableCode"><span class="CodePink">apu12awgselect</span>() ret, pin, start, stop, loopback;</p></td></tr>
+
+<tr valign="middle">
+<td><p class="TableCode">LPCTSTR</p>
+</td>
+<td><p class="TableCode">name;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">apu12awgselect</span>(pin, name, start=0, stop=0, loopback=0);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+<tr valign="top">
+<td rowspan="2" style="width: 20%;" width="20%"><p class="TableCode">pin</p></td>
+<td colspan="2"><p class="TableTextProto">The APU-12 pin to program.</p></td>
+</tr>
+<tr valign="top">
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 479 or 1024 &#8211; 32767 for groups of pins. -1 sets all APU-12 pins.</p>
+  <p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">name</p></td>
+<td colspan="2"><p class="TableTextProto">The name of the pattern.</p></td>
+</tr>
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">&#160;</p></td>
+</tr>
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">start</p></td>
+<td colspan="2"><p class="TableTextProto">The start step of the AWG pattern.</p></td>
+</tr>
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Optional parameter.<br />&#160;</p></td>
+</tr>
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">stop</p></td>
+<td colspan="2"><p class="TableTextProto">The stop step of the AWG pattern.</p></td>
+</tr>
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Optional parameter.</p>
+  <p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">loopback</p></td>
+<td colspan="2"><p class="TableTextProto">The step to loop back to after reaching '<span class="CourierSpan">stop</span>.'</p></td>
+</tr>
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Optional parameter.</p>
+  <p>&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<p><span class="CourierSpan">ret</span>:</p>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p>See the <a href="../Misc_Utilities/onerr.html" class="CourierSpan">onerr()</a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h5>Single Resource</h5>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, 50.0);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodePurple">MCU_CLK</span>, 500, <span class="CodePurple">MCU_CLKA</span>, <span class="CodePurple">MCU_TRIGNORMAL</span>, 0.0);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Seq1&quot;</span>, <span class="CodeBrick">&quot;1024 on&quot;</span>, 0);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Seq2&quot;</span>, <span class="CodeBrick">&quot;8000 on&quot;</span>, 0);</p>
+<p class="Code25pxIndent">:</p>
+<p class="CodeComment25pxIndent">// Load the AWG patterns. Use the AWG Editor available from the ACE dialog</p>
+<p class="CodeComment25pxIndent">// to edit these AWG patterns or to create new ones.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgloader</span>(0, <span class="CodeBrick">&quot;VSin&quot;</span>, APU12_FV, APU12_10V, APU12_1MA, VSin_Data, (<span class="CodeBlue">sizeof</span>(VSin_Data)/<span class="CodeBlue">sizeof</span>(<span class="CodeBlue">double</span>)), &amp;VSin_Regions);</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgloader</span>(0, <span class="CodeBrick">&quot;IPulse&quot;</span>, APU12_FI, APU12_30V, APU12_100MA, IPulse_Data, (<span class="CodeBlue">sizeof</span>(IPulse_Data)/<span class="CodeBlue">sizeof</span>(<span class="CodeBlue">double</span>)), &amp; IPulse_Regions);</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodePurple">TRUE</span>;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Force a static voltage on APU-12 pin 0 and prepare it to run the AWG pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12set</span>(0, APU12_FVAWG, 5.0, APU12_10V, APU12_1MA, APU12_PIN_TO_VI);</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgselect</span>(0, <span class="CodeBrick">&quot;VSin&quot;</span>, 1, 1024);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Connect the clock to the APU-12 pin. The MCU frequency, mode and sequence</p>
+<p class="CodeComment25pxIndent">// has already been set up in UserInit.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Apu12_0&quot;</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Run the pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;Seq1&quot;</span>, <span class="CodePurple">NULL</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Now switch to force current and run the current AWG pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12set</span>(0, APU12_FIAWG, 1.0, APU12_30V, APU12_100MA, APU12_PIN_TO_VI);</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgselect</span>(0, <span class="CodeBrick">&quot;IPulse&quot;</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Run the pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;Seq2&quot;</span>, <span class="CodePurple">NULL</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));&#160;&#160;<span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">} &#160;<span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h5>Grouped Resources</h5>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, 50.0);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodePurple">MCU_CLK</span>, 500, <span class="CodePurple">MCU_CLKA</span>, <span class="CodePurple">MCU_TRIGNORMAL</span>, 0.0);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Seq1&quot;</span>, <span class="CodeBrick">&quot;1024 on&quot;</span>, 0);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Seq2&quot;</span>, <span class="CodeBrick">&quot;8000 on&quot;</span>, 0);</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(1200, <span class="CodeBrick">&quot;Apu12 GP&quot;</span>, <span class="CodeBrick">&quot;Apu12_0, Apu12_12&quot;</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Load the AWG patterns. Use the AWG Editor available from the ACE dialog</p>
+<p class="CodeComment25pxIndent">// to edit these AWG patterns or to create new ones.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgloader</span>(1200, <span class="CodeBrick">&quot;VSin&quot;</span>, APU12_FV, APU12_10V, APU12_1MA, VSin_Data, (<span class="CodeBlue">sizeof</span>(VSin_Data)/<span class="CodeBlue">sizeof</span>(<span class="CodeBlue">double</span>)), &amp;VSin_Regions);</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgloader</span>(1200, <span class="CodeBrick">&quot;IPulse&quot;</span>, APU12_FI, APU12_30V, APU12_100MA, IPulse_Data, (<span class="CodeBlue">sizeof</span>(IPulse_Data)/<span class="CodeBlue">sizeof</span>(<span class="CodeBlue">double</span>)), &amp; IPulse_Regions);</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodePurple">TRUE</span>;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Force a static voltage on the APU-12 pins and prepare it to run the AWG pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12set</span>(1200, APU12_FVAWG, 5.0, APU12_10V, APU12_1MA, APU12_PIN_TO_VI);</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgselect</span>(1200, <span class="CodeBrick">&quot;VSin&quot;</span>, 1, 1024);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Connect the clock to the APU-12 pin. The MCU frequency, mode, and sequence</p>
+<p class="CodeComment25pxIndent">// have already been set up in UserInit.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">&quot;Group1200&quot;</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Run the pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;Seq1&quot;</span>, <span class="CodePurple">NULL</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Now switch to force current and run the current AWG pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12set</span>(1200, APU12_FIAWG, 1.0, APU12_30V, APU12_100MA, APU12_PIN_TO_VI);</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12awgselect</span>(1200, <span class="CodeBrick">&quot;IPulse&quot;</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Run the pattern.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;Seq2&quot;</span>, <span class="CodePurple">NULL</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));<span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">} &#160;<span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">apu12awgselect</span><span class="CourierSpan">()</span> 
+ utility selects an AWG pattern loaded with <a href="apu12awgloader.html"><span class="CourierSpan">apu12awgloader()</span></a> 
+ and prepares it to run during the next <a href="../MCLK_Utilities/mclkstart.html"><span class="CourierSpan">mclkstart()</span></a>, <a href="../MCU_Utilities/mcustart.html"><span class="CourierSpan">mcustart()</span></a>, or <a href="../MCU_Utilities/mcurun.html"><span class="CourierSpan">mcurun()</span></a> 
+ call. This utility does not program a forcing condition on the APU-12, 
+ so a call to <a href="apu12set.html"><span class="CourierSpan">apu12set()</span></a> 
+ is required to put the APU-12 in the correct forcing condition for the 
+ selected AWG pattern. If the APU-12 is in the wrong forcing state 
+ or range for the pattern selected, <span class="CodePink">mclkstart</span><span class="CourierSpan">(), </span><span class="CodePink">mcustart</span><span class="CourierSpan">(), or </span><span class="CodePink">mcurun</span><span class="CourierSpan">()</span> 
+ returns a utility error.<br />
+&#160;</p>
+
+<p><b style="font-weight: bold;">NOTE: An APU-12 board has one shared AWG 
+ address sequencer for each bank of six pins. Therefore, a call to 
+ </b><span class="CodePink"><b>apu12awgselect</b></span><b><span class="CourierSpan">()</span> 
+ for a pin on an APU-12 board actually selects the AWG pattern for all 
+ six pins on that bank of the board.<br />
+&#160;</b></p>
+
+<p>Also note that <span class="CodePink">apu12set</span><span class="CourierSpan">()</span> 
+ calls require an AWG mode (either APU12_FVAWG or APU12_FIAWG) and a pattern, which you select using <span class="CodePink">apu12awgselect</span><span class="CourierSpan">()</span>. Otherwise, the AWG will not run.</p>
+
+<p>&#160;</p>
+
+<p>The optional <span class="CourierSpan">start</span> 
+ and <span class="CourierSpan">stop</span> parameters define 
+ the start step and stop step for the selected pattern. If these 
+ parameters are not supplied, the entire pattern runs. If either 
+ parameter is '0', then the corresponding start or stop step of the entire 
+pattern is used (see Example).</p>
+
+<p>&#160;</p>
+
+<p>The optional <span class="CourierSpan">loopback</span> 
+ parameter defines the step of the pattern that is looped back to 
+ on reaching the <span class="CourierSpan">stop</span> 
+ step. If you do not supply this parameter, the loopback step is the same as the <span class="CourierSpan">start</span> 
+step.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="APU-12_Utilities.html">Back to Analog Pin Unit 12 (APU-12) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

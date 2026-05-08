@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IEEE 1149.1 Instruction Register Instructions</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>IEEE 1149.1 Instruction Register Instructions</h1>
+
+<p>&#160;</p>
+
+<p>There are public and private instructions. Public 
+ instructions are documented by the chip's manufacturers and are available 
+ for general use. Private 
+ instructions are undocumented and for "internal-use only." The 
+ IEEE-1149 standard defines a mandatory set of public instructions that 
+ must be present in all compliant JTAG implementations. These 
+ mandatory instructions are <span class="CourierSpan">EXTEST, 
+ BYPASS,</span> and <span class="CourierSpan">SAMPLE/PRELOAD</span>. The functions 
+ of these instructions are as follows:</p>
+
+<ul>
+	
+	<li class="basic"><span style="font-weight: bold; font-family: 'Courier New', monospace;">BYPASS</span> 
+ &#8211; Skips a device's boundary scan chain, allowing data to pass through 
+ the bypass register. This 
+ allows efficient testing of a selected device without incurring the overhead 
+ of traversing through other devices. The 
+ <span class="CourierSpan">BYPASS</span> instruction 
+ allows an IEEE 1149.1 compliant device to remain in a functional mode 
+ and selects the bypass register to be connected between the TDI and TDO 
+ pins. The 
+ <span class="CourierSpan">BYPASS</span> instruction 
+ allows serial data to be transferred through a device from the TDI pin 
+ to the TDO pin without affecting the operation of the device.</li>
+	
+	<li class="basic"><span style="font-weight: bold; font-family: 'Courier New', monospace;">EXTEST</span> 
+ &#8211; Places an IEEE 1149.1 compliant device into an external boundary test 
+ mode (for performing a PCB interconnect test) and selects the boundary 
+ scan register to be connected between TDI and TDO. During 
+ this instruction, boundary scan cells associated with outputs are 
+ preloaded with test patterns to test downstream devices. The 
+ input boundary cells are set up to capture the input data for later analysis.</li>
+	
+	<li class="basic"><span style="font-weight: bold; font-family: 'Courier New', monospace;">SAMPLE/PRELOAD</span> 
+ &#8211; The primary purpose of this instruction is to permit data to be shifted 
+ into and out of the boundary-scan register without affecting the normal 
+ function mode of the IC. The 
+ BSR is connected between the TDI and TDO, and data is shifted in to preload 
+ each pin's serial boundary-scan register. Or, 
+ signals are sampled using the boundary-scan registers, and data is shifted 
+ out after sampling the signal at every pin simultaneously (without interrupting 
+ the normal mode of the IC), thus providing a "snapshot" of normal 
+ operation.</li>
+</ul>
+
+<p>The IEEE 1149.1 Standard also defines a number of other optional instructions. These are instructions that do not need to be implemented but have a 
+ prescribed operation if they are implemented. These 
+ include <span class="CourierSpan">IDCODE</span>, 
+ <span class="CourierSpan">INTEST</span>, <span class="CourierSpan">RUNBIST</span>, and <span class="CourierSpan">USERCODE</span>, whose 
+ usage is described below:</p>
+
+<ul>
+	
+	<li class="basic"><span style="font-family: 'Courier New', monospace; font-weight: bold;">IDCODE</span> 
+ &#8211; Connects the read-only, 3-bit ID register between TDI and TDO. The 
+ contents of the ID register allow a test program to determine an IC's 
+ function, manufacturer, and design revision.</li>
+	
+	<li class="basic"><span style="font-family: 'Courier New', monospace; font-weight: bold;">INTEST</span> 
+ &#8211; A companion to <span class="CourierSpan">EXTEST</span> 
+ which, instead of testing external interconnection, applies boundary scan 
+ data to the functional circuitry (internal logic). Due 
+ to its limitations, this instruction is rarely used, with the next instruction 
+ &#8211; <span class="CourierSpan">RUNBIST</span> 
+ &#8211; being preferred.</li>
+	
+	<li class="basic"><span style="font-family: 'Courier New', monospace; font-weight: bold;">RUNBIST</span> 
+ &#8211; "Built In Self-Test" instruction. Provides 
+ a standard method for simultaneous testing of several ICs using their 
+ own internal self test features.</li>
+	
+	<li class="basic"><span style="font-family: 'Courier New', monospace; font-weight: bold;">USERCODE</span> 
+ &#8211; A field-programmable instruction that serves a similar function to 
+ <span class="CourierSpan">IDCODE</span>, but 
+ is used to identify field-programmed components.</li>
+</ul>
+
+<p>There can also be user-defined instructions, custom instructions 
+ that have no prescribed operation according to 1149.1. There 
+ is no limit to the number of possible instructions, and thus no limit 
+ to the size of the IR. The 
+ BSDL file usually defines all instructions the device recognizes, 
+ and indicates the size of the instruction register. If 
+ the BSDL is available, the Scan Tool uses it to display information 
+ about active instructions.<br />&#160;</p>
+
+<p>IEEE 1149.1 stipulates that if user-defined instructions present any 
+ risk to the component, the designer is required to specify the hazardous 
+ instruction register codes.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="IEEE_1149.1_Specification.html">Back to IEEE 1149.1 Specification</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

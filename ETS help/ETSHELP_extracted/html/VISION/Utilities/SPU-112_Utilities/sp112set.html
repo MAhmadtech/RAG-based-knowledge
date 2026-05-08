@@ -1,0 +1,1386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>sp112set( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sp112set" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sp112set"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sp112set</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">sp112set</span>(), status, pos, mode, vrange, irange;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="CodeBlack">force;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">sp112set</span>( 
+ <span class="CodeGray">pos, mode, force, vrange, irange</span> 
+ );</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 775px;"
+		cellspacing="0"
+		width="775">
+<col style="width: 150px;" />
+<col style="width: 50px;" />
+<col style="width: 550px;" />
+
+<tr valign="top">
+<td rowspan="4"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">pos:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="600">
+<p class="TableTextProto">The SPU-112 to set.&#160;&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;"
+	width="550">
+<p class="TableTextProto">Valid range is 0 &#8211; 63 for all testers except the ETS-600 
+ where the valid range is 0 &#8211; 127.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="550">
+<p class="TableTextProto">Value of -1 sets all SPU-112s.&#160;&#160;</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;"
+	width="550">
+<p class="TableTextProto">If grouping is used, <span class="CourierSpan">'pos'</span> 
+ (which becomes a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">mode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="600">
+<p class="TableTextProto">The mode in which to put the SPU-112.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="550">
+<p class="TableTextProto">Valid values are:</p>
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 250px;
+				margin-left: 50px;"
+		cellspacing="0"
+		width="250">
+<col style="width: 175px;" />
+<col style="width: 25px;" />
+<col style="width: 50px;" />
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_STANDBY<sup>1</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">-2</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_OFF</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">-1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FV<sup>2</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FI</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">2</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FVAWG</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">4</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FIAWG</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">5</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_DRV_16BIT</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">6</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_DRV_18BIT</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">7</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_DRV_16BIT_AWG</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">8</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_DRV_18BIT_AWG</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">9</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FORCE_AUDIO<sup>3</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">10</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_MEAS_AUDIO</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">11</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_VMETER</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">12</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_PEDESTAL</p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">13</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FV_HC<sup>4</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">14</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FI_HC<sup>4</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">15</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FVAWG_HC<sup>4</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">16</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="175">
+<p class="TableCode">SP_FIAWG_HC<sup>4</sup></p></td>
+<td style="width: 25px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="25">
+<p class="TableTextProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50">
+<p class="TableTextProto">17</p></td></tr>
+</table>
+</div>
+
+<p class="NOTE--Text"
+	style="margin-left: 24px; text-indent: -12px;">1: In <span class="CourierSpan">SP_STANDBY</span> mode, the SPU-112 is set to a safe state, with the I/O relays closed, <span class="CourierSpan">vrange</span> = <span class="CourierSpan">SP_30V</span>, <span class="CourierSpan">irange</span> 
+ = <span class="CourierSpan">SP_100UA</span>, and <span class="CourierSpan">force</span> set to 0.<br />
+<br />
+When using <span class="CourierSpan">SP_STANDBY</span> rather than <span class="CourierSpan">SP_OFF</span>, the DUT-pin remains connected 
+ to the home-load of the SmartPin&trade;. This appears as a 51 k&#937; resistor to the SPU-112's low-side/force.</p>
+<p class="NOTE--Text"
+	style="margin-left: 24px; text-indent: -12px;">2: When transitioning 
+ from <span class="CourierSpan">SP_OFF</span> to <span class="CourierSpan">SP_FV</span>, call this utility with <span class="CourierSpan">vrange</span> set to 0.0 first &#8211; to set 
+ the forced voltage to 0 V &#8211; then call it a second time to apply the actual 
+ desired voltage. This will help minimize any overshoot voltage 
+ spikes above the desired voltage level.<br />
+When executing tests that include large voltage transitions, use <span class="CourierSpan"><a href="sp112setcapload.html">sp112setcapload()</a></span> 
+ instead of this utility to minimize overshoot and undershoot.</p>
+<p class="NOTE--Text"
+	style="margin-left: 24px; text-indent: -12px;">3: The SPU-112 
+ should not be floated in <span class="CourierSpan">SP_FORCE_AUDIO</span> mode. See 
+ the Description section below for details. </p>
+<p class="NOTE--Text"
+	style="margin-left: 24px; text-indent: -12px;">4: In &quot;<span class="CourierSpan">_HC</span>&quot; 
+ modes, the SPU-112 Booster Board must be connected. The Booster 
+ Board provides additional current to support up 12&#160;A pulsed operation. See 
+ the Description section below for details.<br />
+ Also NOTE: Customers intending to use any of the &quot;<span class="CourierSpan">_HC</span>&quot; modes should refer to the <a href="../../Resources/SPU-112_DIB_Design.html">SPU-112 DUT/DIB Design Guidelines</a> for information on protecting system hardware against high currents.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">force:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="600">
+<p class="TableTextProto">This parameter serves different purposes depending on 
+ the '<span class="CourierSpan">mode</span>' setting:</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="550">
+<p class="TableTextProto">In <span class="CourierSpan">SP_FV</span>, <span class="CourierSpan">SP_FV_HC</span>, and <span class="CourierSpan">SP_DRV_16/18BIT</span> modes, this is the voltage to force. &#160;</p>
+<p class="TableTextProto">In <span class="CourierSpan">SP_FVAWG</span>, <span class="CourierSpan">SP_FVAWG_HC</span>, <span class="CourierSpan">SP_DRV16/18BIT_AWG</span>, and <span class="CourierSpan">SP_FORCE/MEAS_AUDIO</span> modes, this is the <em>initial</em> 
+ voltage to force.</p>
+<p class="TableTextProto">In these cases, the valid values are as follows:</p>
+<p class="TableTextProto"
+	style="margin-left: 25px;">&#177; the '<span class="CourierSpan">vrange</span>' 
+ in volts. </p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">In <span class="CourierSpan">SP_FI</span> and <span class="CourierSpan">SP_FI_HC</span> modes, this is the current to force.</p>
+<p class="TableTextProto">In <span class="CourierSpan">SP_FIAWG</span> and <span class="CourierSpan">SP_FIAWG_HC</span> modes, this is the <em>initial</em> current 
+ to force. </p>
+<p class="TableTextProto">In these cases, the valid values are as follows:</p>
+<p class="TableTextProto"
+	style="margin-left: 25px;">&#177; the '<span class="CourierSpan">irange</span>' 
+ in milliamps.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">In <span class="CourierSpan">SP_PEDESTAL</span> mode, this is the voltage value to force 
+ the pedestal to. &#160;</p>
+<p class="TableTextProto">In this case, the valid values are:</p>
+<p class="TableTextProto"
+	style="margin-left: 25px;">&#177; the '<span class="CourierSpan">vrange</span>' 
+ in volts.</p><br />
+ </td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">vrange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="600">
+<p class="TableTextProto">The voltage range to use.&#160;&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="550">
+<p class="TableTextProto">Valid '<span class="CourierSpan">vrange</span>'s are as follows:</p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><strong style="font-weight: bold;">For Driver 
+ modes &#8211;</strong> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_30V</span> = 1<br />
+or<br />
+<span class="CourierSpan">SP_10V</span> = 2. </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For V/I 
+ modes &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_100V</span> = 0, <br />
+  <span class="CourierSpan">SP_30V</span> = 1,<br />
+or <br />
+<span class="CourierSpan">SP_10V</span> = 2. </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For SP_FORCE_AUDIO 
+ mode &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_10V</span> = 2<br />
+or<br />
+<span class="CourierSpan">SP_1V</span> = 3. </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For SP_MEAS_AUDIO 
+ mode &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_10V</span> = 2,<br />
+  <span class="CourierSpan">SP_1V</span> = 3,<br />
+or<br />
+<span class="CourierSpan">SP_100MV</span> = 4(100mV). </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For SP_VMETER 
+ mode &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_1KV</span> = 5,<br />
+  <span class="CourierSpan">SP_100V</span> = 0,<br />
+  <span class="CourierSpan">SP_30V</span> = 1,<br />
+or<br />
+<span class="CourierSpan">SP_10V</span> = 2.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">irange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="600">
+<p class="TableTextProto">The current range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 550px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="550">
+<p class="TableTextProto">Valid <span class="CourierSpan">'irange'</span>s are 
+ as follows: </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For the 
+ 100 Volt Range &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_500MA</span> = 7, <br />
+  <span class="CourierSpan">SP_100MA</span> = 9,<br />
+  <span class="CourierSpan">SP_10MA</span> = 1,<br />
+  <span class="CourierSpan">SP_1MA</span> = 2,<br />
+  <span class="CourierSpan">SP_100UA</span> = 3,<br />
+  <span class="CourierSpan">SP_10UA</span> = 4,<br />
+  <span class="CourierSpan">SP_1UA</span> = 15. </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For the 
+ 30 Volt Range &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_12A</span> = 16, <br />
+  <span class="CourierSpan">SP_1A</span> = 6,<br />
+  <span class="CourierSpan">SP_100MA</span> = 9,<br />
+  <span class="CourierSpan">SP_10MA</span> = 1,<br />
+  <span class="CourierSpan">SP_1MA</span> = 2,<br />
+  <span class="CourierSpan">SP_100UA</span> = 3,<br />
+  <span class="CourierSpan">SP_10UA</span> = 4,<br />
+  <span class="CourierSpan">SP_1UA</span> = 15. </p>
+<p class="TableTextProto"
+	style="margin-left: 25px;"><span style="font-weight: bold;">For the 
+ 10 Volt Range &#8211;</span> </p>
+<p class="TableTextProto"
+	style="margin-left: 50px;"><span class="CourierSpan">SP_12A</span> = 16, <br />
+  <span class="CourierSpan">SP_2A</span> = 5,<br />
+  <span class="CourierSpan">SP_200MA</span> = 8,<br />
+  <span class="CourierSpan">SP_20MA</span> = 10,<br />
+  <span class="CourierSpan">SP_2MA</span> = 11,<br />
+  <span class="CourierSpan">SP_200UA</span> = 12,<br />
+  <span class="CourierSpan">SP_20UA</span> = 13,<br />
+  <span class="CourierSpan">SP_2UA</span> = 14.</p>
+<p class="NOTE--Text">NOTE: Voltage and 
+ current clamps are set using <span class="CodePink">sp112clamp</span><span class="CourierSpan">()</span>.<br />Also NOTE: In high 
+ current modes <span class="CourierSpan">SP_FI_HC</span>, <span class="CourierSpan">SP_FV_HC</span>, <span class="CourierSpan">SP_FIAWG_HC</span> and <span class="CourierSpan">SP_FVAWG_HC</span>, the 1&#160;&#181;A, 
+ 2&#160;&#181;A, 10&#160;&#181;A and 20&#160;&#181;A ranges are not available.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p>status: </p>
+
+<p class="Normal-Indent">0 = operation successful, nonzero (fatal error code) 
+ = failure. </p>
+
+<p class="Normal-Indent">Please refer to the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes 
+ and their meanings.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE <span style="font-weight: normal; font-size: 10.0pt;">(Comments 
+ precede the lines they describe)</span>:</h2>
+
+<h4>Single Resource, FV/MI</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Set the SPU-112 up to force 15&#160;V in the 30&#160;V 
+ - 100&#160;mA range</p>
+<p class="CodeComment">// and measure the current.</p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( 
+ 24, <span class="CodePurple">SP_FV</span>, 15.0, <span class="CodePurple">SP_30V, 
+ SP_100MA</span> );</p>
+<p class="CodeBlack"><span class="CodeGray">current</span> = 
+ <span class="CodePink">sp112mi</span>( 24, <span class="CodePurple">SP_MV_1X, 
+ SP_MI_1X,</span> 100, 20 );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set the SPU-112 up to force 12A in the 
+ 30&#160;V range</p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( 24, <span 
+ class="CodePurple">SP_FI_HC</span>, 12000, <span class="CodePurple">SP_30V</span>, 
+ <span class="CodePurple">SP_12A</span> );</p>
+<p class="CodeBlack">&#160;</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources, FV/MI</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Resources were grouped in UserInit using the define<br />
+// GPR_PIN0 =500 and the groupset() utility</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment50pxIndent">// Set the SPU-112s in GPR_PIN0 to force 
+ 15V in the <br />
+// 30&#160;V-100mA range and measure the current.</p>
+<p class="Code50pxIndent"><span class="CodePink">sp112set</span>( 
+ GPR_PIN0 , <span class="CodePurple">SP_FV</span>, 15.0, <span class="CodePurple">SP_30V, 
+ SP_100MA</span> );</p>
+<p class="Code50pxIndent"><span class="CodeGray">current</span> 
+ = <span class="CodePink">sp112mi</span>( GPR_PIN0 , <span class="CodePurple">SP_MV_1X, 
+ SP_MI_1X</span>, 100, 20 );</p>
+<p class="Code50pxIndent">&#160;</p>
+<p class="CodeComment50pxIndent">// Set the SPU-112s in GPR_PIN0 to force 12A 
+ in the 30&#160;V range</p>
+<p class="Code50pxIndent"><span class="CodePink">sp112set</span>( 
+ GPR_PIN0, <span class="CodePurple">SP_FI_HC</span>, 12000, <span class="CodePurple">SP_30V</span>, 
+ <span class="CodePurple">SP_12A</span> );</p>
+<p class="Code50pxIndent">&#160;</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Single Resource, Pedestal Mode</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">voltage;</span><br />&#160;</p>
+<p class="CodeComment">// Prepare SPU-112 in pos 2 to measure +5Volts voltage 
+ using<br />
+// pedestal mode Set the pedestal to 5.0 V.&#160;&#160;This 
+ will be summed<br />
+// into the input of the SPU-112 </p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( 
+ 2, <span class="CodePurple">SP_PEDESTAL</span>, 5.0, <span class="CodePurple">SP_10V, 
+ SP_200MA</span> );<br />&#160;</p>
+<p class="CodeComment">// the residual voltage will be measured with a gain 
+ of 10X<br />
+// and the Pedestal value will be added back into the returned<br />
+// measurement</p>
+<p class="CodeBlack"><span class="CodeGray">voltage</span> = 
+ <span class="CodePink">sp112mv</span>( 2, <span class="CodePurple">SP_MV_10X, 
+ SP_MI_1X,</span> 100, 20 );</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">RESULTS_STR</span> 
+ <span class="CodeGray">results</span>[<span class="CodePurple">NUM_SITES</span>];<br />&#160;</p>
+<p class="CodeComment">// Resources were grouped in UserInit using the define 
+ </p>
+<p class="CodeComment">// GP_VIN=256 and the groupset() utility.&#160;&#160;<br />
+<br />
+// Set the pedestal to 5.0 V.&#160;&#160;This will be summed into the input 
+ of the SPU-112. </p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( 
+ GP_VIN, <span class="CodePurple">SP_PEDESTAL</span>, 5.0, <span class="CodePurple">SP_10V, 
+ SP_200MA</span> );<br />&#160;</p>
+<p class="CodeComment">// Measure the residual voltage with a gain of 10X 
+ <br />
+// and add the Pedestal value back into the returned<br />
+// measurement</p>
+<p class="CodeBlack"><span class="CodePink">sp112mv</span>( GP_VIN, 
+ <span class="CodePurple">SP_MV_10X</span>, <span class="CodePurple">SP_MI_1X</span>, 
+ 100, 20 );<br />&#160;</p>
+<p class="CodeComment">// Get the results</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>( 
+ <span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES 
+ </span>);</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility sets the mode, forcing value, voltage range, and current 
+ range on a SPU-112. A 
+ <span class="CodePink">sp112set</span><span class="CourierSpan">()</span> must be called before performing 
+ calls to most other <span class="CourierSpan">sp112xxx</span> utilities.</p>
+
+<p>&#160;</p>
+
+<p>The SPU-112 pedestal mode is accessed by using <span class="CourierSpan">SP_PEDESTAL</span>.&#160; In 
+ this mode, the utility sets up the pedestal voltage before making voltage 
+ measurements, and the pedestal value is subtracted internally from the 
+ input.&#160; Use <span class="CodePink">sp112mv</span><span class="CourierSpan">()</span> to obtain the results 
+ of such voltage measurements.&#160; The pedestal value will be added back 
+ before the measurement is returned to the user.&#160; This functionality 
+ is provided for backwards compatibility with the SPU-100.&#160; This mode 
+ makes the SPU-112 a measure-only instrument, since the force circuitry 
+ is used internally to generate the pedestal voltage.</p>
+
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">The SPU-112 pedestal mode is accessed by using the <a href="sp112mv.html"><span class="CourierSpan">sp112mv()</span></a> and <a href="sp112adcmode.html"><span class="CourierSpan">sp112adcmode()</span></a> commands &#8211; a call to <span class="CodePink">sp112set</span><span class="CourierSpan">()</span> is not used.&#160; See these commands' respective descriptions for more information on programming pedestal mode.</p>
+
+<p>&#160;</p>
+
+<p>In Audio Force mode (<span class="CourierSpan">SP_FORCE_AUDIO</span>), the SPU-112 connects the Force 
+ High line to ground, so the resource should not be stacked on another 
+ resource or other voltage source in this mode.</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p><span class="CourierSpan">SP_FI_HC</span>, <span class="CourierSpan">SP_FV_HC</span>, <span class="CourierSpan">SP_FIAWG_HC</span>, and <span class="CourierSpan">SP_FVAWG_HC</span> are designed for pulsed operation only.&#160;&#160;An SPU-112 Booster Board is required for these modes.&#160; For 12&#160;A operation, all three force hi / lo paths are needed (see System Manual for connection details).</p>
+<p>&#160;</p>
+<p class="note"><strong>NOTE: Forcing Voltages and currents that require large amounts of power for extended periods of time (example: while stopped at a breakpoint) is not recommended and can cause instrument damage.&#160; Use an AWG pattern when forcing high power and to finish the AWG pattern to force low power. Refer to the <a href="../../Specifications/SPU-112_Specifications.html">SPU-112 specifications</a> for safe operation for extended periods of time.</strong></p>
+
+<p>&#160;</p>
+
+<p>For safety, SPU-112 board logic is aware of the DUT board interlock state.&#160; A DUT board removal or DUT power cycle may latch the SPU112 output relays in an open circuit (that is, off) state.&#160; SPU-112 output relay control is independent of the <a href="../Alarm_Utilities/alarmset.html"><span class="CourierSpan">alarmset()</span></a>  utility.</p>
+
+<p>&#160;</p>
+
+<p>An <span class="CodePink">sp112set()</span> command from an <span class="CodePink">sp112set(...SP_OFF...)</span> state re-enables the output relays. However, SPU112 output relay safety features may be retriggered if an active interlock (fault) condition exits.</p>
+
+<p>&#160;</p>
+<p>For additional SPU-112 programming rules and recommendations, see the <a href="../../Resources/SPU_Best_Practices.html">SPU Best Practices</a>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Smart_Pin_Unit_100V_12A_SPU-112_Utilities.html">Back 
+ to the Smart Pin Unit 100V / 12A (SPU-112) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber">3.1 [EV  2015A-IR1]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

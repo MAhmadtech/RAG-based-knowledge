@@ -1,0 +1,707 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>movavg( ), dspmovavg( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="movavg" />
+   <MSHelp:Keyword Index="F" Term="dspmovavg" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="movavg"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">movavg</span>( ), <span class="CodePink">dspmovavg</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">movavg(), start, stop, breadth, status;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">srcName, dstName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">movavg</span>(srcName, dstName, start, stop, breadth);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">srcName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing an existing named source 
+ work area.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">dstName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing a destination work 
+ area.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">start</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Sample number that is the first sample in moving average.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">stop</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">Sample number that is the last sample in moving average.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">breadth</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">The number of points to be averaged on either side 
+ of each data point.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 to (number of captured points 
+ - 1).</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status:</span>&#160;SUCCESS 
+ (0) if OK; nonzero (fatal error number) on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<p class="Util-Text">See <a href="blockread.html"><font style="color: #0000ff;"
+color="#0000FF"><span class="CourierSpan">blockread()</span></font></a> example.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility writes data stored in the work area named 
+ <span class="CourierSpan">dstName</span> with the value of the average 
+ of each point and <span class="CourierSpan">breadth</span> points on 
+ either side of the point in <span class="CourierSpan">srcName</span> between <span class="CourierSpan">start</span> and <span class="CourierSpan">stop</span>. All 
+ points that occur in <span class="CourierSpan">srcName</span> below <span class="CourierSpan">start</span> and above <span class="CourierSpan">stop</span> are only copied to <span class="CourierSpan">dstName. </span>Repetitions of the nearest calculated average are used to supply missing data at points in <span class="CourierSpan">breadth</span> of the ends. Application software should consider the desirability of excluding these end points in their analysis.</p>
+
+<p>&#160;</p>
+
+<p>For each data point:</p>
+<p>&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">if</span>(x &lt; start + breath)</p>
+<p class="Code75pxIndent">dstName[x] = dstName[start + breath]</p>
+<p class="Code50pxIndent"><span class="CodeBlue">else if</span>(x &gt; start - breath)</p>
+<p class="Code75pxIndent">dstName[x] = dstName[start - breadth]</p>
+<p class="Code50pxIndent"><span class="CodeBlue">else </span></p>
+<p class="Code75pxIndent">dstName[x]&#160;=&#160;<img src="../../../../Graphics/Drawings/Equations/dspmovavg_movavg.png" width="337" height="30" alt="equation" /></p>
+<p>&#160;</p>
+
+<p>A sample calculation is shown here to show the operation of <span class="CourierSpan">movavg()</span>. This 
+ example shows the input data points in Data, the resultant 
+ data points in New, and the points associated with the calculation 
+ for New point number 3, for the utility call:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">movavg</span>("Data", "New", 1, 9, 2);</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0">
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadLeftProto">Point Numbers</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">3</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">4</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">5</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">6</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">7</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">8</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+  <p class="TableTextCenterProto">9</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadLeftProto">Data</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">15</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">11</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">8</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">15</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">14</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">17</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">13</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadLeftProto">New</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">11.8</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">11.8</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">11.8</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12.6</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12.0</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">13.2</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">14.2</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">14.2</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">14.2</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>Point #1 New = (10 + 15 + 11 + 8 + 15) /5 = 11.8</p>
+<p>Point #2 New = (10 + 15 + 11 + 8 + 15) /5 = 11.8</p>
+<p>Point #3 New = (10 + 15 + 11 + 8 + 15) /5 = 11.8</p>
+<p>Point #4 New = (15 + 11 + 8 + 15 + 14) /5 = 12.6</p>
+<p>Point #5 New = (11 + 8 + 15 + 14 + 12) /5 = 12.0</p>
+<p>Point #6 New = (8 + 15 + 14 + 12 + 17) /5 = 13.2</p>
+<p>Point #7 New = (15 + 14 + 12 + 17 + 13)/5 = 14.2</p>
+<p>Point #8 New = (15 + 14 + 12 + 17 + 13)/5 = 14.2</p>
+<p>Point #9 New = (15 + 14 + 12 + 17 + 13)/5 = 14.2</p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">srcName</span> is a grouped work area, 
+ this utility performs the operation on data for every resource 
+ in the group and creates <span class="CourierSpan">dstName</span>. The 
+ new <span class="CourierSpan">dstName</span> work area has the same number of grouped resources and is the same size as <span class="CourierSpan">srcName</span>.</p>
+
+<p>For example, <span class="CourierSpan">srcName</span> consists of two 
+ FSSs, FSS0 and FSS10, where each FSS has captured and <span class="CourierSpan">blockread()</span> 
+ 100 data points. If 
+ the command is this:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">movavg</span>("VCC Group", "Calced Group", 
+ 1, <span class="CodeRed">50</span>, <span class="CodeRed">2</span>);<br />&#160;</p>
+
+<p>The result will be this:</p>
+
+<p>&#160;</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/movavgresult_wmf.jpg" alt="image" /></p>
+ 
+ <p>&#160;</p>
+
+<p>This utility accepts the USE_ACCUM manifest constant. This 
+ allows the use of distinct input values amongst each member in a group. See <a href="../MS_Group_Utilities/groupsetaccumulator.html"><font style="color: #0000ff; font-family: 'Courier New';"
+color="#0000FF"
+face="Courier New">groupsetaccumulator()</font></a> 
+ for details.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.2&#160;[2011B GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

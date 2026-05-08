@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dspfill( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dspfill" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dspfill"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dspfill</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">dspfill</span>(), status; ResourceType, pos_pin_group;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">start, stop, site;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">value;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">dstName, pinGrpName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">dspfill</span>(dstName, ResourceType, pos_pin_group, start, 
+ stop, value);</p>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">dspfill</span>(dstName, ResourceType, pinGrpName, start, 
+ stop, value, site);<br />&#160;</p>
+
+<p class="NOTE--Text">NOTE: The second syntax is only used for the DPU-16.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">dstName</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Address of a string referencing a named destination work area.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">If the specified work area does not exist, <span class="CodePink">dspfill</span><span class="CourierSpan">()</span> creates it. Note the following limitations:</p>
+<ul class="cellist">
+  <li class="cellbullet">A <span class="CourierSpan">start</span> value of 1 is required.</li>
+  <li class="cellbullet">The <span class="CourierSpan">USE_ACCUM</span> manifest constant is not accepted (see Description section).<br />&#160;</li>
+</ul></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">ResourceType</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The type of resource used.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid DSP resources are:</p>
+<p class="TableTextProto"><span class="CourierSpan">DSP_QMS</span> = 0<br />
+  <span class="CourierSpan">DSP_SP100</span> = 1<br />
+  <span class="CourierSpan">DSP_DPU16</span> = 3<br />
+  <span class="CourierSpan">DSP_HPU</span> = 4<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pos_pin_group</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The position, pin, or group number of the resource. The site number for <span class="CourierSpan">DSP_DPU16</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid ranges are as follows:</p>
+<p class="TableTextProto"><span class="CourierSpan">DPIN_IGNORE_SITES</span><br />
+  <span class="CourierSpan">DPIN_NO_SITE</span><br />
+  <span class="CourierSpan">MS_ALL</span><br />
+0 to <span class="CourierSpan">MS_MAX_SITES</span><br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pinGrpName</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">start</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Sample number that is the first sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">stop</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Sample number that is the last sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">value</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The value to be filled in.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">site</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The site number to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid values are <span class="CourierSpan">MS_ALL</span> and <span class="CourierSpan">MS_MAX_SITES</span>.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<p style="margin-bottom: 1px;"><span class="CourierSpan">status:</span></p>
+<!--(Table)=========================================================-->
+<table class="util_returns" style="margin-top: 0px;" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">/*</p>
+<p class="CodeComment">Set elements 512 to 1024 of "Volt" to 
+ 1.0 and store the results in "Volt" in QMS Pin 2</p>
+<p class="CodeComment">*/</p>
+<p class="CodeBlack"><span class="CodePink">dspfill</span> (<span class="CodeBrick">"Volt"</span>, DSP_QMS, <span class="CodeRed">2</span>, <span class="CodeRed">512</span>, <span class="CodeRed">1024</span>, <span class="CodeRed">1.0</span>);</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets the data between <span class="CourierSpan">start</span> and <span class="CourierSpan">stop</span> in the <span class="CourierSpan">dstName</span> work area to <span class="CourierSpan">value</span>, and writes the results back to the <span class="CourierSpan">dstName</span> work area. All points 
+ that occur in <span class="CourierSpan">dstName</span> below <span class="CourierSpan">start</span> and above 
+ <span class="CourierSpan">stop</span> are only copied back to <span class="CourierSpan">dstName</span>. </p>
+
+<p>&#160;</p>
+
+<p>For each data point:</p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">if </span> (x &lt; start || x &gt; stop)</p>
+
+<p class="Code75pxIndent">dstName[x] = dstName[x]</p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">else </span></p>
+
+<p class="Code75pxIndent">dstName[x] = value</p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">dstName</span> is a grouped work 
+ area, this utility performs the fill operation on data for every 
+ resource in the group. </p>
+
+<p>&#160;</p>
+
+<p>For example, <span class="CourierSpan">dstName</span> consists of 
+ two QMSs: QMS0 and QMS10.</p>
+
+<p>&#160;</p>
+
+<p>If the command is this:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">dspfill</span>(<span class="CodeBrick">"Data"</span>, DSP_QMS, <span class="CodeRed">1000</span>, 1, 100, <span class="CodeRed">0.0</span>);</p>
+
+<p>&#160;</p>
+
+<p>The result will be this:</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/dspfillresult_wmf.jpg" alt="image" /></p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">USE_ACCUM</span> manifest constant allows the use of distinct input values amongst each member in a group. See <a 
+ href="../MS_Group_Utilities/groupsetaccumulator.html"><span class="CourierSpan">groupsetaccumulator()</span></a> for details. This utility only accepts <span class="CourierSpan">USE_ACCUM</span> if the work area referenced by <span class="CourierSpan">dstName</span> already exists.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">5.0 [EV 2015A]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

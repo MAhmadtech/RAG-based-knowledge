@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>etskbhit( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="etskbhit" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="etskbhit"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">etskbhit</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent">int &#160;&#160;&#160;&#160;etskbhit(void), retval</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">retval = <span class="CodePink">etskbhit</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<p class="Normal-Indent">None</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent">A nonzero value if a key has been pressed; otherwise, 
+ it returns 0.</p>
+ 
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack"><span class="CodeBlue">int</span> UserTest1 ( <span class="CodeBlue">void</span> )</p>
+  <p class="CodeBlack">{&#160;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">///////////////////////////////////////////</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// This program loops until the user presses </span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// a key. If etskbhit returns nonzero, a </span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// keystroke is waiting in the buffer.</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// The program can call etsgetch or </span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// etsgetche to get the keystroke.</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">//</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">char</span> *spin = <span class="CodeBrick">"|/-\\"</span>;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">int</span> count = <span class="CodeRed">0</span>;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">etsprintf</span>(<span class="CodeBrick">"Waiting for Key Press...\n"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">while</span>(!<span class="CodePink">etskbhit</span>())</p>
+  <p class="Code75pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"%c\r"</span>, spin[count++ % <span class="CodeRed">4</span>]);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">etsprintf</span>(<span class="CodeBrick">"\nKey hit was '%c'\n"</span>, <span class="CodePink">etsgetch</span>());</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">return</span> SUCCESS;</p>
+  <p class="CodeBlack">}&#160;</p>
+  </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The <span class="CourierSpan">etskbhit()</span> function checks the console 
+ for a recent keystroke. If the function returns a nonzero value, a keystroke 
+ is waiting in the buffer. The 
+ program can then call <span class="CourierSpan">etsgetch()</span> or <span class="CourierSpan">etsgetche()</span> to get the keystroke. Use 
+ this function rather than the run-time library <span class="CourierSpan">etskbhit()</span> 
+ function to retrieve keyboard input from an application.</p>
+
+<p>&#160;</p>
+
+<p>Do not call <span class="CourierSpan">etskbhit()</span> from the <span class="CourierSpan">UserInit()</span>, <span class="CourierSpan">UserExit()</span>, 
+ <span class="CourierSpan">OnTestInit()</span>, or <span class="CourierSpan">OnTestExit()</span> 
+ functions. Doing 
+ so may produce unpredictable results. </p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">etskbhit()</span> can only be called from the 
+ <span class="CourierSpan">OnTestStartup()</span>, <span class="CourierSpan">OnTestCompletion()</span> 
+ and user test functions. </p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_functions.html">Back to Miscellaneous Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

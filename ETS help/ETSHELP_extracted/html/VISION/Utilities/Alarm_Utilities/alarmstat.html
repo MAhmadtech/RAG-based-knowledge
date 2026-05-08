@@ -1,0 +1,1171 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>alarmstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="alarmstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="alarmstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">alarmstat</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">alarmstat</span>( ), status, mode, size;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">ALARM_STR</p></td>
+<td>
+<p class="TableCode">*alarms;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">alarmstat</span>(mode, &amp;alarms, size);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="725">
+<p class="TableTextProto">0 = do not clear alarm conditions, fills in <span class="CourierSpan">alarms</span><br />
+1 = clear all alarm conditions, fills in <span class="CourierSpan">alarms</span><br />
+2 = clear all alarm conditions, does not fill in <span class="CourierSpan">alarms</span> 
+ or return alarm count<br />
+3 = clear only alarm conditions on site specified by <span class="CourierSpan">size</span> 
+ parameter, does not fill in <span class="CourierSpan">alarms</span> 
+ or return alarm count.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="650">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;"
+	width="150">
+<p class="TableCode">alarms</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="725">
+<p class="TableTextProto">A pointer to an array that is filled with the 
+ alarm conditions that are present.<br />
+NULLPTR is accepted.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="650">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;"
+	width="150">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="725">
+<p class="TableTextProto">The array size of the <span class="CourierSpan">alarms</span> 
+ array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-bottom: 2px;
+			padding-top: 2px;"
+	width="650">
+<p class="TableTextProto">If <span class="CourierSpan">mode</span> 
+ = 3, this is the site number to clear.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">The number of resources in an alarm condition. 
+ If the number of alarms exceeds the user defined array size (modes 0 and 1), the number of instrument alarms is still returned. However, the user array is filled in only up to the number of entries specified by the &lsquo;size&rsquo; parameter.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan">alarmstat( )</span> utility returns the resources that 
+ have generated alarm conditions from the last measurement utility. The 
+ alarms are returned to the <span class="CourierSpan">alarms</span> parameter, 
+ which is a user-defined ALARM_STR variable. The 
+ ALARM_STR is defined in <span class="CourierSpan">cdef500d.h </span> header file as:</p>
+<p>&#160;</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack"><span class="CodeBlue">typedef</span> struct</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> boardID;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Board ID identifying the resource.</span></p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> num;&#160;&#160;&#160; <span class="CodeGreen">// ISO-COMM or pin number of the resource.</span></p>
+  <p class="Code25pxIndent"><span class="CodeBlue">unsigned long</span> alarm;&#160;&#160;&#160; <span class="CodeGreen">// Bitmapped alarm conditions.</span></p>
+  <p class="CodeBlack">} ALARM_STR;</p>
+  <p class="CodeBlack"
+	style="margin-bottom: 0;"></p></td>
+
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>Each resource that returns an alarm fills array elements of this 
+ structure with the appropriate data for that resource. The 
+ <span class="CourierSpan">size</span> parameter is the array element size 
+ of <span class="CourierSpan">alarms</span>. For example, <span class="CourierSpan">alarms</span> is defined as follows:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent">&#160;ALARM_STR alarms[<span class="CodeRed">8</span>];</p>
+
+<p>&#160;</p>
+
+<p>In this example, the call to <span class="CodePink">alarmstat</span><span class="CourierSpan">( )</span> would appear as follows:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent">&#160;<span class="CodePink">alarmstat</span>(<span class="CodeRed">0</span>, alarms[<span class="CodeRed">0</span>], <span class="CodeRed">8</span>);</p>
+
+<p>&#160;</p>
+
+<p>Alarms generated by other than normal resource alarms have a -1 
+ in the <span class="CourierSpan">boardID</span> field. The 
+ return value of this utility indicates how many values were put into the 
+ <span class="CourierSpan">alarms</span> array. If 
+ <span class="CourierSpan">alarms</span> is a NULLPTR, the return value 
+ still indicates how many resources have generated alarms.</p>
+
+<p>&#160;</p>
+
+<p>If the <span class="CourierSpan">mode</span> parameter equals 1, 
+  <span class="CodePink">alarmstat</span><span class="CourierSpan">()</span> returns the present alarms 
+ and then resets all alarms to 0. If 
+ <span class="CourierSpan">mode</span> equals 0, <span class="CodePink">alarmstat</span><span class="CourierSpan">()</span> 
+ returns the present alarms and leaves all alarms active.</p>
+
+<p>&#160;</p>
+
+<p>After <span class="CodePink">alarmstat</span><span class="CourierSpan">()</span> is called, 
+ individual alarm conditions can be read by performing an "AND" 
+ operation on <span class="CourierSpan">alarms.alarm</span> with a 1 in 
+ the bit position that defines that alarm. For 
+ example, the following statement sets status to TRUE if the upper 
+ clamp of an MPU has been encountered:</p>
+
+<p class="Code50pxIndent">&#160;status = alarms.alarm &amp; ALARM_CLAMPHI;</p>
+
+<p>&#160;</p>
+
+<p><span class="CodeBlue">#defines</span> for the available alarm conditions 
+ are listed below by bit number.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;
+				width: 350px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="350">
+<col style="width: 150px;" />
+<col style="width: 200px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 0:</p></td>
+<td style="width: 200px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_OSCDETECT</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 1:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_KELVINLO</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 2:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_KELVINHI</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 3:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_HARDILO</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 4:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_HARDIHI</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 5:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_CLAMPLO</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 6:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_CLAMPHI</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 7:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_SOALO</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 8:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_SOAHI</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 9:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_FATALERRBIT</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 10:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_MCUTIMEOUT</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 11:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_PIN_MISSING</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 12:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">NOT USED</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 13:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_HEATSINKTEMP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 14:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_AMBIENTTEMP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 15:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_CAPDROOP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 16:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_OVERRANGELO</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 17:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_OVERRANGEHI</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 18:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_VOUTERR</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bits 19:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_RCVMIDBAND</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 20:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_RCVBADSTATE</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 21:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_OVERVOLTAGE</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 22:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_OVIPLUS</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 23:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_OVINEG</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 24-30:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">NOT USED</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableTextCenterProto">Bit 31:</p></td>
+<td style="width: 200px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p class="TableTextProto">ALARM_INTERLOCKBIT</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>A call to <a href="../Init_Utilities/thinit.html"><span class="CourierSpan">thinit()</span></a> clears all alarm 
+ conditions.</p>
+
+<p>&#160;</p>
+
+<p>When calling <span class="CodePink">alarmstat</span><span class="CourierSpan">()</span> from RAIDE, 
+ the only parameter needed is <span class="CourierSpan">mode</span>.</p>
+
+<p>For example:<br />
+&#160;</p>
+
+<p class="Code50pxIndent">&#160;<span class="CourierSpan">alarmstat</span>(<span class="CodeRed">0 </span>);</p>
+
+<p>&#160;</p>
+
+<p>RAIDE displays all alarms that are 
+ detected.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="alarm_utilities.html">Back to Alarm Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

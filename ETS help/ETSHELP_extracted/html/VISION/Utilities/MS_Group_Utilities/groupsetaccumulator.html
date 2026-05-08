@@ -1,0 +1,1196 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>groupsetaccumulator( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+<meta name="layout-height content=3344">
+<meta name="layout-width content=856">
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="groupsetaccumulator" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="groupsetaccumulator"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">groupsetaccumulator</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">groupsetaccumulator</span>(), status, size;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">ACCUMULATOR_STR</p></td>
+<td>
+<p class="TableCode">inputs[];</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">groupsetaccumulator</span>(inputs, size);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">inputs</p></td>
+<td colspan="2">
+<p class="TableTextProto">A pointer to an array that is filled by the application.</p></td></tr>
+<tr valign="top">
+<td style="width: 10%;" width="10%"><p>&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">size</p></td>
+<td colspan="2"><p class="TableTextProto">The array size of the inputs structure array.</p></td>
+</tr>
+<tr valign="top">
+<td style="width: 10%;" width="10%"><p>&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 operation successful, nonzero failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#define</span> NUM_SITES 4</p>
+<p class="CodeBlack">MLOCAL <span class="CodeBlue">short</span> chr_test_input_accumulator(<span class="CodeBlue">short</span> <span class="CodeGray">pos</span>, <span class="CodeBlue">short</span> <span class="CodeGray">pin</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Find the first occurrence of the average</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">site</span>;</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">RESULTS_STR</span>&#160;<span class="CodeGray">results</span>[<span class="CodePurple">NUM_SITES</span>];</p>
+<p class="Code25pxIndent"><span class="CodeBlue">ACCUMULATOR_STR</span>&#160;<span class="CodeGray">inputs</span> [<span class="CodePurple">NUM_SITES</span>] 
+ ;</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(400, 
+ (<span class="CodeBlue">char</span> *)<span class="CodePurple">NULLPTR</span>, 
+ "QMS0 - QMS3");</p>
+<p class="Code25pxIndent"><span class="CodePink">qmsset</span>(400, 
+ <span class="CodePurple">QMS_5V,QMS_10KHZ</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">qmsmv</span>(400, 
+ <span class="CodePurple">QMS_HIPREC</span>, 1000, 10.0);</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>("Example", 
+ <span class="CodePurple">NAMEARRAY_QMS_DSP</span>, 400, 1);</p>
+<p class="Code25pxIndent"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES</span>);</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span>(<span class="CodeGray">site</span> = 0; <span class="CodeGray">site</span> 
+ &lt; <span class="CodePurple">NUM_SITES</span>; <span class="CodeGray">site</span>++)</p>
+<p class="Code25pxIndent"><span class="CodeGray">inputs</span>[<span class="CodeGray">site</span>].<span class="CodeGray">value1</span> 
+ = <span class="CodeGray">results</span>[<span class="CodeGray">site</span>].<span class="CodeBlue">value</span>;</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">groupsetaccumulator</span>(<span class="CodeGray">inputs</span>, <span class="CodePurple">NUM_SITES</span>);</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">dspwhereat</span>("Example", 
+ 1, 1000, <span class="CodePurple">USE_ACCUM</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES</span>);</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 2.16</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility fills in an accumulator with the contents of the user-supplied 
+ input parameter array a user-defined variable of the type ACCUMULATOR_STR.<br />
+<br />
+The ACCUMULATOR_STR is defined in the <span class="CourierSpan">cdef500d.h</span> header file as follows:</p>
+
+<p>&#160;</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">typedefstruct</span><br />
+<br />
+{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> 
+ <span class="CodeGray">start</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">stop</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> <span class="CodeGray">value1</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> <span class="CodeGray">value2</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> <span class="CodeGray">value3</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> <span class="CodeGray">value4</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">value5;</span></p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">value6;</span></p>
+<p class="CodeBlack">}<br />
+<br />
+<span class="CodeGray">ACCUMULATOR_STR;</span><br />
+<br />
+<span class="CodeBlue"># define</span> <span class="CodePurple">USE_ACCUM</span> <span class="CodeGray">0x80000000</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>The user fills in each array element of this structure.</p>
+
+<p>&#160;</p>
+
+<p>A subsequent grouped utility call examines each of this array's 
+ input parameters and decides to use it "as is" or substitutes 
+ it with the appropriate values from the accumulator.</p>
+
+<p>&#160;</p>
+
+<p>The table below lists affected utilities and parameters 
+ that accept the USE_ACCUM constant.<br />&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 700px;"
+width="700"
+		cellpadding="2"
+        cellspacing="0">
+<col width="24%" />
+<col width="10%" />
+<col width="10%" />
+<col width="18%" />
+<col width="18%" />
+<col width="10%" />
+<col width="10%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 24%;"
+width="24%">
+<p class="TableHeadProto">Utility Name</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%">
+<p class="TableHeadProto">Start</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%">
+<p class="TableHeadProto">Stop</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%">
+<p class="TableHeadProto">Value1</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 18%;"
+width="18%">
+<p class="TableHeadProto">Value2</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%">
+<p class="TableHeadProto">Value5</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%">
+<p class="TableHeadProto">Value6</p></th></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">absval</p>
+<p class="TableCode">dspabsval</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">add</p>
+<p class="TableCode">dspadd</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">antilog</p>
+<p class="TableCode">dspantilog</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">apu12setwhereat</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start1</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop1</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double threshold1</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double threshold2</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start2</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop2</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">apu12set</p>
+<p class="TableCode">apu12setcapload</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double Value</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">arccosine</p>
+<p class="TableCode">dsparccosine*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">arcsine</p>
+<p class="TableCode">dsparcsine*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">arctangent</p>
+<p class="TableCode">dsparctangent*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">average</p>
+<p class="TableCode">dspaverage</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">clip</p>
+<p class="TableCode">dspclip</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double loValue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double hiValue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">cosine</p>
+<p class="TableCode">dspcosine</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">cube</p>
+<p class="TableCode">dspcube*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">cuberoot</p>
+<p class="TableCode">dspcuberoot*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dspdblina*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">divide</p>
+<p class="TableCode">dspdivide</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">e</p>
+<p class="TableCode">dspe</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">falltime</p>
+<p class="TableCode">dspfalltime</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double hiValue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double loValue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dspfill</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">hpuadctrigger</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double triggerlevel</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">invert</p>
+<p class="TableCode">dspinvert</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dsplinadb</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">ln</p>
+<p class="TableCode">dspln</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">logarithm</p>
+<p class="TableCode">dsplogarithm</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">movavg</p>
+<p class="TableCode">dspmovavg</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int breadth</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">multiply</p>
+<p class="TableCode">dspmultiply</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">negate</p>
+<p class="TableCode">dspnegate</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">offset</p>
+<p class="TableCode">dspoffset</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double offset</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">peak</p>
+<p class="TableCode">dsppeak</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">peakat</p>
+<p class="TableCode">dsppeakat</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">power</p>
+<p class="TableCode">dsppower</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double power</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+  <td class="basicell">
+  <p class="TableCode">qhsutrigger</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextCenterProto">double triggerlevel</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">ramp</p>
+<p class="TableCode">dspramp</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double slope</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double offset</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">rf3autocorrect</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double invalue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">rf3postfiltergain</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double delta</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">risetime</p>
+<p class="TableCode">dsprisetime</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double loValue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double hiValue</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dsprms</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">root</p>
+<p class="TableCode">dsproot</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double root</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">scale</p>
+<p class="TableCode">dspscale</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double scaleFactor</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">sine</p>
+<p class="TableCode">dspsine</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dspsnr</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double reference</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">sp100adctrigger</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double triggerlevel</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableCode">sp112adctrigger</p></td>
+  <td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+<p class="SmallTableTextCenterProto">double triggerlevel</p></td>
+  <td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+  <td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">square</p>
+<p class="TableCode">dspsquare</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">squareroot</p>
+<p class="TableCode">dspsquareroot</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">stddev</p>
+<p class="TableCode">dspstddev</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">subtract</p>
+<p class="TableCode">dspsubtract</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">tangent</p>
+<p class="TableCode">dsptangent*</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dspvsum</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">dspvsumofsquares</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableCode">whereat</p>
+<p class="TableCode">dspwhereat</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int start</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">int stop</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">double value</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td>
+<td class="basicell">
+<p class="SmallTableTextCenterProto">&#160;</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="CenteredText">* Function not implemented for DSP.</p>
+
+<p>&#160;</p>
+
+<p>If the number of resources in a group utility 
+ call does not match the number passed in for <span class="CourierSpan">size</span>, 
+ the utility returns an error. The 
+ utility performs error checking for valid ranges on the values pulled 
+ out of the accumulator. </p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_Grouping_Utilities.html">Back to Multisite &amp; Grouping Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">6.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

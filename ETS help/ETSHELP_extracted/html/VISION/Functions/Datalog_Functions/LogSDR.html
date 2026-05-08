@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogSDR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogSDR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogSDR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogSDR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent" >int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;LogSDR(), status, command</p>
+
+<p class="Code25pxIndent" >STDF_SDR*&#160;&#160;&#160;MySDR</p>
+
+<p class="Code25pxIndent" >ULONG64&#160;&#160;&#160;&#160;&#160;Fields</p>
+
+<p>&#160;</p>
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodePink">LogSDR</span>(<span class="CodeBlue">int</span> <font style="color:gray;">command</font>, STDF_SDR &amp;<font style="color:gray;">MySDR</font>, ULONG64 <font style="color:gray;">Fields</font> = SDR_ALL_FIELDS);</p>
+
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto"><span class="Util_Text">STDF_CLEAR</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> STDF_GET</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> STDF_GETETSVALUES</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> STDF_SET</span></p>
+    <p class="TableTextProto"><span class="Util_Text"> STDF_RESET</span></p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">MySDR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto"><span class="Util_Text">Provides a pointer to a structure of the STDF_SDR type.</span></p></td>
+  </tr>
+
+</table>
+
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Fields can be combined by using the Addition ( + ) and logical Or ( | ) operators. Contains SDR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto"><span class="Util_Text">SDR_HEAD_NUM</span></p>
+      <p class="TableTextProto"><span class="Util_Text">SDR_SITE_GRP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_SITE_CNT</span></p>
+      <p class="TableTextProto"><span class="Util_Text">SDR_SITE_NUM</span></p>
+      <p class="TableTextProto"><span class="Util_Text">SDR_HAND_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_HAND_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_CARD_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_CARD_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_LOAD_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_LOAD_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_DIB_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_DIB_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_CABL_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_CABL_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_CONT_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_CONT_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_LASR_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_LASR_ID</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_EXTR_TYP</span></p>
+      <p class="TableTextProto"><span class="Util_Text"> SDR_EXTR_ID</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE</p>
+
+<p>&#160;</p>
+<h2>EXAMPLES:</h2>
+
+<h4>Get Current Tester Values of the SDR Record</h4>
+
+<p>This gets the buffer sizes for the character arrays but does not get the character data itself, since the user has not provided any space to store the data.</p>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_SDR&#160;MySDR;</p>
+<p>&#160;</p>
+<p class="CodeBlack" ><span class="CodePink"></span>MySDR.site_grp = <span class="CodePink">GetTestMainVariable</span>(STDF_SITE_GROUP); <font style="color:green;">// Get the current Site Group Number.</font></p>
+
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_GET, &amp;MySDR);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Set Site Group Number and Leave All Other Fields With the Default Value</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_SDR&#160;MySDR;</p>
+<p>&#160;</p>
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_CLEAR, &amp;MySDR);</p>
+
+<p class="CodeBlack" >MySDR.site_grp = <span class="CodeRed">1</span>;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_SET, &amp;MySDR, SDR_SITE_GRP);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Record to ETS Tester Default Values</h4>
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_RESET, NULL);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Only DIB Board Type to ETS Tester Default Values</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_SDR&#160;MySDR;</p>
+<p>&#160;</p>
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_CLEAR, &amp;MySDR);</p>
+<p class="CodeBlack" >MySDR.site_grp = <span class="CodePink">GetTestMainVariable</span>(STDF_SITE_GROUP); <font style="color:green;">// Get the current Site Group Number.</font></p>
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_RESET, &amp;MySDR, SDR_DIB_TYP);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Variable Length Field Using Static Memory</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" ><span class="CodeBlue">char</span> MyCableID[<span class="CodeRed">255</span>];</p>
+
+<p class="CodeBlack" >STDF_SDR MySDR;</p>
+<p>&#160;</p>
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_CLEAR, &amp;MySDR);</p>
+
+<p class="CodeBlack" >MySDR.cabl_id_size = <span class="CodeRed">255</span>;</p>
+
+<p class="CodeBlack" >MySDR.cabl_id = MyCableID;</p>
+<p class="CodeBlack" >MySDR.site_grp = <span class="CodePink">GetTestMainVariable</span>(STDF_SITE_GROUP); <font style="color:green;">// Get the current Site Group Number.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack" ><font style="color:green;">&#160;// Since MyTestCode is an array this stores the address</font></p>
+
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_GET, &amp;MySDR, SDR_CABL_ID);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Variable Length Field Using Dynamic Memory</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_SDR MySDR;</p>
+<p>&#160;</p>
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_CLEAR, &amp;MySDR);</p>
+<p class="CodeBlack" >MySDR.site_grp = <span class="CodePink">GetTestMainVariable</span>(STDF_SITE_GROUP); <font style="color:green;">// Get the current Site Group Number</font></p>
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_GET, &amp;MySDR, SDR_CABL_ID);</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;// Will return with part_id_size buffer requirement set</font></p>
+
+<p class="CodeBlack" ><span class="CodeBlue">char</span> * MyCableID = <span class="CodeBlue">new char</span>[ MySDR.cabl_id_size ];</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;// Allocate the space;</font></p>
+
+<p class="CodeBlack" >MySDR.test_cod = MyCableID;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogSDR</span>(STDF_GET, &amp;MySDR, SDR_CABL_ID);</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;// Will return with the character data zero terminated</font></p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008A</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>The <span class="CourierSpan">LogSDR</span> function allows you to override data contained in an SDR record that will be output to an STDF file. You can override any or all fields in this record. If you override a field, the ETS software does not write to that field with any data generated by ETS operations until you issue STDF_RESET on that field. STDF_RESET removes the override, as if it was never issued.</p>
+
+<p>&#160;</p><p>Definitions that are required by this function are in the "stdfstructures.h" file.</p>
+
+<p>&#160;</p><p>The SDR record contains several variable length character fields, such as "hand_typ" and "extr_id." You must specify the buffer space if these fields are to be read or written. This buffer must provide for a zero termination byte. For example, "hand_typ_size" should be the buffer size, not the character count. If you dynamically allocate these buffers in memory, you are also responsible for de-allocation. The maximum number of characters that can be contained in these is 254 for a buffer size of 255.</p>
+
+<p>&#160;</p><p>Variable length fields can be set directly, but a two step process may be necessary to get the existing variable length data to provide you with the size of the field before memory is dynamically allocated. You may also statically declare a memory buffer of the maximum possible size for a one step read.</p>
+
+<p>&#160;</p><p>An SDR record contains a "site_num" array, which is not the same as the similarly named "site_num" in other records. The size of the "site_num" array is contained in the "site_cnt" field. These fields are strongly connected and must both be overridden in the same <span class="CourierSpan">LogSDR</span> call.</p>
+
+<p>&#160;</p><p>Use caution to only present valid buffer pointers and correct buffer sizes when using the <span class="CourierSpan">LogSDR</span> function. An invalid buffer pointer or size may result in data overwriting the heap, which can lead to unpredictable system behavior and program crashes. Do not reuse <span class="CourierSpan">MySDR</span> structures, or call <span class="CourierSpan">LogSDR( STDF_CLEAR, &amp;MySDR)</span> between uses.</p>
+
+<p>&#160;</p><p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p><p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">2.0&#160;[2009A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

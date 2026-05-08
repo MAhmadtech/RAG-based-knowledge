@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>AWG Editor Main Screen</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>AWG Editor Main Screen</h1>
+
+<p>&#160;</p>
+
+<p>The AWG Editor main dialog window comes up after you click the Create 
+ Pattern or Edit Pattern button. Figure 
+ 1 shows the dialog window for a new AWG pattern.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_main.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; AWG Editor Main Screen (New 
+ Pattern)<br />&#160;</p>
+
+<p>To add a new region to the AWG pattern, click the <span style="font-size: 12pt; font-weight: bold;">+</span> 
+ button above the region grid. Clicking 
+ this button adds a region of data with an initial size of three data points. To increase 
+ the size of the region, click in the 'Stop' column for the region and 
+ use the up and down arrow buttons or double-click in the column and type 
+ a new value into the field. If 
+ you enter a number that is greater than the available AWG memory for the 
+ specified resource, an error dialog will appear. Figure 
+ 2 shows one region of 500 data points added to the pattern. You 
+ can add comments for the region in the 'Comments' column. Note 
+ that you can resize any of the columns by clicking and dragging the borders 
+ of the headers.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_1region500pts.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Single Region Pattern with 500 
+ Data Points<br />&#160;</p>
+
+<p>To define values for the AWG data, click the region button that 
+ is labeled with the region number. Clicking 
+ this button brings up the region definition dialog as shown in Figure 
+ 3. The 
+ input fields on this dialog change depending on which function is 
+ selected. For 
+ the DC function, the only input field needed is the DC value of the data. The region 
+ definition dialog error-checks the values entered to ensure that they 
+ are within the voltage or current range specified. In 
+ this <span class="CourierSpan">apuawgloader()</span> 
+ example, the AWG pattern is a voltage pattern in the 30&#160;V range, so 
+ the values must be between -30 and +30 V.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_dc-region-def.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; DC Region Definition Dialog Box<br />&#160;</p>
+
+<p>Examples of other functions are shown in Figures 4 and 5. The 
+ Ramp function enables the Start value, Stop value, and Cycles fields. The 
+ Sine function enables all fields. You can specify the 
+ range of the data as either Max/Min values or as an Offset 
+ value with peak-to-peak amplitude.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_rampregiondef.gif" alt="image" />
+<img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_sineregiondef.gif" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figures 4 and 5 &#8211; Ramp Region and Sine Region 
+ Dialog Boxes<br />&#160;</p>
+
+<p>When using a periodic function other than Sine (Ramp, Triangle, Pulse, 
+ and Square), the Cycle field for a given region can be at most half the 
+ region's size. You can enter any value in the Cycles 
+ field. However, if it is not a factor of the region's size, an error 
+ message is returned. The next closest cycles count (rounded 
+ down) is reported as the cycle count that will be used, as well as 
+ possible region sizes that can accommodate the Cycles value. This 
+ is because each cycle must have the same number of points, and the number 
+ of points per cycle can only be an integer value. For example, if 
+ a region has 36 points, then actual cycles generated will be: 18 (2 points 
+ per cycle), 12 (3 points per cycle), 9 (4 points per cycle), and so on. 
+ The number of cycles generated follows the formula:</p>
+
+<p>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ Cycles = Region Size / Points per Cycle (as an integer value)</p>
+
+<p>For a 36 point region, if an input of 11 was used for the Cycles field, 
+ then the error message would report only 9 cycles will be generated. 
+ The error message would also indicate that a 33-point or 44-point region 
+ would allow 11 cycles. Figure 6 shows the error message returned 
+ for this example. </p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_cyclecheckerror.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 6 &#8211; Cycle Check Error Message</p>
+
+<p>&#160;</p>
+
+<p>You can add up to 100 regions to the AWG pattern. Figure 
+ 7 shows an AWG pattern with three regions defined. Once 
+ a region is defined, you can resize it by changing the value in the Stop 
+ column. This 
+ increases or decreases the specified region and moves any regions after 
+ it accordingly. The 
+ data in the resized region is recalculated based on the function 
+ for the region. For 
+ example, if you change Region 2 in Figure 5 to stop at sample 1100 instead 
+ of 1200, the region's data will be recalculated to fit three sine waves 
+ into the new size of 1100 - 501 or 600 points. Region 
+ 3 would be moved from 1201 - 1550 to 1101 - 1450.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_3regions.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 7 &#8211; Pattern with Three Regions<br />&#160;</p>
+
+<p>To delete a region, click in any of the cells in the region and click 
+ the <span style="font-size: 12pt;
+					font-weight: bold;
+					color: #ff0000;">X</span> (delete) button. If 
+ you delete a region, any regions after it are moved to fill in the empty 
+ space. For 
+ example, if Region 2 is deleted from Figure 7, the new AWG pattern will 
+ look like Figure 8.</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/AWG_Editor/awg_editor_deleteregion.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 8 &#8211; Figure 7 Pattern with Region 
+ 2 Deleted</p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AWG_Editor_Introduction.html">Back to AWG Editor Introduction</a></p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AWG_Editor_Plot_Window_Operation.html">Plot Window Operation</a> </p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.1 [2008A]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

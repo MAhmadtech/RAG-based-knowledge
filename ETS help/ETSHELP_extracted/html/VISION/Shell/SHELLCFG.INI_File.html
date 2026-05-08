@@ -1,0 +1,893 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>SHELLCFG.INI File</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>SHELLCFG.INI File</h1>
+
+<p>&#160;</p>
+
+<p>This file provides a way to customize the Shell for various 
+ security levels. It 
+ lets you selectively display or hide buttons and groups 
+ shown on the main Shell screen. It 
+ also lets you selectively gray out (make nonselectable) menu 
+ options from the pull-down menus.</p>
+
+<p>&#160;</p>
+
+<h4><a href="SHELLCFG.INI_File.html#Format_of_SHELLCFG_INI_File"> 
+ SHELLCFG.INI File Format</a></h4>
+
+<h4><a href="SHELLCFG.INI_File.html#How_to_Read_the_Listings_in_this_Doc">How 
+ to Read Listings in This Topic</a></h4>
+
+<h4><a href="SHELLCFG.INI_File.html#Changing_the_Default_Values">Changing Default Values</a></h4>
+
+<h4><a href="SHELLCFG.INI_File.html#Main_Shell_Object_Descriptions">Main 
+ Shell Object Descriptions</a></h4>
+
+<h5><a href="SHELLCFG.INI_File.html#MENU_Section_Descriptions">[MENUS] Section 
+ Descriptions</a></h5>
+
+<h5><a href="SHELLCFG.INI_File.html#BUTTONS_Section_Descriptions">[BUTTONS] 
+ Section Descriptions</a></h5>
+
+<h5><a href="SHELLCFG.INI_File.html#GROUPS_Section_Descriptions">[GROUPS] 
+ Section Descriptions</a></h5>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 000080;" />
+
+
+<h2><a name="Format_of_SHELLCFG_INI_File"></a>SHELLCFG.INI File Format</h2>
+
+<p>The SHELLCFG.INI file contains several sections, each of which is a group of related settings. The 
+ sections and settings are listed in the SHELLCFG.INI file in the following 
+format:<br />&#160;</p>
+
+<p class="Normal-Indent">[section name]<br />
+SettingName=value<br />&#160;</p>
+
+<p>In this example, [section name] is the name of a section. The 
+ enclosing brackets ([ ]) are required, and the left bracket must be in 
+ the leftmost column on the screen.<br />
+<br />
+The SettingName=value statement defines the value of each setting. A 
+ setting name consists of the names of specific Shell main window items 
+ in uppercase, followed immediately by an equal sign (=). The 
+ value of a setting is an integer depicting the lowest level at which 
+ the specific item is to be displayed/selectable (0 = Operator Level, 1 
+ = System Engineer Level, 2 = System Engineer Level, and 3 = Disabled for 
+ All Levels).<br />
+<br />
+You can include comments in initialization files. Begin each line of a comment with a semicolon (;).</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 000080;" />
+
+
+<h2><a name="How_to_Read_the_Listings_in_this_Doc"></a>How to Read Listings 
+in This Topic</h2>
+
+<p>Sections in the SHELLCFG.INI file are arranged in an order that 
+ corresponds to the items they control on the Shell screen. To 
+ change a setting, you may find it quicker to search for its entry in the 
+ appropriate section of the SHELLCFG.INI file. The 
+ section listings in this topic match the order of sections in the 
+ SHELLCFG.INI file for easy reference.<br />
+<br />
+The syntax, default value, and purpose of each setting appear in the following 
+ format:<br />&#160;</p>
+
+<p class="Normal-Indent"><span class="CourierSpan">SettingName</span> &#8211;</p>
+
+<p class="Normal-Indent">Default:</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 75px;">The ETS default value for this item if the 
+ SHELLCFG.INI file is not present is the highest level at which the selected 
+ item is to be displayed. For 
+ security levels below this level, the item either appears grayed out 
+(menu items) or the item is removed from the display.</p>
+
+<p class="Normal-Indent">Purpose:</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 75px;">A brief description of the item.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 000080;" />
+
+
+<h2><a name="Changing_the_Default_Values"></a>Changing Default Values</h2>
+
+<p>To change default values for any fields, 
+ use a DOS text editor and replace the number of the security level with 
+ the desired security level (0 &#8211; Operator Level, 2 &#8211; System Engineer Level, 
+ or 3 &#8211; Disabled for All Levels).<br />
+<br />
+The SHELLCFG.INI file is read in and parsed through during Shell initialization 
+ to determine the default values for each of the displayed fields. If 
+ a field is absent from the file, its default value is set to the Operator 
+ Level privilege. If 
+ the file is not present, the Shell uses the defaults described below for 
+ all items.<br />
+<br />
+All menu-related items have section names beginning with MENU_. Buttons on the Shell main screen are under the section heading [BUTTONS]. The [GROUPS] 
+ section name refers to items contained within a box. The 
+ group name has its title in the upper left corner of the box. All 
+ buttons (in the [BUTTONS] section) are contained in groups. If a 
+ group is omitted from the main Shell screen, all objects contained in 
+ the group are also removed. For example, if you remove the datalog file group, the Datalog File Select button does not appear on the 
+ screen.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 000080;" />
+
+
+<h2><a name="Main_Shell_Object_Descriptions"></a>Main Shell Object Descriptions</h2>
+
+<p>The following buttons, groups, and menu items are contained in the Shell main window:</p>
+
+<p>&#160;</p>
+
+<h4><a href="SHELLCFG.INI_File.html#MENU_Section_Descriptions">[MENUS] Section</a></h4>
+
+<h5><a href="SHELLCFG.INI_File.html#Project_Menu">Project_Menu</a></h5>
+
+<h5><a href="SHELLCFG.INI_File.html#Tools_Menu">Tools_Menu</a></h5>
+
+<h5><a href="SHELLCFG.INI_File.html#Configuration_Menu">Configuration_Menu</a></h5>
+
+<h5><a href="SHELLCFG.INI_File.html#Results_Menu">Results_Menu</a></h5>
+
+<h5><a href="SHELLCFG.INI_File.html#Help_Menu">Help_Menu</a></h5>
+
+<h4><a href="SHELLCFG.INI_File.html#BUTTONS_Section_Descriptions">[BUTTONS] 
+ Section</a></h4>
+
+<h4><a href="SHELLCFG.INI_File.html#GROUPS_Section_Descriptions">[GROUPS] 
+ Section</a></h4>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 808080;" />
+
+
+<h4><a name="MENU_Section_Descriptions"></a>[MENUS] Section Descriptions</h4>
+
+<p class="Normal-Indent">Items under this heading deal with Shell pull-down menus:<br />&#160;</p>
+
+<h5><a name="Project_Menu"></a>The <span style="font-style: italic;">Project</span> 
+ Menu</h5>
+
+<p class="Normal-Indent">Items in this subheading deal with the Shell 
+<span style="font-style: italic;">Project</span> pull-down menu:<br />&#160;</p>
+
+<p class="Normal-Indent">PROJECT_NEW</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Allows access to create a new test program project 
+by displaying defaults for each of the necessary project fields.</p>
+
+<p class="Normal-Indent">PROJECT_OPEN</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Opens a test program project (32 character based 
+ file name).</p>
+
+<p class="Normal-Indent">PROJECT_EDIT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Edits the current test program project's Test_Name, 
+ Family_Name, Sub-Family_Name, engineering file name, datalog file name, 
+ summary file name, and DSP macro file name.</p>
+
+<p class="Normal-Indent">PROJECT_COPY</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Creates a new project by copying an existing project. The command 
+ copies and renames all recognized file types in a project folder.</p>
+
+<p class="Normal-Indent">PROJECT_DELETE</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Deletes a test program project.</p>
+
+<p class="Normal-Indent">PROJECT_BACKUP</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Backs up a selected test program project.</p>
+
+<p class="Normal-Indent">PROJECT_RESTORE</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Restores a backed-up test program project.</p>
+
+<p class="Normal-Indent">PROJECT_EXIT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Quits the Shell program and returns to the DOS prompt.<br />&#160;</p>
+
+<h5><a name="Tools_Menu"></a>The <span style="font-style: italic;">Tools</span> 
+ Menu</h5>
+
+<p class="Normal-Indent">The items under this subheading deal with the Shell 
+ <span style="font-style: italic;">Tools</span> pull-down menu:<br />&#160;</p>
+
+<p class="Normal-Indent">TOOLS_EXECUTE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Executes the currently selected test program.</p>
+
+<p class="Normal-Indent">TOOLS_DEVELOP</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Enters the test program development environment for the currently 
+ selected test program.</p>
+
+<p class="Normal-Indent">TOOLS_DIAGNOSE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Runs system diagnostics.</p>
+
+<p class="Normal-Indent">TOOLS_CALIBRATE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to calibration-related menu commands (<span 
+ style="font-style: italic;">Auto Calibrate</span> and <span style="font-style: italic;">Maintenance</span>).</p>
+
+<p class="Normal-Indent">TOOLS_CALIBRATE_AUTOCALIBRATION</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Runs system calibration.</p>
+
+<p class="Normal-Indent">TOOLS_CALIBRATE_MAINTENANCE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Runs the system calibration maintenance program for displaying 
+ and editing current calibration factors.</p>
+
+<p class="Normal-Indent">TOOLS_RAIDE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Enters the ETS RAIDE command line debugging environment.<br />&#160;</p>
+
+<h5><a name="Configuration_Menu"></a>The <span style="font-style: italic;">Configuration</span> 
+ Menu</h5>
+
+<p class="Normal-Indent">Items under this subheading deal with the Shell 
+ <span style="font-style: italic;">Configuration</span> pull-down menu:<br />&#160;</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Allows modification of Shell System Global operation 
+ parameters.</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES_SHELL_SETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Shell Settings tab on the Shell System 
+ Preferences dialog box, for modifying Shell-specific operation 
+ parameters.</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES_SECURITY_SETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Security Settings tab on the Shell System 
+ Preferences dialog box for modifying security-related operation 
+ parameters (ID strings and passwords).</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES_LOG_FILE_SETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Log File Settings tab on the Shell System 
+ Preferences dialog box for modifying datalog-related operation 
+ parameters.</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES_OPERATOR_SETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Operator Settings tab on the Shell System 
+ Preferences dialog box for for modifying operator privilege-level-specific 
+ operation parameters.</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES_QUEUE_SETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Queue Settings tab on the Shell System 
+ Preferences dialog box for modifying datalog file transfer-queue-related 
+ operation parameters.</p>
+
+<p class="Normal-Indent">CONFIGURATION_PREFERENCES_SKELETONFILE_SETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Skeleton File Settings tab on the Shell 
+ System Preferences dialog box for modifying project-skeleton-related 
+ operation parameters.</p>
+
+<p class="Normal-Indent">CONFIGURATION_EDITUSERSTRINGS</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Provides access to the editor for the 16 user-definable strings.</p>
+
+<p class="Normal-Indent">CONFIGURATION_HANDLINGEQUIPMENTSETUP</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Handling Equipment Setup dialog box for 
+ modifying settings for the Integrated Handling Equipment Interface.</p>
+
+<p class="Normal-Indent">CONFIGURATION_OPERATORCONFIGURATION</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Provides access to the Operator Configuration menu items (<span 
+ style="font-style: italic;">Capture Operator Settings, Edit Operator Settings, 
+ Load Operator Settings,</span> and <span style="font-style: italic;">Restore 
+ Engineering Settings</span>) for setting parameters that determine what 
+ options are available to users with the Operator privilege level.</p>
+
+<p class="Normal-Indent">CONFIGURATION_CAPTUREOPERATORSETTINGS</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Copy the current environment into the Operators test program initialization 
+ file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_OPERATORCONFIGURATION_EDIT</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Provides access to the Operator Configuration File editor for 
+ setting parameters that determine what options are available to users 
+ with the Operator privilege level.</p>
+
+<p class="Normal-Indent">CONFIGURATION_OPERATORCONFIGURATION_LOAD</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Allows users to load a different operator configuration file for 
+ a project, to set parameters that determine what options are available 
+ to users with the Operator privilege level.</p>
+
+<p class="Normal-Indent">CONFIGURATION_DATASHEET</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Provides access to the Data Sheet menu items (<span style="font-style: italic;">New 
+ File, Select File, Edit File, Print File</span>) for working with data 
+ sheet files.</p>
+
+<p class="Normal-Indent">CONFIGURATION_DATASHEET_NEW</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you edit the contents of a DataSheet file (opens the Data 
+ Sheet Editor).</p>
+
+<p class="Normal-Indent">CONFIGURATION_DATASHEET_SELECT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you select a new DataSheet file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_DATASHEET_EDIT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you edit the contents of a DataSheet file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_DATASHEET_PRINT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you print the contents of a DataSheet file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_VECTORFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Provides access to the Digital Vector File menu items (<span style="font-style: italic;">New 
+ File, Select File, Edit File, Print File</span>) for working with vector 
+ files.</p>
+
+<p class="Normal-Indent">CONFIGURATION_VECTORFILE_NEW</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you create a new digital vector file (opens the Vector Editor, 
+ allowing you to create a new file).</p>
+
+<p class="Normal-Indent">CONFIGURATION_VECTORFILE_SELECT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you select a new Digital Vector file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_VECTORFILE_EDIT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you edit the contents of a Digital Vector file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_VECTORFILE_PRINT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Lets you print the contents of a Digital Vector file</p>
+
+<p class="Normal-Indent">CONFIGURATION_VECTORFILE_VECCOMPILER</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Provides access to the Vector Compiler for compiling Vector Interface 
+ Code files for use in the Vector Editor.</p>
+
+<p class="Normal-Indent">CONFIGURATION_CORRFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Provides access to the Correlation File menu items (<span style="font-style: italic;">New 
+ File, Select File, Edit File</span>) for working with autocorrelation 
+ files.</p>
+
+<p class="Normal-Indent">CONFIGURATION_CORRFILE_NEW</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Opens the CorrEdit program for use in creating a new correlation 
+ file.</p>
+
+<p class="Normal-Indent">CONFIGURATION_CORRFILE_SELECT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Allows you to select a new correlation file for a project.</p>
+
+<p class="Normal-Indent">CONFIGURATION_CORRFILE_EDIT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Provides access to the correlation file editor (CorrEdit).</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h5><a name="Results_Menu"></a>The <span style="font-style: italic;">Results</span> 
+ Menu</h5>
+
+<p class="Normal-Indent">Items under this subheading deal with the Shell 
+ <span style="font-style: italic;">Results</span> pull-down menu:<br />&#160;</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the Log File Results menu items (<span style="font-style: italic;">New 
+ File, Select File, View File, Print File, Convert Log File to CSV, View 
+ Summary Information, Print Summary Information, View Statistical Report, 
+ Print Statistical Report, Convert Stat Report to CSV, Gauge Analysis, 
+ Distribution Graph, Filter Datalog, Send Queued Files Now</span>) for 
+ use in working with datalog files.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_VIEWDATALOGREPORT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the <span style="font-style: italic;">View 
+ Log File</span> menu command, for opening the full version of the current 
+ datalog report.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_VIEWSUMMARYREPORT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the <span style="font-style: italic;">View 
+ Summary Information</span> menu command, for viewing a summarized version 
+ of the datalog report.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_VIEWDATALOGREPORT_CSV</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Provides access to the <span style="font-style: italic;">Convert 
+ Log File to CSV</span> menu command, for converting a standard datalog 
+ file to a "comma-separated value" text file.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_VIEWSTATISTICALREPORT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Opens the ETS Reporter, allowing you to select options for performing 
+ a statistical analysis/generating a histogram based on one or more datalog 
+ files.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_VIEWSTATISTICALREPORT_CSV</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Allows you to convert a statistical report (generated using the 
+ <span style="font-style: italic;">View Statistical Information</span> 
+ command) into a CSV file for viewing in a spreadsheet program.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_PRINTDATALOGREPORT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Automatically prints a standard datalog report to the system printer 
+ without opening the file for viewing.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_PRINTSUMMARYREPORT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Automatically prints a datalog summary report to the system printer.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_PRINTSTATISTICALREPORT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Automatically prints a statistical analysis of a datalog report 
+ to the system printer.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_DATALOG_NEW</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Allows you to select a new datalog file for a project.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_DATALOG_SELECT</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Selects new a datalog file.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_DATALOG_FILTER</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Lets you filter out significant data based on test number, site 
+ number, and so on.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_GAUGEANALYSIS</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Opens the Gauge Analysis facility to assist in program verification 
+ using Golden DUT files.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_DISTRIBUTIONGRAPH</p>
+
+<p class="Normal-Indent-More">Default: 3 (Disabled for All Levels)<br />
+Purpose: Selects and views a datalog file as a histogram.</p>
+
+<p class="Normal-Indent">RESULTS_DATALOGRESULTS_SENDQUEUEDFILES</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Allows you to override the transfer queue settings from the Queue 
+ Settings tab on the Shell Preferences dialog box and send the datalog 
+ files from the transfer queue to their intended destination directory 
+ instantly as needed.</p>
+
+<p class="Normal-Indent">RESULTS_USERGRAPHICALRESULTS</p>
+
+<p class="Normal-Indent-More">Default: 3 (Disabled for All Levels)<br />
+Purpose: Allows access to the Graphical Analysis Package menu items (<span 
+ style="font-style: italic;">Display Results, Select MacroFile, Edit MacroFile, 
+ Graphical Environment</span>).</p>
+
+<p class="Normal-Indent">RESULTS_USERGRAPHICALRESULTS_DISPLAY</p>
+
+<p class="Normal-Indent-More">Default: 3 (Disabled for All Levels)<br />
+Purpose: Invokes the systems graphical analysis package, optionally passing 
+ a macro input file to it to display data gathered from the last test run.</p>
+
+<p class="Normal-Indent">RESULTS_USERGRAPHICALRESULTS_SELECT</p>
+
+<p class="Normal-Indent-More">Default: 3 (Disabled for All Levels)<br />
+Purpose: Allows selection of graphical analysis DSP macro file.</p>
+
+<p class="Normal-Indent">RESULTS_USERGRAPHICALRESULTS_EDIT</p>
+
+<p class="Normal-Indent-More">Default: 3 (Disabled for All Levels)<br />
+Purpose: Allows creation of a graphical analysis package macro file.</p>
+
+<p class="Normal-Indent">RESULTS_USERGRAPHICALRESULTS_ENTER</p>
+
+<p class="Normal-Indent-More">Default: 3 (Disabled for All Levels)<br />
+Purpose: Enters the graphical analysis environment without selecting a DSP 
+ macro file.<br />&#160;</p>
+
+<h5><a name="Help_Menu"></a>The <span style="font-style: italic;">Help</span> 
+ Menu</h5>
+
+<p class="Normal-Indent">Items under this subheading deal with the Shell 
+ Help pull-down menu:<br />&#160;</p>
+
+<p class="Normal-Indent">HELP_ABOUT</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Displays the About Box.</p>
+
+<p class="Normal-Indent">HELP_SHELL</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Gets ETS Shell System online help.<br />&#160;</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 808080;" />
+
+
+<h4><a name="BUTTONS_Section_Descriptions"></a>[BUTTONS] Section Descriptions</h4>
+
+<p class="Normal-Indent">Items in this section refer to buttons 
+on the main Shell screen:<br />&#160;</p>
+
+<h5>Datalog File Group</h5>
+
+<p class="Normal-Indent">NEW_DATALOG</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Creates a new datalog file.</p>
+
+<p class="Normal-Indent">SELECT_DATALOG</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Selects a new datalog file.</p>
+
+<p class="Normal-Indent">VIEW_DATALOG</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Views the currently selected datalog file.</p>
+
+<p class="Normal-Indent">PRINT_DATALOG</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Prints the currently selected datalog file.<br />&#160;</p>
+
+<h5>Data Sheet File Group</h5>
+
+<p class="Normal-Indent">NEW_DATASHEET</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Creates a new data sheet file.</p>
+
+<p class="Normal-Indent">SELECT_DATASHEET</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Selects a new data sheet file.</p>
+
+<p class="Normal-Indent">EDIT_DATASHEET</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Edits the currently selected data sheet file.</p>
+
+<p class="Normal-Indent">PRINT_DATASHEET</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Prints the currently selected data sheet file.<br />&#160;</p>
+
+<h5>Vector File Group</h5>
+
+<p class="Normal-Indent">NEW_VECTORFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Creates a new digital vector file.</p>
+
+<p class="Normal-Indent">SELECT_VECTORFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Selects a new digital vector file.</p>
+
+<p class="Normal-Indent">EDIT_VECTORFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Edits the currently selected digital vector 
+ file.</p>
+
+<p class="Normal-Indent">PRINT_VECTORFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Prints the currently selected digital vector 
+ file.<br />&#160;</p>
+
+<h5>Auto Correlation File Group</h5>
+
+<p class="Normal-Indent">NEW_CORRFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Creates a new correlation file.</p>
+
+<p class="Normal-Indent">EDIT_CORRFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Edits an existing correlation file.</p>
+
+<p class="Normal-Indent">SELECT_CORRFILE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Selects a different correlation file for a project.<br />&#160;</p>
+
+<h5>Test Program Group</h5>
+
+<p class="Normal-Indent">PROJECT_OPEN</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Selects a new test project (<span style="font-weight: bold;">Select 
+ Test</span> button)</p>
+
+<p class="Normal-Indent">EDIT_STRINGS</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Accesses the editor for the 16 available user strings.</p>
+
+<p class="Normal-Indent">RUN</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Runs the currently selected test program.</p>
+
+<p class="Normal-Indent">DEVELOP</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Enters the test program development environment.</p>
+
+<p class="Normal-Indent">DIAGNOSE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Runs system diagnostics (the <span style="font-weight: bold;">Diagnostics</span> 
+ button).</p>
+
+<p class="Normal-Indent">CALIBRATE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Runs system auto calibration (<span style="font-weight: bold;">Auto 
+ Cal</span> button).</p>
+
+<p class="Normal-Indent">MAINTENANCE</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Accesses the run system calibration edit facility (<span 
+ style="font-weight: bold;">Cal Edit</span> button).</p>
+
+<p class="Normal-Indent">RAIDE</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Runs the RAIDE facility.</p>
+
+<p class="Normal-Indent">CONFIGURATION_HANDLINGEQUIPMENTSETUP_REMEMBERSELECTEDDRIVER</p>
+
+<p class="Normal-Indent-More">Default: 2 (System Engineering Level)<br />
+Purpose: Disables the "Remember Selected Driver" switch.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="4px" style="color: 808080;" />
+
+
+<h4><a name="GROUPS_Section_Descriptions"></a>[GROUPS] Section Descriptions</h4>
+
+<p class="Normal-Indent">Items in this section refer to groups 
+on the main Shell screen (groups are objects enclosed by a box):<br />&#160;</p>
+
+<p class="Normal-Indent">DATALOG_FILE_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Contains objects dealing with a datalog file. Disabling 
+ this group removes the following objects from the Shell main screen:<br />
+<br />
+<u>Grouped Buttons:</u></p>
+
+<ul>
+	
+	<li class="basic">NEW_DATALOG</li>
+	
+	<li class="basic">SELECT_DATALOG</li>
+	
+	<li class="basic">VIEW_DATALOG</li>
+	
+	<li class="basic">PRINT_DATALOG</li>
+</ul>
+<p>&#160;</p>
+<p class="Normal-Indent">DATASHEET_FILE_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Contains objects dealing with a datalog file. Disabling 
+ this group removes the following objects from the Shell main screen:<br />
+<br />
+<u>Grouped Buttons:</u></p>
+
+<ul>
+	
+	<li class="basic">NEW_DATASHEET</li>
+	
+	<li class="basic">SELECT_DATASHEET</li>
+	
+	<li class="basic">EDIT_DATASHEET</li>
+	
+	<li class="basic">PRINT_DATASHEET</li>
+</ul>
+<p>&#160;</p>
+<p class="Normal-Indent">VECTOR_FILE_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineering Level)<br />
+Purpose: Contains objects dealing with a Vector File. Disabling 
+ this group removes the following objects from the main Shell window:<br />
+<br />
+<u>Grouped Buttons:</u></p>
+
+<ul>
+	
+	<li class="basic">NEW_VECTORFILE</li>
+	
+	<li class="basic">SELECT_VECTORFILE</li>
+	
+	<li class="basic">EDIT_VECTORFILE</li>
+	
+	<li class="basic">PRINT_VECTORFILE</li>
+</ul>
+<p>&#160;</p>
+<p class="Normal-Indent">CORR_FILE_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineer Level)<br />
+Purpose: Contains all objects dealing with the correlation function.<br />
+<br />
+<u>Grouped Buttons:</u></p>
+
+<ul>
+	
+	<li class="basic">NEW_CORRFILE</li>
+	
+	<li class="basic">SELECT_CORRFILE</li>
+	
+	<li class="basic">EDIT_CORRFILE</li>
+</ul>
+<p>&#160;</p>
+<p class="Normal-Indent">DIAGNOSTICS_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Contains all objects dealing with system diagnostics.<br />
+<br />
+<u>Grouped Buttons:</u></p>
+
+<ul>
+	
+	<li class="basic">DIAGNOSE 
+ (<span style="font-weight: bold;">Diagnostics</span> button)</li>
+</ul>
+<p>&#160;</p>
+<p class="Normal-Indent">CALIBRATION_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 0 (Operator Level)<br />
+Purpose: Contains all objects dealing with system calibration and maintenance.<br />
+<br />
+<u>Grouped Buttons:</u></p>
+
+<ul>
+	
+	<li class="basic">CALIBRATE 
+ (<span style="font-weight: bold;">Auto Cal</span> button)</li>
+	
+	<li class="basic">MAINTENANCE 
+ (<span style="font-weight: bold;">Cal Edit</span> button)</li>
+</ul>
+<p>&#160;</p>
+<p class="Normal-Indent">RAIDE_GROUP</p>
+
+<p class="Normal-Indent-More">Default: 1 (System Engineer Level)<br />
+Purpose: Contains all objects dealing with the debug tool.<br />
+<br />
+<u>Grouped Buttons:</u> </p>
+
+<ul>
+	<li class="basic">RAIDE</li>
+</ul>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

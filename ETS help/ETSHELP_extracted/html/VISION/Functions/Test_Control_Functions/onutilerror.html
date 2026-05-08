@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>OnUtilError( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="OnUtilError" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="OnUtilError"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">OnUtilError</span>(&#160;)</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px; border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td><p class="TableCode">BOOL</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">retval, OnUtilError();</p></td></tr>
+
+<tr>
+<td><p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">errnum;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">OnUtilError</span>(errnum);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">errnum:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The ETS utility error number that was just generated.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">retval</span>:&#160;If the 
+ user returns TRUE, the utility error is logged to the message handler. If the return value is <span class="CourierSpan">FALSE</span>, the utility 
+ error is ignored.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CUserApp::<span class="CodePink">OnUtilError</span>(<span class="CodeBlue">int</span> errnum)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment" style="margin-left: 75px; margin-right: 5px;">/////////////////////////////////////////////////<br />
+// Ignore Utility Error number 295 (Remote Icom<br />
+// did not respond (icom))<br />
+//</p>
+<p class="CodeBlack"
+	style="margin-left: 75px; margin-right: 5px;"><span class="CodeBlue">if</span>(errnum == <span class="CodeRed">295</span>)</p>
+<p class="CodeBlack"
+	style="margin-right: 5px; margin-left: 102px;"><span class="CodeBlue">return</span> FALSE;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// Ignore the utility error</font></p>
+<p class="CodeBlack"
+	style="margin-top: 0;
+			margin-bottom: 0;
+			margin-left: 75px;
+			margin-right: 5px;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-left: 75px; margin-right: 5px;"><span class="CodeBlue">return</span> TRUE;</p>
+<p class="CodeBlack">}</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2.17</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p><span class="CourierSpan">OnUtilError()</span> lets you take instant 
+ action on a utility error or ignore certain types of utility errors based 
+ on specific needs of an application. The 
+ Test Executive calls this function whenever an ETS Utility error occurs. You can 
+ call <span class="CourierSpan">get_err_msg()</span> to get the text 
+ associated with the error number passed in. See 
+ the <span class="CourierSpan"><a href="../../Utilities/Misc_Utilities/get_err_msg.html">get_err_msg()</a></span> 
+ function for more information.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_control_functions.html">Back to Test Control Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

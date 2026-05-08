@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 41I: DPU High Voltage Attenuator Path Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 41I: DPU High Voltage Attenuator Path Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the high voltage attenuator path on the DPU boards 
+ by measuring a signal with the QTMU.&#160;&#160;It checks every DPU pin 
+ in the system by using the hard-wired connection on the diag. board that 
+ ties each DP pin to the adjacent RP pin.&#160;&#160;For example, DP0 is 
+ connected to RP1 and RP0 is connected to DP1. </p>
+
+<p>&#160;</p>
+
+<p>The test first starts up the adjacent DP pin in the free-running clock 
+ mode at 1&#160;MHz with voltage levels of 0.1&#160;V to 8&#160;V.&#160;&#160;Then, 
+ the DPU pin under test is put into the attenuator path using <span class="CourierSpan">dpinrcvset()</span> with comparator levels of 0.5&#160;V 
+ to 7&#160;V.&#160;&#160;The first TMU of the QTMU board on the same side 
+ of the tester as the DPU is put into the Timer mode, and the 'start' and 
+ 'stop' channels are connected to the RCVH output of the DPU pin under 
+ test.&#160;&#160;Both 'start' and 'stop' are set to POS edge with the 
+ 'stop' set to a holdoff count of '1.'&#160;&#160;A 
+ measurement is taken from the TMU, and it is checked to be the correct 
+ value of 1&#160;&#181;sec. </p>
+
+<p>&#160;</p>
+
+<p>Next, the test puts the DPU pin under test into the I/O mode using <span class="CourierSpan">dpinrcvset()</span>.&#160;&#160;The TMU and adjacent 
+ DPU pin are kept in the same setup as in the first part of the test, and 
+ another measurement is taken from the TMU.&#160;&#160;Here, the test expects 
+ FLT_MAX because the I/O pin should not be connected to the adjacent pin 
+ in free-running mode. </p>
+
+<p>&#160;</p>
+
+<p>Finally, the test switches the DPU pin under test back into the Attenuator 
+ mode but at a higher comparator voltage of 20&#160;V.&#160;&#160;A measurement 
+ is taken again with the TMU, and FLT_MAX is expected because the free-running 
+ clock only goes to 8&#160;V.&#160;&#160;This test is repeated for every 
+ DPU pin in the tester.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_41_digital_integration_test.html">Back to Test 41 - Digital Integration Test</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_41J_Multisite_Grouping_Test.html">Test 41J: Multisite Grouping Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

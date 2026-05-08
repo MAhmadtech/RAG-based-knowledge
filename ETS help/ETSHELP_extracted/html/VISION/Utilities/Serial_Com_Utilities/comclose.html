@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>comclose( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="comclose" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="comclose"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">comclose</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				x-cell-content-align: Center;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	valign=top
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;"
+	valign=top
+	width="450">
+<p class="TableCode">comclose, pd;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">comclose</span>(pd);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				x-cell-content-align: Center;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 650px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	valign=top
+	width="150">
+<p class="CodeBlack"
+	style="margin-bottom: 0;">pd:</p></td>
+<td style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;"
+	valign=top
+	width="650">
+<p class="TableTextProto">Port descriptor handle as returned by a previous successful 
+ call to <span class="CourierSpan">comopen()</span> or -1 to close all 
+ opened channels.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status:</span>&#160;SUCCESS 
+ (0) if the port descriptor is a handle to a currently opened communication 
+ channel; FAILURE (-1) if not.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="left: 0px;
+				top: 344px;
+				width: 650px;"
+		cellspacing="0"
+		width="650">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td nowrap
+	style="width: 100%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: None;
+			border-top-width: 0px;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-bottom-width: 0px;
+			border-left-style: none;"
+	width="100%">
+  <p class="CodeBlack"><span class="CodeBlue">#include</span> <span class="CodeBrick">&lt;stdlib.h&gt;</span></p>
+  <p class="CodeBlack"> <span class="CodeBlue">#include</span> <span class="CodeBrick">"ets500d.h"</span></p>
+  <p class="CodeBlack"> <span class="CodeBlue">#include</span> <span class="CodeBrick">"cdef500d.h"</span></p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;"> // Prototypes:</p>
+  <p class="CodeBlack"> <span class="CodeBlue">void</span> done(<span class="CodeBlue">void</span>);</p>
+  <p class="CodeBlack"><span class="CourierSpan">main()</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">int</span> pd1, pd2;</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">char</span> buf[<span class="CodeRed">80</span>];</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; atexit(done);&#160;<span class="CodeGreen">// However (and  whenever) the </span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// program ends,  be sure to close</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// ANY opened  ports */</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; pd1 = <span class="CodePink">comopen</span>(<span class="CodeRed">1</span>, <span class="CodeRed">4800</span>, <span class="CodeRed">8</span>, <span class="CodeRed">2</span>, <span class="CodeBrick">'N'</span>, NULLPTR);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>(pd1 <span class="CodeRed">0</span>)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; exit(<span class="CodeRed">1</span>);&#160;<span class="CodeGreen">// If the port wouldn't open, die</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; pd2 = <span class="CodePink">comopen</span>(<span class="CodeRed">2</span>, <span class="CodeRed">9600</span>, <span class="CodeRed">8</span>, <span class="CodeRed">1</span>, <span class="CodeBrick">'E'</span>, NULLPTR);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>(pd2 <span class="CodeRed">0</span>)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; exit(<span class="CodeRed">2</span>);&#160;<span class="CodeGreen">// If the port wouldn't open, die</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">comread</span>(pd1, buf, <span class="CodeBlue">sizeof</span>(buf));</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">comwrite</span>(pd2, buf);&#160;<span class="CodeGreen">// Copy an 80-character line</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">//  from COM1 to COM2</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">}</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">void</span> done(<span class="CodeBlue">void</span>)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">comclose</span>(-<span class="CodeRed">1</span>);&#160;<span class="CodeGreen">// Close all opened ports</span></span></p>
+  <p class="CodeBlack">}</p>
+  <p class="CodeBlack">&#160;</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The <span class="CourierSpan">comclose()</span> utility closes the serial 
+ communication channel associated with <span class="CourierSpan">pd</span>.&#160;&#160;Any characters 
+ waiting to be transmitted are discarded.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="serial_communications_utilities.html">Back to the Serial Communications Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

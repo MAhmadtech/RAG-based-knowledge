@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>QPLU Applications</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>QPLU Applications</h2>
+
+<p>&#160;</p>
+
+<h4>General</h4>
+
+<ul>
+	
+	<li class="basic">ADC linearity 
+ testing (both low and high resolution; supports high accuracy devices)</li>
+	
+	<li class="basic">DAC linearity 
+ testing (both low and high resolution; supports high accuracy devices)</li>
+	
+	<li class="basic">General purpose, 
+ high stability, low noise, DC Source and Measure Resource<br />&#160;</li>
+</ul>
+
+<p>&#160;</p>
+
+<h4>Rapid Dither&#8211; Search Algorithm</h4>
+
+<p>The Rapid Dither&#8211; transition search algorithm is a specialized servo 
+ loop for efficient testing of linearity errors of ADCs. It 
+ is made up of four main stages, transition intercept, fast dither, slow 
+ dither, and error sampling. The first three stages progressively 
+ reduce the DUT input voltage step size per DUT conversion. The purpose 
+ of the last stage is to make an accurate determination of the transition 
+ voltage of the ADC under test. Due to the nature of transition noise, 
+ the algorithm is tolerant of conversion errors.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Operating Modes</h4>
+
+<p><i style="font-style: italic;">Ramp Mode</i> &#8211; Moves from code to code 
+ +N after each sample.<i><br />
+Single Code Dither Mode</i> &#8211; Executes Rapid &#8211; Dither&#8211; on a single code, 
+ then stops. <i><br />
+Multi-Code Dither Mode</i> &#8211; Executes Rapid &#8211; Dither&#8211; on the code-under-test 
+ table without software intervention.<i><br />
+Continuous Dither Mode</i> &#8211; Executes Rapid &#8211; Dither&#8211; on a code, then dithers 
+ continuously on slow dither. <br />
+&#160;&#160;&#160; &#8211;&gt; This mode assumes external measurement of -Vin 
+ and is typically used for debugging.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Rapid Dither&#8211; Error Conditions</h4>
+
+<p>A small number of error conditions can occur during linearity 
+ testing. If a DUT is not functioning properly, the DSP algorithm 
+ must detect and report these possible errors.</p>
+
+<ul>
+	
+	<li class="basic">Railed dither 
+ DAC</li>
+	
+	<li class="basic">Sparkle code</li>
+	
+	<li class="basic">Missing code</li>
+	
+	<li class="basic">Unlocked 
+ condition (failure to locate desired code transition)<br />&#160;</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="QPLU_Calibration_Methodology"></a>Calibration Methodology</h4>
+
+<p>The QPLU is designed to be a high accuracy, high stability resource. However, the unique demands of ADCs require local buffering of the QPLU 
+ signal. Because the local buffer can introduce errors, scaling, 
+ or even inversions, Eagle Vision<span style="vertical-align: Super; font-size: 6pt;">TM</span> software includes all 
+ the necessary software commands to recalibrate the QPLU at the DUT board 
+ level. These correction factors are stored and applied to all measurements 
+ before being returned to the user. This DUT-level calibration data 
+ is temporary, and is deleted on exiting the application.<br />
+<br />
+Calibration time varies depending on many factors 
+ such as table size and the number of sites. Eagle Vision<span style="vertical-align: Super; font-size: 6pt;">TM</span> 
+ software has been optimized to calibrate only what is required for each 
+ application, creating minimal down time. A quad site application 
+ can be calibrated in as little as 1 to 3 minutes. To maintain traceability, 
+ the QPLU requires frequent calibration. The approximately 1 ppm 
+ accuracy specification is only guaranteed for a 24-hour period. 
+ After this time, DUT board recalibration is required to eliminate any 
+ component drift within the QPLU. The end user determines the 
+ recalibration interval, and the QPLU does not track this time. Therefore, 
+ take care to ensure periodic recalibration. Generally, 
+ this DUT-level calibration is performed at application initialization and periodically thereafter by creating a countdown timer in 
+ the code. You should expect DUT-level calibration when 
+ programs using a QPLU are initialized.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="QPLU.html">Back 
+ to Quad Precision Linearity Unit (QPLU) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Specifications/QPLU_Specifications.html">Specifications </a></p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

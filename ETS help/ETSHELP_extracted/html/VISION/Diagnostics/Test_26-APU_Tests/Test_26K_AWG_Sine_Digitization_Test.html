@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 26K: AWG Sine Digitization Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 26K: AWG Sine Digitization Test</h2>
+
+<p>&#160;</p>
+
+<p>Loads a sine wave into the AWG module's RAM and forces it out as current 
+ and voltage waveforms.&#160;&#160;Digitizes the output sine waveform at 
+ various frequencies and compares it to the one it forced.&#160;&#160;The 
+ voltage tests calculate a buffer of 4096 values from the function equation:</p>
+
+<p class="Normal-Indent">30 * sin(x * PI / 180) (x = 0 to 4096)<br />&#160;</p>
+
+<p>while the current test calculates a buffer of 4096 values from the function 
+ equation:</p>
+
+<p class="Normal-Indent">100 * sin(x * PI / 180) (x = 0 to 4096)<br />&#160;</p>
+
+<h5>Level 1:</h5>
+
+<p class="Normal-Indent">FVAWG mode, '4096' pattern, 20&#160;kHz, <span class="CourierSpan">blockread(pos, 4096)</span> used to read data.&#160;&#160;FVAWG 
+ mode, '1024' pattern, 20&#160;kHz, <span class="CourierSpan">blockread(pos, 
+ -1)</span> used to read data.&#160;&#160;FIAWG mode, '1024' pattern, 20&#160;kHz, 
+ <span class="CourierSpan">blockread(pos, 1024)</span> used to read data</p>
+
+<h5>Level 2:</h5>
+
+<p class="Normal-Indent">In addition to Level 1 tests, FVAWG mode, '1024' 
+ pattern, 10&#160;kHz, <span class="CourierSpan">blockread(pos, 1024)</span> 
+ used to read data.</p>
+
+<h5>Level 3:</h5>
+
+<p class="Normal-Indent">In addition to Level 1 and 2 tests, FVAWG mode, 
+ '100' pattern, 1&#160;kHz,<span class="CourierSpan"> blockread(pos, 100)</span> 
+ used to read data.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_26_analog_pin_unit_apu.html">Back to Test 26 - Analog Pin Unit (APU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_26L_AWG_Looping_and_Start_Location_Test.html">Test 26L: AWG Looping and Start Location Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

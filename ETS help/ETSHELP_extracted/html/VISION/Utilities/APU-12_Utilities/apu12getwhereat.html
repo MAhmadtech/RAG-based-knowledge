@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>apu12getwhereat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="apu12getwhereat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="apu12getwhereat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">apu12getwhereat</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"	width="30%">
+<p class="TableCode">double</p></td>
+<td style="width: 70%;"	width="70%">
+<p class="TableCode"><span class="CodePink">apu12getwhereat</span>() retVal;</p></td></tr>
+
+<tr valign="top">
+<td><p class="TableCode">int</p></td>
+<td><p class="TableCode">pin, thresholdNum;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">retVal = <span class="CodePink">apu12whereat</span>(pin, thresholdNum);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pin</p></td>
+<td colspan="2" rowspan="1"><p class="TableTextProto">The APU-12 pin to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 479 and 1024 &#8211; 32767 for groups of 
+ pins. -1 sets all APU-12 pins.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">thresholdNum</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The first or second whereat search.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid values are APU12_THRESHOLD1 = 1, APU12_THRESHOLD2 = 2.<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">A sample point number where the programmed value 
+ was found in the digitized data. FLT_MAX 
+ is returned if the value was not found.</p>
+
+<p class="Normal-Indent">For group measurements, the returned value is from 
+ the first APU-12 pin in the group. All 
+ group results are obtained using <span class="CourierSpan"><a href="../MS_Group_Utilities/groupgetresults.html">groupgetresults()</a></span>.</p>
+
+<p class="Normal-Indent">FLT_MAX is also returned on a utility error.</p>
+
+<p class="Normal-Indent">The following error codes are checked:</p>
+<!--(Table)=========================================================-->
+<p><span class="CourierSpan">retVal</span>:</p>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p>See the <a href="../Misc_Utilities/onerr.html" class="CourierSpan">onerr()</a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Force a static voltage on APU-12 pin 0 and digitize 
+ the current.</p>
+<p class="CodeBlack"><span class="CodePink">apu12set</span>(0, APU12_FV, 5.0, APU12_10V, APU12_10MA, APU12_PIN_TO_VI);</p>
+<p class="CodeBlack"><span class="CodePink">apu12adcmode</span>(0, APU12_MI_1X, 1);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Setup the whereat functionality to find the value 
+ at 1.5mA.</p>
+<p class="CodeBlack"><span class="CodePink">apu12setwhereat</span>(0, 10, 30, 1.5, APU12_BELOW_THRESH);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Connect the clock to the APU-12 pin. The MCU frequency 
+ and mode</p>
+<p class="CodeComment">// have already been set up in UserInit.</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(MCU_CH0, <span class="CodeBrick">&quot;Apu12_0&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Create a sequence to digitize 100 points.</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(MCU_CH0, <span class="CodeBrick">&quot;seq1&quot;</span>, <span class="CodeBrick">&quot;100 on&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Run the pattern.</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;seq1&quot;</span>, NULL);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the sample point number where 1.5 mA was found 
+ in the digitized data.</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">sample</span> 
+ = <span class="CodePink">apu12getwhereat</span>(0, APU12_THRESHOLD1);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">RESULTS_STR <span class="CodeGray">results1</span>[NUM_SITES], <span class="CodeGray">results2</span>[NUM_SITES];</p>
+<p class="CodeBlack"><span class="CodePink">groupset</span>(1800, <span class="CodeBrick">&quot;ICC GP&quot;</span>, <span class="CodeBrick">&quot;Apu12_0, Apu12_12&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Force a static voltage on the APU-12 group and digitize the current.</p>
+<p class="CodeBlack"><span class="CodePink">apu12set</span>(1800, APU12_FV, 5.0, APU12_10V, APU12_10MA, APU12_PIN_TO_VI);</p>
+<p class="CodeBlack"><span class="CodePink">apu12adcmode</span>(1800, APU12_MI_1X, 1);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set up the whereat functionality to find values at 1.5 mA and 3.0 mA.</p>
+<p class="CodeBlack"><span class="CodePink">apu12setwhereat</span>(1800, 10, 30, 1.5, APU12_BELOW_THRESH, 50, 75, 3.0, APU12_ABOVE_THRESH);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Connect the clock to the APU-12 pins.</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(MCU_CH0, <span class="CodeBrick">&quot;Group1800&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Create a sequence to digitize 100 points.</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(MCU_CH0, <span class="CodeBrick">&quot;seq1&quot;</span>, <span class="CodeBrick">&quot;100 on&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Run the pattern.</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">&quot;seq1&quot;</span>, NULL);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the sample point number where 1.5 mA was found in the digitized data.</p>
+<p class="CodeBlack"><span class="CodePink">apu12getwhereat</span>(1800, APU12_THRESHOLD1);</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results1</span>, NUM_SITES);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the sample point number where 3.0 mA was found in the digitized data.</p>
+<p class="CodeBlack"><span class="CodePink">apu12getwhereat</span>(1800, APU12_THRESHOLD2);</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results2</span>, 
+ NUM_SITES);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">apu12getwhereat</span><span class="CourierSpan">()</span> 
+ utility returns the sample point number where a measured value was found in digitized data. The 
+ whereat search values are programmed into the specified APU-12 pin with the <a href="apu12setwhereat.html"><span class="CourierSpan">apu12setwhereat()</span></a> 
+ utility.</p>
+
+<p>&#160;</p>
+
+<p>If the '<span class="CourierSpan">pin</span>' 
+ parameter is in the range of 0 &#8211; 479, a single APU-12 pin is programmed 
+ if it is present in the tester. If 
+ '<span class="CourierSpan">pin</span>' is in 
+ the range of 1024 &#8211; 32767, it represents a group number 
+ set using a <a href="../MS_Group_Utilities/groupset.html"><span class="CourierSpan">groupset()</span></a> 
+ call. All 
+ APU-12 pins in the group that are in the tester and are a members of an active site are programmed. Use 
+ the <a href="../../Functions/Multisite_Functions/msGroupSite.html"><span class="CourierSpan">msGroupSite()</span></a> 
+ TestMain function to assign APU-12 pins to sites. If 
+ '<span class="CourierSpan">pin</span>' is -1, 
+then all APU-12 pins present in the tester are programmed.</p>
+
+<p>&#160;</p>
+
+<p>The '<span class="CourierSpan">thresholdNum</span>' 
+ parameter specifies whether to return the results from the first or second 
+ hardware whereat search. The 
+ constant FLT_MAX is returned when no data points can be found that 
+pass through the search value.</p>
+
+<p>&#160;</p>
+
+<p>If the '<span class="CourierSpan">pin</span>' value is a group, <span class="CodePink">apu12getwhereat</span><span class="CourierSpan">()</span> 
+ performs the whereat search on every resource in the group and puts 
+ the results in the utility buffer space that <a href="../MS_Group_Utilities/groupgetresults.html"><span class="CourierSpan">groupgetresults()</span></a> 
+ returns.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="APU-12_Utilities.html">Back to Analog Pin Unit 12 (APU-12) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

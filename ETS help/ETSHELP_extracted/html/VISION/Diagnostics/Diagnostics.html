@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Diagnostics</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<style type="text/css">
+<!--
+.style2 {font-size: 14pt}
+-->
+</style>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p>&#160;</p>
+
+<p class="Chapter">Diagnostics</p>
+
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h2>Introduction</h2>
+
+<p>The diagnostic program for the ETS Family of Testers identifies failures 
+ down to the board level.<br />
+<br />
+This topic describes the basic steps in the diagnostic procedure, lists 
+ and describes the diagnostic tests (including test dependencies), and 
+ explains how to interpret the results of diagnostic procedures.<br />
+<br />
+For more information on the ETS Shell, see <a href="../Shell/Shell.html">Shell</a>. For 
+ information on resources mentioned in this section, see <a href="../Resources/Resources_Help_Topics.html">Resources</a>. For 
+ additional support, contact ETS support by e-mail: PSG_Helpdesk@teradyne.com.</p>
+
+<p>&#160;</p>
+<table class="util_declarations" cellpadding="2" cellspacing="0" style="width: 950px;" width="950">
+<col width="25%" />
+<col width="75%" />
+
+<tr valign="top">
+<td
+	width="25%" style="width: 25%;">
+<ul class="cellist">
+<li class="cellbullet"><a href="Installing_the_Diagnostic_Board.html">Installing the Diagnostic Board</a></li>
+<li class="cellbullet"><a href="Diag_Overview.html">Getting Started</a></li>
+<li class="cellbullet"><a href="Diag_Config_Editor.html">Configuration Editor</a></li>
+<li class="cellbullet"><a href="Diagnostic_System_the.html">The Diagnostic System</a></li>
+<li class="cellbullet"><a href="Diagnostic_Test_Descriptions.html">Test Descriptions</a></li>
+<li class="cellbullet"><a href="Diag_Test_Results.html">Test Results</a></li>
+<li class="cellbullet"><a href="Exiting_Diagnostics.html">Exiting Diagnostics</a></li>
+</ul></td>
+<td	width="75%" style="width: 75%;">
+<p class="CenteredFigureLabel">Diagnostic DIBs</p>
+
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 700px;" width="700">
+<col width="17%" />
+<col width="11%" />
+<col width="10%" />
+<col width="11%" />
+<col width="11%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 17%;"
+width="17%">
+<p class="TableHeadProto">System    <span class="style2">&#8594;</span><br />
+      Equipment <span class="style2">&#8595;</span></p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-<br />500(/D)</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-564</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-200,<br />
+  ETS-300</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-364,<br />
+  ETS-364B,<br />
+  ETS-600</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Single Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Dual (Bridged) Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-<br />
+  200T</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-<br />200T/FT</p></th>
+</tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">ASM1708<sup>1</sup></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">ASM2209<sup>1</sup></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">ASM3006</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">ASM3606</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  
+  <tr>
+    <td class="basicell"><p class="TableTextProto">ASM5167</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  
+  <tr>
+    <td class="basicell"><p class="TableTextProto">ASM5107</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+</table>
+<p>&#160;1: Retired - not available for new purchase.</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../System_Software.html">Back to 
+ System Software </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">4.0 [EV 2015A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

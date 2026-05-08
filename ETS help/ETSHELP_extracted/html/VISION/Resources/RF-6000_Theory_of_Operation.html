@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>RF-6000 Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>RF-6000 Theory of Operation</h1>
+
+<p>&#160;</p>
+
+<h2>Source</h2>
+
+<p>The RF-6000 source section consists of the system source, the Source Distribution Module (SDM), and the Dual Source Module (DSM).</p>
+<p>The SDM (Figure 1) splits the RF source into up to eight paths. The signal is conditioned for coarse power leveling and then supplied to the DSM.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/rf6k_sourcedistmodule_combiner_blkdiag.png" alt="image" /></p>
+
+
+<p class="CenteredFigureLabel">Figure 1 - Source Distribution Module Diagram</p>
+
+
+<p class="CenteredFigureLabel">&#160;</p>
+<p>The DSM (Figure 2) performs fine power leveling, port-to-port leveling, and combines the two system sources. This architecture preserves the electromechanical attenuator relays in the system source resources.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/rf6k_dualsourcemodule_blkdiag.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Dual Source Module Diagram</p>
+
+<p>&#160;</p>
+
+<h2>Measure</h2>
+
+<p>Figure 3 is a block diagram of the measurement section of the 
+ RF Resource. 
+ The 
+ measurement section consists of the Quad Down-Converter (QDC), the Local Oscillator Distribution Module (LODM), the QDC Mux, and the Quad High Speed Digitizer (QHSU). The QDC is a four channel down-converter operating in a selectable single or dual down-conversion mode.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/rf6k_downconverter_overview.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; RF-6000 Measurement Section</p>
+
+<p>&#160;</p>
+
+<p>The four down-converter channels operate in parallel by sharing Local Oscillator (LO) signal generators. The LO for the first IF stage is distributed through the LODM. The LODM splits the signal from the RF signal generator and amplifies it to make up losses in the splitting operation. The LODM has six outputs, two of which go to each QDC module. Thus, each LODM can support three QDC modules.</p>
+<p>The QHSU is an 80 Msps 14-bit/1 Msps 16-bit digitizing resource. It samples outputs from the QDC and makes a number of DSP functions available for signal post-processing.</p>
+<p>&#160;</p>
+
+<h2>Calibration/Diagnostics Module</h2>
+
+<p>The Calibration/Diagnostics Module attaches to the test head for calibration 
+ and troubleshooting. Source 
+ calibration is performed using an external, NIST-traceable RF power meter. Once the 
+ source levels are verified at the DUT interface, they are connected back 
+ to the down-converter using switches inside the Calibration/Diagnostics 
+ Module. The 
+ down-converter is then calibrated at each of its input ranges and IF bandwidths.<br />
+<br />
+The Focused Calibration feature allows calibration at the specific 
+ frequency of DUT operation for increased accuracy. User 
+ frequencies are entered into a text file and calibration points are added 
+ at these specific frequencies in addition to the standard calibration 
+ frequencies.<br />
+<br />
+During diagnostics, the external RF power meter is connected to verify operation of the ports.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000.html">Back to RF-6000 Source/Measure Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Specifications/RF-6000_Specifications.html">RF-6000 Specifications</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision </p>
+<p class="SectionRevisionNumber">1.0 [2008B]</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

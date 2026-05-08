@@ -1,0 +1,5029 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hpuawgstructloader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hpuawgstructloader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hpuawgstructloader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hpuawgstructloader</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hpuawgstructloader</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pos, mode, vrange, size;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*name;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">HPUAWG_PAT_VI_CNTRL_STR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*pattern;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hpuawgstructloader</span>(<font color="#696969">pos, name, mode, vrange, pattern, size</font>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of the pin or group of pins to be programmed.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">The name is a string defined in the Pin Map Editor (PME). If you are not using the PME to map your pins, then the default value format is HPU_#, where # is the pin number defined in config.ets. No default value. Value of -1 sets all HPUs.<br />
+  &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">name</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The name of the pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">The name to supplt to <span class="CourierSpan">hpuawgselect()</span>. NULLPTR is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">mode</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The initial mode for the HPU pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are:</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="x-cell-content-align: Center;
+				border-spacing: 0px;
+				margin-left: 25px;
+				float: alignleft;
+				width: 375px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="375">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 2px;
+			border-top-color: #000000;
+			border-top-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_CLEAR = -1</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-width: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_DRV_16BIT = 0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_DRV_16BIT = 8</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_DRV_18BIT = 1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_DRV_18BIT = 9,</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_FV = 4</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_FV = 12,</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_FI = 5</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_FI = 13</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-color: #000000;
+			border-right-width: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">vrange</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The voltage range to use.&#160;&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto"><strong><u>Valid vrange:</u></strong></p>
+<p class="TableTextProto" style="font-style:italic;">High Current Path:</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">For Driver modes -</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_30V = 2<br />HPU_10V = 3</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">For V/I modes -</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_75V = 1<br />HPU_30V = 2<br />HPU_10V = 3</p>
+<p class="TableTextProto" style="font-style:italic;">Low Current Path:</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">For Driver modes -</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_30V = 2<br />HPU_10V = 3</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">For V/I modes -</p>
+					<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_100V = 0<br />HPU_30V = 2<br />HPU_10V = 3.</p>
+	<p class="TableHeadLeftProto">NOTE: The current range is determined by 
+ bits D0-D5 of the Pattern-Based VI control bits. <br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pattern</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to an array of structures of the type HPUAWG_PAT_VI_CNTRL_STR.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">This structure is defined in \ets\bin\cdef500d.h, and 
+ it contains pattern data as well as pattern-based VI control bits.<br />
+The pattern portion to load is in volts or milliamps.<br />
+The control portion is an integer representing the VI control.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">size</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The number of elements in the <span class="CourierSpan">pattern</span> array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid range is 0 to 65536.<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 = operation successful, nonzero = failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 800px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">// Declare a structure called "AWG_VI_Control," 
+ which provides the</p>
+<p class="CodeComment">// informational placeholder needed to run pattern-based 
+ tests.</p>
+<p class="CodeBlack"><span class="CodeBlue">struct AWG_VI_Control</span></p>
+<p class="CodeBlack"><font color="black">{</font></p>
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 75px;
+				width: 75%;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="75%">
+<col style="width: 30%;" />
+<col style="width: 15%;" />
+<col style="width: 55%;" />
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// Force </p></td>
+<td style="width: 15%;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 55%;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">SHORT</span> <font color="#696969">force_mode;</font></p></td>
+<td style="width: 15%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D12</p></td>
+<td style="width: 55%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">USHORT</span> <font color="#696969">fstart_step;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Step where the forcing 
+ value begins</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">USHORT</span> <font color="#696969">fend_step;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Step where the forcing 
+ value ends</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">DOUBLE</span> <font color="#696969">force_value;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// the forcing value 
+ </p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">SHORT</span> <font color="#696969">irange;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D0-D5</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// the current range 
+ for this slice</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// Measure </p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">USHORT</span> <font color="#696969">mstart_step;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D13</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Step where measure 
+ begins</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">USHORT</span> <font color="#696969">mend_step;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D13</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Step where measure 
+ ends</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">SHORT</span> <font color="#696969">vmeas_gain;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D6-D7</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Gain in measure voltage</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">SHORT</span> <font color="#696969">imeas_gain;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D8-D9</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Gain in measure current</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">SHORT</span> <font color="#696969">notch_vfilter;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D10</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Notch Voltage Filter 
+ On/Off</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeBlue">SHORT</span> <font color="#696969">notch_ifilter;</font></p></td>
+<td style="width: 15%;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="15%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">//D11</p></td>
+<td style="width: 55%;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="55%">
+<p class="CodeComment" style="margin-left: 10px; margin-right: 5px;">// Notch Current filter 
+ On/Off</p></td></tr>
+</table>
+<p class="CodeBlack"><font color="black">};</font></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Fill in the information for your tests.....</p>
+<p class="CodeComment">// The defines used in the structure members are 
+ declared in cdef500d.h</p>
+<p class="CodeComment">// Using structure declared above create "Test_Pat[]"</p>
+<p class="CodeBlack">MLOCAL <span class="CodeBlue">struct AWG_VI_Control Test_Pat</span><font color="black">[] =</font></p>
+<p class="CodeBlack"><font color="black">{ </font></p>
+<p class="CodeComment" style="margin-left: 75px;">// SLICE #1 </p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><font color="black">{</font></p>
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				border-left-style: Solid;
+				border-left-width: 0px;
+				border-right-style: Solid;
+				border-right-width: 0px;
+				border-top-style: Solid;
+				border-top-width: 0px;
+				border-bottom-style: Solid;
+				border-bottom-width: 0px;
+				margin-left: 100px;
+				width: 625px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="625">
+<col style="width: 22.5%;">
+<col style="width: 11%;">
+<col style="width: 11%;">
+<col style="width: 11%;">
+<col style="width: 22.5%;">
+<col style="width: 11%;">
+<col style="width: 11%;">
+
+<tr valign="top">
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="22.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// force mode</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fstart</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fstop</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fvalue</p></td>
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="22.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">irange</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">mstart</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">mstop</p></td></tr>
+
+<tr valign="top">
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_FV,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">0</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">99</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">30.0</span>,</p></td>
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_1A,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">19</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">89</span>,</p></td></tr>
+
+<tr valign="top">
+<td colspan="7"
+	rowspan="1"
+	style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="100%">
+<p>&#160;</p></td>
+
+
+
+
+
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// vmeas gain</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 22%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">imeas gain</p></td>
+
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_VMEAS_1X,</p></td>
+
+<td colspan="3"
+	rowspan="1"
+	style="width: 44.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="44.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IMEAS_1X,</p></td>
+
+
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="7"
+	rowspan="1"
+	style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="100%">
+<p>&#160;</p></td>
+
+
+
+
+
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// vfilter</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 22%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">ifilter</p></td>
+
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IFIL_ON</p></td>
+
+<td colspan="3"
+	rowspan="1"
+	style="width: 44.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="44.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IFIL_ON</p></td>
+
+
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+</table>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><font color="black">},</font><br />
+						&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">// SLICE #2 </p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><font color="black">{ </font></p>
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				border-left-style: Solid;
+				border-left-width: 0px;
+				border-right-style: Solid;
+				border-right-width: 0px;
+				border-top-style: Solid;
+				border-top-width: 0px;
+				border-bottom-style: Solid;
+				border-bottom-width: 0px;
+				margin-left: 100px;
+				width: 625px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="625">
+<col style="width: 22.5%;">
+<col style="width: 11%;">
+<col style="width: 11%;">
+<col style="width: 11%;">
+<col style="width: 22.5%;">
+<col style="width: 11%;">
+<col style="width: 11%;">
+
+<tr valign="top">
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="22.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// force mode</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fstart</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fstop</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fvalue</p></td>
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="22.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">irange</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">mstart</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">mstop</p></td></tr>
+
+<tr valign="top">
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_FI,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">100</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">199</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">80.0</span>,</p></td>
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_100MA,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">124</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">189</span>,</p></td></tr>
+
+<tr valign="top">
+<td colspan="7"
+	rowspan="1"
+	style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="100%">
+<p>&#160;</p></td>
+
+
+
+
+
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// vmeas gain</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 22%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">imeas gain</p></td>
+
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_VMEAS_1X,</p></td>
+
+<td colspan="3"
+	rowspan="1"
+	style="width: 44.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="44.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IMEAS_1X,</p></td>
+
+
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="7"
+	rowspan="1"
+	style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="100%">
+<p>&#160;</p></td>
+
+
+
+
+
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// vfilter</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 22%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">ifilter</p></td>
+
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_VFIL_ON,</p></td>
+
+<td colspan="3"
+	rowspan="1"
+	style="width: 44.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="44.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IFIL_ON</p></td>
+
+
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+</table>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><font color="black">}, </font><br />
+						&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">// SLICE #3 </p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><font color="black">{ </font></p>
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				border-left-style: Solid;
+				border-left-width: 0px;
+				border-right-style: Solid;
+				border-right-width: 0px;
+				border-top-style: Solid;
+				border-top-width: 0px;
+				border-bottom-style: Solid;
+				border-bottom-width: 0px;
+				margin-left: 100px;
+				width: 625px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="625">
+<col style="width: 22.5%;" />
+<col style="width: 11%;" />
+<col style="width: 11%;" />
+<col style="width: 11%;" />
+<col style="width: 22.5%;" />
+<col style="width: 11%;" />
+<col style="width: 11%;" />
+
+<tr valign="top">
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="22.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// force mode</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fstart</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fstop</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">fvalue</p></td>
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="22.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">irange</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">mstart</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;"
+	width="11%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">mstop</p></td></tr>
+
+<tr valign="top">
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_FI,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">200</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">299</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">5.0</span>,</p></td>
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_10MA,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">229</span>,</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;"><span class="CodeRed">289</span>,</p></td></tr>
+
+<tr valign="top">
+<td colspan="7"
+	rowspan="1"
+	style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="100%">
+<p>&#160;</p></td>
+
+
+
+
+
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// vmeas gain</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 22%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">imeas gain</p></td>
+
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_VMEAS_1X,</p></td>
+
+<td colspan="3"
+	rowspan="1"
+	style="width: 44.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="44.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IMEAS_1X,</p></td>
+
+
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="7"
+	rowspan="1"
+	style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="100%">
+<p>&#160;</p></td>
+
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">// vfilter</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 22%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22%">
+<p class="CodeComment" style="margin-left: 5px; margin-right: 5px;">ifilter</p></td>
+
+<td style="width: 22.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="22.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 33.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-width: 0px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="33.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_VFIL_ON,</p></td>
+
+<td colspan="3"
+	rowspan="1"
+	style="width: 44.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="44.5%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">HPU_VICNTRL_IFIL_ON</p></td>
+
+
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td>
+<td style="width: 11%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-width: 0px;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;"
+	width="11%">
+<p class="CodeBlack"
+	style="margin-left: 5px; margin-right: 5px;">&#160;</p></td></tr>
+</table>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><font color="black">}, </font></p>
+<p class="CodeComment" style="margin-left: 75px;">// Add more slices here...</p>
+<p class="CodeBlack">};
+<p>&#160;</p>
+<p class="CodeComment">// Declare a structure called "awg_data" 
+ to be filled in during userinit() using</p>
+<p class="CodeComment">// "Test_Pat[]" from above</p>
+<p class="CodeBlack">MLOCAL HPUAWG_PAT_VI_CNTRL_STR <span class="CodeGray">awg_data</span>[<span class="CodeRed">3072</span>];</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">//////////////// </p>
+<p class="CodeComment25pxIndent">// Create the Pattern and Control data to 
+ load into the HPU</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span> (slice = <span class="CodeRed">0</span>; slice &lt; (<span class="CodeBlue">sizeof</span> (<span class="CodeBlue">Test_Pat</span>) / <span class="CodeBlue">sizeof</span> (<span class="CodeBlue">struct AWG_VI_Control</span>));</p>
+<p class="Code25pxIndent">slice++)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span> (step = <span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fstart_step</font>; step &lt;= <span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fend_step</font>;step++)</p>
+<p class="Code50pxIndent">{</p>
+<p class="CodeComment50pxIndent">// the pattern data </p>
+<p class="Code50pxIndent"><span class="CodeGray">awg_data</span>[step].<span class="CodeGray">pattern</span> = <span class="CodeBlue">Test_Pat</span>[slice].<span class="CodeGray">force_value</span>;</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">// create the control data word</p>
+<p class="Code50pxIndent"><span class="CodeGray">awg_data</span>[step].<span class="CodeGray">control</span> = <span class="CodeBlue">Test_Pat</span>[slice].<span class="CodeGray">irange</span> |</p>
+<p class="Code75pxIndent"><span class="CodeBlue">Test_Pat</span>[slice].<span class="CodeGray">vmeas_gain</span> |</p>
+<p class="Code75pxIndent"><span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">imeas_gain</font> |</p>
+<p class="Code75pxIndent"><span class="CodeBlue">Test_Pat</span>[slice].<span class="CodeGray">force_mode</span> |</p>
+<p class="Code75pxIndent"><span class="CodeBlue">Test_Pat</span>[slice].<span class="CodeGray">notch_vfilter</span> |</p>
+<p class="Code75pxIndent"><span class="CodeBlue">Test_Pat</span>[slice].<span class="CodeGray">notch_ifilter</span>;</p>
+<p class="Code50pxIndent">}</p>
+<p class="CodeComment25pxIndent">// Go back and set the first and last 2 
+ steps of the slice to force 0.0 to avoid</p>
+<p class="CodeComment25pxIndent">// switching between 
+ functions with the DAC programmed...</p>
+<p class="Code25pxIndent"><font color="#696969">awg_data</font>[<span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fstart_step</font>].<font color="#696969">pattern</font> = <span class="CodeRed">0.0</span>;</p>
+<p class="Code50pxIndent"><font color="#696969">awg_data</font>[<span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fstart_step</font>+<span class="CodeRed">1</span>].<font color="#696969">pattern</font> = <span class="CodeRed">0.0</span>;</p>
+<p class="Code50pxIndent"><font color="#696969">awg_data</font>[<span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fend_step</font>].<font color="#696969">pattern</font> = <span class="CodeRed">0.0</span>;</p>
+<p class="Code50pxIndent"><font color="#696969">awg_data</font>[<span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fend_step</font>-<span class="CodeRed">1</span>].<font color="#696969">pattern</font> = <span class="CodeRed">0.0</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">// Set the Measure enable Bit to create 
+ potential time slices </p>
+<p class="Code50pxIndent"><span class="CodeBlue">for</span> (step <span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">mstart_step</font>; step &lt;= <span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">mend_step</font>; step++)</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><font color="#696969">awg_data</font>[step].<font color="#696969">control</font> |= <font color="purple">HPU_VICNTRL_MEAS_EN</font>;</p>
+<p class="Code50pxIndent">&#160;</p>
+<p class="Code50pxIndent">total_steps1 += (<span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fend_step</font> - <span class="CodeBlue">Test_Pat</span>[slice].<font color="#696969">fstart_step</font> + <span class="CodeRed">1</span>);</p>
+<p class="Code50pxIndent">} </p>
+<p class="CodeComment">// Load the pattern and control into the AWG and 
+ Control RAM </p>
+<p class="CodeComment">// HPU Resources at positions 10 and 20 were grouped 
+ in UserInit using the define </p>
+<p class="CodeComment">// PIN0=256 and the groupset() utility. </p>
+<p class="CodeBlack"><span class="CodePink">hpuawgstructloader</span>(<font color="#696969">PIN0</font>, "VI Test1", HPU_FV, <font color="purple">HPU_30V</font>, <font color="#696969">awg_data</font>, total_steps1);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodePink">UserTest</span>1(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{ </p>
+<p class="CodeComment" style="margin-left: 75px;">// Set up the master clock </p>
+<p class="Code50pxIndent"><span class="CodePink">hpuset</span>(<font color="#696969">PIN0</font>, HPU_LO_FVAWG, <span class="CodeRed">0.0</span>, <font color="purple">HPU_30V</font>, <font color="purple">HPU_2MA</font>);</p>
+<p class="Code50pxIndent"><span class="CodePink">hpuawgselect</span>(<font color="#696969">PIN0</font>, "VI Test1");|</p>
+<p class="Code50pxIndent">&#160;</p>
+<p class="Code50pxIndent"><span class="CodePink">mclkstart</span>(<font color="purple">MCLK_SGL</font>, <span class="CodeRed">0</span>);</p>
+<p class="Code50pxIndent"><span class="CodePink">mclkstop</span>();</p>
+<p class="Code50pxIndent">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">// Now go get the voltage and current data 
+ from each slice </p>
+<p class="Code50pxIndent"><span class="CodeBlue">for</span> (slice = <span class="CodeRed">0</span>; slice &lt; (<span class="CodeBlue">sizeof</span> (<span class="CodeBlue">Test_Pat</span>) / <span class="CodeBlue">sizeof</span> (<span class="CodeBlue">struct AWG_VI_Control</span>)); slice++)</p>
+<p class="Code50pxIndent">{ </p>
+<p class="CodeComment" style="margin-left: 100px;">// Slices are 1-based... </p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodePink">hpumvaccum</span>(<font color="#696969">PIN0</font>, slice + <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodePink">groupgetresults</span>(results, <font color="#696969">NUM_SITES</font>);</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodePink">msLogResultAll</span>(<font color="#696969">DSIndex</font>, results, <font color="#696969">NUM_SITES</font>, <span class="CodeRed">0</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><font color="#696969">hpumiaccum(PIN0</font>, slice + <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodePink">groupgetresults</span>(results, <font color="#696969">NUM_SITES</font>);</p>
+<p class="CodeBlack"
+	style="margin-left: 100px;"><span class="CodePink">msLogResultAll</span>(<font color="#696969">DSIndex</font>, results, <font color="#696969">NUM_SITES</font>, <span class="CodeRed">0</span>, <span class="CodeRed">1</span>);</p>
+<p class="Code50pxIndent">} </p>
+<p class="Code50pxIndent"><span class="CodeBlue">return</span> <font color="purple">SUCCESS</font>;</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p class="NOTE--Text">NOTE: This utility can be used with the AWG Editor 
+ tool.&#160;&#160;The 
+ AWG Editor can be invoked from the ACE dialog window for this utility.</p>
+
+<p>This utility is used for Pattern-Based VI Control Testing.&#160;&#160;It 
+ loads multiple patterns into the AWG as well as the control information 
+ for changing VI setups while the AWG pattern is running.&#160;&#160;The 
+ number of steps loaded may not exceed 64K.&#160;&#160;If 
+ the '<span class="CourierSpan">pos</span>' 
+ parameter is -1 then all HPUs present will be programmed.&#160;&#160;If 
+ a group '<span class="CourierSpan">pos</span>' 
+ is used, all valid resources in the group will be programmed.&#160;&#160;The 
+ values in the pattern data array are range checked with any values in 
+ the pattern outside of the allowed range causing a utility error.</p>
+
+<p>&#160;</p>
+
+<p>The '<span class="CourierSpan">name</span>' 
+ parameter is a character string that identifies each pattern.&#160;&#160;Use 
+ <span class="CourierSpan">hpuawgselect()</span> 
+ to select which pattern will run during the next <span class="CourierSpan">mclkstart()</span>.&#160;&#160;A call 
+ to <span class="CourierSpan">hpuset()</span> 
+ is still needed to actually program the HPU initial forcing condition 
+ since <span class="CourierSpan">hpuawgstructloader()</span> 
+ and <span class="CourierSpan">hpuawgselect()</span> 
+ only load the AWG and select which pattern to run.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>To clear all patterns loaded into a HPU's AWG, call <span class="CourierSpan">hpuawgstructloader()</span> 
+ with the HPU_CLEAR define specified for '<span class="CourierSpan">mode</span>'.&#160;&#160;All the 
+ other parameters will be ignored and other pointers can be specified as 
+ NULLPTR.&#160;&#160;Clearing 
+ individual AWG patterns is not supported.</p>
+
+<p>&#160;</p>
+
+<p>There is a structure called HPUAWG_PAT_VI_CNTRL_STR which is already 
+ defined as follows in \ets\bin\cdef500d.h:</p>
+
+<p class="CodeBlack"><span class="CodeBlue">typedef struct hpuuawg_pattern_control</span></p>
+
+<p class="CodeBlack">{</p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">double</span> <font color="#696969">pattern</font>; <span class="CodeGreen">// 
+ Pattern Data per step</span></p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">unsigned int</span> <font color="purple">control</font>; <span class="CodeGreen">// 
+ VI control Data per step</span></p>
+
+<p class="CodeBlack">} <span class="CodeBlue">HPUAWG_PAT_VI_CNTRL_STR </span>;<br />&#160;</p>
+
+<p>You must first declare a structure array of this type in the application:</p>
+
+&#160;
+
+<p class="CodeBlack">MLOCAL <span class="CodeBlue">HPUAWG_PAT_VI_CNTRL_STR</span> <font color="#696969">awg_data</font>[<font color="#696969">size</font>];<br />&#160;</p>
+
+<p>where '<span class="CourierSpan">size</span>' 
+ is a number from 1 to 65536 depending on the pattern size.</p>
+
+<p>Make sure the pattern structure is the correct size &#8211; it must be '<span class="CourierSpan">size</span>' elements long 
+ where '<span class="CourierSpan">size</span>' 
+ is the last parameter passed into this utility.<br />&#160;</p>
+
+<p>After declaring the structure array, refer to its members as follows:</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="width: 800px;
+				float: alignleft;
+				margin-top: 5px;
+				margin-bottom: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+
+<tr>
+<td style="width: 240px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="240">
+<p class="CodeBlack"
+	style="margin-bottom: 0;">awg_data[0].pattern = ;</p></td>
+<td style="width: 576px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="576">
+<p class="CodeBlack"
+	style="margin-bottom: 0;"><font style="color: #008000;"
+									color=#008000>// the pattern data associated 
+ with the first array element.</font></p></td></tr>
+
+<tr>
+<td style="width: 240px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="240">
+<p class="CodeBlack"
+	style="margin-bottom: 0;">awg_data[0].control = ;</p></td>
+<td style="width: 576px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="576">
+<p class="CodeBlack"
+	style="margin-bottom: 0;"><font style="color: #008000;"
+									color=#008000>// the pattern control 
+ associated with the first array element.</font></p></td></tr>
+
+<tr>
+<td colspan="2"
+	style="width: 816px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="816">
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</td>
+</tr>
+
+<tr>
+<td style="width: 240px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="240">
+<p class="CodeBlack"
+	style="margin-bottom: 0;">awg_data[4].pattern = ;</p></td>
+<td style="width: 576px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="576">
+<p class="CodeBlack"
+	style="margin-bottom: 0;"><font style="color: #008000;"
+									color=#008000>// the pattern data associated 
+ with the fifth array element.</font></p></td></tr>
+
+<tr>
+<td style="width: 240px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="240">
+<p class="CodeBlack"
+	style="margin-bottom: 0;">awg_data[4].control = ;</p></td>
+<td style="width: 576px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="576">
+<p class="CodeBlack"
+	style="margin-bottom: 0;"><font style="color: #008000;"
+									color=#008000>// the pattern control 
+ associated with the fifth array element.</font></p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>The control member of this structure allows you to change various VI 
+ settings on the HPU while the pattern is running.&#160;&#160;The 
+ following VI settings shown with their proper bit number (in awg_data[].control) 
+ can be changed at any step while the pattern is running.&#160;&#160;Some 
+ rules for changing settings are described in the <span style="font-weight: bold;">NOTES</span>.</p>
+
+<p class="CenteredText">&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;
+				border-spacing: 0px;"
+		cellspacing="0">
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D13</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D12</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D11, D10</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D9, D8</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D7, D6</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D5, D4, D3, D1, D2, D0</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableTextCenterProto">Enable</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">Force</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">Notch</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">Current Meas</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">Voltage Meas</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">Current Range</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">Meas</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">Mode</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">Filters</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">Gain</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">Gain</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">&#160;</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h4>Current Range ( D0-D5)</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: alignleft;
+				margin-left: 20px;
+				border-spacing: 0px;"
+		cellspacing="0">
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D5</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D4</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D3</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D2</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableHeadProto">D0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor=#C0C0C0>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">1&#160;&#181;A or 2&#160;&#181;A depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">10&#160;&#181;A or 20&#160;&#181;A depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">100&#160;&#181;A or 200&#160;&#181;A depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">1 mA or 2 mA depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">10 mA or 20 mA depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">100 mA or 200 mA depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">500 mA, 1 A or 2 A depending on Vrange</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">4 A</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">10 A</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">100 A</p></td></tr>
+</table>
+</div>
+<p class="NOTE--Text">NOTES: </p>
+
+<ol style="list-style: decimal;"
+	type=1>
+	
+	<li class="numbered">Current Range changing 
+ is not allowed while a measurement is being taken with D13-Enable Measurement.</li>
+	
+	<li class="numbered">You may not switch 
+ between the lower current ranges and the 4A, 10A, or 100A range in the 
+ same pattern.</li>
+</ol>
+
+<p>&#160;</p>
+
+<h4>Voltage Measure Gain (D6, D7)</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				left: 0px;
+				top: 5123px;
+				width: 150px;"
+		width="150"
+		cellspacing="0">
+<col style="width: 30%;">
+<col style="width: 30%;">
+<col style="width: 40%;">
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="30%">
+<p class="TableHeadProto">D7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="30%">
+<p class="TableHeadProto">D6</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="40%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">1X</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">10X</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">100X</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Current Measure Gain (D8, D9)</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				width: 150px;"
+		width="150"
+		cellspacing="0">
+<col style="width: 30%;">
+<col style="width: 30%;">
+<col style="width: 40%;">
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="30%">
+<p class="TableHeadProto">D9</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	bgcolor="#C0C0C0" width="30%">
+<p class="TableHeadProto">D8</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="40%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">1X</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	width="30%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextProto">10X</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	width="30%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextProto">100X</p></td></tr>
+</table>
+</div>
+<p class="NOTE--Text">NOTE: The following gain settings are not allowed under 
+ these conditions:</p>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				width: 250px;"
+		width="250"
+		cellspacing="0">
+<col style="width: 60%;">
+<col style="width: 40%;">
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-top-color: #000000;"
+	width="60%">
+<p class="TableHeadProto">Condition</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-top-color: #000000;"
+	width="40%">
+<p class="TableHeadProto">Not Allowed</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="60%">
+<p class="TableTextProto">100 V - 10 &#181;A Range</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextCenterProto">100X</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="60%">
+<p class="TableTextProto">100 V - 1 &#181;A Range</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextCenterProto">10X, 100X</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="60%">
+<p class="TableTextProto">30 V - 1 &#181;A Range</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextCenterProto">100X</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Voltage 19&#160;kHz Notch (D10)</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				width: 175px;"
+		width="175"
+		cellspacing="0">
+<col style="width: 35%;">
+<col style="width: 65%;">
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="35%">
+<p class="TableHeadProto">D10</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="65%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="35%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="65%">
+<p class="TableTextProto">Notch ON</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="35%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="65%">
+<p class="TableTextProto">Notch OFF</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h4>Current 19&#160;kHz Notch (D11)</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				width: 175px;"
+		width="175"
+		cellspacing="0">
+<col style="width: 35%;">
+<col style="width: 65%;">
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="35%">
+<p class="TableHeadProto">D11</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="65%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="35%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="65%">
+<p class="TableTextProto">Notch ON</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="35%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="65%">
+<p class="TableTextProto">Notch OFF</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p><span style="font-weight: bold;">NOTE: If you turn the Notch OFF, the 
+ 50&#160;kHz or 300&#160;kHz filter will be in place depending on what 
+ is set up through the </span><span class="CourierSpan">hpufilter()</span><span 
+ style="font-weight: bold;"> utility.&#160;&#160;See 
+ </span><span class="CourierSpan">hpufilter()</span><span style="font-weight: bold;">.</span></p>
+
+<p>&#160;</p>
+
+<h4>Force Mode (D12)</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				width: 175px;"
+		width="175"
+		cellspacing="0">
+<col style="width: 35%;">
+<col style="width: 65%;">
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="35%">
+<p class="TableHeadProto">D12</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="65%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="35%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="65%">
+<p class="TableTextProto">Force Voltage</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="35%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="65%">
+<p class="TableTextProto">Force Current</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p><span style="font-weight: bold;">NOTE: Changing from a voltage force 
+ to a current force when in Driver mode is not allowed.&#160;&#160;Any 
+ force mode bit changing when in this Driver mode will be flagged as an 
+ error.</span></p>
+
+<p>&#160;</p>
+
+<h4>Enable Voltage and Current Measurement ( D13 )</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 20px;
+				float: alignleft;
+				border-spacing: 0px;
+				width: 325px;"
+		width="325"
+		cellspacing="0">
+<col style="width: 65px;" />
+<col style="width: 250px;" />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="65">
+<p class="TableHeadProto">D13</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="250">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="65">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="250">
+<p class="TableTextProto">Disable Voltage/Current Measure</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="65">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="250">
+<p class="TableTextProto">Enable Voltage/Current Measure</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: The user is allowed to enable and disable measurements 
+ 32 times creating 32 potential time slices.&#160;&#160;Once 
+ the measurement is enabled, the current range cannot be changed until 
+ after the measurement is disabled.&#160;&#160;The 
+ minimum sample time on measure enable is 2.5&#160;&#181;sec calculated by the 
+ number of enables times the sample period.</p>
+
+<p>&#160;</p>
+
+<p>All that is left is for the user to send a pointer to this array of 
+ structures into the <span class="CourierSpan">hpuawgstructloader()</span> 
+ utility.</p>
+
+<p>&#160;</p>
+
+<p class="CodeBlack"
+	style="margin-bottom: 0;"><span class="CodePink">hpuawgstructloader</span>(<span class="CodeRed">0</span>, "<font color="maroon">name</font>", HPU_FV, HPU_10V, HPU_2MA, awg_data, 150);</p>
+		<p style="margin-bottom: 0;">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hpu_utilities.html">Back to High Power Unit (HPU-25/100) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">4.0 (EV 2014B [2014.2.2.19])</p>
+	<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

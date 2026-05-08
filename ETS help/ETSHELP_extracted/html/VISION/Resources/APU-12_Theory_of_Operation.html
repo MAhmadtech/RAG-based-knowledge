@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>APU-12 Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>APU-12 Theory of Operation</h1>
+
+<p>&#160;</p>
+
+<p>The Analog Pin Unit-12 (APU-12) is a single-slot, twelve channel, &#177;30 
+ V, four quadrant V/I with six current ranges ranging from 200 mA to 10&#160;&#181;A. The 
+ resource is organized in two banks of six channels. Each 
+ bank contains its own independent low side connections, ADC, and AWG to 
+ provide true single-board multisite capability and to allow coherent 
+ synchronization of analog and digital events. In 
+ addition, two internal buses allow up to three channels to be ganged 
+ together for higher current capability. For 
+ example, an APU-12 can be configured so that four groups of three pins 
+ provide 600 mA from each group. Ganged channels must be in the same bank. Alternatively, 
+ one bank can float on the other bank, providing voltages up to &#177;60 V 
+on each channel of the floating bank.<br />&#160;</p>
+
+<p>The V/I is stable with almost any combination of inductive and capacitive 
+ loads. Bandwidth 
+ and settling time are optimized to maximize measurement speed. Analog 
+ switches are used extensively for high reliability and fast switching 
+speeds.<br />&#160;</p>
+
+<p>Other key features of the APU-12 include 16-bit force and measure capability 
+ combined with fast, MUX-based measurement comparisons. Additionally, 
+ the APU-12 has some features not typically found in similar products 
+ in the industry. In 
+ contrast to other design approaches, Eagle's architecture places the APU-12 
+ in the test head, substantially reducing cable length and capacitance. One benefit 
+ of this architecture is the ability to make low leakage, fast settling 
+measurements.<br />&#160;</p>
+
+<p>The APU-12 provides flexibility in continuity and other parallel/multisite 
+ DC testing situations. Measurements 
+ are made using a 10&#160;&#181;s 16-bit shared ADC. APU-12s 
+ can also be used in situations where an audio-based signal must be synthesized 
+ or digitized. The 
+ shared onboard AWG and Digitizer are linked to the master clock, which 
+ allows coherent synchronization of analog and digital events &#8211; all of 
+ this with &#177;30 V/200 mA, four quadrant capability.<br />
+&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2>Waveform Digitizer </h2>
+
+<p>Each APU-12 includes two ADCs. Channels 0-5 share ADC 1, and channels 
+ 6-11 share ADC 2. The 
+ 32K RAM of each ADC gives you a powerful measurement tool. The 
+ clock coming into the APU-12 can be divided down to a sampling rate of 
+ 1 Hz &#8211; 100 kHz. This 
+ separate clock divider for the digitizer lets you measure at one sampling 
+ rate and force data with the AWG at a higher frequency. The 
+ digitizer can run concurrently with any forcing function, whether it is 
+ an AWG pattern or a DC forced voltage/current.<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2>Arbitrary Waveform Generator (AWG)</h2>
+
+<p>The 16-bit AWG gives the APU-12 tremendous forcing capability, allowing 
+ you to reproduce any waveform from a sine wave to simulating the output 
+ of a digital driver into the DUT. The 
+ AWG has a maximum clock rate of 100&#160;kHz, with 256K of RAM pattern depth 
+ behind each pin, which provides the ability to force either voltage or 
+ current (depending on the mode selected). The 
+ software lets you load concatenated patterns into the AWG, and then run 
+ these patterns individually and nonsequentially. The 
+ APU-12 allows individual pins to output different AWG patterns, in 
+differing modes and ranges, concurrently.</p>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2>Relay Counter</h2>
+
+<p>The APU-12 Relay Counter counts relay clicks for each relay on APU-12 boards during APU-12 utility APIs, and saves the counts in software. When the test head is reinitializing using <span class="CodePink">thinit</span><span class="CourierSpan">()</span>, the software compares the relay counts it has collected to the relay counts already stored in hardware. The counts in software are discarded if no relay on an APU-12 board has 500+ new operations. If a relay exceeds that number of operations, the new count is written to hardware. You can retrieve relay counts using the <a href="../Utilities/APU-12_Utilities/apu12getrelaycount.html" class="CourierSpan">apu12getrelaycount()</a> utility.</p>
+
+<p>&#160;</p>
+
+<p>You see a warning when a relay reaches 98% of operational lifetime or when updating the stored hardware counts (the summary of boards that have relays approaching 98% of operational lifetime). This allows you to send APU-12 boards for relay preventative maintenance when one or more relays on the board reach their operational lifetime. Relay preventative maintenance can involve replacing some or all of the relays on a board.</p>
+
+<p>&#160;</p>
+
+<p>Note that you may see relay limits that differ from APU-12 to APU-12. For example, a new revision of the APU-12 using different relays could have a different limit.</p>
+
+<p>&#160;</p>
+
+<p>A diagnostic is available for the APU-12 Relay Counter. See <a href="../Diagnostics/Test_44-APU12_Tests/Test_44V__RELAY_COUNT_LIMIT_Test.html">Test_44V__RELAY_COUNT_LIMIT_Test()</a>.<br />
+&#160;</p>
+
+<p>&#160;</p>
+
+
+<p class="NOTE--Text">NOTES:</p>
+	<ul>
+
+	<li class="basic"><strong>The APU-12 Relay Counter can only count relay operations in versions of software that support this software feature.</strong></li>
+	<li class="basic"><strong>The APU-12 Relay Counter keeps a temporary count of relay operations in PC memory and updates the saved count in the EEPROM in certain circumstances (such as exiting a test program or initializing the tester from RAIDE). Thus, the temporary count (since the last EEPROM update) can be lost if a fault in the test system prevents this information from being saved (such as a test app crash or the tester being powered down when the test app exits).</strong></li>
+<li class="basic"><strong>Invalid relay count data in APU-12 hardware results in the software utilities automatically attempting to reinitialize the relay count information in the hardware during <span class="CodePink">thinit</span><span class="CourierSpan">()</span>. This erases all relay counts and sets limits to the default values.</strong></li>
+    </ul>
+ 
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+ <p>&#160;</p>
+ <p class="SectionRevisionHead"><a href="APU-12.html">Back to 12 Channel Analog Pin Unit (APU-12) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="APU-10_Emulation_Mode.html">APU-12 Emulation Mode</a></p>
+
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2007B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

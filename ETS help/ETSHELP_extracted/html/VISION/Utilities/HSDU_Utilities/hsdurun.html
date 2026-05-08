@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hsdurun( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hsdurun" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hsdurun"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hsdurun</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">hsdurun</span>( ), status, board;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hsdurun</span>(board);<br />&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">board</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The HSDU board to run. Each 
+ board contains four channels.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:<br />
+HSDU0_3 (= -2) for channels 0 &#8211; 3<br />
+HSDU4_7 (= -3) for channels 4 &#8211; 7<br />
+HSDU_ALL (= -1) for channels 0 &#8211; 7<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">status: SUCCESS (0) if OK; nonzero (fatal error number) 
+ on error.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="500">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<h4>Single Resource</h4>
+<p class="CodeComment">// Force a trigger on any channel from 0 to 3 that 
+ is armed</p>
+<p class="CodeBlack"><span class="CodePink">hsdurun</span>(HSDU0_3);<br />&#160;</p>
+<h4>Grouped Resources</h4>
+<p class="Normal-Indent">Not Applicable.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.03g<br />&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p class="NOTE--Text">NOTE: Each board has 4 input channels. The 
+ HSDU0_3 board contains channels 0 &#8211; 3, and the HSDU4_7 board contains 
+ channels 4 &#8211; 7. See 
+ <a href="hsdumode.html"><span class="CourierSpan">hsdumode</span>()</a> on 
+ the impact of using HSDU_COMBINE board mode.</p>
+
+<p>This utility uses a software trigger to force data acquisition and 
+ returns immediately. You 
+ must use the <span class="CourierSpan">hsdustop()</span> 
+ utility before getting the data.<br />
+<br />
+You must have the <span class="CourierSpan">board</span> 
+ set in external trigger mode and have no signal at the external trigger 
+ input that could be a valid trigger.<br />
+<br />
+All armed channels on the <span class="CourierSpan">board</span> 
+ are triggered.<br />&#160;</p>
+
+<p class="NOTE--Text">NOTE: When using HSDU_ALL in HSDU_SPLIT mode, both 
+ boards do not run at exactly the same time. HSDU0_3 
+ runs first followed shortly thereafter by HSDU4_7. In 
+ HSDU_COMBINE mode both boards run at exactly the same time. See 
+ <a href="hsdumode.html"><span class="CourierSpan">hsdumode</span>()</a> on 
+ the impact of using HSDU_COMBINE board mode.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="high_speed_digitizer_unit_hsdu_utilities.html">Back to High Speed Digitizer Unit (HSDU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

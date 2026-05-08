@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40F: Multiple Time Slice Capture/Report Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 40F: Multiple Time Slice Capture/Report Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that the TMU can capture and report multiple time slices. 
+ <br />
+<br />
+Each TMU is put in timer mode, and the 'start' and 'stop' are connected 
+ to the QTMU's on-board diagnostic circuit.&#160;&#160;The TMUs are auto-armed to take 100 points 
+ each.&#160;&#160;The 
+ diagnostic circuit is NOT started initially, so the first slice should be an 
+ empty slice with one point that indicates the error condition of 'No Start.'&#160;&#160;A  <span class="CodePink">qtmuarm</span><span class="CourierSpan">(AUTO,100)</span> is made, and the 
+ diagnostic circuit is started at 312&#160;kHz.&#160;&#160;This pattern is repeated 
+ at frequencies of 1&#160;MHz, 5&#160;MHz, 10&#160;MHz.&#160;&#160;Finally, 
+ <span class="CodePink">qtmumt</span><span class="CourierSpan">()</span> is called and checked for the 
+ expected five slices, with the first one empty and the other four at the 
+ proper frequencies.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40G_Retrigger_Holdoff_Function_Test.html">Test 40G: Retrigger Holdoff Function Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

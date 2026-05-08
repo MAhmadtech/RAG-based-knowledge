@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>AutoCorrInit( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="AutoCorrInit" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="AutoCorrInit"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">AutoCorrInit</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">AutoCorrInit</span>(), status;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">CORRELATION_TABLE*</p></td>
+<td>
+<p class="TableCode">pCorrTable;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">pCorrFile, pReportFile;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">AutoCorrInit</span> (pCorrTable, pCorrFile = NULL, pReportFile 
+= NULL);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pCorrTable:</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to an Auto Correlation Table structure that 
+ defines the test numbers to include during an auto correlation check.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="TableCode">pCorrFile:</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A constant character pointer to the auto correlation 
+ file name that contains Golden Unit information to be used in an auto 
+ correlation check. If 
+ this variable is NULL, the Test Executive uses the name of the auto 
+ correlation file stored in the project's configuration file.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="TableCode">pReportFile:</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ the auto correlation report file. If 
+ this variable is NULL, the Test Executive combines the root name of 
+ the <span class="CourierSpan">pCorrFile</span> variable with the following 
+ addition and extension &quot;_AUTOCORR_REPORT.TXT&quot;.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">status</span>:&#160;'0' 
+ if the function is successfully called, nonzero otherwise.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">///////////////////////////////////////////////</p>
+  <p class="CodeComment">// Set up the Auto Correlation Table for the </p>
+  <p class="CodeComment">// application.</p>
+  <p class="CodeComment">//</p>
+  <p class="CodeComment">&#160;</p>
+  <p class="CodeBlack">DECLARE_CORRELATION_TABLE(UserCorrTable)</p>
+  <p class="Code25pxIndent">CHECK_TOLERANCE(<span class="CodeRed">1</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>)</p>
+  <p class="Code25pxIndent">CHECK_TOLERANCE(<span class="CodeRed">2</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>)</p>
+  <p class="Code25pxIndent">CHECK_TOLERANCE(<span class="CodeRed">3</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>)</p>
+  <p class="Code25pxIndent">CHECK_TOLERANCE(<span class="CodeRed">4</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>)</p>
+  <p class="Code25pxIndent">CHECK_TOLERANCE(<span class="CodeRed">5</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>)</p>
+  <p class="CodeBlack">END_CORRELATION_TABLE()</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent">:</p>
+  <p class="Code25pxIndent">:</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>()</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent">:</p>
+  <p class="Code25pxIndent">:</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment25pxIndent">/////////////////////////////////////////////</p>
+  <p class="CodeComment25pxIndent">// Initialize the Auto Correlation Table for</p>
+  <p class="CodeComment25pxIndent">// the Application.</p>
+  <p class="CodeComment25pxIndent">//</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodePink">AutoCorrInit</span>(UserCorrTable))</p>
+  <p class="Code25pxIndent">{</p>
+  <p class="Code50pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">"Could Not Initialize Auto Correlation\n"</span>, </p>
+  <p class="Code50pxIndent">MB_OK | MB_ICONSTOP);</p>
+  <p class="Code50pxIndent"><span class="CodeBlue">return</span> FALSE;</p>
+  <p class="Code25pxIndent">}</p>
+  <p class="Code25pxIndent">:</p>
+  <p class="Code25pxIndent">:</p>
+  <p class="CodeBlack">}</p>
+  </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 2.17</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>Use <span class="CodePink">AutoCorrInit</span><span class="CourierSpan">()</span> to initialize the 
+ ETS Test Executive's Auto Correlation Facility. When 
+ this function is called, it directs the Test Executive to execute an 
+ Auto Correlation Check automatically after the <a href="../Test_Control_Functions/UserInit.html"><span class="CourierSpan">UserInit()</span></a> function runs. This 
+ function should be called early and only in the <span class="CodePink">UserInit</span><span class="CourierSpan">()</span> 
+ function.</p>
+<p>&#160;</p>
+<p>To bypass the initial setup dialog for assigning serial numbers, set the Test Main variable '<span class="CourierSpan">BYPASSAUTOCORRDIALOG</span>' to TRUE. Assign serial numbers using <a href="../Multisite_Functions/mssetserialnumber.html"><span class="CourierSpan">msSetSerialNumber()</span></a> before the call to <span class="CodePink">AutoCorrInit</span><span class="CourierSpan">()</span> when using '<span class="CourierSpan">BYPASSAUTOCORRDIALOG</span>'.</p>
+
+<p>&#160;</p>
+
+<p>The call function fails due to invalid path names for the <span class="CourierSpan">pCorrFile</span> and <span class="CourierSpan">pReportFile</span> 
+ variables. If 
+ the <span class="CourierSpan">pCorrFile</span> is NULL (the default value), 
+ then the Test Executive uses the environment variable <span class="CourierSpan">AUTOCORR_FILE</span> to create the Auto Correlation 
+ file name. If 
+ the <span class="CourierSpan">pReportFile</span> variable is NULL (the 
+ default value), the Test Executive adds the <span class="CourierSpan">_AUTOCORR_REPORT</span> 
+ string to the Root <span class="CourierSpan">AUTOCORR_FILE</span> variable 
+ and appends the extension ".TXT".</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_functions.html">Back to Miscellaneous Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">2.1 [EV 2012A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

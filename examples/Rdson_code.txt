@@ -1,0 +1,750 @@
+#include	"includes.h"
+
+enum Characterization
+{
+	Disable = 0,
+	Enable,
+};
+
+int HS_Pullup_RDSON(			int &DSIndex, double VBB_Voltage[3],		double RDSON_SOURCE_ALL[NUM_SITES][6], Characterization enable_or_disable);
+int LS_Pullup_RDSON(			int &DSIndex, double VBB_Voltage[3],		double RDSON_SOURCE_ALL[NUM_SITES][6], double RDSON_SINK_ALL[NUM_SITES][9], Characterization enable_or_disable);
+int SenseFET_Pullup_RDSON(		int &DSIndex, double VBB_Voltage[3],		double RDSON_SENSE_ALL[NUM_SITES][6], Characterization enable_or_disable);
+
+// Test Function: RDSon
+ETS_PRGFLOW_FUNC RDSon( int DSIndex, LPCTSTR TestLabel )
+{
+	CPP_TT_LOGGING(1, 1, DSIndex); // CPP_TT_LOGGING(subtest_code, overall_code, ds_index) See funtion for notes on operation. 
+
+    //////////////////////////////////////
+    // Update test numbering information
+    SetTestNumber( TestNmbr[DSIndex] );
+    SetSubTestNumber( SubTestNmbr[DSIndex] );
+
+	int		site=0;
+	double	VBB_Voltage[3]					=	{5.0, 12.0, 40.0},			//VBB voltages for each of the VREF tests
+			RDSON_SOURCE_ALL[NUM_SITES][6],	
+			RDSON_SINK_ALL[NUM_SITES][6],
+			RDSON_SENSE_ALL[NUM_SITES][6];	
+
+	test_block=RDSON_TESTS;
+
+
+	cbitclose(	CBIT_7_GND_to_SENN_Need_to_close_CBIT_12_as_Well,
+				CBIT_8_Disconnect_OUTX_from_buffers_to_use_other_resources,
+				CBIT_12_Disconnect_SENP_and_SENN_from_DPINs_and_connect_to_other_resources,
+				CBIT_17_Connect_25K_Resistor_to_1ROSC,
+				CBIT_33_Connect_a_100Ohm_resistor_between_SENP_and_SENN,
+				CBIT_34_Connect_APUs_to_CA_CB_and_CC );
+				//CBIT_36_Connect_VBB1_to_22uF_Cap_Disconnect_VBB1_From_VBB2 );	//Connect 22uF cap to VBB
+	gprclosek(	GPK7_Connect_SPU_to_VBB1,							//Connect SPU to VBB1
+				GPK15_MPU88_90_HIGHSIDE_HCM13_5_LOWSIDE_HCM13_5,	//Connect the low side of the MPU to OUTX
+				GPK17_MPU89_91_HIGHSIDE_HCM1_8_LOWSIDE_HCM1_8 );
+
+	HS_Pullup_RDSON			(	DSIndex, VBB_Voltage, RDSON_SOURCE_ALL, Disable );					// Enable 40V Characterization tests
+	LS_Pullup_RDSON			(	DSIndex, VBB_Voltage, RDSON_SOURCE_ALL, RDSON_SINK_ALL, Disable );	//include RDSON_SOURCE_ALL to calculate total RDSON
+	SenseFET_Pullup_RDSON	(	DSIndex, VBB_Voltage, RDSON_SENSE_ALL,	Disable );					//include RDSON_SOURCE_ALL to calculate total RDSON
+
+	//HS_Pullup_RDSON_SPU_TEST(DSIndex, VBB_Voltage, RDSON_SOURCE_ALL); // DO NOT RUN! This damaged a board! Intended to be the same thing using an SPU instead of an MPU
+
+	hcmuxoff( MPUH_HCM12_GP, HCMxA_Relay, HCMUX_WAIT_OFF);	//Connect HS of MPU to VBB
+
+	cbitopen(	CBIT_0_LSS1_and_LSS2_FTG,
+				CBIT_7_GND_to_SENN_Need_to_close_CBIT_12_as_Well,
+				CBIT_8_Disconnect_OUTX_from_buffers_to_use_other_resources,
+				CBIT_12_Disconnect_SENP_and_SENN_from_DPINs_and_connect_to_other_resources,
+				CBIT_17_Connect_25K_Resistor_to_1ROSC,
+				CBIT_33_Connect_a_100Ohm_resistor_between_SENP_and_SENN,
+				CBIT_34_Connect_APUs_to_CA_CB_and_CC );
+				//CBIT_36_Connect_VBB1_to_22uF_Cap_Disconnect_VBB1_From_VBB2 );	//Connect 22uF cap to VBB
+	gpropenk(	GPK7_Connect_SPU_to_VBB1,							//Disconnect SPU from VBB1
+				GPK15_MPU88_90_HIGHSIDE_HCM13_5_LOWSIDE_HCM13_5,	//Disconnect the low side of the MPU from OUTX
+				GPK17_MPU89_91_HIGHSIDE_HCM1_8_LOWSIDE_HCM1_8 );
+
+	CPP_TT_LOGGING(1, 0, DSIndex); // CPP_TT_LOGGING(subtest_code, overall_code, ds_index) See funtion for notes on operation. 
+
+    return( msSiteStat( MS_ALL ) ); // Return w/status
+} // END_ETS_PRGFLOW_FUNC
+
+int HS_Pullup_RDSON(int &DSIndex, double VBB_Voltage[3], double RDSON_SOURCE_ALL[NUM_SITES][9], Characterization enable_or_disable)
+{
+
+	RESULTS_STR RDSON_SOURCE_A[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SOURCE_B[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SOURCE_C[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SOURCE_A_Voltage[3][NUM_SITES],	//5V, 12V, 40V
+				RDSON_SOURCE_B_Voltage[3][NUM_SITES],	//5V, 12V, 40V
+				RDSON_SOURCE_C_Voltage[3][NUM_SITES];	//5V, 12V, 40V
+
+	double		dUpperClamp = 6.0,	//
+				dLowerClamp = -6.0; //
+
+	int			site=0,
+				num_cycles;
+
+	gprclosem(	GPM7_SPUB_Tree,		//connect VBB to SPU						
+				GPM8_SPUB_Tree,
+				GPM9_SPUB_Tree);	
+	lwait(3 MSEC);								
+
+	////dpinforce( "PWM", "0", DIG_HI_3, DIG_LO ); 
+	////dpinviset( "PWM", DPIN_LOAD, DIG_HI_3, DPIN_8V, DPIN_512UA, DPIN_CLAMP_OFF, DPIN_CLAMP_OFF, MS_ALL );	//Pullup on PWM (SCK) 
+	////dpinforce( "GPBUF", "0", DIG_HI_3, DIG_LO );
+	////dpinviset( "GPBUF", DPIN_LOAD, DIG_HI_3, DPIN_8V, DPIN_512UA, DPIN_CLAMP_OFF, DPIN_CLAMP_OFF, MS_ALL );	//Pullup on GPBUF (SDS)
+
+	sp100set( VBB_SPU_GP, SP_FV, 5, SP_10V, SP_2A ); 
+	apu12set( VDD_APU_GP, APU12_FV, 5.0, APU12_10V, APU12_100MA, APU12_PIN_TO_VI );
+
+	//cbitopen(	CBIT_53_Connect_QMS_to_VBB2_and_APU_to_OUTC,		//Connect Hi side of QMS to VBB
+	//			CBIT_29_Connect_QMS_to_OUTA);						//Connect Lo side of QMS to OUTA
+
+	if(enable_or_disable == Disable)
+		num_cycles = 2;
+	else
+		num_cycles = 3;
+
+
+	for(int i=0; i<num_cycles; i++)
+	{
+		if(i == 0) //VBB = 5V, CX = 10V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_10V, SP_2A ); //for VBB = 5V
+			lwait(20 MSEC);
+		}
+		if(i == 1) //VBB = 12V, CX = 17V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_30V, SP_1A ); //for VBB = 12V
+			lwait(20 MSEC);
+		}
+		if(i == 2) //VBB = 40V, CX = 45V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_100V, SP_500MA );								//for VBB = 40V
+			lwait(20 MSEC);
+
+		}
+		lwait(500);
+
+		Test_Mode_Key();
+
+
+		gprclosem(	GPM21_QMSBH_Tree,									//Connect QMS HS to VBB
+					GPM22_QMSBH_Tree);			
+
+		gprclosem(	GPM24_QMSBL_Tree,									//Connect QMS LS to OUT1
+					GPM26_QMSBL_Tree);									
+
+		gprclosek(	GPK5_MPUH_Tree);									//Connect MPU HS to VBB
+
+		gprclosek(	GPK6_MPUL_Tree);									//Connect MPU LS to OUT1	
+		lwait(3 MSEC);
+		//Contactor A
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_a = 1;		// Enable Gate Control Test Mode
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_hs_a = 1;			// Turn on HS FET A
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		// to check if this works, make sure that OUTA is the same voltage as VBB
+		qmsset(QMSB_GP, QMS_1V, QMS_10KHZ );
+		mpuset( MPU_GP, MPU_FIAWG_LO_CHAN, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+		qmsadcmode( QMSB_GP, QMS_ADC16 );
+		mpuadcmode( MPU_GP, MPU_MV, 1 );							//OUTA
+		mpuawgselect( MPU_GP, "MPU_1p5_Ramp_AWG", 1, (sizeof(MPU_1p5_Ramp_AWG_Data)/sizeof(double)), 0 );
+		lwait(3 MSEC);
+
+		mcuconnect( MCU_CH0, "GROUP%d, GROUP%d", MPU_GP, QMSB_GP);
+		mcurun( MPU_1p5_Ramp_SEQ, MCU_NODIGITAL );	//run pattern		
+		namearray( "RDSON_A_QMS" ,	NAMEARRAY_QMS_DSP,	QMSB_GP	, 1 );
+
+		dspaverage( "RDSON_A_QMS", 50, 70);  // find peak current in first half of pattern, DUT should hit limit by now
+		groupgetresults( RDSON_SOURCE_A[i], NUM_SITES ); 
+
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SOURCE_A_Voltage[i][site].value = RDSON_SOURCE_A[i][site].value; //store the voltage of OUTA
+			RDSON_SOURCE_A[i][site].value = 1000 * (RDSON_SOURCE_A[i][site].value / 1.5); //calculate the resistance V/I
+		}
+
+		//Contactor B
+
+		gprclosem(	GPM25_QMSBL_Tree);									//Connect QMS LS to OUT3								
+
+		gprclosek(	GPK5_MPUH_Tree);									//Connect MPU HS to VBB
+
+		gprclosek(	GPK7_MPUL_Tree);									//Connect MPU LS to OUT3
+							
+		lwait(3 MSEC);
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_a = 0;		// Disble Gate Control Test Mode A
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_hs_a = 0;			// Turn off HS FET A
+		serial.write(tmMap.treg_24);
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_b = 1;		// Enable Gate Control Test Mode B
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_hs_b = 1;			// Turn on HS FET B
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		qmsset(QMSB_GP, QMS_1V, QMS_10KHZ );
+		mpuset( MPU_GP, MPU_FIAWG_LO_CHAN, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+		qmsadcmode( QMSB_GP, QMS_BDC16 );
+		mpuadcmode( MPU_GP, MPU_MV, 1 );							//OUTA
+		mpuawgselect( MPU_GP, "MPU_1p5_Ramp_BWG", 1, (sizeof(MPU_1p5_Ramp_BWG_Data)/sizeof(double)), 0 );
+		lwait(3 MSEC);
+
+		mcuconnect( MCU_CH0, "GROUP%d, GROUP%d", MPU_GP, QMSB_GP);
+		mcurun( MPU_1p5_Ramp_SEQ, MCU_NODIGITAL );	//run pattern		
+		namearray( "RDSON_B_QMS" ,	NAMEARRAY_QMS_DSP,	QMSB_GP	, 1 );
+
+		dspaverage( "RDSON_B_QMS", 50, 70);  // find peak current in first half of pattern, DUT should hit limit by now
+		groupgetresults( RDSON_SOURCE_B[i], NUM_SITES ); 
+
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SOURCE_B_Voltage[i][site].value = RDSON_SOURCE_B[i][site].value; //store the voltage of OUTB
+			RDSON_SOURCE_B[i][site].value = 1000 * (RDSON_SOURCE_B[i][site].value / 1.5); //calculate the resistance V/I
+		}
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_b = 0;		// Didble Gate Control Test Mode B
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_hs_b = 0;			// Turn on HS FET B
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		gpropenm(	GPM25_QMSBL_Tree);		
+		gpropenk(	GPK7_MPUL_Tree);	
+		lwait(3 MSEC);
+	}
+
+		
+
+	//Clean up
+	mpuset( MPU_GP, MPU_OFF, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+
+	qmsset(QMSB_GP, QMS_OFF, QMS_400KHZ );
+	qmsadcmode( QMSB_GP, QMS_ADC_OFF );
+
+
+	gpropenm(	GPM21_QMSBH_Tree,									
+				GPM22_QMSBH_Tree,			
+				GPM24_QMSBL_Tree,	
+				GPM25_QMSBL_Tree,
+				GPM26_QMSBL_Tree);		
+
+	gpropenk(	GPK5_MPUH_Tree,		
+				GPK6_MPUL_Tree,		
+				GPK7_MPUL_Tree);	
+	lwait(3 MSEC);
+
+
+	for(int i=0; i<num_cycles; i++)
+	{
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SOURCE_ALL[site][i*3]			= RDSON_SOURCE_A[i][site].value;
+			RDSON_SOURCE_ALL[site][(i*3) + 1]	= RDSON_SOURCE_B[i][site].value;
+		}
+		msLogResultAll( DSIndex++, RDSON_SOURCE_A[i], NUM_SITES);
+		msLogResultAll( DSIndex++, RDSON_SOURCE_B[i], NUM_SITES);
+	}
+	if(num_cycles == 2) //40V tests are disabled
+	{
+		DSIndex+=3;
+		SetSubTestNumber( SubTestNmbr[DSIndex] );
+	}
+
+	FOR_EACH_SITE(site)
+	{
+
+		msLogResult(site, DSIndex,		RDSON_SOURCE_A_Voltage[0][site].value); //VBB = 5V
+		msLogResult(site, DSIndex+1,	RDSON_SOURCE_B_Voltage[0][site].value); //VBB = 5V
+		msLogResult(site, DSIndex+2,	RDSON_SOURCE_A_Voltage[1][site].value); //VBB = 12V
+		msLogResult(site, DSIndex+3,	RDSON_SOURCE_B_Voltage[1][site].value); //VBB = 12V
+
+		if(enable_or_disable == Enable) //40V tests are disabled
+		{
+			msLogResult(site, DSIndex+4,	RDSON_SOURCE_A_Voltage[2][site].value); //VBB = 40V
+			msLogResult(site, DSIndex+5,	RDSON_SOURCE_B_Voltage[2][site].value); //VBB = 40V
+		}
+
+	}
+
+	DSIndex+=6;
+	SetSubTestNumber( SubTestNmbr[DSIndex] );
+
+	return SUCCESS;
+}
+int LS_Pullup_RDSON(int &DSIndex, double VBB_Voltage[3], double RDSON_SOURCE_ALL[NUM_SITES][9], double RDSON_SINK_ALL[NUM_SITES][9], Characterization enable_or_disable)
+{
+	RESULTS_STR RDSON_SINK_A[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SINK_B[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SINK_C[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SINK_A_Voltage[3][NUM_SITES],	//5V, 12V, 40V
+				RDSON_SINK_B_Voltage[3][NUM_SITES],	//5V, 12V, 40V
+				RDSON_SINK_C_Voltage[3][NUM_SITES];	//5V, 12V, 40V
+
+
+	double		RDSON_TOTAL_A[NUM_SITES],
+				RDSON_TOTAL_B[NUM_SITES],
+
+				RDSON_TOTAL_A_12V[NUM_SITES],
+				RDSON_TOTAL_B_12V[NUM_SITES],
+
+				RDSON_TOTAL_A_40V[NUM_SITES],
+				RDSON_TOTAL_B_40V[NUM_SITES];
+
+	double		dUpperClamp = 6.0,	//
+				dLowerClamp = -6.0; //
+
+	int			site=0,
+				num_cycles;
+
+
+	gprclosem(	GPM7_SPUB_Tree,		//connect VBB to SPU						
+				GPM8_SPUB_Tree,
+				GPM9_SPUB_Tree);	
+	lwait(3 MSEC);								
+
+	////dpinforce( "PWM", "0", DIG_HI_3, DIG_LO ); 
+	////dpinviset( "PWM", DPIN_LOAD, DIG_HI_3, DPIN_8V, DPIN_512UA, DPIN_CLAMP_OFF, DPIN_CLAMP_OFF, MS_ALL );	//Pullup on PWM (SCK) 
+	////dpinforce( "GPBUF", "0", DIG_HI_3, DIG_LO );
+	////dpinviset( "GPBUF", DPIN_LOAD, DIG_HI_3, DPIN_8V, DPIN_512UA, DPIN_CLAMP_OFF, DPIN_CLAMP_OFF, MS_ALL );	//Pullup on GPBUF (SDS)
+
+	sp100set( VBB_SPU_GP, SP_FV, 5, SP_10V, SP_2A ); 
+	apu12set( VDD_APU_GP, APU12_FV, 5.0, APU12_10V, APU12_100MA, APU12_PIN_TO_VI );
+
+	//cbitopen(	CBIT_53_Connect_QMS_to_VBB2_and_APU_to_OUTC,		//Connect Hi side of QMS to VBB
+	//			CBIT_29_Connect_QMS_to_OUTA);						//Connect Lo side of QMS to OUTA
+
+	if(enable_or_disable == Disable)
+		num_cycles = 2;
+	else
+		num_cycles = 3;
+
+
+	for(int i=0; i<num_cycles; i++)
+	{
+		if(i == 0) //VBB = 5V, CX = 10V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_10V, SP_2A ); //for VBB = 5V
+			lwait(20 MSEC);
+		}
+		if(i == 1) //VBB = 12V, CX = 17V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_30V, SP_1A ); //for VBB = 12V
+			lwait(20 MSEC);
+		}
+		if(i == 2) //VBB = 40V, CX = 45V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_100V, SP_500MA );								//for VBB = 40V
+			lwait(20 MSEC);
+
+		}
+		lwait(500);
+
+		Test_Mode_Key();
+
+		gprclosem(	GPM21_QMSBH_Tree);									//Connect QMS HS to OUT1		
+
+		gprclosem(	GPM26_QMSBL_Tree);									//Connect QMS LS to PGND
+
+		gprclosek(	GPK4_MPUH_Tree);									//Connect MPU HS to OUT1
+
+		lwait(3 MSEC);
+		//Contactor A
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_a = 1;		// Enable Gate Control Test Mode
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_ls_a = 1;			// Turn on LS FET A
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		// to check if this works, make sure that OUTA is the same voltage as VBB
+		qmsset(QMSB_GP, QMS_1V, QMS_10KHZ );
+		mpuset( MPU_GP, MPU_FIAWG_LO_CHAN, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+		qmsadcmode( QMSB_GP, QMS_ADC16 );
+		mpuadcmode( MPU_GP, MPU_MV, 1 );							//OUTA
+		mpuawgselect( MPU_GP, "MPU_1p5_Ramp_AWG", 1, (sizeof(MPU_1p5_Ramp_AWG_Data)/sizeof(double)), 0 );
+		lwait(3 MSEC);
+
+		mcuconnect( MCU_CH0, "GROUP%d, GROUP%d", MPU_GP, QMSB_GP);
+		mcurun( MPU_1p5_Ramp_SEQ, MCU_NODIGITAL );	//run pattern		
+		namearray( "RDSON_A_QMS" ,	NAMEARRAY_QMS_DSP,	QMSB_GP	, 1 );
+
+		dspaverage( "RDSON_A_QMS", 50, 70);  // find peak current in first half of pattern, DUT should hit limit by now
+		groupgetresults( RDSON_SINK_A[i], NUM_SITES ); 
+
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SINK_A_Voltage[i][site].value = RDSON_SINK_A[i][site].value; //store the voltage of OUTA
+			RDSON_SINK_A[i][site].value = 1000 * (RDSON_SINK_A[i][site].value / 1.5); //calculate the resistance V/I
+		}
+
+		//Contactor B
+
+		gprclosem(	GPM18_QMSAH_Tree,									//Connect QMS HS to OUT3	
+					GPM19_QMSAH_Tree);																
+
+		gpropenk(	GPK4_MPUH_Tree);									//Disconnect MPU HS from OUT1
+		gprclosek(	GPK3_MPUH_Tree);									//Connect MPU HS to OUT3
+					
+		lwait(3 MSEC);
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_a = 0;		// Disble Gate Control Test Mode A
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_ls_a = 0;			// Turn off LS FET A
+		serial.write(tmMap.treg_24);
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_b = 1;		// Enable Gate Control Test Mode B
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_ls_b = 1;			// Turn on LS FET B
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		qmsset(QMSA_GP, QMS_1V, QMS_10KHZ );
+		mpuset( MPU_GP, MPU_FIAWG_LO_CHAN, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+		qmsadcmode( QMSA_GP, QMS_BDC16 );
+		mpuadcmode( MPU_GP, MPU_MV, 1 );							//OUTA
+		mpuawgselect( MPU_GP, "MPU_1p5_Ramp_BWG", 1, (sizeof(MPU_1p5_Ramp_BWG_Data)/sizeof(double)), 0 );
+		lwait(3 MSEC);
+
+		mcuconnect( MCU_CH0, "GROUP%d, GROUP%d", MPU_GP, QMSA_GP);
+		mcurun( MPU_1p5_Ramp_SEQ, MCU_NODIGITAL );	//run pattern		
+		namearray( "RDSON_B_QMS" ,	NAMEARRAY_QMS_DSP,	QMSA_GP	, 1 );
+
+		dspaverage( "RDSON_B_QMS", 50, 70);  // find peak current in first half of pattern, DUT should hit limit by now
+		groupgetresults( RDSON_SINK_B[i], NUM_SITES ); 
+
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SINK_B_Voltage[i][site].value = RDSON_SINK_B[i][site].value; //store the voltage of OUTB
+			RDSON_SINK_B[i][site].value = 1000 * (RDSON_SINK_B[i][site].value / 1.5); //calculate the resistance V/I
+		}
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_b = 0;		// Disable Gate Control Test Mode B
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_ls_b = 0;			// Turn off LS FET B
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		gpropenm(	GPM18_QMSAH_Tree,										
+					GPM19_QMSAH_Tree);																
+
+		gpropenk(	GPK3_MPUH_Tree);									
+					
+		lwait(3 MSEC);
+	}
+
+		
+
+	//Clean up
+	mpuset( MPU_GP, MPU_OFF, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+
+	qmsset(QMSB_GP, QMS_OFF, QMS_400KHZ );
+	qmsadcmode( QMSB_GP, QMS_ADC_OFF );
+
+	gpropenm(	GPM21_QMSBH_Tree,									
+				GPM22_QMSBH_Tree,			
+				GPM24_QMSBL_Tree,	
+				GPM25_QMSBL_Tree,
+				GPM26_QMSBL_Tree);		
+
+	gpropenk(	GPK4_MPUH_Tree,		
+				GPK5_MPUL_Tree,		
+				GPK6_MPUL_Tree);	
+	lwait(3 MSEC);
+
+
+
+	for(int i=0; i<num_cycles; i++)
+	{
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SINK_ALL[site][i*3]		= RDSON_SINK_A[i][site].value;
+			RDSON_SINK_ALL[site][(i*3) + 1]	= RDSON_SINK_B[i][site].value;
+		}
+		msLogResultAll( DSIndex++, RDSON_SINK_A[i], NUM_SITES);
+		msLogResultAll( DSIndex++, RDSON_SINK_B[i], NUM_SITES);
+	}
+	if(num_cycles == 2)
+	{
+		DSIndex+=3;
+		SetSubTestNumber( SubTestNmbr[DSIndex] );
+	}
+
+	FOR_EACH_SITE(site)
+	{
+		msLogResult(site, DSIndex,		RDSON_SINK_A_Voltage[0][site].value); //VBB = 5V
+		msLogResult(site, DSIndex+1,	RDSON_SINK_B_Voltage[0][site].value); //VBB = 5V
+		msLogResult(site, DSIndex+2,	RDSON_SINK_A_Voltage[1][site].value); //VBB = 12V
+		msLogResult(site, DSIndex+3,	RDSON_SINK_B_Voltage[1][site].value); //VBB = 12V
+
+		if(num_cycles == 3)
+		{
+			msLogResult(site, DSIndex+4,	RDSON_SINK_A_Voltage[2][site].value); //VBB = 40V
+			msLogResult(site, DSIndex+5,	RDSON_SINK_B_Voltage[2][site].value); //VBB = 40V
+		}
+	}
+
+	DSIndex+=6;
+	SetSubTestNumber( SubTestNmbr[DSIndex] );
+
+	FOR_EACH_SITE(site)
+	{
+		RDSON_TOTAL_A[site] = RDSON_SINK_ALL[site][0] + RDSON_SOURCE_ALL[site][0]; //Total RDSON HS to LS, A 5V
+		RDSON_TOTAL_B[site] = RDSON_SINK_ALL[site][1] + RDSON_SOURCE_ALL[site][1]; //Total RDSON HS to LS, B 5V
+
+		RDSON_TOTAL_A_12V[site] = RDSON_SINK_ALL[site][2] + RDSON_SOURCE_ALL[site][2]; //Total RDSON HS to LS, A 12V
+		RDSON_TOTAL_B_12V[site] = RDSON_SINK_ALL[site][3] + RDSON_SOURCE_ALL[site][3]; //Total RDSON HS to LS, B 12V
+
+		if(num_cycles == 3)
+		{		
+			RDSON_TOTAL_A_40V[site] = RDSON_SINK_ALL[site][4] + RDSON_SOURCE_ALL[site][4]; //Total RDSON HS to LS, A 40V
+			RDSON_TOTAL_B_40V[site] = RDSON_SINK_ALL[site][5] + RDSON_SOURCE_ALL[site][5]; //Total RDSON HS to LS, B 40V
+		}
+	}
+
+	FOR_EACH_SITE(site)
+	{
+		msLogResult(site, DSIndex,		RDSON_TOTAL_A[site]);
+		msLogResult(site, DSIndex+1,	RDSON_TOTAL_B[site]);
+
+		msLogResult(site, DSIndex+2,	RDSON_TOTAL_A_12V[site]);
+		msLogResult(site, DSIndex+3,	RDSON_TOTAL_B_12V[site]);
+
+		if(num_cycles == 3)
+		{
+			msLogResult(site, DSIndex+4,	RDSON_TOTAL_A_40V[site]);
+			msLogResult(site, DSIndex+5,	RDSON_TOTAL_B_40V[site]);
+		}
+	}
+
+	DSIndex+=6;
+	SetSubTestNumber( SubTestNmbr[DSIndex] );
+
+
+	return SUCCESS;
+}
+
+int SenseFET_Pullup_RDSON(int &DSIndex, double VBB_Voltage[3], double RDSON_SENSE_ALL[NUM_SITES][6], Characterization enable_or_disable)
+{
+	RESULTS_STR RDSON_SENSE_A[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SENSE_B[3][NUM_SITES],			//5V, 12V, 40V
+				RDSON_SENSE_A_Voltage[3][NUM_SITES],	//5V, 12V, 40V
+				RDSON_SENSE_B_Voltage[3][NUM_SITES];	//5V, 12V, 40V
+
+
+	double		dUpperClamp = 6.0,	//
+				dLowerClamp = -6.0; //
+
+	int			site=0,
+				num_cycles;
+				
+
+	////dpinforce( "PWM", "0", DIG_HI_3, DIG_LO ); 
+	////dpinviset( "PWM", DPIN_LOAD, DIG_HI_3, DPIN_8V, DPIN_512UA, DPIN_CLAMP_OFF, DPIN_CLAMP_OFF, MS_ALL );	//Pullup on PWM (SCK) 
+	////dpinforce( "GPBUF", "0", DIG_HI_3, DIG_LO );
+	////dpinviset( "GPBUF", DPIN_LOAD, DIG_HI_3, DPIN_8V, DPIN_512UA, DPIN_CLAMP_OFF, DPIN_CLAMP_OFF, MS_ALL );	//Pullup on GPBUF (SDS)
+
+	sp100set( VBB_SPU_GP, SP_FV, 5, SP_10V, SP_2A ); 
+	apu12set( VDD_APU_GP, APU12_FV, 5.0, APU12_10V, APU12_100MA, APU12_PIN_TO_VI );
+
+	//cbitopen(	CBIT_53_Connect_QMS_to_VBB2_and_APU_to_OUTC,		//Connect Hi side of QMS to VBB
+	//			CBIT_29_Connect_QMS_to_OUTA);						//Connect Lo side of QMS to OUTA
+
+	if(enable_or_disable == Disable)
+		num_cycles = 2;
+	else
+		num_cycles = 3;
+
+
+	for(int i=0; i<num_cycles; i++)
+	{
+		if(i == 0) //VBB = 5V, CX = 10V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_10V, SP_2A ); //for VBB = 5V
+			lwait(20 MSEC);
+		}
+		if(i == 1) //VBB = 12V, CX = 17V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_30V, SP_1A ); //for VBB = 12V
+			lwait(20 MSEC);
+		}
+		if(i == 2) //VBB = 40V, CX = 45V
+		{
+			sp100set( VBB_SPU_GP, SP_FV, VBB_Voltage[i], SP_100V, SP_500MA );								//for VBB = 40V
+			lwait(20 MSEC);
+
+		}
+		lwait(500);
+
+		Test_Mode_Key();
+
+		gprclosem(	GPM20_QMSBH_Tree,									//Connect QMS HS to OUT2	
+					GPM21_QMSBH_Tree);										
+
+		gprclosem(	GPM26_QMSBL_Tree);									//Connect QMS LS to PGND
+
+		gprclosek(	GPK4_MPUH_Tree,										//Connect MPU HS to OUT2
+					GPK5_MPUH_Tree);									
+
+		lwait(3 MSEC);
+		//Contactor A
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_a = 1;		// Enable Gate Control Test Mode
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_re_a = 1;			// Turn on Sense FET A
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		// to check if this works, make sure that OUTA is the same voltage as VBB
+		qmsset(QMSB_GP, QMS_1V, QMS_10KHZ );
+		mpuset( MPU_GP, MPU_FIAWG_LO_CHAN, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+		qmsadcmode( QMSB_GP, QMS_ADC16 );
+		mpuadcmode( MPU_GP, MPU_MV, 1 );							//OUTA
+		mpuawgselect( MPU_GP, "MPU_1p5_Ramp_AWG", 1, (sizeof(MPU_1p5_Ramp_AWG_Data)/sizeof(double)), 0 );
+		lwait(3 MSEC);
+
+		mcuconnect( MCU_CH0, "GROUP%d, GROUP%d", MPU_GP, QMSB_GP);
+		mcurun( MPU_1p5_Ramp_SEQ, MCU_NODIGITAL );	//run pattern		
+		namearray( "RDSON_A_QMS" ,	NAMEARRAY_QMS_DSP,	QMSB_GP	, 1 );
+
+		dspaverage( "RDSON_A_QMS", 50, 70);  // find peak current in first half of pattern, DUT should hit limit by now
+		groupgetresults( RDSON_SENSE_A[i], NUM_SITES ); 
+
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SENSE_A_Voltage[i][site].value = RDSON_SENSE_A[i][site].value; //store the voltage of OUTA
+			RDSON_SENSE_A[i][site].value = 1000 * (RDSON_SENSE_A[i][site].value / 1.5); //calculate the resistance V/I
+		}
+
+		//Contactor B
+		gpropenm(	GPM21_QMSBH_Tree);		
+
+		gprclosem(	GPM22_QMSBH_Tree);									//Connect QMS HS to OUT4											
+
+		gpropenk(	GPK5_MPUH_Tree);									
+		gprclosek(	GPK3_MPUH_Tree);									//Connect MPU HS to OUT2
+					
+		lwait(3 MSEC);
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_a = 0;		// Disble Gate Control Test Mode A
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_re_a = 0;			// Turn off SENSE FET A
+		serial.write(tmMap.treg_24);
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_b = 1;		// Enable Gate Control Test Mode B
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_re_b = 1;			// Turn on SENSE FET B
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+		qmsset(QMSA_GP, QMS_1V, QMS_10KHZ );
+		mpuset( MPU_GP, MPU_FIAWG_LO_CHAN, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+		qmsadcmode( QMSA_GP, QMS_BDC16 );
+		mpuadcmode( MPU_GP, MPU_MV, 1 );							//OUTA
+		mpuawgselect( MPU_GP, "MPU_1p5_Ramp_BWG", 1, (sizeof(MPU_1p5_Ramp_BWG_Data)/sizeof(double)), 0 );
+		lwait(3 MSEC);
+
+		mcuconnect( MCU_CH0, "GROUP%d, GROUP%d", MPU_GP, QMSA_GP);
+		mcurun( MPU_1p5_Ramp_SEQ, MCU_NODIGITAL );	//run pattern		
+		namearray( "RDSON_B_QMS" ,	NAMEARRAY_QMS_DSP,	QMSA_GP	, 1 );
+
+		dspaverage( "RDSON_B_QMS", 50, 70);  // find peak current in first half of pattern, DUT should hit limit by now
+		groupgetresults( RDSON_SENSE_B[i], NUM_SITES ); 
+
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SENSE_B_Voltage[i][site].value = RDSON_SENSE_B[i][site].value; //store the voltage of OUTB
+			RDSON_SENSE_B[i][site].value = 1000 * (RDSON_SENSE_B[i][site].value / 1.5); //calculate the resistance V/I
+		}
+
+		tmMap.treg_22.b.tm_gdc_pins_mode_b = 0;		// Disable Gate Control Test Mode B
+		serial.write(tmMap.treg_22);
+
+		tmMap.treg_24.b.tm_com_ls_b = 0;			// Turn off LS FET B
+		serial.write(tmMap.treg_24);
+
+		serial.run();
+
+
+		gpropenm(	GPM22_QMSBH_Tree);									//Disconnect QMS HS from OUT4																	
+		gpropenk(	GPK3_MPUH_Tree);									//Disconnect MPU HS from OUT2																		
+		lwait(3 MSEC);
+	}
+
+		
+
+	//Clean up
+	mpuset( MPU_GP, MPU_OFF, MPU_40V_4A, 0, dUpperClamp, dLowerClamp );
+
+	qmsset(QMSB_GP, QMS_OFF, QMS_400KHZ );
+	qmsadcmode( QMSB_GP, QMS_ADC_OFF );
+
+	gpropenm(	GPM20_QMSBH_Tree,									//Disconnect QMS HS from OUT2	
+				GPM21_QMSBH_Tree,
+				GPM26_QMSBL_Tree);									//Disconnect QMS LS from PGND
+
+	gpropenk(	GPK4_MPUH_Tree,										//Disconnect MPU HS from OUT2
+				GPK5_MPUH_Tree);									
+
+	lwait(3 MSEC);
+
+
+
+	for(int i=0; i<num_cycles; i++)
+	{
+		FOR_EACH_SITE(site)
+		{
+			RDSON_SENSE_ALL[site][i*3]		= RDSON_SENSE_A[i][site].value;
+			RDSON_SENSE_ALL[site][(i*3) + 1]	= RDSON_SENSE_B[i][site].value;
+		}
+		msLogResultAll( DSIndex++, RDSON_SENSE_A[i], NUM_SITES);
+		msLogResultAll( DSIndex++, RDSON_SENSE_B[i], NUM_SITES);
+	}
+	if(num_cycles == 2)
+	{
+		DSIndex+=3;
+		SetSubTestNumber( SubTestNmbr[DSIndex] );
+	}
+
+	FOR_EACH_SITE(site)
+	{
+		msLogResult(site, DSIndex,		RDSON_SENSE_A_Voltage[0][site].value); //VBB = 5V
+		msLogResult(site, DSIndex+1,	RDSON_SENSE_B_Voltage[0][site].value); //VBB = 5V
+		msLogResult(site, DSIndex+2,	RDSON_SENSE_A_Voltage[1][site].value); //VBB = 12V
+		msLogResult(site, DSIndex+3,	RDSON_SENSE_B_Voltage[1][site].value); //VBB = 12V
+
+		if(num_cycles == 3)
+		{
+			msLogResult(site, DSIndex+4,	RDSON_SENSE_A_Voltage[2][site].value); //VBB = 40V
+			msLogResult(site, DSIndex+5,	RDSON_SENSE_B_Voltage[2][site].value); //VBB = 40V
+		}
+	}
+
+	DSIndex+=6;
+	SetSubTestNumber( SubTestNmbr[DSIndex] );
+
+
+	return SUCCESS;
+}

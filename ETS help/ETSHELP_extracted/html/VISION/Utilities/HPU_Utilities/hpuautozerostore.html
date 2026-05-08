@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hpuautozerostore( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hpuautozerostore" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hpuautozerostore"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hpuautozerostore</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hpuautozerostore</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pos;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">vmax, measurewait;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">name;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hpuautozerostore</span>(pos, name, vmax, measurewait);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of the pin or group of pins to be programmed.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">The name is a string defined in the Pin Map Editor (PME). If you are not using the PME to map your pins, then the default value format is HPU_#, where # is the pin number defined in config.ets. No default value.<br />
+ &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">name</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The name for this zeroed path.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">vmax</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The maximum voltage to use while autozeroing. </p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are less than or equal to 100 V.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">measurewait</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The time to wait between the set and measure while 
+ zeroing the HPU (in &#181;s).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 690px;"
+		width="690"
+		cellspacing="0">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+  <p class="CodeComment">// AutoZero the HPU located at ISO-COMM position 10</p>
+  <p class="CodeComment">// Do not exceed 50 V and wait 15 ms between forcing and measuring during the</p>
+  <p class="CodeComment">// autozero operation. Name the Autozeroed path "Pin 1 Leakage"</p>
+  <p class="CodeComment">// AutoZero calibration factors are stored in ETS utility memory</p>
+  <p class="CodeComment">// to be used in subsequent hpumi()'s when forcing voltage.</p>
+  <p>&#160;</p>
+  <p class="CodeComment">// Use in UserInit</p>
+  <p class="CodeBlack"><span class="CodePink">hpuautozerostore</span>(<span class="CodeRed">10</span>, <span class="CodeBrick">"Pin 1 Leakage"</span>, <span class="CodeRed">50.0</span>, <span class="CodeRed">15000</span>);</p>
+  <p>&#160;</p>
+  <p class="CodeComment">// Somewhere in the test program </p>
+  <p class="CodeBlack"><span class="CodeBlue">double</span> current_measure;</p>
+  <p class="CodeBlack"><span class="CodePink">hpuset</span>(<span class="CodeRed">10</span>, HPU_LO_FV, <span class="CodeRed">20.0</span>, HPU_30V, HPU_100UA);</p>
+  <p>&#160;</p>
+  <p class="CodeComment">// Select the calibration factors to use during the next hpumi()</p>
+  <p class="CodeBlack"><span class="CodePink">hpuautozeroselect</span>(<span class="CodeRed">10</span>, <span class="CodeBrick">"Pin 1 Leakage"</span>);</p>
+  <p>&#160;</p>
+ <p class="CodeComment">// The hpumi() utility factors out the autozero internally when</p>
+ <p class="CodeComment">// forcing voltage</p>
+  <p class="CodeBlack">zero_current_measure = <span class="CodePink">hpumi</span>(<span class="CodeRed">10</span>, HPU_MV_1X, HPU_MI_1X, <span class="CodeRed">20</span>, <span class="CodeRed">10</span>);</p>
+  <p>&#160;</p>
+  <p class="CodeComment">// Deselect the AutoZero cal factors</p>
+  <p class="CodeBlack"><span class="CodePink">hpuautozeroselect</span>(<span class="CodeRed">10</span>, <span class="CodeBrick">"CLEAR"</span>);</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 690px;"
+		width="690"
+		cellspacing="0">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+ <p class="CodeComment">// AutoZero the HPU's that were grouped in UserInit and called GRP_1000</p>
+ <p class="CodeComment">// Do not exceed 50 V and wait 15 ms between forcing and measuring during the</p>
+ <p class="CodeComment">// autozero operation. Name the Autozeroed path "Pin 1 Leakage"</p>
+ <p class="CodeComment">// AutoZero calibration factors are stored in ETS utility memory</p>
+ <p class="CodeComment">// to be used in subsequent hpumi()'s when Forcing Voltage.</p>
+ <p>&#160;</p>
+ <p class="CodeComment">// Use in UserInit</p>
+  <p class="CodeBlack"><span class="CodePink">hpuautozerostore</span>(GRP_1000, <span class="CodeBrick">"Pin 1 Leakage"</span>, <span class="CodeRed">50.0</span>, <span class="CodeRed">15000</span>);</p>
+  <p>&#160;</p>
+ <p class="CodeComment">// Somewhere in the test program </p>
+  <p class="CodeBlack"><span class="CodeBlue">double</span> current_measure;</p>
+  <p class="CodeBlack"><span class="CodePink">hpuset</span>(GRP_1000, HPU_LO_FV, <span class="CodeRed">20.0</span>, HPU_30V, HPU_100UA);</p>
+  <p>&#160;</p>
+ <p class="CodeComment">// Select the calibration factors to use during the next hpumi()</p>
+  <p class="CodeBlack"><span class="CodePink">hpuautozeroselect</span>(GRP_1000, <span class="CodeBrick">"Pin 1 Leakage"</span>);</p>
+  <p>&#160;</p>
+ <p class="CodeComment">// The hpumi() utility factors out the autozero internally since</p>
+ <p class="CodeComment">// we are forcing voltage</p>
+  <p class="CodeBlack">current_measure = <span class="CodePink">hpumi</span>(GRP_1000, HPU_MV_1X, HPU_MI_1X, <span class="CodeRed">20</span>, <span class="CodeRed">10</span>);</p>
+  <p>&#160;</p>
+ <p class="CodeComment">// Deselect the AutoZero cal factors</p>
+  <p class="CodeBlack"><span class="CodePink">hpuautozeroselect</span>(GRP_1000, <span class="CodeBrick">"CLEAR"</span>);</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility performs an autozero calibration on the given HPU channel's 
+ current measure circuitry and stores the calibration factors in ETS utility 
+ space as <span class="CourierSpan">name</span>. You can 
+ calibrate multiple paths on the DUT board and store them using different 
+ names. Then 
+ call <span class="CourierSpan">hpuautozeroselect()</span> using the correct <span class="CourierSpan">name</span> 
+ before calling <span class="CourierSpan">hpumi()</span> 
+ or <span class="CourierSpan">hpumiaccum()</span> 
+ where the calibration factors are automatically applied.</p>
+
+<p class="NOTE--Text">NOTE: Before calling this utility, ground the Low side 
+ of the HPU and leave the High side floating.</p>
+
+<p>This utility ties the High Force and Sense together and ties the Low 
+ Force and Sense together before performing the zeroing function. The 
+ 100&#160;&#181;A, 20&#160;&#181;A, 10&#160;&#181;A, 2&#160;&#181;A and 1&#160;&#181;A ranges with 1X, 10X and 100X gain 
+ in the PGA are zeroed by forcing &#177;<span class="CourierSpan">vmax</span> 
+ or &#177;<span class="CourierSpan">vrangemax</span> 
+ (whichever is smaller) and measuring the leakage current. Corrections are saved in nA/V, and you can view the factors using an 
+ <span class="CourierSpan">hpustat()</span> 
+ from RAIDE. A 
+ call to <span class="CourierSpan">etsinit()</span> 
+ (performed automatically when utilities load) erases all autozero <span class="CourierSpan">names</span> and their 
+ calibration factors. Plots 
+ of the <span class="CourierSpan">hpumi()</span>s 
+ performed during the autozero are available for viewing in RAIDE's "ETS 
+ DATA SPACE" under "Work Data Areas."</p>
+
+<p class="NOTE--Text">NOTE: The HPU outputs &#177;<span class="CourierSpan">vmax</span> 
+ or &#177;<span class="CourierSpan">vrangemax</span> 
+ when each range is zeroed. You must guarantee that nothing is attached to the output of the channel 
+ when this autozero is performed since damage can occur and the accuracy 
+ of this function can be affected. Typically, 
+ this autozero is performed in <span class="CourierSpan">UserInit()</span>.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hpu_utilities.html">Back to High Power Unit (HPU-25/100) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

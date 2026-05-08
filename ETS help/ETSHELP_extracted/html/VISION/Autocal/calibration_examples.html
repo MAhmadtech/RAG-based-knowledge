@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Calibration Examples</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h3>Calibration Examples</h3>
+<p>&#160;</p>
+
+<h4>Floating Signal Source (FSS)</h4>
+<p>FSS force/measure voltage/current functions are calibrated using 
+ the 3458A. On 
+ each range, the FSS is set to force zero or full scale. The 
+ calibration DACs are tweaked until the DVM measures the desired 
+ value &#177; a small error band. The 
+ final DAC values are stored in the CAL RAM. During 
+ normal operation, the DACs are set back to these values. For 
+ the measurement functions, the ADC CAL DACs are tweaked until the ADC 
+ readings agree with the DVM readings. The 
+ Vmeter function is calibrated using the Glassman High Voltage Power Supply. This resource 
+ is controlled by a DAC on the calibration board. The 
+ DVM monitors the voltage through a precision attenuator. The 
+ADC CAL DACs are tweaked until the ADC readings agree with the DVM readings.<br />&#160;</p>
+
+<h4>Time Measurement Unit (TMU)</h4>
+<p>The TMU is calibrated for timing using a SR620 10 MHz time base oscillator 
+ followed by a period generator. The 
+ calibration procedure checks the attenuator by applying a voltage to it 
+ and measuring the input and output voltage.<br />&#160;</p>
+
+<h4>High Voltage and Current Source (VI-2000)</h4>
+<p>The calibration procedure for the VI-2000 includes precautions to avoid 
+ self-heating problems. These 
+ precautions include the use of high power loads, keeping the tests short, 
+ and measuring of the resistors right after the load condition.<br />&#160;</p>
+
+<h4>Master Clock (MCB)</h4>
+<p>The Master Clock of the test system is a crystal-controlled PLL with programmable 
+ dividers. The 
+ frequency of this clock is measured directly using the SR620 to validate 
+ its operation.<br />&#160;</p>
+
+<h4>Analog Pin Unit (APU)</h4>
+<p>The APU design is similar to the FSS design. Thus, the calibration 
+ methods are similar. For 
+ each pin and on each range, the APU is set to force zero or full scale. The calibration 
+ DACs are tweaked until the DVM measures the desired value 
+ &#177; a small error band. The 
+ final DAC values are stored in the CAL RAM. During 
+ normal operation, the DACs are set back to these values. For 
+ the measurement functions, the ADC CAL DACs are tweaked until the ADC 
+ readings agree with the DVM readings. For 
+ the 100&#160;&#181;A measure range, the APU is in the force voltage mode, forcing 
+ 8.5 V into a 100 K&#937; 
+ resistor through the DVM's current input. The 
+ ADC is tweaked to match the DVM's reading.<br />&#160;</p>
+
+<h4>Digital SubSystem (DSS)</h4>
+<p>The DSS is calibrated to achieve accurate timing of the driver edges 
+ and receiver strobes. When 
+ the driver is used in VEC_NF (NO FORMAT) mode, the timing generators are 
+ not used, and the timing accuracy is achieved by the hardware bring-up 
+ procedure. NO 
+ FORMAT mode is where the driver-to-driver and board-to-board skews are 
+ reduced to practically zero. For 
+ all other formats, Timing Generator delay line parameters are measured 
+ indirectly by using the SR-620 counter timer. The 
+ <span class="CourierSpan">tgtiming()</span> 
+ utility uses the delay line parameters to make the timing generators produce 
+ the correct timing. The 
+ receivers are calibrated by using the uncalibrated drivers (monitored 
+ by the SR-620 counter timer) as a signal source. The 
+ receiver timing generator delay line parameters are measured indirectly 
+ by using a search method in which the receiver strobe is advanced in time 
+ until the receiver finds the transition on the drive signal.<br />&#160;</p>
+
+<h4>Other Hardware</h4>
+<p>Other hardware is calibrated using many of the same techniques as those 
+ just described. The 
+ calibration DUT board is flexible enough to handle various applications. In the 
+ event that a new option cannot be accommodated with existing hardware, 
+ ETS can develop an additional calibration board. The 
+ calibration cable is terminated with a removable connector at the DUT 
+ board end to facilitate a simple changeover.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TheoryOfOps.html">Back to Calibration 
+ Theory of Operation</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="calibration_instrument_connections.html">Calibration Instrument 
+ Connections </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

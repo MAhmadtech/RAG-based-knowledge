@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Example Minimum BSDL File</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Example Minimum BSDL File</h2>
+
+<p>&#160;</p>
+
+<p>The scan tool requires a BSDL file to describe the name of the TAP pins 
+ to be used on a Vector Editor sheet. This 
+ can be as simple as four lines in the file. The 
+ figure below shows an example of a simple BSDL file:</p>
+ 
+ <p>&#160;</p>
+
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="margin-top: 5px;
+				width: 600px;
+				float: aligncenter;"
+		cellspacing="0"
+		width="600">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeBlack">-- Minimalist BSDL File</p>
+<p class="CodeBlack">-- =============================================</p>
+<p class="CodeBlack">-- </p>
+<p class="CodeBlack">entity DEVICE1 is generic (PHYSICAL_PIN_MAP : string := 
+  "UNDEFINED" )</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">port 
+    
+  &#160;
+  
+  (</p>
+<p class="CodeBlack">
+  
+  &#160;
+  
+  TDI 
+ : in bit;</p>
+<p class="CodeBlack">
+  
+  &#160;
+  
+  TCK 
+ : in bit;</p>
+<p class="CodeBlack">
+  
+  &#160;
+  
+  TMS 
+ : in bit;</p>
+<p class="CodeBlack">
+  
+  &#160;
+  
+  TDO 
+ : out bit</p>
+<p class="CodeBlack">
+  
+  &#160;
+  
+  );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">attribute TAP_SCAN_IN 
+    
+&#160;&#160;
+  
+  of 
+  TDI: signal is true ;</p>
+<p class="CodeBlack">attribute TAP_SCAN_OUT 
+  
+  &#160;&#160;
+  
+  of 
+ TDO: signal is true;</p>
+<p class="CodeBlack">attribute TAP_SCAN_CLOCK 
+  
+  &#160;&#160;
+  
+  of 
+ TCK: signal is true;</p>
+<p class="CodeBlack">attribute TAP_SCAN_MODE 
+  
+  &#160;&#160;
+  
+  of 
+ TMS : signal is true;</p>
+<p class="CodeBlack">
+<p class="CodeBlack">end DEVICE1;</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredFigureLabel">Example BSDL File Containing the Minimum 
+ Sections<br />&#160;</p>
+
+<p>Substitute TDI, TDO, TCK, and TMS for the name of the TAP pins on the 
+ sheet. Names 
+ are not case-sensitive, but it is a good practice to maintain case sensitivity 
+ to be consistent with the test program.<br />&#160;</p>
+
+<p>Note that the last port line &#8211; TDO &#8211; does not have a semicolon (";") 
+ at the end of its command line.<br />&#160;</p>
+
+<p class="NOTE--Text">TIP: If the standard names of TDI, TDO, TMS, and TDO 
+ are used for the TAP pins, a BSDL file is not required.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<p class="SectionRevisionHead"><a href="BSDL_File_The.html">Back to the BSDL File</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Reading_a_BSDL_File.html">Reading a BSDL File </a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

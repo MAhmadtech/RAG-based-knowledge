@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>paste(), dsppaste( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="paste" />
+   <MSHelp:Keyword Index="F" Term="dsppaste" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="paste"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">paste</span>( ), <span class="CodePink">dsppaste</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">paste</span>() <span class="SansSerifSpan">or</span> <span class="CodePink">dsppaste</span>(), ResourceType, pos_pin_group, start, stop, status, 
+ site;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">char*</p></td>
+<td>
+<p class="TableCode">dataName, pinGrpName;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">ARG_TYPE*</p></td>
+<td>
+<p class="TableCode">copy;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+<h4>Host Calling Syntax</h4>
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">paste</span>(dataName, copy, start, stop);<br />&#160;</p>
+<h4>DSP Calling Syntax</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeGray">status</span> = <span class="CodePink">dsppaste</span>(dataName, ResourceType, pos_pin_group, copy, start, stop);</p><p class="CodeBlack"><span class="CodeGray">status</span> = <span class="CodePink">dsppaste</span>(dataName, ResourceType, pinGrpName, copy, 
+      start, stop, site);</p>
+      <p class="NOTE--Text">NOTE: The second syntax is only used for the DPU-16.</p>
+      </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">dataName</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">Address of a string referencing a named data work area (15 characters maximum).</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p>&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">ResourceType</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">The type of resource used in the digitization.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid DSP resources are as follows:</p>
+<ul class="cellist">
+<li class="cellbullet">DSP_QMS = 0,</li>
+<li class="cellbullet">DSP_SP100 = 1,</li>
+<li class="cellbullet">DSP_QHSU = 2,</li>
+<li class="cellbullet">DSP_DPU16 = 3,</li>
+<li class="cellbullet">DSP_HPU = 4,</li>
+<li class="cellbullet">DSP_SP112 = 5<br />
+  &#160;</li>
+</ul></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pos_pin_group</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">The position, pin, or group number of the resource. For a DSP_DPU16, the site number.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid ranges are as follows:</p>
+<ul class="cellist">
+<li class="cellbullet">DPIN_IGNORE_SITES,</li>
+<li class="cellbullet">DPIN_NO_SITE,</li>
+<li class="cellbullet">MS_ALL,</li>
+<li class="cellbullet">0 to MS_MAX_SITES<br />
+  &#160;</li>
+</ul></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pinGrpName</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">copy</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">Address of the array of doubles from which data points 
+ are to be copied.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid data types for <span class="CourierSpan">ARG_TYPE*</span> are as follows:</p>
+<ul class="cellist">
+<li class="cellbullet">double,</li>
+<li class="cellbullet">float,</li>
+<li class="cellbullet">int</li>
+</ul>
+<p class="TableHeadLeftProto">NOTE: Data is converted to floating 
+ point format before pasting to DSP memory because, in ETS utilities, 
+ the default data format in DSP is 32-bit floating point.<br />
+  <br />
+  Also NOTE: The <span class="CodePink">dsppaste</span><span class="CourierSpan">()</span> integer version is only valid for DPU-16 DSPs.</p>
+  <p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">start</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">Sample number that is the first sample in paste.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">stop</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">Sample number that is the last sample in paste.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">site</p></td>
+<td rowspan="1" colspan="2">
+<p class="TableTextProto">The site number to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows:</p>
+<ul class="cellist">
+<li class="cellbullet">DPIN_IGNORE_SITES,</li>
+<li class="cellbullet">DPIN_NO_SITE,</li>
+<li class="cellbullet">MS_ALL,</li>
+<li class="cellbullet">0 to MS_MAX_SITES</li>
+</ul></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="5%" />
+<col width="85%" />
+
+<tr>
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 85%;"
+	width="85%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td>
+<p class="TableTextRightProto">741</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">DSP invalid start or stop.</p></td></tr>
+
+<tr>
+<td>
+<p class="TableTextRightProto">743</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Invalid DSP resource.</p></td></tr>
+
+<tr>
+<td>
+<p class="TableTextRightProto">762</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">DSP allocation failed &#8211; out of memory on DSP module.</p></td></tr>
+
+<tr>
+<td>
+<p class="TableTextRightProto">1094</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Digital pin group is empty.</p></td></tr>
+
+<tr>
+<td>
+<p class="TableTextRightProto">1305</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">DSP work area mismatch.</p></td></tr>
+
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Use the dsppaste() integer version to create a ramp on digital resources</p>
+<p class="CodeComment">// Group &quot;DPU16GrpName&quot; consists of four DPU-16 boards:</p>
+<p class="CodeComment">// &quot;DPU16-0, DPU16-1, DPU16-6, DPU16-9&quot;</p>
+      <p class="CodeBlack"><span class="CodeBlue">int</span> ramp[samples];</p>
+      <p>&#160;</p>
+      <p class="CodeComment">// Create a ramp</p>
+      <p class="CodeBlack"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> i = <span class="CodeRed">0</span>; i &lt; samples; i++)</p>
+      <p class="Code25pxIndent">ramp[i] = i;</p>
+      <p>&#160;</p>
+      <p class="CodeComment">// Paste the ramp to group&#160; &quot;DPU16GrpName &quot; DSPs work area named Ramp</p>
+      <p class="CodeComment">// &quot;Ramp&quot; will be created on all four DPU16 DSPs</p>
+      <p class="CodeBlack"><span class="CodePink">dsppaste</span>(&quot;Ramp&quot;, DSP_DPU16, &quot;DPU16GrpName&quot;, ramp, <span class="CodeRed">1</span>, samples);</p>
+    </td>
+  </tr>
+</table>
+<p style="margin-bottom: .0001pt">&#160;</p>
+<p>Also see the <a href="copy.html"><span class="CourierSpan">copy( )/dspcopy()</span></a>, <a href="absval.html"><span class="CourierSpan">absval()</span></a> and <a href="cosine.html"><span class="CourierSpan">cosine()</span></a> examples.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility replaces data in the work area 
+ named <span class="CourierSpan">dataName</span> on a DSP-based resource, 
+ starting at sample number <span class="CourierSpan">start</span> with 
+ data from an array of floating point values in the test program. It 
+ can also be used to create a new work area containing the array data when <span class="CourierSpan">dataName</span> does not already exist. Make sure that the array contains at least <span class="CourierSpan">stop</span> - <span class="CourierSpan">start</span> + 
+ 1 single precision values.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTE: The integer version of this utility is only valid for DPU-16 DSPs.</p>
+<p>&#160;</p>
+
+<p>In conjunction with the <a href="copy.html"><span class="CourierSpan">copy()</span></a>/<a href="copy.html"><span class="CourierSpan">dspcopy()</span></a> utility, 
+ operations that are not supported by other analysis and processing utilities 
+ can be carried out in the test program and written back to the work 
+ area. The 
+ application statically or dynamically allocates a large enough array, 
+ has the data of interest <span class="CodePink">copy</span><span class="CourierSpan">()</span>/<span class="CodePink">dspcopy</span><span class="CourierSpan">()</span>'d, and 
+ performs the necessary computation and/or operation. The 
+ <span class="CodePink">paste</span><span class="CourierSpan">()</span>/<span class="CodePink">dsppaste</span><span class="CourierSpan">()</span> utility is then invoked to 
+ replace the data with its altered counterpart for further supported processing.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">6.0 [EV 2013A]</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,554 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Compiler Directives</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 VALUE="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Compiler Directives</h2>
+
+<p>&#160;</p>
+
+<p>Compiler directive records begin with a '$' in the first column. The compiler supports the following directives:</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$BURST: nnn</span></p>
+
+<p class="Normal-Indent">Program a burst of 'nnn' steps at this step.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$END</span></p>
+
+<p class="Normal-Indent">Signals the end of the source data.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$INCLUDE: Filename</span></p>
+
+<p class="Normal-Indent">Directs the compiler to open the named file and 
+ take subsequent input from it. When 
+ the End of File is reached, the include file is closed and the compiler 
+resumes taking input from the original file. Includes 
+ can be nested to a depth of five (primary file plus four include files).</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$LIST</span></p>
+
+<p class="Normal-Indent">Directs the compiler to start or resume listing 
+ the compile data to a list file.</p>
+
+<p>&#160;</p>
+
+<p>$MODES: cd1, md1; cd2, md2; ...</p>
+
+<p class="Normal-Indent">Directs the compiler to assign mode "md1" to card 
+ "cd1," mode "md2" to card "cd2" etc. Cards 
+ and modes can be entered by number or name as given in the following table:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 50%;
+				border-spacing: 0px;
+				margin-top: 5px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;"
+		cellspacing="0"
+		width="50%">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="width: 50%;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">MODES</p></td>
+
+<td rowspan="1"
+	colspan="2"
+	style="width: 50%;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="50%">
+<p class="TableHeadProto">MODES</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto"><i>Name</i></p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto"><i>Number</i></p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto"><i>Name</i></p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto"><i>Number</i></p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">D0</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">NUL</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">R0</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">VEC_DON</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">D1</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">VEC_RCMP</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">R1</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">VEC_RLRN</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">3</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">D2</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">4</p></td>
+<td rowspan="2"
+	colspan="2"
+	style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">R2</p></td>
+<td style="width: 25%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="25%">
+<p class="TableTextCenterProto">5</p></td>
+
+</tr>
+</table>
+</div>
+<p><span class="CourierSpan">$NOLIST</span></p>
+
+<p class="Normal-Indent">Directs the compiler to stop listing the compiled 
+ data to the list file. The 
+ $NOLIST directive overrides the _L command line option.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$RELAYS: 'relay setup'</span></p>
+
+<p class="Normal-Indent">Program relays. Initially, 
+ all relays are assumed to be "off." The 
+ driver and receiver relays are turned on for fields programmed in 
+ the $RELAYS record. The 
+ relay setup syntax is similar to the pin data syntax except that the character 
+ "D" denotes a driver relay that is to be "on," and "R" denotes a receiver 
+ relay that is to be "on." A 
+ source file can contain as many $RELAYS records as necessary.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$TAG: nnn</span></p>
+
+<p class="Normal-Indent">The vector structure produced by this compilation 
+ is tagged 'nnn'. A 
+ single input file can contain more than one $TAG directive.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">$$ Any Comment -</span></p>
+
+<p class="Normal-Indent"
+	style="margin-bottom: 0;">$$ records are not processed by the compiler 
+ and can be used to annotate the source code.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="VIC_Files.html">Back to VIC Files</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

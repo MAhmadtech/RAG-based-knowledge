@@ -1,0 +1,781 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>fssset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+<meta name="layout-height content=4015">
+<meta name="layout-width content=994">
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="fssset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="fssset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">fssset</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="CodeBlack"><span class="CodePink">fssset</span>(), ret, pos, mode, range;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="CodeBlack">value, uvclamp, lvclamp;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">fssset</span>(<span class="CodeGray">pos, mode,</span> <span class="CodeBlue">value</span>, 
+ <span class="CodeGray">range, uvclamp, lvclamp</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">FSS channel to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid range is -1&#160;&#8211;&#160;63 for all testers except 
+ the ETS-600, where the valid range is -1&#160;&#8211;&#160;95.<br />
+-1 programs all FSSs.<br />
+If FSS grouping is used, <span class="CourierSpan">pos</span> (which becomes 
+ a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">The mode to put the FSS in.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid ranges are:</p>
+<p class="TableText25pxIndentProto">FSS_STANDBY = -2<br />
+FSS_OFF = -1 <br />
+FSS_DRV = 0 <br />
+FSS_FV = 1 <br />
+FSS_FI = 2 <br />
+FSS_VMETER = 3 <br />
+FSS_DRVAWG = 4 <br />
+FSS_FVAWG = 5 <br />
+FSS_FIAWG = 6</p>
+<p class="NOTE--Text">NOTE: When transitioning from OFF to FV, call this 
+ utility with <span class="CourierSpan">value</span> set to 0.0 first to set the forced voltage to 0 
+ V. Then call it a second time to apply the actual desired voltage. This 
+ helps minimize any overshoot voltage spikes above the desired voltage 
+ level.<br />
+ <br />
+When using FSS_STANDBY rather than FSS_OFF, the DUT-pin remains connected to the home-load of the SmartPin&trade;. This appears as a 5 k&#937; resistor to the FSS's low-side/force.</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">value</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">An initial voltage or a current value to force.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid FSS-2000 range is -30&#160;V to +30&#160;V.<br />
+Valid FSS-2010 range is -10&#160;V to +10&#160;V.<br />
+Current value is in milliamps, and the range is dependent on the range parameter.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">The range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid FSS-2000 ranges are:</p>
+<p class="TableText25pxIndentProto">FSS_1A = 0 <br />
+FSS_100MA = 1 <br />
+FSS_10MA = 2 <br />
+FSS_1MA = 3 <br />
+FSS_100UA = 4 <br />
+FSS_10UA = 5 <br />
+FSS_1UA = 6 <br />
+FSS_30V = 8 <br />
+FSS_2KV = 9 </p>
+<p class="TableTextProto">Valid FSS-2010 ranges are:</p>
+<p class="TableText25pxIndentProto">FSS_2A = 0 <br />
+FSS_200MA = 1 <br />
+FSS_20MA = 2 <br />
+FSS_2MA = 3 <br />
+FSS_200UA = 4 <br />
+FSS_20UA = 5 <br />
+FSS_2UA = 6 <br />
+FSS_10V = 7 <br />
+FSS_2KV = 9<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">uvclamp</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">The value of the upper clamp in volts.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid FSS-2000 range is:</p>
+<p class="TableText25pxIndentProto">-30 to +30 V or<br />
+FSS_NOCLAMP=-999.0 for modes where clamps are invalid.</p>
+<p class="TableTextProto">Valid FSS-2010 range is:</p>
+<p class="TableText25pxIndentProto">-10 to +10 V or <br />
+FSS_NOCLAMP=-999.0 for modes where clamps are invalid.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">lvclamp</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">The value of the lower clamp in volts.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid FSS-2000 range is:</p>
+<p class="TableText25pxIndentProto">-30 to +30 V or<br />
+FSS_NOCLAMP=-999.0 for modes where clamps are invalid.</p>
+<p class="TableTextProto">Valid FSS-2010 range is:</p>
+<p class="TableText25pxIndentProto">-10 to +10 V or<br />
+FSS_NOCLAMP=-999.0 for modes where clamps are invalid.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 525px;"
+		cellspacing="0"
+		width="525">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">value;</span></p>
+<p class="CodeComment">// Prepare FSS pin 13 to force a current of 5.0 mA</p>
+<p class="CodeBlack"><span class="CodePink">fssset</span>(13, <span class="CodePurple">FSS_FI</span>, 5.0, <span class="CodePurple">FSS_10MA</span>, 
+ <span class="CodePurple">FSS_NOCLAMP</span>, <span class="CodePurple">FSS_NOCLAMP</span>);</p>
+<p class="CodeBlack"><span class="CodeGray">value</span> = <span class="CodePink">fssmv</span>(13, 25, 10);</p>
+<p class="CodeBlack"><span class="CodePink">msLogResult</span>(<span class="CodePurple">MS_SITE1</span>, DSIndex,<span class="CodeGray"> 
+ value</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 550px;"
+		cellspacing="0"
+		width="550">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="CodeBlack"><span class="CodeBlue">RESULTS_STR</span> 
+ <span class="CodeGray">results</span>[<span class="CodePurple">NUM_SITES</span>];</p>
+<p class="CodeComment">// Resources were grouped in UserInit using the define 
+ GP_VIN=256 and<br />
+// the groupset() utility<br />
+// Prepare GP_VIN to force 5.0 mA</p>
+<p class="CodeBlack"><span class="CodePink">fssset</span>(GP_VIN, <span class="CodePurple">FSS_FI</span>, 5.0, <span class="CodePurple">FSS_10MA, 
+ FSS_NOCLAMP, FSS_NOCLAMP</span>);</p>
+<p class="CodeBlack"><span class="CodePink">fssmv</span>(GP_VIN, 25, 10);</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES</span>);</p>
+<p class="CodeBlack"><span class="CodePink">msLogResultAll</span>;(DSIndex, <span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES</span>, 
+ 0, 1);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This routine sets a mode, static forcing value, current range, and clamp 
+ values for an FSS channel. If 
+ the <span class="CourierSpan">pos</span> parameter is -1, then all FSSs 
+ present are programmed. Otherwise, only the specified FSS is programmed. The conditions 
+ for the various modes are as follows:<br />&#160;</p>
+
+<p class="Normal-Indent">FSS_DRV:</p>
+
+<ul>
+	
+	<li class="basic">High 
+ speed driver mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is in terms of volts.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid and should be FSS_1A for FSS-2000 
+ or FSS_2A for FSS-2010.</li>
+	
+	<li class="basic">Both 
+ clamp parameters should be FSS_NOCLAMP. If they are not, then a utility 
+ error is returned</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is forced when this utility is done.</li>
+	
+	<li class="basic">The 
+ AWG can be loaded but it does not run when <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> 
+ is called.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_FV:</p>
+
+<ul>
+	
+	<li class="basic">Low 
+ speed V/I force voltage mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is in terms of volts.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid.</li>
+	
+	<li class="basic">Both 
+ clamp parameters should be FSS_NOCLAMP. If they are not, then a utility 
+ error is returned.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is forced when this utility is done.</li>
+	
+	<li class="basic">The 
+ AWG can be loaded but it does not run when <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> 
+ is called.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_FI:</p>
+
+<ul>
+	
+	<li class="basic">Low 
+ speed V/I force current mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value </span>is in terms of milliamps.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid.</li>
+	
+	<li class="basic">Both 
+ clamp parameters are valid for the lower five current ranges. These parameters should be FSS_NOCLAMP for the upper two ranges. If 
+ they are not, a utility error is returned.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is forced when this utility is done.</li>
+	
+	<li class="basic">The 
+ AWG can be loaded but it does not run when <span class="CourierSpan">mclkstart()</span> 
+ is called.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_VMETER:</p>
+
+<ul>
+	
+	<li class="basic">Voltage 
+ digitizer mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is not used.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid and should be either FSS_30V 
+ or FSS_2KV for the FSS-2000 or FSS_10V or FSS_2KV for the FSS-2010.</li>
+	
+	<li class="basic">Both 
+ clamp parameters should be FSS_NOCLAMP. If they are not, a utility error 
+ is returned.</li>
+	
+	<li class="basic">No 
+ value is forced when this utility is done.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_OFF:</p>
+
+<ul>
+	
+	<li class="basic">Turns 
+ off the FSS.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is not used.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is not used.</li>
+	
+	<li class="basic">Both 
+ clamp parameters should be FSS_NOCLAMP. If they are not, a utility error 
+ is returned.</li>
+	
+	<li class="basic">No 
+ value is forced when this utility is done.</li>
+	
+	<li class="basic">All 
+ output and input relays are turned off in this mode, but the FSS is 
+ not set to a default state. <span class="CourierSpan"><br /><span class="CodePink">fssinit</span>()</span> sets the FSS to a default state and parks the board.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_DRVAWG:</p>
+
+<ul>
+	
+	<li class="basic">High 
+ speed driver mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is in terms of volts.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid and should be FSS_1A for FSS-2000 
+ or FSS_2A for FSS-2010.</li>
+	
+	<li class="basic">Both 
+ clamp parameters should be FSS_NOCLAMP. If they are not, a utility error 
+ is returned.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is forced when this utility is done.</li>
+	
+	<li class="basic">The 
+ AWG can be loaded, and it does run when <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> 
+ is called.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_FVAWG:</p>
+
+<ul>
+	
+	<li class="basic">Low 
+ speed V/I force voltage mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is in terms of volts</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid.</li>
+	
+	<li class="basic">Both 
+ clamp parameters should be FSS_NOCLAMP. If they are not, a utility error 
+is returned.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is forced when this utility is done.</li>
+	
+	<li class="basic">The 
+ AWG can be loaded, and it does run when <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> 
+ is called.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_FIAWG:</p>
+
+<ul>
+	
+	<li class="basic">Low 
+ speed V/I force voltage mode.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is in terms of milliamps.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is valid.</li>
+	
+	<li class="basic">Both 
+ clamp parameters are valid for lower five current ranges.<br />
+	These parameters should be FSS_NOCLAMP for the upper two ranges. If 
+ they are not, a utility error is returned.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is forced when this utility is done.</li>
+	
+	<li class="basic">The 
+ AWG can be loaded, and it does run when <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> 
+ is called.</li>
+</ul>
+
+<p class="Normal-Indent">FSS_STANDBY:</p>
+
+<ul>
+	
+	<li class="basic">Sets 
+ the FSS to a safe state but leaves the mechanical output relays closed.</li>
+	
+	<li class="basic"><span class="CourierSpan">mode</span> is FSS_FI.</li>
+	
+	<li class="basic"><span class="CourierSpan">value</span> is 0.</li>
+	
+	<li class="basic"><span class="CourierSpan">range</span> is FSS_1UA 
+ (FSS-2000) or FSS_2UA (FSS-2010).</li>
+</ul>
+
+<p>A utility error is returned if there is not a 2&#160;V difference 
+ between the upper and lower clamp values in modes where the clamps are 
+ valid.<br />
+<br />
+Grouping allows multiple FSSs to be programmed almost as fast as one FSS. This is 
+ useful for multisite testing. All 
+ FSSs must be set to the same condition, and all FSSs must be in the same 
+ state or the attempt to use FSS groups returns an error.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="fss_utilities.html">Back to Floating Signal Source (FSS) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">4.0 [EV 2015A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

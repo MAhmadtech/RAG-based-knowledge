@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 26L: AWG Looping and Start Location Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 26L: AWG Looping and Start Location Test</h2>
+
+<p style="margin-bottom: 0.00pt;">&#160;</p>
+
+<p style="margin-bottom: 0.00pt;">Tests the looping and initial starting 
+ location characteristics of the APUs AWG module.</p>
+
+<ul>
+	
+	<li class="basic">Creates a 
+ buffer of 4096 data points - first 2048 bytes = 0, last 2048 bytes = 7.5.</li>
+	
+	<li class="basic">Loads AWG 
+ RAM with buffer described above.</li>
+	
+	<li class="basic">Reads back 
+ and check the AWG data with <span class="CourierSpan">apuawgread()</span>.</li>
+	
+	<li class="basic">Sets up the 
+ ADC to measure voltages no clock divide ratio (1).</li>
+	
+	<li class="basic">Sets Master 
+ Clock frequency to 100&#160;kHz.</li>
+	
+	<li class="basic">Runs Master 
+ Clock in 'single shot' mode for 6144 cycles. (4096 + 2048)</li>
+	
+	<li class="basic">Reads 4096 
+ bytes in from the ADC.&#160;&#160;<br />
+	The read values should be reversed in comparison to the created buffer- 
+ first 2048 bytes = 7.5, last 2048 bytes = 0.</li>
+	
+	<li class="basic">Checks the 
+ signal read by the ADC against the expected values in created buffer.</li>
+	
+	<li class="basic">Sets a new 
+ AWG RAM starting position near the middle of the AWG address space.</li>
+	
+	<li class="basic">Runs Master 
+ Clock in 'single shot' mode for 2068 clock cycles.</li>
+	
+	<li class="basic">Reads 2068 
+ bytes in from the APU's ADC and compare them to the expected values contained 
+ in the created buffer.</li>
+</ul>
+
+<p>This test is the same for each test level.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_26_analog_pin_unit_apu.html">Back to Test 26 - Analog Pin Unit (APU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_26M_Pin_Grouping_Force_Voltage_Test.html">Test 26M: Pin Grouping/Force Voltage Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

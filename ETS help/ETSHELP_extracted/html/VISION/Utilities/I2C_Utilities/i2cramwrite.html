@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>i2cramwrite( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="i2cramwrite" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="i2cramwrite"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">i2cramwrite</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">i2cramwrite</span>( ), status;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">devicebyte, address, count;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">unsigned char</p></td>
+<td>
+<p class="TableCode">*data;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">i2cramwrite</span>(devicebyte, 
+ address, *data, count);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">devicebyte</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A byte where the seven most significant bits are used. 
+ The four most significant are the i2c device type. Bits 
+ 3 through 1 are the device address. The 
+ device type is a device specific code. The 
+ device address usually represents external pins pulled up or down on 
+ the device to give it a unique identifier. The 
+ least significant bit is not used.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode"
+	style="margin-right: 0px;">address</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The address inside the device to start the writing 
+ of data.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode"
+	style="margin-right: 0px;">data</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to a user defined array of unsigned characters 
+ (bytes) in which the data to be written is stored.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode"
+	style="margin-right: 0px;">count</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of bytes to write.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: &#160;SUCCESS (0 ) if OK; nonzero (fatal error 
+ number) on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 500px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">// Write data to an i2c device configured as 
+ </p>
+<p class="CodeComment">// four 8-bit bidirectional ports which control 
+ </p>
+<p class="CodeComment">// 32 relays mapped at addresses 0 - 4 and 
+ are</p>
+<p class="CodeComment">// located on the I2C bus.</p>
+<p class="CodeComment">// The device type is 0x8.</p>
+<p class="CodeComment">// The device address is 0x1.</p>
+<p class="CodeBlack"><span class="CodeBlue">unsigned char </span> relay_control[4];</p>
+<p class="CodeBlack">relay_control[0] = <span class="CodeRed">0x43</span>;</p>
+<p class="CodeBlack">relay_control[1] = <span class="CodeRed">0x56</span>;</p>
+<p class="CodeBlack">relay_control[<span class="CodeRed">2</span>] = <span class="CodeRed">0x14</span>;</p>
+<p class="CodeBlack">relay_control[3] = <span class="CodeRed">0x91</span>;</p>
+<p class="CodeBlack"><span class="CodeGray">status</span> = <span class="CodePink">i2cramwrite</span>(<span class="CodeRed">0x82</span>, 0, relay_control, <span class="CodeRed">4</span> );</p></td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.03a</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility writes the contents of a user-defined array into a I<sup>2</sup>C 
+ device attached to the ETS I<sup>2</sup>C bus. It 
+ manages the I<sup>2</sup>C protocol and returns a fatal error if the device does 
+not acknowledge. </p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: This utility is used when more than one byte 
+ of information is written to an i2c device in the I<sup>2</sup>C paging 
+ protocol.</p>
+<p>&#160;</p>
+<p>The I<sup>2</sup>C protocol requires an 8 bit word to be sent to a peripheral device prior to sending data to the device. The 8 bit word consists of seven ADDRESS bits (MSB) and one WRITE/READ bit (LSB).</p>
+<ul>
+<li class="basic">The <span class="CourierSpan">devicebyte</span> variable in the utility call should contain the seven ADDRESS bits with the eighth bit (LSB) set to zero. The WRITE/READ bit (LSB) is automatically set inside the utility call and does not have to be set by the user.</li>
+<li class="basic">The <span class="CourierSpan">address</span> variable in the utility call contains 8 bits of data that represent the internal RAM address to which the first element of data should be written. Do not confuse this <span class="CourierSpan">address</span> variable with the seven ADDRESS bits of the peripheral.</li>
+</ul>
+<p>Before the first element of data, a start pulse is initiated, followed by the 8 bit word containing the seven ADDRESS bits plus the WRITE/READ bit, followed by the 8 bit internal RAM address. A stop pulse is not issued until after the last element of data. For example, if there are three elements (represented by <span class="CourierSpan">count</span>=3) of data, then the <span class="CodePink">i2cramwrite</span><span class="CourierSpan">()</span> sequence would be as follows:</p>
+<p>&#160;</p>
+<p class="Normal-Indent">START pulse<br />
+8 bit word (<span class="CourierSpan">devicebyte</span> + W/R)<br />
+8 bit internal RAM address or command word (<span class="CourierSpan">address</span>)<br />
+1st <span class="CourierSpan">data</span> byte element (<span class="CourierSpan">data</span>[0])<br />
+2nd <span class="CourierSpan">data</span> byte element (<span class="CourierSpan">data</span>[1])<br />
+3rd <span class="CourierSpan">data</span> byte element (<span class="CourierSpan">data</span>[2])<br />
+STOP pulse</p>
+
+<p>&#160;</p>
+
+<p>For each element of data, the internal RAM address is automatically incremented by the peripheral.</p>
+<p>&#160;</p>
+<p>See the <a href="i2c_Utilities.html#I2C_ADDY_AVAIL">i2c Address Availability</a> section for I<sup>2</sup>C address availability when using this command.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="i2c_Utilities.html">Back to i2C Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">3.0 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

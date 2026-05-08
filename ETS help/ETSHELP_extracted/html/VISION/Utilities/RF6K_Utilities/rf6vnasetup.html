@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf6vnasetup( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf6vnasetup" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf6vnasetup"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+p.MsoPlainText {margin:0in;
+margin-bottom:.0001pt;
+font-size:10.0pt;
+font-family:"Courier New";
+}
+
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf6vnasetup</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodePink">rf6vnasetup</span>();</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;status;</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;portGroup;</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;portMode;</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;src;</p>
+<p class="CodeBlack"> double&#160;&#160;&#160;freq;</p>
+<p class="CodeBlack"> double&#160;&#160;&#160;level;</p>
+<p class="CodeBlack"> double&#160;&#160;&#160;gain;</p>
+<p class="CodeBlack">&#160; </p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">rf6vnasetup</span>(portGroup, portMode, src, freq, level, gain);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table
+		width="100%"
+		cellspacing="0"
+		style="width: 100%; border-spacing: 0px;
+		border-spacing: 0px;">
+  <col style="width: 20.0%;">
+  <col style="width: 6.5%;">
+  <col style="width: 73.5%;">
+  <tr style="valign=top">
+    <td rowspan="2"
+	colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="15%"><p class="CodeBlack">portGroup</p></td>
+    <td
+	colspan="2" rowspan="1"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-top-style: none;
+			border-right-style: none;"><p class="TableTextProto">The RF port or group number to use for measurement.<br />
+    Valid values are as follows:</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="6%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="79%"><p>Individual ports: 4 &#8211; 7 and 20 &#8211; 23</p>
+      <p> All Vector ports: -1</p>
+      <p> Groups of ports: 256 &#8211; 32767</p>
+      <p>&#160;</p>
+      <p>When <span class="CourierSpan">portMode </span> is set to RF6_ONEPORT,
+        valid RF port numbers are:</p>
+      <p>ETS-364: 4, 5, 6, 7</p>
+      <p> ETS-600: 20, 21, 22, 23</p>
+      <p>&#160; </p>
+      <p>When <span class="CourierSpan">portMode </span> is set to RF6_TWOPORT, valid RF port pairs are: </p>
+      <p>ETS-364: [4, 5] or [6, 7]</p>
+      <p>ETS-600: [20, 21] or 
+        [22 , 23]</p>
+      <p>&#160;</p>
+      <p>For 2-Port operations, specify only PORT1 of the pair (4 or 6) for the Group. The other port (PORT2), is implied.</p>
+      <p>&#160;&#160;&#160; Examples: When <span class="CourierSpan">portGroup </span> is 4, it is implied that  PORT1 = 4 and PORT2 = 5.</p>
+      <p>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; When <span class="CourierSpan">portGroup </span> is 6, it is implied that  PORT1 = 6 and  PORT2 = 7.</p>
+      <p>&#160;</p>
+      <p>For single 2-port operation, the valid port numbers are 4 or 6. Entering <span class="CourierSpan">portGroup </span> as 5 or 7 returns an error.</p>
+      <p>&#160;</p>
+    <p>For two-port group measurement, <span class="CourierSpan">portGroup</span> "4, 6" or "6, 4" are the only valid groupings.<br />
+Entering <span class="CourierSpan">portGroup </span> as "4, 5" returns an error.</p></td>
+  </tr>
+  <tr valign="top">
+    <td
+	width="15%" colspan="1"
+	rowspan="2"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">portMode</p></td>
+    <td colspan="2"
+	rowspan="1"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Specifies how ports are used in the VNA measurement.<br />
+    Valid value are as follows:</p></td>
+    
+  </tr>
+  <tr valign="top">
+    
+    <td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="6%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="79%"><p>RF6_ONEPORT = 0</p>
+      <p>RF6_TWOPORT = 1</p></td>
+  </tr>
+  <tr valign="top">
+    <td
+	colspan="1" rowspan="2" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">src</p></td>
+    <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">Identifies the signal generator to use. Valid values are:
+    </p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p>RF6_SRC0 = 0</p>
+      <p> RF6_SRC1 = 1</p>      </td>
+  </tr>
+  <tr valign="top">
+    <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">freq</p></td>
+    <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">The signal frequency in MHz.<br />
+    Valid range is 500.0 MHz to 6000.0 MHz.</p></td>
+  </tr>
+  <tr valign="top">
+    <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">level</p></td>
+    <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">The output power level at the specified RF ports in dBm.<br />
+    Valid range is -20.0 dBm to 0.0 dBm.</p></td>
+  </tr>
+  <tr valign="top">
+    <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">gain</p></td>
+    <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">Specifies the expected gain of active 2-port devices (such as  
+Amplifier).<br />
+This value adjusts the QDC range for port-2 of 2-port measurements.<br />
+The default value is 0.0.<br />
+    Valid range is -25.0 to 35.0 dBm.</p></td>
+  </tr>
+</table>
+<p>&#160; </p>
+<p class="NOTE--Text">NOTE: The measurement range for the QDC is internally set, 
+and it is not controlled by the user.</p>
+<p>&#160; </p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; Operation Successful</p>
+<p class="Util-Text">Nonzero &#8211; Failure</p>
+<p>&#160;</p>
+
+<h2>EXAMPLES</h2>
+
+<h4>1-Port Operations </h4>
+<h5>Measure Port 5 Impedance at 2.0 GHz:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CodeBlue">double</span><span class="CourierSpan"> vnaData[<span class="CodeRed">2</span>];</span></p>
+        <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan"> status;</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnasetup</span>(<span class="CodeRed">5</span>,  RF6_ONEPORT, RF6_SRC0, <span class="CodeRed">2000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnameas</span>(<span class="CodeRed">5</span>, RF6_IMPEDANCE, vnaData);</span></p></td>
+  </tr>
+</table>
+<p class="CodeBlack">&#160;</p>
+<h5> Measure Return Loss on All (4) Vector Ports at 3.0 GHz:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CourierSpan">RESULSTS_STR groupResults[<span class="CodeRed">4</span>];</span></p>
+        <p>&#160;</p>
+      <p class="CodeBlack"><span class="CodePink">rf6vnasetup</span><span class="CourierSpan">(-<span class="CodeRed">1</span>, RF6_ONEPORT, RF6_SRC0, <span class="CodeRed">3000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CodePink">rf6vnameas</span><span class="CourierSpan">(-<span class="CodeRed">1</span>, RF6_RETURN_LOSS, <span class="CodeRed">0</span>);</span></p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack"><span class="CodeGreen">// get results  for the group</span></p>
+    <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">groupgetresults</span><span class="CourierSpan">(groupResults, <span class="CodeRed">4</span>*<span class="CodeRed">1</span>); </span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>2-Port Operations </h4>
+<h5>Measure S-Parameters on Both Dual Ports 4-5 and 6-7 at 6.0 GHz:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CourierSpan">RESULSTS_STR groupResults[<span class="CodeRed">16</span>];</span></p>
+        <p class="CodeBlack"><span class="CodePink">groupset</span><span class="CourierSpan">(<span class="CodeRed">1001</span>, <span class="CodeBrick">"RFVPORTS"</span>, <span class="CodeBrick">"RF6PORT_%d, RF6PORT_%d"</span>, <span class="CodeRed">4</span>, <span class="CodeRed">6</span>);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnasetup</span>(<span class="CodeRed">1001</span>,  RF6_TWOPORT, RF6_SRC0, <span class="CodeRed">6000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnameas</span>(<span class="CodeRed">1001</span>,  RF6_MAG_PHASE, <span class="CodeRed">0</span>);</span></p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack"><span class="CodeGreen">// get results for the group</span></p>
+    <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">groupgetresults</span><span class="CourierSpan">(groupResults, <span class="CodeRed">8</span>*<span class="CodeRed">2</span>);</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p><p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility selects the ports and sets up the frequency and power level for Vector Network Analyzer (VNA) measurements.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000_Utilities.html">Back to RF-6000 Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.2 [2008B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

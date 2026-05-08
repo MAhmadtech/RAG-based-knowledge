@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>tmustat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="tmustat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="tmustat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">tmustat</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">tmustat(), ret;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">TMU_STR</p></td>
+<td>
+<p class="TableCode">*tmu_stat_ptr, tmu_stat_str;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">tmu_stat_ptr = &amp;tmu_stat_str; ret = <span class="CodePink">tmustat</span>(tmu_stat_ptr);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">tmu_stat_ptr:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Pointer to a structure of type TMR_STR which will be 
+ filled with the current TMU status information.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">0 if operation was successful, non-zero if operation 
+ failed.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 650px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="650">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeComment">/* Check status  of the last tmumt() call */</p>
+  <p class="CodeBlack"><span class="CodeBlue">double</span><span class="CourierSpan"> delay;</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan"> stat;</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span><span class="CourierSpan"> *ErrMsg[] =  {<span class="CodeBrick">"No Error"</span>, <span class="CodeBrick">"No  Arm"</span>, <span class="CodeBrick">"No Start"</span>, <span class="CodeBrick">"No Stop"</span>, <span class="CodeBrick">"Over  Range"</span>};</span></p>
+  <p class="CodeComment">/* Arm TMU. start  trigger source */</p>
+  <p class="CodeBlack"><span class="CodeBlue">if</span><span class="CourierSpan">((delay = <span class="CodePink">tmumt</span>(TMUREAD_TIME)) FLT_MAX)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; stat = <span class="CodePink">tmustat</span>(NULLPTR);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">/* call with pointer to structure */</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">etsprintf</span>(<span class="CodeBrick">"** TMU TIMEOUT ** %s\n"</span>, ErrMsg[stat]);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">}</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">else</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">etsprintf</span>(<span class="CodeBrick">" Delay =  %lf nS.\n"</span>, delay);</span></p>
+  <p class="CodeComment">&#160;</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility will copy the TMU status information into the data structure 
+ provided by the user.&#160;&#160;The TMR_STR is defined in  the <span class="CourierSpan">cdef500d.h</span> header file as follows:</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 650px;"
+		width="650"
+		cellspacing="0">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeBlack">typedef struct tmu_str</p>
+<p class="CodeBlack">{</p>
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				width: 550px;
+				margin-left: 75px;"
+		width="550"
+		cellspacing="0">
+<col style="width: 60px;" />
+<col style="width: 125px;" />
+<col style="width: 365px;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">UWORD</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">trange;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU time range</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">UWORD</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">start_source,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Start trigger source </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">start_range,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Start voltage range descriptor </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">start_slope;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Start slope descriptor </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">DOUBLE</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">start_level,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Start trigger level </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">UWORD</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">stop_source,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Stop trigger source </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">stop_range,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Stop voltage range descriptor </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">stop_slope,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Stop slope descriptor </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">stop_count;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Stop counter value </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">DOUBLE</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">stop_level,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU Stop trigger level </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">UWORD</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">arm_mode,</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU arming mode descriptor </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">arm_slope;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// TMU arming slope descriptor </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">DOUBLE</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">arm_level;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// arming trigger level </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">LONG</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">imeasure;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// unconverted value of last measurement </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">DOUBLE</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">measure;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// converted value of last measurement </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">UWORD</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">last_read_stat;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// flag indicating status of last tmuread attempt 
+ </p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="60">
+<p class="TableCode">LONG</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="125">
+<p class="TableCode">delay;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="365">
+<p class=TableCodeComment>// The TMU time out delay </p></td></tr>
+</table>
+<p class="CodeBlack">} TMU_STR;</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">tmustat() </span>returns a zero if the operation 
+ was successful; otherwise, a non-zero value is returned.&#160;&#160;If 
+ a NULLPTR is passed as the input parameter, this utility will return an 
+ error code generated by the last call to the <span class="CourierSpan">tmumt() 
+ </span>utility.&#160;&#160;The 
+ valid return codes are:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-spacing: 0px;
+				width: 350px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		width="350"
+		cellspacing="0">
+<col style="width: 175px;" />
+<col style="width: 175px;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="175">
+<p>TMU_NOERROR (0)</td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p>TMU_NOARM (1)</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="175">
+<p>TMU_NOSTART (2)</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p>TMU_NOSTOP (3)</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="175">
+<p>TMU_OVRNG (4).</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TMU_utilities.html">Back to the Time Measurement Unit (TMU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

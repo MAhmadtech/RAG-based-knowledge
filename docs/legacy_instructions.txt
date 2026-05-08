@@ -1,0 +1,253 @@
+# Teradyne C++ Code Generator - Complete Instructions
+
+## Project Overview
+This system generates compile-ready Teradyne C++ test methods from test specifications using AI integration with Claude Code.
+
+## Project Structure
+```
+Teradyne C++ Code Generator/
+|-- main.py                    # Main entry point
+|-- examples/                  # Test specification files
+|-- output/                    # Generated C++ files
+|-- prompts/                   # Generated prompts for Claude
+|-- claude_outputs/            # Claude-generated C++ code
+|-- core/                      # Core system files
+|   |-- prompt_builder.py      # Prompt generation
+|   |-- validator.py          # Code validation
+|   |-- prompt_template.txt   # Template for AI prompts
+|-- config/                    # Configuration files
+|   |-- resource_pin_map.json # Resource mappings
+|-- README.md                  # Project documentation
+|-- INSTRUCTIONS.txt           # This file
+```
+
+## Prerequisites
+- Python 3.7 or higher
+- Access to Claude Code (claude.ai)
+- Basic understanding of Teradyne test methods
+
+## Step-by-Step Instructions
+
+### Step 1: Setup Environment
+```bash
+# Navigate to project directory
+cd "Teradyne c++ code generator"
+
+# Install Python dependencies (if requirements.txt exists)
+pip install -r requirements.txt
+```
+
+### Step 2: Generate Test Specification Prompt
+```bash
+# For any test specification file
+python main.py examples/COD_test_method.txt -c
+
+# This creates: prompts/COD_test_method_prompt.txt
+```
+
+### Step 3: Process with Claude Code
+1. **Open the generated prompt file:**
+   - Navigate to `prompts/` folder
+   - Open the generated `.txt` file (e.g., `COD_test_method_prompt.txt`)
+
+2. **Copy ALL content** from the prompt file
+
+3. **Paste into Claude Code** chat window:
+   - Go to claude.ai
+   - Start a new chat
+   - Paste the entire prompt content
+
+4. **Get C++ code response** from Claude
+
+### Step 4: Save Claude Output
+1. **Create new file** in `claude_outputs/` folder:
+   - Example: `claude_outputs/COD_test_method_claude_output.txt`
+
+2. **Paste Claude's C++ code** into this file
+   - Save the file with `.txt` extension
+
+### Step 5: Validate and Generate Final Output
+```bash
+# Run the same command again
+python main.py examples/COD_test_method.txt -c
+
+# This creates: output/COD_test_method_generated.cpp
+```
+
+## Complete Workflow Example
+
+### Example 1: COD Test Method
+```bash
+# 1. Generate prompt
+python main.py examples/COD_test_method.txt -c
+
+# 2. Open prompts/COD_test_method_prompt.txt
+# 3. Copy content, paste to Claude Code
+# 4. Save Claude output to claude_outputs/COD_test_method_claude_output.txt
+
+# 5. Validate and generate final output
+python main.py examples/COD_test_method.txt -c
+
+# 6. Final result: output/COD_test_method_generated.cpp
+```
+
+### Example 2: Voltage Regulator Test
+```bash
+# 1. Generate prompt
+python main.py examples/voltage_regulator.txt -c
+
+# 2. Open prompts/voltage_regulator_prompt.txt
+# 3. Copy content, paste to Claude Code
+# 4. Save Claude output to claude_outputs/voltage_regulator_claude_output.txt
+
+# 5. Validate and generate final output
+python main.py examples/voltage_regulator.txt -c
+
+# 6. Final result: output/voltage_regulator_generated.cpp
+```
+
+## Available Test Examples
+
+### Client's Real Examples
+```bash
+# COD Peak Detector Test
+python main.py examples/COD_test_method.txt -c
+
+# Rdson Measurement Test
+python main.py client txt/Rdson_code.txt -c
+```
+
+### Generated Examples
+```bash
+# Voltage Regulation Test
+python main.py examples/voltage_regulator.txt -c
+
+# PWM Output Test
+python main.py examples/pwm_test.txt -c
+
+# VPOS UV Threshold Test
+python main.py examples/vdd_uv_test.txt -c
+
+# Thermal Shutdown Test
+python main.py examples/thermal_shutdown.txt -c
+```
+
+## Command Options
+
+### Generate with Claude Integration (Recommended)
+```bash
+python main.py <spec_file> -c
+```
+
+### Generate Without Claude (Placeholder Output)
+```bash
+python main.py <spec_file> -o <output_file>
+```
+
+### Help
+```bash
+python main.py --help
+```
+
+## File Formats
+
+### Input Specifications (.txt)
+- Test method descriptions
+- Measurement requirements
+- Test conditions and limits
+- Resource specifications
+
+### Generated Files
+- **Prompts**: Structured AI prompts in `prompts/` folder
+- **Claude Outputs**: Raw C++ code in `claude_outputs/` folder
+- **Final Output**: Validated C++ code in `output/` folder
+
+## Validation Features
+
+The system validates generated code for:
+- **API Usage**: Correct Teradyne API calls
+- **Structure**: 5-stage test method format
+- **Cleanup**: Proper resource cleanup
+- **Patterns**: Multiple Teradyne coding patterns
+
+## Troubleshooting
+
+### Common Issues
+
+#### 1. Prompt Generation Fails
+- Check input file format
+- Ensure Python dependencies are installed
+- Verify file paths are correct
+
+#### 2. Claude Output Not Found
+- Ensure you saved Claude's response to `claude_outputs/` folder
+- Check filename matches expected pattern
+- Verify file has `.txt` extension
+
+#### 3. Validation Errors
+- Review validation error messages
+- Check for missing API calls
+- Verify code structure matches requirements
+
+#### 4. Output File Not Generated
+- Ensure Claude output file exists
+- Check validation passed successfully
+- Verify output folder permissions
+
+### Getting Help
+
+1. **Check README.md** for detailed documentation
+2. **Review examples** for working patterns
+3. **Test with provided examples** first
+4. **Contact support** for persistent issues
+
+## Best Practices
+
+### For Test Specifications
+- Use clear, concise descriptions
+- Include all required measurements
+- Specify test conditions and limits
+- Define resource requirements
+
+### For Claude Integration
+- Copy entire prompt content
+- Use consistent formatting
+- Review Claude output before saving
+- Validate code structure
+
+### For Code Generation
+- Test with provided examples first
+- Review validation results
+- Check generated code structure
+- Verify API usage patterns
+
+## Advanced Features (Phase 4)
+
+Upcoming features in Phase 4:
+- **Resource Management**: Track and optimize resource usage
+- **Multi-format Support**: .md, .doc, .txt file support
+- **AWG Generation**: Automatic waveform generation
+- **Shell Generation**: Complete program structure
+- **Smart Updates**: Differentiate new vs. existing tests
+- **GitHub Integration**: Remote training data storage
+
+## Support
+
+For questions or issues:
+1. Review this INSTRUCTIONS.txt file
+2. Check README.md for detailed documentation
+3. Test with provided examples
+4. Contact development team
+
+## Version History
+
+- **Phase 1**: Basic structure and setup
+- **Phase 2**: Core generation engine
+- **Phase 3**: Validation and fixes (Current)
+- **Phase 4**: Advanced features (Upcoming)
+
+---
+
+**Generated: Teradyne C++ Code Generator**
+**Phase 3 Complete - Production Ready**
+**Instructions Updated: April 2025**

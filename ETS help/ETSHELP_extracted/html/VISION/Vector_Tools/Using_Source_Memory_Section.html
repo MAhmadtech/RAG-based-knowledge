@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Using a Source Memory Section</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Using a Source Memory Section</h1>
+
+<p>&#160;</p>
+
+<p>To use a Source Memory section, you must have set up at least one PSQ (Pattern 
+ Sequence) Group using the <a href="PSQ_Map_Editor.html">PSQ Map 
+ Editor</a>. </p>
+
+<p>&#160;</p>
+
+<h3>Selecting a Source Memory Section</h3>
+
+
+<p>To select a Source Memory section, use the &quot;Select Source: label&quot; 
+ instruction (Figure 1). You can select only 
+ one Source Memory section at a time. The 
+ sheet where the Source Memory section is selected and used must have the 
+ same pin map.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Source_Memory/SM_Instruct_SelectSource.png" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Instruction Setup Example</p>
+
+<p>&#160;</p>
+
+<p>If any requirements listed in the <a href="Using_Source_Memory_Section.html#SourceMemoryNotes">Notes</a> 
+ section below are not met, clicking <span style="font-weight: bold;">OK</span> 
+ returns the following error:</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Source_Memory/SM_SelectSourceInstructionError.png" alt="image" /></p>
+
+<p>&#160;</p>
+
+<p>When you select a Source Memory section, a pointer points to the step 
+ with the selected Source Memory label. A Source Memory section 
+ can include multiple labels, and you can select any of these 
+labels as the start point.</p>
+
+<p>&#160;</p>
+
+
+
+<h3>Adding a Source Memory Call to the Vector File</h3>
+
+<ol>
+	
+	<li class="numbered">Display the Source Memory column in either of the following ways: <br />
+	<br />
+	The first method is to right-click the column headers and select 
+ <span style="font-style: italic;">Toggle Source Memory Column Visibility</span> 
+ as shown in Figure 2 below. (You can also hide the column using this same 
+ command.)</li>
+</ol>
+
+<p class="CenteredText" style="margin-left: -10.8pt;"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Source_Memory/SM_Column_RightClick.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Toggling the &quot;Source Memory&quot; 
+ Column Visibility</p>
+
+<blockquote>
+<p>The second method is to select <em>View</em> 
+ &#8211; <em>Source Memory Column<span style="font-style: normal;">. (Again, you can also hide t</span></em>he 
+ column using this command).</p>
+</blockquote>
+
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Source_Memory/SM_Column_Menu.png" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; Using the <span style="font-style: italic;">View</span> 
+ Menu to Toggle Column Display</p>
+
+<p>&#160;</p>
+
+<ol start=2>
+	
+	<li class="numbered">Go to 
+ the step that will call Source Memory and click in the corresponding 
+ cell in the Source Memory column. This 
+ opens a list of available PSQ group names as shown in Figure 4. Select 
+ the PSQ group that should jump to Source Memory.</li>
+</ol>
+
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Source_Memory/SM_SelectPSQGroup.png" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; Selecting a PSQ Group<br />&#160;</p>
+
+<ol start=3>
+	
+	<li class="numbered">Click the &quot;Instructions&quot; cell for the step that 
+ will call Source Memory and expand the list of instructions. Select 
+ the instruction to use and enter any required values. A 
+ step with a call to Source Memory can use any of the following instructions:</p>
+	
+  <ul>
+		
+		<li class="level2">NOP</li>
+		
+		<li class="level2">Burst: #</li>
+		
+		<li class="level2">Serial</li>
+		
+		<li class="level2">Burst Serial</li>
+		
+		<li class="level2">SM_Burst</li>
+		
+		<li class="level2">SM_Burst Serial</li>
+	</ul>
+	</li>
+</ol>
+
+<p>For more information, see the &quot;<a href="Editing_Pattern_Sequencer_Instructions.html#Available_Instruction_Set">Available 
+ Instruction Set</a>&quot; table.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Source_Memory/SM_SelectPSQ_Inst.png" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figure 5 &#8211; Selecting an Instruction<br />&#160;</p>
+
+<p>Data for the PSQ that is going to Source Memory 
+ changes to a &quot;w&quot; as shown in Figure 6 below. If 
+ you click the cell with the &quot;w,&quot; the data that is shown changes 
+ to the value used by the PSQs that are <b>not</b> 
+ jumping to Source Memory.</p>
+ 
+ <p>&#160;</p>
+
+<p class=CenteredFigureLabel
+	style="margin-left: -15px; margin-right: -15px;"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/vectoreditor_sourcememoryusage.png" alt="image" /></p>
+
+<p class=CenteredFigureLabel
+	style="margin-left: 1px; margin-right: 1px;">Figure 6 &#8211; Vector Sheet 
+ Showing Source Memory Section Usage<br />&#160;</p>
+
+<p>After every call to Source Memory, the Source Memory changes to point to the next Source Memory step. When 
+ the &quot;End Source&quot; instruction is reached, the last step is run 
+ and Source Memory resets to its original label.</p>
+
+<p>&#160;</p>
+
+<h3><a name="SourceMemoryNotes"></a>Notes on Source Memory in the Vector 
+ Editor</h3>
+
+<ul>
+	
+	<li class="basic">If 
+ a sheet that has a Source Memory section also has a serial pin, the data 
+ for that pin's Source Memory is always serial. If the call for that 
+ pin is not serial, then it only returns the first bit.</li>
+	
+	<li class="basic"><span 
+ style="font-style: italic;">Copy/Paste</span> cannot be used to move a 
+ Source Memory section. If 
+ you try to copy or paste into a Source Memory section, the contents of 
+ the &quot;Source Memory&quot; and &quot;Instruction&quot; columns are 
+ not  copied or pasted.</li>
+</ul>
+
+<ul>
+	
+	<li class="basic">For 
+ pins that are using Source Memory on a given step, the PSQ control bits 
+ used by Source Memory are determined by the settings in the Source Memory 
+ section. For 
+ pins that do not use Source Memory on a given step, PSQ control bits 
+ behave normally.
+	  <ul>
+	<li class="level2">Example 
+ 1:</span> <br />
+	PSQ Group 1 is placed in the Capture and Source Memory columns for 
+ Step 20, and no PSQ group is entered in the Capture column in the Source 
+ Memory section.<br />
+ &gt; PSQ Group 1 will be used for Source Memory 
+ &#8211; the Capture setting in Step 20 will be ignored (the 'w' values in the 
+ pin columns indicate that Source Memory is being used on that step).</li>
+	
+	<li class="level2">Example 
+ 2:</span> <br />
+	PSQ Group 1 is placed in the Capture and Source Memory columns for 
+ Step 20, and PSQ Group 2 is entered in the Capture column in the Source 
+ Memory section. <br />
+ &gt; If PSQ Group 2 has common PSQs with Group 
+ 1, these PSQs will be used for Capture. Otherwise, no Capture will be 
+ done on this step &#8211; the Capture setting in Step 20 will be ignored.</li>
+	
+	<li class="level2">Example 
+ 3:</span> <br />
+	PSQ Group 2 is placed in the Capture column, PSQ Group 1 is placed 
+ in the Source Memory column, and PSQ Group 1 is placed in the Capture 
+ column in the Source Memory section. <br />
+ &gt; Both PSQ Group 1 and PSQ Group 2 will 
+ be used for Capture &#8211; because there is no conflict between the call to 
+ Source Memory and the Capture setting in Step 20, both will behave normally.</li>
+	
+	<li class="level2">Example 
+ 4:</span> <br />
+	PSQ Group 1 is placed in the Capture column and for Step 20, nothing 
+ is entered in the Source Memory column for Step 20, and PSQ Group 2 is 
+ placed in the Capture column in the Source Memory section.<br />
+ &gt; PSQ Group 1 will be used for Capture &#8211; 
+ because Source Memory is not used on Step 20 in this case, the setting 
+ in the Source Memory section will be ignored.</li>
+</ul>
+
+</li>
+	
+	<li class="basic">There 
+ must be two &quot;NOP&quot; steps in between Source Memory calls. The 
+ &quot;SM_Burst&quot; Instruction can be used to call multiple Source Memory 
+ steps.</li>
+	
+	<li class="basic">Two 
+ steps are required after the start of a sheet, a label, a call, a jump, 
+ or an End Loop before a call to Source Memory is valid.</li>
+	
+	<li class="basic">The 
+ Vector Debugger in the Vector Editor supports debugging a sheet that 
+ contains Source Memory calls. However, you cannot set a breakpoint on a 
+ step that calls Source Memory or inside a Source Memory section.</li>
+	
+	<li class="basic">You cannot run the Vector 
+ Optimizer on a sheet that contains Source Memory.</li>
+	
+	<li class="basic">You cannot run the Serial 
+ Converter tool on a sheet that contains Source Memory.</li>
+	
+	<li class="basic">To 
+ have a DAWG inside a Source Memory section, the DAWG pattern must be created 
+ first, then the Source Memory Section can be created around the DAWG pattern. If the 
+ size of the DAWG pattern changes, the size of the Source Memory section does not change.</li>
+</ul>
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Source_Memory_Tool.html">Back to 
+ The Source Memory Tool</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.1 [2009B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

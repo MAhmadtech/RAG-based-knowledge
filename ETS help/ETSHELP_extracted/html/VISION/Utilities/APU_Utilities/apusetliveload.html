@@ -1,0 +1,1405 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>apusetliveload( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="apuset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="apuset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">apusetliveload</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150px">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450px">
+<p class="TableCode">apusetlivenode(), ret, pin, mode, v_range, i_range, 
+ connect;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150px">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450px">
+<p class="TableCode">value, liveloadvoltage;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack">ret = <span class="CodePink">apusetliveload</span>(<span class="CodeGray">pin, mode,</span> <span class="CodeBlue">value</span>, 
+ v_range, i_range, liveloadvoltage, <span style="color: #800000;">connect</span>);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr style="height: 21px;"
+	valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">pin</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 725px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">APU channel to program.</p></td>
+</tr>
+
+<tr style="height: 37px;"
+	valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<p class="TableTextProto">Valid range is 0 &#8211; 255 or 256 &#8211; 32767 for groups of pins. -1 sets all pins present.<br />
+&#160;</p></td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+<td colspan="1"
+	rowspan="4"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">The APU mode.</p></td>
+</tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+<td colspan="1"
+	rowspan="2"
+	style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p>&#160;</p></td>
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<p class="TableTextProto">Valid values:</p></td></tr>
+
+<tr style="height: 94px;"
+	valign="top">
+
+
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="float: alignleft;
+				x-cell-content-align: Center;
+				width: 225px;"
+		cellspacing="0"
+		width="225">
+<col style="width: 125px;" />
+<col style="width: 50px;" />
+<col style="width: 50px;" />
+
+<tr valign="middle">
+  <td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="125">
+  <p class="TableTextProto">APU_FV</p></td>
+  <td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+  <p class="TableTextCenterProto">=</p></td>
+  <td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="50">
+  <p class="TableTextProto">0<span style="font-weight: bold;">&#134;</span></p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="125">
+<p class="TableTextProto">APU_FI</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="125">
+<p class="TableTextProto">APU_FV AWG</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">2*</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="125">
+<p class="TableTextProto">APU_FIAWG</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;"
+	width="50">
+<p class="TableTextProto">3*</p></td></tr>
+</table>
+</div>
+</td></tr>
+
+<tr style="height: 26px;"
+	valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableHeadLeftProto">* NOTE: The maximum AWG frequency is 100 
+ kHz</p>
+<p class="TableHeadLeftProto">&#160;</p>
+<p class="TableHeadLeftProto">&#134; NOTE: 
+When executing tests that include large voltage transitions, use <span class="CourierSpan"><a href="apusetcapload.html">apusetcapload()</a></span> 
+ instead of this utility to minimize overshoot and undershoot.</p>
+</td>
+</tr>
+
+<tr style="height: 27px;"
+	valign="top">
+<td style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">value</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">The value to force in volts for APU_FV mode or mA for 
+ APU_FI mode.<br />
+&#160;</p></td>
+</tr>
+
+<tr style="height: 21px;"
+	valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">v_range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">The voltage range to use.</p></td>
+</tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+<td colspan="1"
+	rowspan="2"
+	style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p>&#160;</p></td>
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<p class="TableTextProto">Valid ranges are:</p></td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="float: alignleft;
+				x-cell-content-align: Center;
+				width: 250px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="250">
+<col style="width: 150px;" />
+<col style="width: 50px;" />
+<col style="width: 50px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableTextProto">APU_30V</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50px">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50px">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableTextProto">APU_10V</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50px">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50px">
+<p class="TableTextCenterProto">1</p></td></tr>
+</table>
+</div>
+
+<p>&#160;</p></td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+<td colspan="1"
+	rowspan="4"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">i_range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">The current range to use.</p></td>
+</tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+<td colspan="1"
+	rowspan="2"
+	style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p>&#160;</p></td>
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<p class="TableTextProto">Valid ranges are:</p></td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="float: alignleft;
+				x-cell-content-align: Center;
+				margin-top: 5px;
+				width: 250px;"
+		cellspacing="0"
+		width="250">
+<col style="width: 150px;" />
+<col style="width: 30px;" />
+<col style="width: 70px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150px">
+<p>APU_100MA</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="30px">
+<p>=</p></td>
+<td style="width: 70px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="70px">
+<p>0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150px">
+<p>APU_10MA</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="30px">
+<p>=</p></td>
+<td style="width: 70px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="70px">
+<p>1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150px">
+<p>APU_1MA</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="30px">
+<p>=</p></td>
+<td style="width: 70px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="70px">
+<p>2</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150px">
+<p>APU_100UA</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="30px">
+<p>=</p></td>
+<td style="width: 70px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;"
+	width="70px">
+<p>3</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150px">
+<p>APU_10UA</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="30px">
+<p>=</p></td>
+<td style="width: 70px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;"
+	width="70px">
+<p>4*</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">* APU-10 required for this 
+ capability.</p></td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+</tr>
+<tr style="height: 27px;"
+	valign="top">
+<td style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">liveloadvoltage</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">The live voltage that the APU pin will be connected to. The <span class="CourierSpan">apusetliveload()</span> API attempts to set the V/I to this value before connecting the output relays.<br />
+&#160;</p></td>
+</tr>
+
+
+<tr style="height: 21px;"
+	valign="top">
+<td colspan="1"
+	rowspan="4"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150px">
+<p class="TableCode">connect</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 725px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="725px">
+<p class="TableTextProto">The APU connection.</p></td>
+</tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+<td colspan="1"
+	rowspan="2"
+	style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75px">
+<p>&#160;</p></td>
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<p class="TableTextProto">Valid connections are:</p></td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+
+
+<td style="width: 650px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650px">
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="float: alignleft;
+				x-cell-content-align: Center;
+				width: 275px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="275">
+<col style="width: 200px;" />
+<col style="width: 30px;" />
+<col style="width: 45px;" />
+
+<tr valign="middle">
+<td style="width: 200px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p>PIN_TO_VI</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30">
+<p>=</p></td>
+<td style="width: 45px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: 0px;
+			border-top-color: #000000;
+			border-top-style: none;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="45">
+<p>0</p></td></tr>
+
+<tr valign="middle">
+  <td style="width: 200px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+  <p>PIN_TO_VI_AND_BUSA</p></td>
+  <td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30">
+  <p>=</p></td>
+  <td style="width: 45px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="45">
+  <p>3</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 200px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p>PIN_TO_VI_AND_BUSB</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30">
+<p>=</p></td>
+<td style="width: 45px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="45">
+<p>4</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 200px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p>BUSA_TO_VI</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30">
+<p>=</p></td>
+<td style="width: 45px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="45">
+<p>5</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 200px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200">
+<p>BUSB_TO_VI</p></td>
+<td style="width: 30px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="30">
+<p>=</p></td>
+<td style="width: 45px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-color: #000000;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="45">
+<p>6</p></td></tr>
+</table>
+</div>
+</td></tr>
+
+<tr style="height: 21px;"
+	valign="top">
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: None;
+			border-top-width: 0px;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-bottom-width: 0px;
+			border-left-style: none;"
+	width="100%">
+<p class="CodeBlack"><span class="CodeBlue">double</span> value;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Connect to a 15 V live voltage with APU pin 0 and then source 5 mA</p>
+<p class="CodeBlack"><span class="CodePink">apusetliveload</span>(0, 
+ <span class="CodePurple">APU_FI</span>, 5.0, <span class="CodePurple">APU_10V, 
+ APU_10MA, 15.0, PIN_TO_VI</span>);</p>
+<p class="CodeBlack"><span class="CodeGray">value</span> = <span class="CodePink">apumv</span>(0, 25, 10);</p>
+<p class="CodeBlack"><span class="CodePink">msLogResult</span>(<span class="CodePurple">MS_SITE1</span>, DSIndex, <span class="CodeGray">value</span>);</p></td></tr>
+</table>
+
+<p class="CodeBlack"
+	style="margin-top: 0.0; margin-bottom: 0.0;">&#160;</p>
+
+<p class="CodeBlack"
+	style="margin-top: 0.0; margin-bottom: 0.0;">&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 575px;"
+		cellspacing="0"
+		width="575">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: None;
+			border-top-width: 0px;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-bottom-width: 0px;
+			border-left-style: none;"
+	width="100%">
+<p class="CodeBlack"><span class="CodeBlue">RESULTS_STR</span> 
+ <span class="CodeGray">results</span>[<span class="CodePurple">NUM_SITES</span>];</p>
+<p class="CodeBlack"
+	style="margin-top: 0.0; margin-bottom: 0.0;">&#160;</p>
+<p class="CodeComment">// Resources were grouped in UserInit using the define 
+ GP_VIN=256 and<br />
+// the groupset() utility<br />
+// Connect to a 15 V live voltage with APU group, and then source 5 mA</p>
+<p class="CodeBlack"><span class="CodePink">apusetliveload</span>(GP_VIN, 
+ <span class="CodePurple">APU_FI</span>, 5.0, <span class="CodePurple">APU_10V, 
+ APU_10MA, 15.0, PIN_TO_VI</span>);</p>
+<p class="CodeBlack"><span class="CodePink">apumv</span>(GP_VIN, 
+ 25, 10);</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES</span>);</p>
+<p class="CodeBlack"><span class="CodePink">msLogResultAll</span>(DSIndex, <span class="CodeGray">results</span>, <span class="CodePurple">NUM_SITES</span>, 
+ 0, 1);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+<p>The <span class="CourierSpan">apusetliveload</span> utility connects APU V/I to a live voltage while minimizing hot switching. Hot switching can damage the APU output relays and shorten their operational lifetimes.</p>
+<p>&#160;</p>
+<p>This utility transitions an APU pin from an OFF state to a forcing state in situations where a live voltage is present on the output or APU bus that the APU V/I is connecting to. This utility also handles transitions that go through an OFF state (such as changing the output mux connection).</p>
+<p>&#160;</p>
+<p>The liveloadvoltage parameter is used to tell APU utilities what voltage to expect on connecting. The value parameter is used to tell the APU utilities what voltage or current to force after connecting to the output mux connection requested.</p>
+<p>&#160;</p>
+<p>It is invalid to use this utility API to transition out of a forcing state, unless the transition would go through the OFF state (such as when changing output mux connection). Also, it is invalid to use this utility to set output mux connections that do not use the V/I (such as PIN_TO_BUSA and PIN_TO_BUSB).
+</p>
+<p>&#160;</p>
+<p>&#160;It 
+ also makes the pin, BUS, and VI connection as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;
+				width: 500px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 200px;" />
+<col style="width: 300px;" />
+
+<tr valign="top">
+<td style="width: 200px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="200px">
+<p class="TableHeadProto">Connect</p></td>
+<td style="width: 300px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="300px">
+<p class="TableHeadProto">Description</p></td></tr>
+
+<tr valign="top">
+<td style="width: 200px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200px">
+<p class="TableTextProto">PIN_TO_VI</p></td>
+<td style="width: 300px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="300px">
+<p class="TableTextProto">Connect the pin to the APU VI</p></td></tr>
+
+
+<tr valign="top">
+<td style="width: 200px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200px">
+<p class="TableTextProto">PIN_TO_VI_AND_BUSA</p></td>
+<td style="width: 300px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="300px">
+<p class="TableTextProto">Connect the pin to the APU VI and BUS A</p></td></tr>
+
+<tr valign="top">
+<td style="width: 200px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200px">
+<p class="TableTextProto">PIN_TO_VI_AND_BUSB</p></td>
+<td style="width: 300px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="300px">
+<p class="TableTextProto">Connect the pin to the APU VI and BUS B</p></td></tr>
+
+<tr valign="top">
+<td style="width: 200px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200px">
+<p class="TableTextProto">BUSA_TO_VI</p></td>
+<td style="width: 300px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="300px">
+<p class="TableTextProto">Connect BUS A to the APU VI</p></td></tr>
+
+<tr valign="top">
+<td style="width: 200px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="200px">
+<p class="TableTextProto">BUSB_TO_VI</p></td>
+<td style="width: 300px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="300px">
+<p class="TableTextProto">Connect BUS B to the APU VI</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="apu_utilities.html">Back to Analog Pin Unit (APU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">1.0 [2015A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

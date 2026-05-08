@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogDTR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogDTR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogDTR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogDTR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent">int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodePink">LogDTR</span>(), command</p>
+<p class="Code25pxIndent">STDF_DTR*&#160;&#160;MyDTR</p>
+<p class="Code25pxIndent">ULONG64&#160;&#160;&#160;&#160;Fields</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> status = <span class="CodePink">LogDTR</span>(command, pMyDTR, FieldIDs);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2"
+	rowspan="1"><p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p>&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure or specified field pointed to by <span class="CourierSpan">pMyDTR </span> to zero.</p>
+      <p class="TableTextProto">STDF_GET: Returns the <span class="CourierSpan">pMyDTR</span> structure to the overridden values or to the current ETS data if no overrides are present.</p>
+      <p class="TableTextProto"> STDF_GETETSVALUES: Returns the <span class="CourierSpan">pMyDTR</span> structure to the current ETS data whether overridden values are present or not.</p>
+    <p class="TableTextProto"> STDF_SET: Overrides ETS data in the STDF file with the data supplied in the <span class="CourierSpan">pMyDTR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of tester operations.</p>
+    <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores the ETS data.<br />&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pMyDTR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Provides a pointer to a structure of the STDF_DTR (Datalog Text Record) type.</p></td>
+  </tr>
+     </table>
+
+<p>&#160;</p>
+<h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">FieldIDs:</p></td>
+    <td colspan="2"><p class="TableTextProto">The DTR fields on which the function will run. Fields can be combined by using the Addition ( + ) or logical Or ( | ) operators. Contains DTR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">DTR_TEXT_DAT</p>
+     <p class="TableTextProto">DTR_ALL_FIELDS</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates that the function has completed the requested action, even if some warnings were returned. Failure indicates some requested actions could not be performed, either due to an error in user data or to an internal memory allocation failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Initialize the Structure</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">STDF_DTR MyDTR;</p>
+<p class="CodeBlack"><span class="CodePink">LogDTR</span>(STDF_CLEAR, &amp;MyDTR);</p>
+<p class="CodeBlack">&#160;</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Get Current Tester Values </h4>
+<h5>Example 1:</h5>
+<p class="Normal-Indent">This gets the buffer sizes for the character arrays but does not get the character data itself since no space has been provided to store the data.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack"><span class="CourierSpan">STDF_DTR&#160;&#160;&#160;&#160;&#160;MyDTR;</span></p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyDTR);</span></p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_GET, &amp;MyDTR);</span></p></td>
+  </tr>
+</table>
+<p style="margin-bottom: 0">&#160;</p>
+<h5>Example 2:</h5>
+<p class="Normal-Indent">This gets the character data itself, using dynamic memory allocation.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack"><span class="CourierSpan">STDF_DTR&#160;&#160;&#160;&#160;&#160; MyDTR;</span></p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyDTR);</span></p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_GET, &amp;MyDTR);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">If (MyDTR.text_dat_size != <span class="CodeRed">0</span>)</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160; <span class="CodeBlue">char</span> * MyTextDat = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[MyDTR.text_dat_size];</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160; MyDTR.text_dat = MyTextDat;</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160; <span class="CodePink">LogDTR</span>(STDF_GET, &amp;MyDTR);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">}</span></p>
+     </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h5>Example 3:</h5>
+<p class="Normal-Indent">This immediately gets the character data itself, using a pre-allocated buffer.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack"><span class="CourierSpan">STDF_DTR&#160;&#160;&#160;&#160;&#160; MyDTR;</span></p>
+      <p class="CodeBlack"><span class="CodeBlue">char</span><span class="CourierSpan"> MyTextDat[<span class="CodeRed">255</span>];</span></p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_CLEAR, &amp;MyDTR);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">MyDTR.text_dat_size = <span class="CodeRed">255</span>;</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">MyDTR.text_dat = MyTextDat;</span></p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_GET, &amp;MyDTR);</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>Create a New DTR
+  <!--(Table)=========================================================-->
+</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_DTR MyDTR;</p>
+      <p class="CodeBlack"><span class="CodeBlue">char</span> MyText[<span class="CodeRed">255</span>] = &quot;Comment line <span class="CodeBlue">for</span> the DTR.&quot;;</p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span>(STDF_CLEAR, &amp;MyDTR);</p>
+      <p class="CodeBlack">MyDTR.text_dat_size= strlen(MyText) + <span class="CodeRed">1</span>;&#160; <span class="CodeGreen">// Include buffer space for the null terminator</span></p>
+      <p class="CodeBlack">MyDTR.text_dat = MyText;</p>
+      <p class="CodeBlack"><span class="CodePink">LogDTR</span><span class="CourierSpan">(STDF_SET, &amp;MyDTR);</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>This function lets you create a Datalog Text Record (DTR) in the STDF file containing a line of text annotating the current test. The text line can contain any zero terminated character array up to 255 characters, including the zero delimiter. This function is intended for use from inside the test function. Any number of DTRs can be used. Because there is no unique identification field for this record, STDF_GET and STDF_RESET always affect the last DTR record created for the test function.</p>
+<p>&#160;</p>
+<p> You can also create DTRs using the <span class="CourierSpan"><a href="../Multisite_Functions/mslogstring.html">msLogString( )</a></span> function. However, DTRs created by this method is independent. DTRs created using this function appear in the STDF file before the PIR associated with a test. DTRs created using <span class="CourierSpan">msLogString( )</span> appear in the STDF file after the PIR.</p>
+<p>&#160;</p>
+<p> The &quot;text_dat&quot; field is a variable length character array field that is formed by two parts, &quot;text_dat_size&quot; and &quot;text_dat buffer,&quot; that point to the actual data. The character data must be terminated with a zero byte. The buffer size includes the space for this zero termination. (The buffer is at least the character count +1.) An STDF_GET operation with a zero in &quot;text_dat_size&quot; or a null buffer pointer is treated as a request for the stored buffer size. If no override data exists for this field, a zero is returned for the size. If data does exist, the size that is returned is the buffer size, including space for the terminating zero. When you supply a nonzero buffer size and a buffer pointer, the character data returned is a null terminated string, and the user-supplied buffer size is not changed, even if the stored character string was shorter or longer than the provided buffer.</p>
+<p>&#160;</p>
+
+<p>An STDF_GETETSVALUES always returns an empty string for &quot;text_dat&quot; since ETS software does not use this record unless you override it.</p>
+<p>&#160;</p>
+<p> Since there are no identification fields for this record, any calls using STDF_RESET with an STDF_DTR structure provided reset the last DTR record. Any calls using STDF_RESET with a null pointer instead of an STDF_DTR structure reset all DTR records.</p>
+<p>&#160;</p>
+<p> Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are found in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p>&#160; </p>
+<p style="margin-top:0">&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">1.0&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

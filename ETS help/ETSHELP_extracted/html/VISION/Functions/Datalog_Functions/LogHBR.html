@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogHBR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogHBR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogHBR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogHBR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">LogHBR</span>(), command;</p></td>
+</tr>
+<tr valign="middle">
+<td>
+<p class="TableCode">STDF_HBR*</p></td>
+<td>
+<p class="TableCode">pMyHBR</p></td>
+</tr>
+<tr valign="middle">
+<td>
+<p class="TableCode">ULONG64</p></td>
+<td><p class="TableCode">FieldIDs</p></td>
+</tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">LogHBR</span>(command, pMyHBR, FieldIDs);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure or specified field pointed to by <span class="CourierSpan">pMyHBR</span> to zero.</p>
+      <p class="TableTextProto"> STDF_GET: Returns the <span class="CourierSpan">pMyHBR</span> structure to the overridden values, or the current ETS data if no overrides are present.</p>
+
+      <p class="TableTextProto"> STDF_GETETSVALUES: Returns the <span class="CourierSpan">pMyHBR</span> structure to the current ETS data whether overridden values are present or not.</p>
+
+      <p class="TableTextProto"> STDF_SET: Overrides ETS data in the STDF file with data supplied in the <span class="CourierSpan">pMyHBR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+      <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores the ETS data.</p>
+ 
+      <p class="TableTextProto">STDF_LOT_GET: Returns the <span class="CourierSpan">pMyHBR</span> structure to the overridden values of a previous STDF_LOT_SET operation, or the current ETS lot summary data if no overrides are present.</p>
+    <p class="TableTextProto"> STDF_LOT_GETETSVALUES: Returns the <span class="CourierSpan">pMyHBR</span> structure to the current ETS lot summary data.</p>
+    <p class="TableTextProto"> STDF_LOT_SET: Overrides ETS data in the STDF file lot summary section with data supplied in the <span class="CourierSpan">pMyHBR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+    <p class="TableTextProto"> STDF_LOT_RESET: Cancels prior overrides from an STDF_LOT_SET operation and restores the ETS data</p>
+    <p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pMyHBR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Provides a pointer to a structure of the STDF_HBR (Hardware Bin Record) type.</p></td>
+  </tr>
+     </table>
+
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">FieldIDs:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The HBR fields on which the function will run. Fields can be combined using the Addition ( + ) or logical Or ( | ) operators. Contains HBR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">HBR_HEAD_NUM</p>
+      <p class="TableTextProto"> HBR_SITE_NUM</p>
+      <p class="TableTextProto"> HBR_HBIN_NUM</p>
+      <p class="TableTextProto"> HBR_HBIN_CNT</p>
+      <p class="TableTextProto"> HBR_HBIN_PF</p>
+      <p class="TableTextProto"> HBR_HBIN_NAM</p>
+      <p class="TableTextProto"> HBR_ALL_FIELDS </p>
+      <p class="TableTextProto">&#160;</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates the function has completed the requested action, even if some warnings were generated. Failure indicates some of the requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Initialize the Structure
+  <!--(Table)=========================================================-->
+</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_HBR&#160;MyHBR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_CLEAR, &amp;MyHBR);</p>
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Current Tester Values</h4>
+<h5>Example 1:</h5>
+<p class="Normal-Indent">This example gets all fixed size field values and the buffer size for &quot;hbin_nam&quot; in &quot;hbin_nam_size,&quot; but does not get the character data itself since no space has been provided to store the data.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_HBR&#160; MyHBR;</p>
+      <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_CLEAR, &amp;MyHBR);</p>
+      <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_GET, &amp;MyHBR);</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h5>Example 2:</h5>
+<p class="Normal-Indent">This example gets all fixed size field values and the character data itself using dynamic memory allocation.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_HBR MyHBR;</p>
+      <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_CLEAR, &amp;MyHBR);</p>
+      <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_GET, &amp;MyHBR);</p>
+      <p class="CodeBlack"><span class="CodeBlue">if</span> (MyHBR.hbin_nam_size != <span class="CodeRed">0</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">char</span> * MyBinName = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[MyHBR.hbin_nam_size];</p>
+      <p class="Code25pxIndent">MyHBR.hbin_nam = MyBinName;</p>
+      <p class="Code25pxIndent"><span class="CodePink">LogHBR</span>(STDF_GET, &amp;MyHBR, HBR_HBIN_NAM);</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h5>Example 3:</h5>
+<p class="Normal-Indent">This example immediately gets all fixed size field values the character data itself using a pre-allocated S-buffer.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_HBR&#160; MyHBR;</p>
+      <p class="CodeBlack"><span class="CodeBlue">char</span> MyBinName[<span class="CodeRed">255</span>];</p>
+        <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_CLEAR, &amp;MyHBR);</p>
+        <p class="CodeBlack">MyHBR.hbin_nam_size = <span class="CodeRed">255</span>;</p>
+        <p class="CodeBlack">MyHBR.hbin_nam = MBinName;</p>
+        <p class="CodeBlack"><span class="CodePink">LogHBR</span><span class="CourierSpan">(STDF_GET, &amp;MyHBR);</span></p>
+    <p class="CodeBlack">&#160;</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>Modify the Part Count for Hardware Bins</h4>
+
+<p class="Normal-Indent">The following examples modify the part count for hardware bin 4, site 2. The first example sets it to 100, and the second examples adds one to the existing count. In the first example, it would be a mistake to use the default HBR_ALL_FIELDS for the <span class="CourierSpan">FieldIDs</span> since that would cause the &quot;hbin_pf&quot; data to set to zero. The second example does not have that effect, because the preceding STDF_GET obtains the prior value and then sets it to the same value.</p>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_HBR&#160; MyHBR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogHBR</span>( STDF_CLEAR, &amp;MyHBR );</p>
+  <p class="CodeBlack">MyHBR.site_num = <span class="CodeRed">2</span>;</p>
+  <p class="CodeBlack">MyHBR.hbin_num = <span class="CodeRed">4</span>;</p>
+  <p class="CodeBlack">MyHBR.hbin_cnt = <span class="CodeRed">100</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_SET, &amp;MyHBR, HBR_HBIN_CNT);</p>
+  <p>&#160;</p>
+  <p class="CodeBlack">STDF_HBR MyHBR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_CLEAR, &amp;MyHBR);</p>
+  <p class="CodeBlack">MyHBR.site_num = <span class="CodeRed">2</span>;</p>
+  <p class="CodeBlack">MyHBR.hbin_num = <span class="CodeRed">4</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_GET, &amp;MyHBR, HBR_HBIN_CNT);</p>
+  <p class="CodeBlack">MyHBR.hbin_cnt += <span class="CodeRed">1</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">LogHBR</span>(STDF_SET, &amp;MyHBR, HBR_HBIN_CNT);</p>
+</td></tr></table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>This function lets you create a Hardware Bin Record (HBR) in the STDF file containing data describing a particular hardware bin's information for a particular site, or aggregated over all sites. A valid site and hardware bin number are required identification fields for this function. These identification fields cannot be overridden, and attempts to include these fields in an STDF_SET or STDF_LOT_SET operation are ignored and return an error message. (This message is suppressed as a courtesy if the <span class="CourierSpan">FieldIDs</span> is HBR_ALL_FIELDS.) This function can be used anywhere before <a href="../Test_Control_Functions/ontestexit.html"><span class="CourierSpan">OnTestExit( )</span></a>.</p>
+<p>&#160;</p>
+<p>Except for overrides, data for the Hardware Bin Record is obtained from the data sheet file. Each software bin is scanned to see if a hardware bin is associated with it. If a hardware bin is specified in the data sheet but it is not associated with a valid software bin, that bin does not appear in the HBR.</p>
+<p>&#160;</p>
+<p>In normal operation, the ETS Data Sheet applies the PF type of any bin across all sites. You can override the &quot;hbin_pf&quot; field on a per site basis, but this should be done with caution. If overriding the bin type, it is recommended that you also make similar overrides to all the sites for that bin.</p>
+<p>&#160;</p>
+<p>The &quot;hbin_nam&quot; field is a variable length character array field that is formed by two parts, &quot;hbin_nam_size&quot; and &quot;hbin_nam buffer,&quot; that point to the actual data. The character data must be terminated with a zero byte. The buffer size includes the space for this zero termination (the buffer is at least the character count +1). An STDF_GET operation with a zero in &quot;hbin_nam_size&quot; or a null buffer pointer is treated as a request for the stored buffer size. If no override data exists for this field, a zero is returned for the size. If data does exist, the size that is returned is the buffer size, including space for the terminating zero. When you supply a nonzero buffer size and a buffer pointer, the character data that is returned is a null terminated string, and the user-supplied buffer size is not changed, even if the stored character string was shorter or longer than the provided buffer.</p>
+<p></p>
+<p>&#160;</p>
+<p>Any error returns an explanation in the ETS Message Handler. An error that makes the function unable to perform any of its actions, such as an invalid site number, is considered a fatal error. Errors that only prevent a single operation from completing but allow other actions of the function to proceed are given as warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">1.1&#160;[EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hotswitchdetect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hotswitchdetect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hotswitchdetect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hotswitchdetect</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hotswitchdetect</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">const int</p></td>
+<td>
+<p class="TableCode">nType, Mode;</p></td></tr>
+<tr valign="top">
+<td>
+<p class="TableCode">const double</p></td>
+<td>
+<p class="TableCode">TurnOnVoltage;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hotswitchdetect</span>(nType, TurnOnVoltage, Mode);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">nType</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Hot switch detection type for which to apply the specified settings.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid values are as follows:</p>
+<p class="TableText25pxIndentProto"><span class="CourierSpan">HS_ALL</span> = 0</p>
+<p class="TableText25pxIndentProto"><span class="CourierSpan">HS_APU12</span> = 1</p>
+<p class="TableTextProto">No default value.<br />
+ &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">TurnOnVoltage</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The voltage at which hot switch detection is triggered. Hot switch detection triggers if the absolute value of the difference between the internal voltage and the voltage being connected to exceeds this setting. Utilities that support live voltage connection, like apu12setliveload(), can be used to set a nonzero voltage internally before connecting. If not using utilities that specifically support live voltage connection, like apu12set(), then the internal voltage is assumed to start at 0&#160;V when connecting from an OFF state. This parameter is ignored if you use <span class="CourierSpan">HS_DISABLE</span> for <span class="CourierSpan">Mode</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are 0 &#8211; 30&#160;V. No default value.<br />
+ &#160;</p></td></tr>
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">Mode</p></td>
+<td colspan="2"><p class="TableTextProto">The detection mode.</p></td>
+</tr>
+<tr valign="top">
+<td><p>&#160;</p></td>
+<td><p class="TableTextProto">Valid values are as follows:</p>
+  <p class="TableText25pxIndentProto"><span class="CourierSpan">HS_ENABLE</span> = 0</p>
+  <p class="TableText25pxIndentProto"><span class="CourierSpan">HS_DISABLE</span> = 1</p>
+  <p class="TableTextProto">No default value.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">status:</span></p>
+<table class="util_returns" style="border: none;
+border-collapse: collapse;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 25px;
+width: 600px;"
+		cellspacing="0"
+        cellpadding="2"
+        width="600">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr valign="middle">
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td>
+<p class="TableTextRightProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+<p class="Normal-Indent">See <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single or Grouped Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+  <p class="CodeComment">// Test Function: HotSwitchDetectionExample</p>
+  <p class="CodeBlack">ETS_PRGFLOW_FUNC HotSwitchDetectionExample(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> iStatus = SUCCESS;</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">// Enable hot switch detection on all resources that support it,</p>
+  <p class="CodeComment25pxIndent">// with hot switch detection triggering at +/- 2.0 V or more:</p>
+  <p class="Code25pxIndent">iStatus |= <span class="CodePink">hotswitchdetect</span>(HS_ALL, 2.0 <span class="CodeGreen">/* Volts */</span>, HS_ENABLE);</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span> (SUCCESS == iStatus)</p>
+  <p class="Code25pxIndent">{</p>
+  <p class="CodeComment50pxIndent">// ...</p>
+  <p class="CodeComment50pxIndent">// Code to test for hot switch detection goes here. For example</p>
+  <p class="CodeComment50pxIndent">// apu12set();</p>
+  <p class="CodeComment50pxIndent">// ...</p>
+  <p class="Code25pxIndent">}</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment25pxIndent">// Disable hot switch detection on all resources that support it:</p>
+  <p class="Code25pxIndent">iStatus |= <span class="CodePink">hotswitchdetect</span>(HS_ALL, 2.0, HS_DISABLE);</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL)); <span class="CodeGreen">// Return w/status</span></p>
+  <p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span><br />
+ &#160;</p>
+  </td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">Eagle Vision Rev. 2014B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>This utility enables and disables hot switch detection globally and sets various settings to be used by the hot switch detection tool. Selecting <span class="CourierSpan">HS_ALL</span> for <span class="CourierSpan">nType</span> applies the settings to all resources that support the Hot Switch Detection Tool.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="HSDT_Tool.html">Back to Hot Switch Detection Tool</a></p>
+
+<p>&#160;</p>
+
+		<p>&#160;</p>
+		<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">1.1 [EV 2014B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

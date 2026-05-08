@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Variable Map Section, Product Datasheet </title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>The [Product Datasheet Variable Map] Section</h1>
+
+<p>&#160;</p>
+
+<p>The [Product Datasheet Variable Map] section contains the names, types, 
+ and descriptions of variables linked to the data arrays declared in 
+ the test program. When editing Product Datasheet files, there 
+ is exactly one column for each entry in the [Product Datasheet Variable 
+ Map] section. Every variable array that is declared in the 
+ test program must have a corresponding entry in the [Product Datasheet 
+ Variable Map] section (and vice-versa). For 
+ example, the code below shows a typical Variable Map section as declared 
+ in the test program's source code (.cpp file):</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 525px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		cellspacing="0"
+		width="525">
+<col width="100%;" />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeComment">//AFX_ETS_PRODUCT_DATASHEET_VARIABLES</p>
+<p class="CodeBlack" style="margin-left: 65px; text-indent: 0px;"><span style="color: #000000;">DECLARE_PDS_VARIABLE(PDS_INT, 
+ TestNo,</span> <span style="color: #7f003f;">&quot;Test Number&quot;</span><span 
+ style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_INT, SubTestNo,</span> <span style="color: #7f003f;">&quot;Subtest 
+ Number&quot;</span><span style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_CHAR, DLogDesc,</span> <span style="color: #7f003f;">&quot;Datalog 
+ Description&quot;</span><span style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_DOUBLE, LoLim, </span><span style="color: #7f003f;">&quot;Low 
+ Limit&quot;</span><span style="color: #000000;">);<br />
+DECLARE_PDS_VARIABLE(PDS_DOUBLE, HiLim,</span> <span style="color: #7f003f;">&quot;High 
+ Limit&quot;</span><span style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_DOUBLE, DFormat,</span> <span style="color: #7f003f;">&quot;Data 
+ Format&quot;</span><span style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_CHAR,&#160;Units,</span> <span style="color: #7f003f;">&quot;Units&quot;</span><span 
+ style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_CHAR,&#160;LoFBin,</span> <span style="color: #7f003f;">&quot;Low 
+ Fail Bin&quot;</span><span style="color: #000000;">);</span><span style="color: #000000;"><br />
+DECLARE_PDS_VARIABLE(PDS_CHAR,&#160;HiFBin,</span> <span style="color: #7f003f;">&quot;High 
+ Fail Bin&quot;</span><span style="color: #000000;">);</span></p>
+<p class="CodeComment">//AFX_ETS_PRODUCT_DATASHEET_VARIABLES</p></td></tr>
+</table>
+
+<p>The [Product Datasheet Variable Map] section then must contain nine 
+ variables with the same types, names, and descriptions (all case sensitive), 
+ or the datasheet will fail to load when running the test program. The 
+ valid setup for this example in the Datasheet Editor is shown in Figure 
+ 1 below:</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Datasheet_Editor/Datasheet_Editor_Variable_Map_Sect.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Datasheet Editor Variable Map 
+ Block</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: Changes to the [Product Datasheet Variable Map] 
+ section made through the Datasheet Editor are not reflected in test 
+ program. If 
+ you change any values in the [Product Datasheet Variable Map] section 
+ (for example, changing a column heading in the Datasheet Editor), you 
+ must modify the declarations in the test program to match the variables 
+ exactly, or you may encounter errors in the Datasheet Wizards.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="product_datasheet_file.html">Back 
+ to the Product Datasheet File</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Product_Datasheet_Test_Order_Section.html">The 
+ Test Order Section</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

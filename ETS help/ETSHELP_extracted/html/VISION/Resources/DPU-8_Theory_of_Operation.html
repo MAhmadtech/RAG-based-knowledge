@@ -1,0 +1,1378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>DPU-8 Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Digital Pin Unit 
+ 8 (DPU-8) Theory of Operation</h1>
+
+<p>&#160;</p>
+
+<p>The DPU-8 resource provides eight full-featured digital I/O channels 
+ supporting vector rates up to 25 MHz (50 MHz in MUX Mode), with a 1 Meg 
+ standard vector depth. The 
+ pin electronics operate over a range of -2.0 V to +8.5 V with independent 
+ programmable drive and receive levels pairs per pin. Each 
+ channel has two drive timing edges and one receive edge available for 
+ I/O operation in the same cycle. The 
+ DPU-8 supports a wide variety of drive data formats (shown in the figure 
+ below).</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../Graphics/Drawings/Plots_and_Charts/Digital_Signals/DPU_DigiDataFormats.png" alt="image" /></p>
+
+<p>&#160;</p>
+
+<p>Each board has a microcode-based pattern sequencer, 
+ which is designed for multisite operation. For 
+ DC measurements, a low power per pin V/I is provided, along with a higher 
+ power shared V/I (one per eight pins). For 
+ time measurements, a fully integrated TMU multiplexer is also provided.</p>
+
+<p>&#160;</p>
+
+<p>Operating digital channels in split-pin mode is an important feature 
+ for effectively expanding the number of available channels in the test 
+ system. Most 
+ mixed-signal devices have a combination of digital input, output, and 
+ I/O pins. With 
+ split-pin mode, any dedicated device input and output pins can be handled 
+ by separating the channel drive and receive circuits under software control. This doubles 
+ the number of dedicated device pins that can be controlled or monitored. Device 
+ I/O pins must consume a complete I/O channel. In 
+ split-pin mode, pins are selectable on a per channel basis.</p>
+
+<p>&#160;</p>
+
+<p>MUX Mode is another feature that allows channels to operate 
+ effectively at double speed. Channel 
+ pairs can be combined to form a single double-speed channel on a per pin-pair 
+ basis. This 
+ is of particular value for specialized clock pins or other applications 
+ where higher vector rates are required. This 
+ mode of operation is fully supported by the test system's robust software tools, 
+ avoiding the complexities often associated with this type of feature.</p>
+
+<p>&#160;</p>
+
+<p>The DPU-8 provides a robust set of data formats for edge timing. Deskew 
+ circuitry is provided to deskew all edges of the formats, including the 
+ beginning of the period, the leading edge, and the trailing edge.</p>
+
+<p>&#160;</p>
+
+<p>The formatting hardware is designed to support an innovative timeset 
+ switching capability on a limited basis. Each 
+ two-channel pair can be operated in timeset switch mode independently 
+ of all other channels. In 
+ this mode, the timing from two channels is selectively available on one 
+ channel. An 
+ independent control bit is provided for each pin pair to select between 
+ the two timesets 
+ on-the-fly. Because 
+ a control bit is available per pin, certain pins can 
+ switch timesets 
+ on a given pattern step, while others switch at a different point, and 
+ while still other pins do not switch at all.</p>
+
+<p>&#160;</p>
+
+<p>A microcoded pattern sequencer (PSQ) supports a number of sophisticated 
+ pattern sequencing operations, including conditional branching, nested 
+ subroutines, nested looping, and match mode. The 
+ basic design addresses multisite problems associated with 
+ mixed-signal device testing. Each 
+ site or device can operate independently as needed for the highest throughput 
+ with little or no compromise.</p>
+
+<p>&#160;</p>
+
+<p>The pattern sequencer commands are listed in the following table:</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				margin-top: 5px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				width: 650px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="650">
+<col style="width: 225px;" />
+<col style="width: 425px;" />
+
+<tr>
+<td style="width: 225px;
+			background-color: #B3B3B3;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	valign="top"
+	bgcolor="#B3B3B3"
+	width="225">
+<p class="TableTextProto"><span style="font-weight: bold;">Instruction 
+ Set</span></p></td>
+<td style="width: 425px;
+			background-color: #B3B3B3;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	bgcolor="#B3B3B3"
+	width="425">
+<p class="TableTextProto"><span style="font-weight: bold;">Description</span></p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">NOP</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">No operation instruction that flushes the instruction pipeline.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Burst: 
+ #</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Causes the current step to execute the number of times specified 
+ in the event RAM, before going to the next instruction.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Halt</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Stops the Pattern Sequencer from running.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Set 
+ Loop: #</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Pushes the current loop counter onto the loop 
+ counter stack, if the current loop counter is not zero. Then 
+ the specified loop counter value is placed in the loop counter register.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">End 
+ Loop: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Jumps to the specified label if the loop counter 
+ register is not zero. If 
+ the jump is taken (that is, the loop count register is not zero), the loop 
+ count register is decremented. If 
+ the jump is not taken (that is, the loop count register is zero), the top 
+ entry of the loop stack is popped back into the loop count register.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Jmp: 
+ label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Unconditionally jumps to the specified label.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Call: 
+ label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Unconditionally jumps to the specified label. The 
+ pattern step (address) counter is pushed onto the pattern address stack. When the 
+ next Return instruction is executed, the pattern sequencer pops the 
+ stored pattern address and returns execution to the next step after 
+ the calling step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Return</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Unconditionally jumps to the pattern address popped from 
+ the top of the pattern address stack. This 
+ returns execution to the next step after the calling step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Set 
+ Fail</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Forces the fail flag to be set. This 
+ forces a failure to occur, regardless of the input and output pattern. When the 
+ failure occurs, an entry is made into the failure RAM.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Clr 
+ Fail</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Forces the fail flag to be cleared. This 
+ prevents a failure from occurring, regardless of the input and output 
+ pattern.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(Fail) Jmp: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the specified 
+ label if the <span class="CourierSpan">Fail</span> 
+ flag is set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is set), the pattern address is set to the address specified 
+ by the label. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is not set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">IfFail) Call: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the specified 
+ label if the <span class="CourierSpan">Fail</span> 
+ flag is set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is set), the pattern step (address) counter is pushed onto the pattern 
+ address stack. When 
+ the next <span class="CourierSpan">Return</span> 
+ instruction is executed, the pattern sequencer pops the stored pattern 
+ address and returns execution to the next step after the calling step. If the 
+ jump is not taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is not set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(Fail) Return</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the pattern 
+ address popped from the top of the pattern address stack if the fail flag 
+ is set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is set), the pattern address is set to the next step after the 
+ address popped off the top of the pattern address stack. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is not set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(! Fail) Jmp: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the 
+ specified label if the <span class="CourierSpan">Fail</span> 
+ flag is not set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is not set), the pattern address is set to the address specified 
+ by the label. If 
+ the jump is not taken (that is, the fail flag is set), the pattern address 
+ is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(! Fail) Call: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the 
+ specified label if the <span class="CourierSpan">Fail</span> 
+ flag is not set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is not set), the pattern step (address) counter is pushed onto the 
+ pattern address stack. When 
+ the next <span class="CourierSpan">Return</span> 
+ instruction is executed, the pattern sequencer pops the stored pattern 
+ address and returns execution to the next step after the calling step. If the 
+ jump is not taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(! Fail) Return</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the pattern 
+ address popped from the top of the pattern address stack if the <span class="CourierSpan">Fail</span> flag is set. If the 
+ jump is taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is not set), the pattern address is set to the next step after 
+ the address popped off the top of the pattern address stack. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Fail</span> 
+ flag is set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Set 
+ Match</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Sets the match mode bit. This 
+ prevents failures from occurring when the expected input does not match 
+ the actual input.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Clr 
+ Match</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Clears the match mode bit. This 
+ allows the comparison system to detect failures when the expected input 
+ does not match the actual input.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(Match) Jmp: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the specified 
+ label if the match flag is set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is set), the pattern address is set to the address specified 
+ by the label. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is not set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(Match) Call: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the 
+ specified label if the <span class="CourierSpan">Match</span> 
+ flag is set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is set), the pattern step (address) counter is pushed onto the pattern 
+ address stack. When 
+ the next <span class="CourierSpan">Return</span> 
+ instruction is executed, the pattern sequencer pops the stored pattern 
+ address and returns execution to the next step after the calling step. If the 
+ jump is not taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is not set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(Match) Return</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the pattern 
+ address popped from the top of the pattern address stack if the <span class="CourierSpan">Match</span> flag is set. 
+ If the jump is taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is set), the pattern address is set to the next step after the 
+ address popped off the top of the pattern address stack. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is not set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(! Match) Jmp: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the 
+ specified label if the <span class="CourierSpan">Match</span> 
+ flag is not set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is not set), the pattern address is set to the address specified 
+ by the label. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(! Match) Call: label</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the 
+ specified label if the <span class="CourierSpan">Match</span> 
+ flag is not set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is not set), the pattern step (address) counter is pushed onto the 
+ pattern address stack. When 
+ the next <span class="CourierSpan">Return</span> 
+ instruction is executed, the pattern sequencer pops the stored pattern 
+ address and returns execution to the next step after the calling step. If the 
+ jump is not taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">If(! Match) Return</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Conditionally jumps to the pattern 
+ address popped from the top of the pattern address stack if the <span class="CourierSpan">Match</span> flag is not 
+ set. If 
+ the jump is taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is not set), the pattern address is set to the next step after 
+ the address popped off the top of the pattern address stack. If 
+ the jump is not taken (that is, the <span class="CourierSpan">Match</span> 
+ flag is set), the pattern address is incremented to the next step.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Clr 
+ Fail Mem</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Resets the pointer into 
+ failure memory where failures are written when the expected input does 
+ not match the actual input.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Clr 
+ Capture Mem</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Resets the pointer 
+ into capture memory where capture data is written.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Clr 
+ Loop Count</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Sets the loop counter to zero. If 
+ the loop counter stack is not empty, the top entry of the stack is popped 
+ into the loop counter register.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Pop 
+ Loop Count</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Takes the entry on the top of the loop counter 
+ stack and places it into the loop count register and then discards the 
+ entry on the top of the loop count stack.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Clr 
+ Call Stack</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Resets the pattern address counter and event 
+ counter stack pointers to the beginning of their respective stacks.</p></td></tr>
+
+<tr>
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	valign="top"
+	width="225">
+<p class="TableCode">Dec 
+ Call Stack Ptr</p></td>
+<td style="width: 425px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	valign="top"
+	width="425">
+<p class="SmallTableTextProto" style="margin-bottom: 0;">Discards the entry on the top of the pattern 
+ address stack.</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>A number of applications require digital signals to be captured for 
+ post processing. This 
+ is especially true for analog-to-digital converters where an FFT or other 
+ algorithm is customary. The 
+ PSQ supports capture mode operation, where received data can be transferred 
+ to a capture memory on each specified vector step. This 
+ per-step capture control greatly raises the efficiency of capture RAM 
+ utilization.</p>
+
+<p>&#160;</p>
+
+<p>The DPU-8 can also make fast, accurate DC measurements using 
+ its per pin V/Is (PPVIs). Each channel 
+ has access to a multirange (&#177;10 V @ &#177;(2 mA, 200&#160;<span class="basic">&#181;</span>A, 20&#160;<span class="basic">&#181;</span>A)) PPVI 
+ for parallel continuity and leakage measurements. A 
+ &#177;15 V, &#177;5 V @ &#177;(100 mA, 10 mA, 1 mA, 100&#160;<span class="basic">&#181;</span>A, 10&#160;<span class="basic">&#181;</span>A) Shared V/I (per 8 
+ pins) is available for testing DC output drive capabilities, or other 
+ general purpose uses. All 
+ multiplexing and software is fully integrated. The 
+ V/Is can be used with or without remote sensing depending on the application 
+ requirements.</p>
+
+<p>&#160;</p>
+
+<h4>Quad TMU Support</h4>
+
+<p class="Normal-Indent">Another integrated feature of the DPU-8 is its built-in 
+ support for the QTMU (Quad Time Measurement Unit). The 
+ input structure to the test system's QTMU resource uses the same pin electronics 
+ as the standard digital channels (-2.0 V to +8.5 V). This 
+ means that QTMU measurements do not introduce extra pin loading to 
+ the device under test. In 
+ addition, the QTMU uses the same controlled impedance signal paths as 
+ the standard digital channels. For 
+ higher voltage applications, a special buffered high voltage range is 
+ provided (-5 V to +21 V). This 
+ specially buffered path has an analog bandwidth of &gt;20&#160;MHz, and is 
+ selectable per I/O pin. Each 
+ of the channels outputs are multiplexed to the QTMU resource as required 
+ for timing measurements. </p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DPU-8.html">Back to Digital Pin Unit 8 (DPU-8) Overview</a></p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Specifications/DPU-8_Specifications.html">DPU-8 Specifications</a></p>
+ 
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

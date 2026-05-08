@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplurampselect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplurampselect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplurampselect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qplurampselect</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qplurampselect</span>() Status, Pin;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">RampName;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">StartVolts;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qplurampselect</span>(Pin, RampName, StartVolts=FLT_MAX);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Pin</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The QPLU pin to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">&#160;Valid range is 0 &#8211; 1023 or 1024 &#8211; 32767 for groups of pins.<br />
+-1 sets all QPLU pins.</p></td></tr>
+<tr>
+	<td><p>&#160;</p></td>
+	<td><p>&#160;</p></td>
+	<td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">RampName</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to a string name of the ramp table to select.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">The string cannot be more than 11 characters long.<br />
+NULL or an empty string ("") is accepted.</p></td>
+</tr>
+<tr>
+	<td><p>&#160;</p></td>
+	<td><p>&#160;</p></td>
+	<td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">StartVolts</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">An optional parameter to adjust the start voltage of the ramp when running the ramp multiple times.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">Valid range is &#177;11.5&#160;V.</p></td></tr>
+<tr>
+	<td><p>&#160;</p></td>
+	<td><p>&#160;</p></td>
+	<td><p>&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<!--(Returns Table)-->
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="5%" />
+<col width="85%" />
+
+<tr>
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 85%;"
+	width="85%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+  <tr>
+    <td><p class="TableTextRightProto">1662</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Specified QPLU pin is not in test system.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1663</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid QPLU pin or group number.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1786</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid start parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1787</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid stop parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto"><span class="TableTextProto" style="text-align: right;">1804</span></p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid <span class="CourierSpan">RampName</span> parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1856</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Error loading ramp into DSP memory.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto"><span class="TableTextProto" style="text-align: right;">1857</span></p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Ramp table not found.</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+
+<!--(Table)=========================================================-->
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">BOOL CTestExample::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent">DSP_SPARKLE_RESULTS_STR SparkleResults;</p>
+  <p class="Code50pxIndent">.</p>
+  <p class="Code50pxIndent">.</p>
+  <p class="Code50pxIndent">.</p>
+  <p class="CodeComment50pxIndent">// This function creates a new ramp for QPLU pin 0</p>
+  <p class="CodeComment50pxIndent">// called &quot;TheRamp&quot;. The ramp starts at &#8211;4.1 V and ramps</p>
+  <p class="CodeComment50pxIndent">// to 4.1 V in 31.25 uV increments.</p>
+  <p class="Code50pxIndent"><span class="CodePink">qpluramploader</span>(0, <span class="CodeBrick">&quot;TheRamp&quot;</span>, <span class="CodeBrick">&quot;START_LOOP&quot;</span>, <span class="CodeBrick">&quot;INNER_LOOP&quot;</span>, <span class="CodeBrick">&quot;OUTER_LOOP&quot;</span>, -4.1, 31.25e-6, 262400 );</p>
+  <p>&#160;</p>
+  <p class="CodeComment50pxIndent">// This function collects histogram data for the &quot;TheRamp&quot;</p>
+  <p class="CodeComment50pxIndent">// ramp starting on the first step and continuing to collect data for</p>
+  <p class="CodeComment50pxIndent">// 262000 steps. The function collects data in 5 bins and stores</p>
+  <p class="CodeComment50pxIndent">// the sparkle data in the SparkleResults structure.</p>
+  <p class="Code50pxIndent"><span class="CodePink">qpluramphistogram</span>(<span class="CodeBrick">&quot;TheRamp&quot;</span>, <span class="CodeBrick">&quot;RampHisto&quot;</span>, 2048, 1, 262000, &amp;SparkleResults);</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+  <p class="CodeBlack">}</p>
+  <p>&#160;</p>
+  <p class="CodeComment">// Test Function: ramp</p>
+  <p class="CodeBlack">ETS_PRGFLOW_FUNC ramp(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeComment25pxIndent">//////////////////////////////////////</p>
+  <p class="CodeComment25pxIndent">// Update test numbering information</p>
+  <p class="Code25pxIndent"><span class="CodePink">SetTestNumber</span>(TestNmbr[DSIndex]);</p>
+  <p class="Code25pxIndent"><span class="CodePink">SetSubTestNumber</span>(SubTestNmbr[DSIndex]);</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">//////////////////////////////////////</p>
+  <p class="CodeComment25pxIndent">// Some miscellaneous resource setup</p>
+  <p class="Code25pxIndent"><span class="CodePink">mcutimeout</span>((ULONG)5e6);</p>
+  <p class="Code25pxIndent">DutRelaySet(CBIT_DIGBUF_RST, FALSE);</p>
+  <p class="Code25pxIndent">DutRelaySet(CBIT_SERVOIN_SET, FALSE);</p>
+  <p class="Code25pxIndent">DutRelaySet(CBIT_SERVOLO_SET, TRUE);</p>
+  <p class="Code25pxIndent"><span class="CodePink">sp100set</span>(GP_AVDD, SP_FV, 5.0, SP_10V, SP_200MA);</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">//////////////////////////////////////</p>
+  <p class="CodeComment25pxIndent">// Set up the QPLU </p>
+  <p class="Code25pxIndent"><span class="CodePink">qplumode</span>(GP_QPLU, QPLU_ADC, QPLU_DIFFERENTIAL, <span class="CodeBrick">&quot;SDO_B&quot;</span>, 1.0, DUTBD_OFFSET, QPLU_DITHERUP );</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">// Select the particular ramp to run</p>
+  <p class="Code25pxIndent"><span class="CodePink">qplurampselect</span>(GP_QPLU, <span class="CodeBrick">&quot;TheRamp&quot;</span>, QPLU_RAMP_SELECT);</p>
+  <p class="Code25pxIndent"><span class="CodePink">qpluservoset</span>(GP_QPLU, QPLU_FVRAMP, -4.15, QPLU_100X, QPLU_120MV);</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">//////////////////////////////////////</p>
+  <p class="CodeComment25pxIndent">// More miscellaneous resource setup</p>
+  <p class="Code25pxIndent"><span class="CodePink">apuset</span>(GP_DVDD, APU_FV, 5.0, APU_10V, APU_100MA, PIN_TO_VI);</p>
+  <p class="Code25pxIndent"><span class="CodePink">apuset</span>(GP_BVDD, APU_FV, 5.0, APU_10V, APU_100MA, PIN_TO_VI);</p>
+  <p class="Code25pxIndent"><span class="CodePink">dpinforce</span>(<span class="CodeBrick">&quot;PowerDown&quot;</span>, <span class="CodeBrick">&quot;0R&quot;</span>, 5.0, 0.0, MS_ALL);</p>
+  <p class="Code25pxIndent"><span class="CodePink">dpinforce</span>(<span class="CodeBrick">&quot;SB'_2C&quot;</span>, <span class="CodeBrick">&quot;1R&quot;</span>, 5.0, 0.0, MS_ALL);</p>
+  <p class="Code25pxIndent"><span class="CodePink">dpinforce</span>(<span class="CodeBrick">&quot;CS'&quot;</span>, <span class="CodeBrick">&quot;0R&quot;</span>, 5.0, 0.0, MS_ALL);</p>
+  <p class="Code25pxIndent"><span class="CodePink">dpinforce</span>(<span class="CodeBrick">&quot;BUF_OE&quot;</span>, <span class="CodeBrick">&quot;0R&quot;</span>, 5.0, 0.0, MS_ALL);</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodePink">dspfreedata</span>(<span class="CodeBrick">&quot;RampHist&quot;</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">lwait</span>(100000);</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">//////////////////////////////////////</p>
+  <p class="CodeComment25pxIndent">// For the first run of the ramp, the starting</p>
+  <p class="CodeComment25pxIndent">// voltage is &#8211;4.1 V as defined in the</p>
+  <p class="CodeComment25pxIndent">// qpluramp() utility. The starting voltage</p>
+  <p class="CodeComment25pxIndent">// is then changed to &#8211;4.143 V (-4.143 + 0)</p>
+  <p class="CodeComment25pxIndent">// and the ramp runs again. Then the</p>
+  <p class="CodeComment25pxIndent">// starting voltage is changed to &#8211;4.136 V</p>
+  <p class="CodeComment25pxIndent">// (-4.143 + 0.007) and the ramp runs again.</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> j = 0; j &lt; 3; j++) </p>
+  <p class="Code25pxIndent">{</p>
+  <p class="Code50pxIndent"><span class="CodePink">mcurun</span>(NULL, <span class="CodeBrick">&quot;TheRamp&quot;</span>, 1);</p>
+  <p>&#160;</p>
+  <p class="CodeComment50pxIndent">// Update the ramp starting voltage</p>
+  <p class="Code50pxIndent"><span class="CodePink">qplurampselect</span>(GP_DVDD, <span class="CodeBrick">&quot;TheRamp&quot;</span>, QPLU_RAMP_SELECT, -4.143 + (j * 0.007));</p>
+  <p class="Code50pxIndent"><span class="CodePink">dsphistoint</span>(<span class="CodeBrick">&quot;RampHist&quot;</span>, DSP_HISTOINT_DPU16, <span class="CodeBrick">&quot;SDO_B&quot;</span>, 65536, 1, CapRampPoints, MS_SITE3, NULL, 0);</p>
+  <p class="Code25pxIndent">}</p>
+  <p>&#160;</p>
+  <p class="Code25pxIndent"><span class="CodePink">dspgather</span>(<span class="CodeBrick">&quot;RampHist&quot;</span>, <span class="CodeBrick">&quot;RampHistG&quot;</span>, <span class="CodeBrick">&quot;gatherArray&quot;</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">dsplinearityint</span>(<span class="CodeBrick">&quot;RampHistG&quot;</span>,<span class="CodeBrick">&quot;DNL&quot;</span>,<span class="CodeBrick">&quot;INL&quot;</span>, 65536, 0, DSP_LINEARITYINT_RAMP, DSP_LINEARITYINT_UNADJUSTED, 0);</p>
+  <p>&#160;</p>
+  <p class="CodeComment25pxIndent">// Return w/status</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+  <p>&#160;</p>
+  <p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+  </td></tr>
+</table>
+
+<p>&#160;</p>
+<h3>Grouped Resources</h3>
+
+<!--(Table)=========================================================-->
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="TableTextProto">N/A</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility selects a ramp table loaded using <span class="CourierSpan"><span class="CodePink">qpluramploader</span>()</span>, and prepares it to run during the next <span class="CourierSpan"><span class="CodePink">mclkstart</span>()/<span class="CodePink">mcustart</span>()/<span class="CodePink">mcurun</span>()</span> call. This utility does not program a forcing condition on the QPLU. Calls to other QPLU utilities are required to put the QPLU in the correct forcing condition before <span class="CourierSpan"><span class="CodePink">qplurampselect</span>()</span> runs.<br />&#160;</p>
+<p>This utility also selects the calibration table to be used for forcing values. Therefore, a call to <span class="CourierSpan"><span class="CodePink">qplurampselect</span>()</span> is required before a <span class="CourierSpan"><span class="CodePink">qpluservoset</span>()</span> call. The calibration table only includes values that were calibrated at the time of a call to <span class="CourierSpan"><span class="CodePink">qplurampcal</span>()</span>. Therefore, all values of the ramp table may not be able to be output if there was not a calibrated value within range. In such a case, a fatal error is returned. Use <span class="CourierSpan"><span class="CodePink">qplurampselect</span>()</span> with the <span class="CourierSpan">RampName</span> as NULL to go back to internal calibration factors.<br />&#160;</p>
+<p>The <span class="CourierSpan">StartVolts</span> parameter lets you change the starting voltage of the specified ramp under program control. Use this parameter to change the starting voltage when running the same ramp multiple times, such as when a ramp is run multiple times to gather proper histogram hits/code. Changing the starting voltage ensures that, when the Pedestal and Dither DACs both move, the steps do not fall on the same DUT code for each subsequent ramp. This reduces the likelihood of a discontinuity error in that area of the histogram.<br />&#160;
+</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">1.1 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

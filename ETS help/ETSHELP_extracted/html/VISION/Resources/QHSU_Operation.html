@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>QHSU Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>QHSU Operation</h2>
+
+<ul>
+<li class="basic"><a href="QHSU_Operation.html#QHSU_Operating_Modes">Operating Modes</a>
+<ul>
+<li class="level2"><a href="QHSU_Operation.html#QHSU_Clocking_Mode">Clocking</a></li>
+<li class="level2"><a href="QHSU_Operation.html#QHSU_AC_Source_Mode">AC Source</a></li>
+<li class="level2"><a href="QHSU_Operation.html#QHSU_AC_Measure_Mode">AC Measure</a></li>
+<li class="level2"><a href="QHSU_Operation.html#QHSU_AC_Source_Measure_Mode">AC Source/Measure</a></li>
+</ul>
+</li>
+<li class="basic"><a href="QHSU_Operation.html#QHSU_EPROM_Utilization">EPROM (Flash Memory) 
+ Utilization</a></li>
+</ul>
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%; height: 4px; color: #004080;" align="left" />
+
+
+<h4><a name="QHSU_Operating_Modes"></a>Operating Modes</h4>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h5><a name="QHSU_Clocking_Mode"></a>Clocking</h5>
+
+<p>The QHSU has three basic clocking modes, Pattern 
+ Clock (PCLK), DDS Clock, and PLL Clock, which can be used for sourcing, 
+ measuring, and mixed operation. <br />
+<br />
+In cases where the sample clock is 25 MHz 
+ or below, use PCLK as the sample clock. This is 
+ a standard operating mode and assures that every execution operates in 
+ the same way each time (phase-reproducible operation). <br />
+<br />
+For clock rates between 25 MHz and 80/100 
+ MHz, use the DDS-based clock. The DDS clock is a programmable clock 
+ source that is derived from the 10 MHz clock reference. A local 
+ PLL multiplies the 10 MHz reference up to 300 MHz, which is suitable for 
+ the DDS sample clock. This means that the DDS is frequency-locked 
+ to the MCU-16. When using the DDS clock, the PCLK signal can be 
+ used as a start/stop gate. <br />&#160;</p>
+
+<p class="NOTE--Text"
+	style="margin-left: 50px; margin-right: 50px;">NOTE: To support asynchronous 
+ gating of the digitizer, you must specify which samples go with each 
+"time-slice. You can do this using the AWG Editor. 
+ See <a href="../AWG_Editor/awg_editor_operation_for_the_qhsu.html">AWG Editor "Operation for the QHSU"</a> for more information.<br />&#160;</p>
+
+<p>In mixed source/measure 
+ mode operation, the digitizer clock comes directly from a PSQ control 
+ bit. With this hardware approach, PSQ commands can be used to emulate 
+ the sample clock being gated on/off or to make the clock behave as if 
+ each sample can be individually specified. The file loader 
+ sets the control bit as needed for either case syntax. <br />
+<br />
+One option for sampling is to specify "Sample" 
+ on a "Burst: #" step. This holds the AWG at a fixed location while 
+ taking "#" samples. Another way would be to specify "Gate On" once 
+ at (or near) the beginning of a pattern, causing the digitizer to sample 
+ until some later step where a "Gate Off" instruction is specified.<br />
+<br />
+For AWG operation above 80/100 Msps, the 
+ PLL clock source itself is used directly. You can achieve sample 
+ rates up to 160/200 Msps by using a double speed or multiplexed input 
+ DAC. This means that the PSQ and AWG RAM operate at a maximum 
+ speed of 80/100 MHz. The PLL clock is used for sampling at 
+ these higher rates. A PLL/2 clock drives the PSQ and RAM address 
+ generator, allowing us to obtain a low jitter clock with 50% duty cycle.<br />
+<br />
+For RF I/Q operation, two synchronized AWG 
+ channels provide excellent phase relationship reproducibility. Because 
+ I/Q signals are in the RF range, you must use the DDS clock source. The QHSU's dual channel design, with two AWGs running from the same PSQ, guarantees easily reproducible phase control.<br />&#160;</p>
+
+<h6 style="margin-left: .5in;">Clock Mode Summary</h6>
+
+<ul>
+	
+	<li class="basic">PCLK 
+ (0 to 25 MHz)
+	<ul>	
+	<li class="level2">Gated 
+ clocking (PCLK controls turn on/off)</li>
+	
+	<li class="level2">Gate 
+ on with continuous clocking (PSQ controls turn off)<br />
+	&#8211; PSQ Digitizer Clock Control</li>
+	</ul>
+    </li>
+	<li class="basic">DDS Clock 
+ (25 MHz to 80/100 MHz)
+	<ul>
+	<li class="level2">PLL 
+ multiplies up to 300 MHz for DDS fixed clock source</li>
+	
+	<li class="level2">PCLK 
+ gate on/off PLL clock output</li>
+	
+	<li class="level2">PCLK 
+ trigger on only (PSQ controls turn off after PCLK trigger)<br />
+	&#8211; PSQ Digitizer Clock Control</li>
+	</ul>
+    </li>
+	<li class="basic">PLL Clock 
+ (80/100 MHz to 160/200 MHz)
+	<ul>
+	<li class="level2">PCLK 
+ gate on/off PLL clock output</li>
+	
+	<li class="level2">PCLK 
+ trigger on only (PSQ controls turn off after PCLK trigger)<br />
+	&#8211; PSQ Digitizer Clock Control <br />
+	<br />
+	&#160;</li>
+    </ul>
+    </li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h5><a name="QHSU_AC_Source_Mode"></a>AC Source (PCLK, DDS, PLL Clocking)</h5>
+
+<p class="Normal-Indent">When using the QHSU as an AC source, patterns run 
+ based on the selected clock mode (see above). Patterns 
+ may or may not contain microcode, depending on your intent. Patterns 
+ containing microcode are typically generated in the <a href="../AWG_Editor/AWG_Editor_Introduction.html">AWG 
+ Editor</a> tool and loaded from a file. This is in contrast 
+ to AWG patterns, which are typically loaded from arrays in the 
+ program. <br />
+<br />
+The high speed 160/200 MHz DAC can operate 
+ in a <i>double speed</i> mode. In this mode, the PSQ is operating 
+ at half the sample rate of the DAC, and the actual DAC sample clock is 
+ derived from the PLL. The PSQ and pattern RAM operate at half the 
+ actual DAC sample rate. <br />
+<br />
+To source signals from the audio range up 
+ to 10 MHz of bandwidth, use the QHSU's 16-bit, 50 Msps DAC. This 
+ DAC uses the same filter sections as the 160/200 Msps DAC.<br />&#160;</p>
+
+<h6 style="margin-left: .5in;">AC Source Mode Summary</h6>
+
+<ul>
+	
+	<li class="basic">PCLK, 
+ DDS, and PLL clock sources</li>
+	
+	<li class="basic">Microcoded 
+ vs. Non-microcoded operation</li>
+	
+	<li class="basic">Two 
+ AWG DACs: 16-bit 50 Msps and 14-bit 160/200 Msps<br />&#160;</li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h5><a name="QHSU_AC_Measure_Mode"></a>AC Measure (PCLK, DDS, PSQ, PLL Clocking)</h5>
+
+<p class="Normal-Indent">In the typical digitizer mode of operation, the 
+ channel is set to select a given digitizer with range and filter settings. 
+ Sample data is stored in a memory area that is shared with the DSP. 
+ <br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%; height: 2px;" align="left" />
+
+
+<h5><a name="QHSU_AC_Source_Measure_Mode"></a>AC Source/Measure (PCLK, 
+ DDS, PLL, PSQ Clocking)</h5>
+
+<p class="Normal-Indent">This mode is driven from the PSQ with microcode 
+ and control bit event control. AWG patterns can loop and subroutine. 
+ A control bit clocks the digitizer on and off as needed. <br />
+<br />
+<br />&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%; height: 4px; color: #004080;" align="left" />
+
+
+<h4><a name="QHSU_EPROM_Utilization"></a>EPROM Utilization</h4>
+
+<p style="text-autospace: none;"><span style="color: #231F20;">The QHSU's 
+ onboard EPROM (flash memory) stores the following information:</span></p>
+
+<ul>
+	
+	<li class="basic">Board 
+ serial number</li>
+	
+	<li class="basic">Hardware 
+ revision #</li>
+	
+	<li class="basic">Software 
+ revision # (Calibration Revision #)</li>
+	
+	<li class="basic">Date 
+ of last calibration</li>
+	
+	<li class="basic">Calibration 
+ data.<br />
+	&#160;</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="QHSU.html">Back to Quad High-Speed 
+ Signal Unit (QHSU) Overview</a></p>
+
+<p>&#160;</p>
+
+<h5><a href="../Specifications/QHSU_Specifications.html">Specifications </a></h5>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.1 [2008A]<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

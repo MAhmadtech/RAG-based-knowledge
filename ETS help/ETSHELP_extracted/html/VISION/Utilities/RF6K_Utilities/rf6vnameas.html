@@ -1,0 +1,961 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf6vnameas( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf6vnameas" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf6vnameas"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+<style>
+<!--
+p.MsoPlainText {
+margin:0in;
+margin-bottom:.0001pt;
+font-size:10.0pt;
+font-family:"Courier New";
+}
+-->
+</style>
+<style>
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf6vnameas</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodePink">rf6vnameas</span>();</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;status;</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;portGroup, vnaFormat, numAvrgs;</p>
+<p class="CodeBlack"> int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;correction, portCorrMode, path;</p>
+<p class="CodeBlack"> double*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;vnaResults;</p>
+<p class="CodeBlack"> PORTEXT_STR*&#160;&#160;&#160;portExtData;</p>
+<p class="CodeBlack">&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">rf6vnameas</span>(portGroup, vnaFormat, vnaResults, 
+numAvrgs = 1,<br />
+correction = RF6_VNACORR_ON, 
+portCorrMode = 0, portExtData = 0, path = 0);</p>
+<p class="CodeBlack">&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 100%; border-spacing: 0px;
+		border-spacing: 0px;"
+		cellspacing="0"
+		width="100%">
+<col style="width: 20.0%;" />
+<col style="width: 6.5%;" />
+<col style="width: 73.5%;" />
+
+<tr valign="top">
+<td
+	colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="15%">
+<p class="CodeBlack">portGroup</p></td>
+<td
+	colspan="2" rowspan="1"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-top-style: none;
+			border-right-style: none;">
+<p class="TableTextProto">The RF port or group of ports used for Vector Network Analyzer (VNA) measurements. It should match the same number that was specified using the <span class="CourierSpan"><a href="rf6vnasetup.html">rf6vnasetup()</a></span> utility.<br />&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td
+	width="15%" colspan="1"
+	rowspan="2"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;">
+<p class="CodeBlack">vnaFormat</p></td>
+<td colspan="2"
+	rowspan="1" style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;">
+<p class="TableTextProto">The type and format of the results. Valid values are:</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="6%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="79%"><p class="TableTextProto">0 = RF6_REAL</p>
+  <p class="TableTextProto">1 = RF6_IMAG</p>
+  <p class="TableTextProto">2 = RF6_MAG</p>
+  <p class="TableTextProto">3 = RF6_PHASE</p>
+  <p class="TableTextProto">4 = RF6_MAGDB</p>
+  <p class="TableTextProto">5 = RF6_RETURNLOSS &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; </p>
+  <p class="TableTextProto">6 = RF6_IMPEDANCE_REAL</p>
+  <p class="TableTextProto">7 = RF6_IMPEDANCE_IMAG</p>
+  <p class="TableTextProto">8 = RF6_VSWR</p>
+  <p class="TableTextProto">9 = RF6_IMPEDANCE*</p>
+  <p class="TableTextProto">10 = RF6_REAL_IMAG*</p>
+  <p class="TableTextProto">11 = RF6_MAG_PHASE*</p>
+  <p class="TableTextProto">12 = RF6_MAGDB_PHASE*</p>
+  <p class="TableTextProto">&#160;</p>
+  <p class="TableTextProto">* The Real/Imag. and Mag./Phase parameters are associated with 
+these formats.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+  <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">vnaResults</p></td>
+  <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">A pointer to a single variable of the type double or an  
+array of doubles to be filled with the measured results.<br />
+When port group operation is specified, the results are  
+      posted to the global GroupResults[ ] array.<br />
+      If the vnaResults[ ]  
+      array is not set to a NULL pointer, it is filled with  
+    data from the first position in the group.<br />&#160;</p></td>
+  </tr>
+<tr valign="top">
+  <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">numAvrgs</p></td>
+  <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">The number of acquisitions to average to make a single  
+    measurement.<br />
+    Averaging is done on the corrected  
+    parameters.<br />
+    If this value is not specified, the default value of 1 is used.<br />
+    <span style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;">Valid values are: 1 &#8211; 16.</span><br />&#160;</p></td>
+  </tr>
+<tr valign="top">
+  <td
+	colspan="1" rowspan="2" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">correction</p></td>
+  <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">This optional parameter determines the types of correction applied  to the data before it is returned.<br />
+    If this value is not specified, the 
+    default RF6_VNACORR_ON is used.<br />
+    Valid values are:</p>
+    </td>
+  </tr>
+<tr valign="top">
+  <td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p> RF6_VNACORR_OFF = 0: Return the raw (uncorrected) data.        </p>
+    <p> RF6_VNACORR_ON = 1: Apply 3 or 12 error term correction.</p>
+    <p>RF6_VNACORR_DEEMBED = 2: Apply  correction and 
+      perform de-embedding operation using the 
+      customer-supplied data correction file using the "*.S2P" file format.</p>
+    <p>RF6_VNACORR_PORTEXT = 3: Apply 3 or 12 error term correction and 
+      perform port extension using the customer-supplied parameters defined in the PORTEXT_STR 
+      structure.<br />
+      &#160;</p></td>
+</tr>
+<tr valign="top">
+  <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">portCorrMode</p></td>
+  <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">Specifies the port de-embedding or port extension mode.<br />
+      &#160;</p></td>
+  </tr>
+<tr valign="top">
+  <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">RF6_PORT1 = 0: De-embedding or port-extension applied to PORT1.</p>
+    <p class="TableTextProto"> RF6_PORT2 = 1: De-embedding or port-extension applied to PORT2.</p>    
+    <p class="TableTextProto">RF6_PORT1_2 = 2: Port-extension applied to both PORT1 and PORT2.<br />&#160;</p></td>
+</tr>
+<tr valign="top">
+  <td
+	colspan="1" rowspan="2" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">portExtData</p></td>
+  <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">A pointer to a structure of the type PORTEXT_STR or an array of PORTEXT_STR structures.<br />
+    The port extension structure (PORTEXT_STR) contains the delay time and velocity factor for PORT1 and PORT2 of the 2-port network and is defined in the "<span class="CourierSpan">cdef500.h</span>" header file as follows:</p></td>
+  </tr>
+<tr valign="top">
+  <td style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="CodeBlack"><span class="CourierSpan">typedef <span class="CodeBlue">struct</span></span></p>
+    <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+    <p class="CodeBlack"><span class="CodeBlue">&#160;&#160;&#160;double</span><span class="CourierSpan"> port1Delay;&#160;<span class="CodeGreen">// Port1 delay time </span></span></p>
+    <p class="CodeBlack"><span class="CodeBlue">&#160;&#160;&#160;double</span><span class="CourierSpan"> port1VelFactor;&#160;<span class="CodeGreen">// Port1 velocity Factor </span></span></p>
+    <p class="CodeBlack"><span class="CodeBlue">&#160;&#160;&#160;double</span><span class="CourierSpan"> port2Delay;&#160;<span class="CodeGreen">// Port2 delay time </span></span></p>
+    <p class="CodeBlack"><span class="CodeBlue">&#160;&#160;&#160;double</span><span class="CourierSpan"> port2VelFactor;&#160;<span class="CodeGreen">// Port2 velocity Factor</span></span></p>
+    <p class="CodeBlack"><span class="CourierSpan">} PORTEXT_STR</span></p>
+    <p class="CodeBlack">&#160;</p></td>
+</tr>
+<tr valign="top">
+  <td
+	colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p>&#160;</p></td>
+  <td colspan="2" style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">Time delays are in nanoseconds.<br />
+            Valid range is 0.001 - 10000.0.<br />&#160;</p>
+    <p class="TableTextProto">Velocity Factor is the ratio of propagation velocity of the signal to the propagation velocity in free space.<br />
+      This is determined by the dielectric constant of the material the signal is propagating through.<br />
+    Valid range is: 0 &lt; VF &lt; 1.<br />&#160;</p></td>
+  </tr>
+</table>
+
+
+<p>&#160;</p>
+<h4>OPTIONAL PARAMETER</h4>
+<table
+		width="100%"
+		cellspacing="0"
+		style="width: 100%; border-spacing: 0px;
+		border-spacing: 0px;">
+  <col style="width: 20.0%;">
+  <col style="width: 6.5%;">
+  <col style="width: 73.5%;">
+  <tr valign="top">
+    <td
+	colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-left-style: none;
+			border-bottom-style: none;"><p class="CodeBlack">path</p></td>
+    <td colspan="2" style="width: 66%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">The path number to be used for de-embedding. This optional parameter defaults to 0 if not specified, and its value should match the same path number used when calling <a href="rf6loaddmbfile.html"><span class="CourierSpan">rf6loaddmbfile( )</span></a>.</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; Operation Successful</p>
+
+<p class="Util-Text">Nonzero &#8211; Failure</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLES</h2>
+
+<h4>1-Port Operations </h4>
+<h5>Measure Port 5 Impedance at 2.0 GHz:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CodeBlue">double</span><span class="CourierSpan"> vnaData[<span class="CodeRed">2</span>];</span></p>
+      <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan"> status;</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnasetup</span>(<span class="CodeRed">5</span>,  RF6_ONEPORT, RF6_SRC0, <span class="CodeRed">2000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnameas</span>(<span class="CodeRed">5</span>, RF6_IMPEDANCE, vnaData);</span></p>
+    </td>
+  </tr>
+</table>
+<p class="CodeBlack">&#160;</p>
+<h5> Measure Return Loss on All (4) Vector Ports at 3.0 GHz:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CourierSpan">RESULSTS_STR groupResults[<span class="CodeRed">4</span>];</span></p>
+      <p>&#160;</p>
+      <p class="CodeBlack"><span class="CodePink">rf6vnasetup</span><span class="CourierSpan">(-<span class="CodeRed">1</span>, RF6_ONEPORT, RF6_SRC0, <span class="CodeRed">3000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CodePink">rf6vnameas</span><span class="CourierSpan">(-<span class="CodeRed">1</span>, RF6_RETURN_LOSS, <span class="CodeRed">0</span>);</span></p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack"><span class="CodeGreen">// get results  for the group</span></p>
+    <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">groupgetresults</span><span class="CourierSpan">(groupResults, <span class="CodeRed">4</span>*<span class="CodeRed">1</span>); </span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>2-Port Operations </h4>
+<h5>Measure S-parameters (Magnitude/Phase Format) on Ports 4 and 5 at 6.0 GHz and 0.0 dBm Power Level:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan"> status;</span></p>
+      <p class="CodeBlack"><span class="CodeBlue">double</span><span class="CourierSpan"> results[<span class="CodeRed">8</span>];</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnasetup</span>(<span class="CodeRed">4</span>,  RF6_TWOPORT, RF6_SRC0, <span class="CodeRed">6000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnameas</span>(<span class="CodeRed">4</span>, RF6_MAG_PHASE, results);</span></p><p class="CodeComment">&#160;</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h5>Perform the Same Measurement on Both Dual ports 4-5 and 6-7:</h5>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeBlack"><span class="CourierSpan">RESULSTS_STR groupResults[<span class="CodeRed">16</span>];</span></p>
+      <p class="CodeBlack"><span class="CodePink">groupset</span><span class="CourierSpan">(<span class="CodeRed">1001</span>, <span class="CodeBrick">"RFVPORTS"</span>, <span class="CodeBrick">"RF6PORT_%d, RF6PORT_%d"</span>, <span class="CodeRed">4</span>, <span class="CodeRed">6</span>); </span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnasetup</span>(<span class="CodeRed">1001</span>,  RF6_TWOPORT, RF6_SRC0, <span class="CodeRed">6000.0</span>, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack"><span class="CourierSpan">status = <span class="CodePink">rf6vnameas</span>(<span class="CodeRed">1001</span>,  RF6_MAG_PHASE, <span class="CodeRed">0</span>);</span></p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="CodeBlack"><span class="CodeGreen">// get results for the group</span></p>
+    <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">groupgetresults</span><span class="CourierSpan">(groupResults, <span class="CodeRed">8</span>*<span class="CodeRed">2</span>);</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility measures the reflection coefficient for single-port and the S-Parameters (S11,S21,S12,S22) for dual-port Vector measurements and posts the results based on the value specified by the <span class="CourierSpan">vnaFormat</span> parameter.</p>
+<p>&#160;</p>
+<p>Call the <span class="CourierSpan"><a href="rf6vnasetup.html">rf6vnasetup()</a></span> utility before any calls to this utility.</p>
+<p>&#160;</p>
+<p>The following tables describe the data fields returned for different formats and port measurement operations.</p>
+<p>&#160;</p>
+<p>The reflection coefficient, return loss, impedance, and vswr parameters are calculated as follows:</p>
+<table
+		cellspacing="0"
+        cellpadding="2"
+		bgcolor="#FFFFFF"
+		style="background-color: #ffffff;
+				border-collapse: collapse;">
+  <tr>
+    <td nowrap="nowrap" style="width: 250px;"><p class="TableTextRightProto">Reflection Coefficient (complex) S</p></td>
+    <td	width="30" style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td width="300" style="width: 300px;"><p class="TableTextProto">reflected/forward;</p></td>
+  </tr>
+  <tr>
+    <td style="width: 250px;"><p class="TableTextRightProto">returnLoss</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td style="width: 300px;"><p class="TableTextProto">-20log10(Mag(S));</p></td>
+  </tr>
+  <tr>
+    <td style="width: 250px;"><p class="TableTextRightProto">(complex) impedance</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td style="width: 300px;"><p class="TableTextProto">(1 + S)/(1 &#8211; S);</p></td>
+  </tr>
+  <tr>
+    <td width="250" style="width: 250px;"><p class="TableTextRightProto">vswr</p></td>
+    <td width="30" style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td nowrap="nowrap" width="300" style="width: 300px;"><p class="TableTextProto">(1 + Mag(S)) / (1 - Mag(S));</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160; </p>
+<p>The S-parameters are calculated as follows:</p>
+<table
+		cellspacing="0"
+		bgcolor="#FFFFFF"
+		style="background-color: #ffffff;		
+				border-collapse: collapse;">
+  <tr>
+    <td	width="170" style="width: 170px;"><p class="TableTextRightProto">(complex) S11</p></td>
+    <td width="30" style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td width="30" style="width: 30px;"><p class="TableTextCenterProto">r1/f1;</p></td>
+    <td width="200" style="width: 200px;"><p class="TableTextProto">(port 2 terminated)</p></td>
+  </tr>
+  <tr>
+    <td style="width: 170px;"><p class="TableTextRightProto">(complex) S21</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto"> r2/f1;</p></td>
+    <td style="width: 200px;"><p class="TableTextProto">(port 2 terminated)</p></td>
+  </tr>
+  <tr>
+    <td style="width: 170px;"><p class="TableTextRightProto">(complex) S12</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto">r1/f2;</p></td>
+    <td style="width: 200px;"><p class="TableTextProto">(port 1 terminated)</p></td>
+  </tr>
+  <tr>
+    <td width="170" style="width: 170px;"><p class="TableTextRightProto">(complex) S22</p></td>
+    <td width="30" style="width: 30px;"><p class="TableTextCenterProto">=</p></td>
+    <td width="30" style="width: 30px;"><p class="TableTextCenterProto">r2/f2;</p></td>
+    <td width="200" style="width: 200px;"><p class="TableTextProto">(port 1 terminated)</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h4>Single-Port Measurements (Reflection Coefficient) Formatted Results</h4>
+<div align="center">
+<table
+		width="434"
+        border="1"
+		cellspacing="0"
+		style="width: 434px;
+				border-spacing: 1px;
+				border-spacing: 1px;">
+  <col style="width: 170px;" />
+  <col style="width: 250px;" />
+  <tr>
+    <td
+	width="170px"
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+            background-color: #bebebe;"
+	bgcolor="#BEBEBE">
+    <p class="TableHeadProto">Format</p></td>
+    <td
+	width="250px"
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+            background-color: #bebebe;
+	bgcolor=#BEBEBE"><p class="TableHeadProto">results[ ] For Each Single Port</p></td>
+  </tr>
+  <tr>
+    <td
+	width="170px"
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_REAL</p></td>
+    <td
+	width="250px"
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Real(S)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_IMAG</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Imag(S)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_MAG</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Mag(S)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_PHASE</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Phase(S)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_MAGDB</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= 20log10(Mag(S))</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_RETURNLOSS</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= returnLoss</p></td>
+  </tr>
+  <tr>
+    <td
+	nowrap="nowrap" valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_IMPEDANCE_REAL</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Real(impedance)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_IMPEDANCE_IMAG</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Imag(impedance)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_VSWR</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= vswr</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_IMPEDANCE</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Real(impedance)</p>
+    <p class="TableTextProto">results[1]= Imag(impedance).</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_REAL_IMAG</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Real(S)</p>
+      <p class="TableTextProto"> results[1]= Imag(S).</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_MAG_PHASE</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= Mag(S), </p>
+      <p class="TableTextProto"> results[1]= Phase(S)</p></td>
+  </tr>
+  <tr>
+    <td
+	width="170px"
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">RF6_MAGDB_PHASE</p></td>
+    <td
+	width="250px"
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">results[0]= 20log10(Mag(S)),</p>     
+    <p class="TableTextProto">results[1]= Phase(S)</p></td>
+  </tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<h4>Dual-Port Measurements (S-Parameters) Formatted Results</h4>
+<div align="center">
+<table
+		width="434"
+        border="1"
+		cellspacing="0"
+		style="width: 434px;
+				border-spacing: 1px;
+				border-spacing: 1px;">
+  <col style="width: 170px;" />
+  <col style="width: 250px;" />
+  <tr>
+    <td
+	width="170px"
+	valign="top" style="width: 170px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+            background-color: #bebebe;
+	bgcolor=#BEBEBE"><p class="TableHeadProto">Format</p></td>
+    <td
+	width="250px"
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+            background-color: #bebebe;
+	bgcolor=#BEBEBE"><p class="TableHeadProto">results[ ] For Each Dual Port</p></td>
+  </tr>
+  <tr>
+    <td
+	width="170px"
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_REAL</p></td>
+    <td
+	width="250px"
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Real(S11)</p>
+      <p class="TableTextProto">results[1]= Real(S21)</p>
+      <p class="TableTextProto">results[2]= Real(S12)</p>
+    <p class="TableTextProto">results[3]= Real(S22)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_IMAG</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Imag(S11)</p>
+      <p class="TableTextProto">results[1]= Imag(S21)</p>
+      <p class="TableTextProto"> results[2]= Imag(S12)</p>
+    <p class="TableTextProto"> results[3]= Imag(S22)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_MAG</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Mag(S11)</p>
+      <p class="TableTextProto"> results[1]= Mag(S21)</p>
+      <p class="TableTextProto"> results[2]= Mag(S12)</p>
+    <p class="TableTextProto"> results[3]= Mag(S22)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_PHASE</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"> results[0]= Phase(S11)</p>
+      <p class="TableTextProto"> results[1]= phase(S21)</p>
+      <p class="TableTextProto"> results[2]= Phase(S12)</p>
+    <p class="TableTextProto"> results[3]= phase(S22)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_MAGDB</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= 20log10(Mag(S11))</p>
+      <p class="TableTextProto"> results[1]= 20log10(Mag(S21))</p>
+      <p class="TableTextProto"> results[2]= 20log10(Mag(S12))</p>
+    <p class="TableTextProto"> results[3]= 20log10(Mag(S22))</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_RETURNLOSS</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Port1_returnLoss</p>
+      <p class="TableTextProto"> results[1]= Port2_returnLoss          </p>
+    </td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_IMPEDANCE_REAL</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Port1_Real(impedance)</p>
+      <p class="TableTextProto"> results[1]= Port2_Real(impedance)      </p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_IMPEDANCE_IMAG</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Port1_Imag(impedance)</p>
+      <p class="TableTextProto"> results[1]= Port2_Imag(impedance)      </p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_VSWR</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Port1_vswr</p>
+      <p class="TableTextProto"> results[1]= Port2_vswr    </p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_IMPEDANCE</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Port1_Real(impedance)</p>
+      <p class="TableTextProto"> results[1]= Port1_Imag(impedance)</p>
+      <p class="TableTextProto"> results[2]= Port2_Real(impedance)</p>
+    <p class="TableTextProto"> results[3]= Port2_Imag(impedance)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_REAL_IMAG</p></td>
+    <td
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= Real(S11) </p>
+      <p class="TableTextProto"> results[1]= Imag(S11)</p>
+      <p class="TableTextProto"> results[2]= Real(S21)</p>
+      <p class="TableTextProto"> results[3]= Imag(S21)</p>
+      <p class="TableTextProto"> results[4]= Real(S12)</p>
+      <p class="TableTextProto"> results[5]= Imag(S12)</p>
+      <p class="TableTextProto"> results[6]= Real(S22)</p>
+      <p class="TableTextProto"> results[7]= Imag(S22)</p></td>
+  </tr>
+  <tr>
+    <td
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_MAG_PHASE</p></td>
+    <td
+	valign="top" style="width: 250px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"> <p class="TableTextProto">results[0]=   mag(S11)</p>
+      <p class="TableTextProto"> results[1]= Phase(S11)</p>
+      <p class="TableTextProto"> results[2]=   Mag(S21)</p>
+      <p class="TableTextProto"> results[3]= Phase(S21)</p>
+      <p class="TableTextProto"> results[4]=   Mag(S12)</p>
+      <p class="TableTextProto"> results[5]= Phase(S12)</p>
+      <p class="TableTextProto"> results[6]=   Mag(S22)</p>
+      <p class="TableTextProto"> results[7]= Phase(S22)</p></td>
+  </tr>
+  <tr>
+    <td
+	width="170px"
+	valign="top" style="width: 170px;"><p class="TableTextProto">RF6_MAGDB_PHASE</p></td>
+    <td
+	width="250px"
+	valign="top" style="width: 250px;"><p class="TableTextProto">results[0]= 20log10( Mag(S11) )</p>
+      <p class="TableTextProto"> results[1]= phase(S11)</p>
+      <p class="TableTextProto"> results[2]= 20log10( Mag(S21) )</p>
+      <p class="TableTextProto"> results[3]= phase(S21)</p>
+      <p class="TableTextProto"> results[4]= 20log10( Mag(S12) )</p>
+      <p class="TableTextProto"> results[5]= phase(S12)</p>
+      <p class="TableTextProto"> results[6]= 20log10( Mag(S22) )</p>
+    <p class="TableTextProto"> results[7]= phase(S22)</p></td>
+  </tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<p>When calling the <span class="CourierSpan"><a href="../MS_Group_Utilities/groupgetresults.html">groupgetresults( )</a> </span> function to retrieve the VNA Measurement results, the data for each port in the group is returned in the order specified above. </p>
+<p>&#160;</p>
+<p>For example, when RF6_MAG_PHASE format is specified for a group of 2-port measurements, 8 entries of the RESULTS_STR array are filled to represent the Magnitude and Phase of the S-parameters for each port in the group.</p>
+<p>&#160;</p>
+<p>In this case, the variable size should be set to: <span class="CourierSpan">size = 8 * (Number of ports in the Group)</span></p>
+<p>&#160;</p>
+<p>You must extract the individual measured parameters for each port by indexing through the results[ ] array. If the VNA calibration data is unavailable, this utility returns a FAIL status, and a fatal error message is displayed.</p>
+<p></p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000_Utilities.html">Back to RF-6000 Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

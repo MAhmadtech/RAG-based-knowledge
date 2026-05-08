@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>DSGetTestLabelIndex( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="DSGetTestLabelIndex" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="DSGetTestLabelIndex"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">DSGetTestLabelIndex</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">DSGetTestLabelIndex</span>( ), DSIndex;</p></td></tr>
+
+<tr valign="middle">
+<td><p class="TableCode">LPCTSTR</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableCode">TestLabel</p></td></tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">DSIndex = <span class="CodePink">DSGetTestLabelIndex</span>(TestLabel);</p>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">TestLabel:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;">
+<p class="TableTextProto">A character pointer that contains a valid Test Label 
+ to retrieve the DataSheet Index for.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">&#160;</p></td>
+</tr>
+</table>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">DSIndex</span>:&#160;An 
+ integer specifying the index to be used when trying to obtain information 
+ from DataSheet arrays for the specified test number.<br />
+If the test label does not exist, it returns FAILURE (-1).</p>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeComment">// Test Function:  Test3</p>
+  <p class="CodeBlack">ETS_PRGFLOW_FUNC Test3(<span class="CodeBlue">int</span> DSindex, LPCTSTR TestLabel)</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; {</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">int</span> index = <span class="CodePink">DSGetTestLabelIndex</span>(<span class="CodeBrick">"MyLabel"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">} <span class="CodeGreen">//  END_ETS_PRGFLOW_FUNC</span></p>
+ </td>
+</tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 3.0</p>
+
+<p style="margin-left: 36.00pt; text-align: justify;">&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This function retrieves the index into the DataSheet arrays 
+ for a specified test label. This 
+ function should be called in a test function. Normally, 
+ this function should not need to be called since the test function is 
+ passed the DSIndex automatically by the Test Executive framework.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datasheet_functions.html">Back to Datasheet Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

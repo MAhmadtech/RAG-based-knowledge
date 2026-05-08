@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Turbo Operation</title>
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p>&#160;</p>
+<h2><a name="Turbo_Ops_Top" id="Turbo_Ops_Top" />Turbo Operation</h2>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p><a href="#TurboOverview">Turbo Overview</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#TurboAdvantages">Advantages</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#TurboHdweReqs">Hardware Requirements</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#TurboSoftReqs">Software Requirements</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#TurboCompatibility">Compatibility</a></p>
+<p><a href="#TurboOperation">Operational Details</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#TurboShellSettings">ETS Shell Settings</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#Convert2Turbo">Converting an Application to Turbo</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#EarlyVersions">ETS Shell Versions 2008B [2008.2.2.13] and prior to 2009B [2009.2.2.10]</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#LaterVersions">ETS Shell Versions 2009B [2009.2.2.10] and Greater</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#UpdateOperatorSettings">Update the Application&rsquo;s Operator Settings</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#EditOperatorSettings">Editing the Operator Settings</a></p>
+
+
+
+
+
+
+
+
+<p class="BodyTextULTRATight">&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h4><a name="TurboOverview" id="TurboOverview"></a>Turbo Overview</h4>
+
+<h5><a name="TurboAdvantages" id="TurboAdvantages"></a>Advantages</h5>
+<p class="proto"> Turbo provides faster single site test times. A 6-7% improvement is typical. Gains may be greater for multisite applications. This is accomplished through faster ISO-COM communication speeds.</p>
+
+<p>&#160;</p>
+<p>Turbo also improves parallel test efficiency (PTE). Many applications can achieve &gt;96% PTE. Greater than 20% throughput improvement is typical.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h5><a name="TurboHdweReqs" id="TurboHdweReqs"></a>Hardware Requirements</h5>
+<ul>
+<li class="basic">Turbo dongles if using dongle licensing</li>
+<li class="basic">Personal Computer Interface Board (PCIB-T) ASM2194</li>
+<li class="basic">Test Head Interface Board (THIB) ASM2193; or, on an ETS-88, a Testhead Control Board (TCB) ASM5275</li>
+<li class="basic">64 channel Isolated Communication board (ISO-COMM64, Broadcast) ASM4391</li>
+<li class="basic">Optional Quad Measurement System (QMS, Turbo) ASM2148</li>
+</ul>
+
+<p class="NOTE--Text" style="margin-left: 50px;">NOTE: QMS and QMS-T cannot coexist in the same test system.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a name="TurboSoftReqs" id="TurboSoftReqs"></a>Software Requirements</h5>
+
+<p>Eagle Vision Rev. 2008B [2008.2.2.13] or later</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a name="TurboCompatibility" id="TurboCompatibility"></a>Compatibility</h5>
+<p>The Turbo option is fully backward and forward compatible. This is accomplished with dual FPLD boot loading to support Standard and Turbo mode. Turbo operation is determined on a program by program basis when a test program is loaded.</p>
+
+<ul>
+<li class="basic">Non Turbo applications can run on Turbo equipped test systems.
+<ul>
+<li class="level2">Eagle Vision loads compatible PLD firmware to replicate non-Turbo behavior.</li>
+<li class="level2">Applications run exactly as they did on non-Turbo machines.</li>
+</ul></li>
+
+<li class="basic">Turbo applications can run on non-Turbo test systems.
+<ul>
+<li class="level2">Turbo enabled applications run at Standard speed on non-Turbo systems</li></ul>
+</li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h4><a name="TurboOperation" id="TurboOperation"></a>Operational Details</h4>
+
+<h5><a name="TurboShellSettings" id="TurboShellSettings"></a>ETS Shell Settings</h5>
+<p>Applications are individually converted to Turbo mode at the user&rsquo;s discretion. In the ETS Shell <em>Configuration</em> menu, select <em>Shell Preferences</em>.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Configuration_Setting_Shell_Preferences.png" alt="Shell Settings" />
+  <p class="CenteredFigureLabel">Figure 1 &#8211; ETS Shell Settings</p>
+</div>
+
+
+<p>&#160;</p>
+<p>On the &quot;Emulation Switches&quot; tab, the &quot;Project Setting: Execution Speed&quot; controls are located as shown in Figure 2 below. By default, all programs are in Standard mode, which is non-Turbo operation.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_EmulationSwitchesTab_with_TurboSettingHighlight.png" alt="Tester Execution Standard Speed" />
+  <p class="CenteredFigureLabel">Figure 2 &#8211; Emulation Switches, Standard Project Execution Speed</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" />
+<h4><a name="Convert2Turbo" id="Convert2Turbo"></a>Converting an Application to Turbo</h4>
+<p>Selecting the &quot;Turbo&quot; radio button instructs Eagle Vision&trade; to run the application in Turbo mode when operating on Turbo equipped machines.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_EmulationSwitchesTab_TurboMode.png" alt="Tester Execution Turbo Speed" />
+  <p class="CenteredFigureLabel">Figure 3 &#8211; &quot;Tester Emulation&quot; - Turbo Mode</p>
+</div>
+
+<p>&#160;</p>
+<p>Turbo settings are stored in the program&rsquo;s .eng and .opr files and travel with the application. The variable @EXECUTION_SPEED=# in the application&rsquo;s .eng and .opr files indicates the applications Turbo status. A &quot;@EXECUTION_SPEED=0&quot; indicates a non-Turbo application and a &quot;@EXECUTION_SPEED=1&quot; indicates a Turbo enabled application.<br />
+  <br />
+Conversion to Turbo typically requires little effort except to verify that the program still runs correctly. In a few programs, you may need to insert an <span class="CourierSpan"><a href="../Utilities/Timer_Utilities/lwait.html">lwait()</a></span> call where the increased execution speed from one statement to another has caused an instability. These additional delays are usually negligible, amounting to only a few microseconds.<br />
+<br />
+If a Turbo enabled program will also be run on non-Turbo test systems, then verify the program on that test system as well. Normally, backward compatibility does not exhibit any issues since it is running slower, but you should verify it anyway.<br />
+<br />
+If you have a mixture of Turbo and non-Turbo machines, then write and validate new programs in Turbo mode, and revalidate them in non-Turbo mode to make sure results remain the same.<br />
+<br />
+The <span class="CourierSpan"><a href="../Utilities/Init_Utilities/utilstat.html">utilstat()</a></span> utility in EV 2015A and later allows the application to determine if a test system is Turbo capable by the value of the <span class="CourierSpan">TurboSupported</span> field in the <span class="CourierSpan"><a href="../Utilities/Init_Utilities/utilstat.html">utilstat()</a></span> data.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" />
+<h4><a name="EarlyVersions" id="EarlyVersions"></a>ETS Shell Versions 2008B [2008.2.2.13] and before 2009B [2009.2.2.10]</h4>
+
+<p>In ETS Shell versions 2008B [2008.2.2.13], and before 2009B [2009.2.2.10], the &quot;Execution Speed&quot; controls consisted of only two radio buttons for &quot;Standard&quot; and &quot;Turbo&quot; modes.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Tester_Emulation_Speed_Prior_2009B.png" alt="Tester Execution Speed Ealier Versions" />
+  <p class="CenteredFigureLabel">Figure 4 &#8211; &quot;Execution Speed &quot; Controls Before 2009B</p>
+</div>
+
+
+<p>&#160;</p>
+<p>When Turbo applications are run on non-Turbo test systems, a fatal error is returned to tell you that the application cannot run in Turbo mode because the necessary hardware is missing.</p>
+
+<p>&#160;</p>
+<div class="figure" align="center"> <a href="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Turbo_App_NonTurboSystem_2009A_Full.png"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Turbo_App_NonTurboSystem_2009A.png" alt="Tester Execution Speed Ealier Versions" /></a>
+  <p class="CenteredFigureLabel">Figure 5 &#8211; Running a Turbo App on a Non-Turbo System Before 2009B</p>
+  <p class="CenteredText"><em>[Click image for a larger version]</em></p>
+</div>
+
+<p>&#160;</p>
+<p>Although it is presented as a fatal error, the application will continue to run normally.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" />
+<h4><a name="LaterVersions" id="LaterVersions"></a>ETS Shell Versions 2009B [2009.2.2.10] and Greater</h4>
+
+<p>In ETS Shell versions 2009B [2009.2.2.10] and greater, a new Execution Speed control, Allow Turbo Applications to Run on Non-Turbo System, was added to change the fatal error to an informational Message.</p>
+<p>&#160;</p>
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Tester_Emulation_Speed_After_2009B.png" alt="Tester Execution Speed Later Versions" />
+  <p class="CenteredFigureLabel">Figure 6 &#8211; &quot;Execution Speed&quot; Controls For 2009B and Greater</p>
+</div>
+
+<p>&#160;</p>
+<p>This new check-box control can be used to indicate that the program has been verified for backwards compatibility.</p>
+<p>&#160;</p>
+<p>The &quot;Allow Turbo Applications to Run on Non-Turbo System&quot; setting is stored in the program&rsquo;s .eng and .opr files. The Boolean variable @EXECUTION_ALLOWTURBONOERROR=# indicates the program&rsquo;s backward compatibility status on non-Turbo test systems. An unchecked box is represented by &quot;@EXECUTION_ALLOWTURBONOERROR=0&quot; and indicates the program has not been verified to run on non-Turbo systems. A checked box stored as &quot;@EXECUTION_ALLOWTURBONOERROR=1&quot; indicates backward compatibility has been verified on non-Turbo systems.</p>
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Certify_Turbo_App_on_Non-Turbo.png" alt="Allow Turbo App on Non-Turbo System" />
+  <p class="CenteredFigureLabel">Figure 7 &#8211; Certify a Turbo Application to Run on a Non-Turbo System</p>
+</div>
+
+<p>&#160;</p>
+<p>After checking this control, an informational message replaces the fatal error, indicating that the Turbo enabled application is certified to run on the non-Turbo test system.</p>
+<p>&#160;</p>
+<div class="figure" align="center"> <a href="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Running_Turbo_App_on_Non-Turbo_full.png"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Running_Turbo_App_on_Non-Turbo_small.png" alt="Running Turbo App on Non-Turbo System" /></a>
+  <p class="CenteredFigureLabel">Figure 8 &#8211; Running a Certified Turbo App on a Non-Turbo System with 2009B and Greater</p>
+  <p class="CenteredText"><em>[Click image for a larger version]</em></p>
+</div>
+
+<p>&#160;</p>
+<p>If the check box is not checked, Turbo applications running on non-Turbo test systems will continue to return a fatal error as in ETS Shell versions before 2009B [2009.2.2.10].</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center"> <a href="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Run_non-certifed_Turbo_App_on_Non-Turbo_full.png"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Run_non-certifed_Turbo_App_on_Non-Turbo_small.png" alt="Running non-certified Turbo App on Non-Turbo System" /></a>
+  <p class="CenteredFigureLabel">Figure 9 &#8211; Running a Non-Certified Turbo App on a Non-Turbo System with 2009B and Greater </p>
+  <p class="CenteredText"><em>[Click image for a larger version]</em></p>
+</div>
+
+<p >&#160;</p>
+<p>Although it is presented as a fatal error, the application will continue to run normally.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" />
+<h4><a name="UpdateOperatorSettings" id="UpdateOperatorSettings"></a>Update the Application&rsquo;s Operator Settings</h4>
+<p>After making the appropriate Shell setting changes, you must update the .opr file with the <em>Configuration &#8211; Operator Configuration &#8211; Capture Operator Settings</em> menu command. This adds the @EXECUTION_SPEED and @EXECUTION_ALLOWTURBONOERROR variables with their appropriate settings to the .opr file. Once completed, the program runs in the same mode with an OPERATOR login as it did with an SYSTEM ENGINEER login.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Shell-Configuration-OperatorConfiguration-CaptureOpSettings.png" alt="Capture Operator Settings" />
+  <p class="CenteredFigureLabel">Figure 10 &#8211; &quot;Capture Operator Settings&quot;</p>
+</div>
+
+<p>&#160;</p>
+<p>In the &quot;Select Name of Operator File&quot; window, update the operator settings file name by clicking the program name .opr file or use the pull-down selection to select the correct .opr file. Then click &quot;Save&quot;.</p>
+<p>&#160;</p>
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Select_Operator_File_Name.png" alt="Select Operator File" />
+  <p class="CenteredFigureLabel">Figure 11 &#8211; &quot;Select Operator File&quot; Window</p>
+</div>
+
+<p>&#160;</p>
+<p>If the file already exists, you are prompted to overwrite or replace it. Select &quot;Yes&quot;.</p>
+<p>&#160;</p>
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/Replace_Operator_File_Name.png" alt="Replace Operator File" />
+  <p class="CenteredFigureLabel">Figure 12 &#8211; Replace Operator File Prompt</p>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" />
+<h4><a name="EditOperatorSettings" id="EditOperatorSettings"></a>Editing the Operator Settings</h4>
+<p>Additionally, you can edit the operator settings from the ETS Shell using <em>Configuration &#8211; Operator Configuration &#8211; Edit Operator Settings</em> menu command.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/OperatorConfiguration_EditSettings.png" alt="Edit Operator Settings" />
+  <p class="CenteredFigureLabel">Figure 13 &#8211; &quot;Edit Operator Settings&quot;</p>
+</div>
+<p>&#160;</p>
+
+<p>In the &quot;Operator Configuration File Editor&quot; window, Turbo variables are on the &ldquo;Miscellaneous&rdquo; tab.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/OperatorConfiguration_Editor_Turbo.png" alt="Edit Operator Settings" />
+  <p class="CenteredFigureLabel">Figure 14 &#8211; &quot;Operator Configuration File Editor&quot;</p>
+</div>
+
+<p>&#160;</p>
+<p>Note that the &quot;Operator Configuration File Editor&quot; does not update the .eng file but only the .opr file.</p>
+
+<p>&#160;</p>
+<div class="figure" align="center">
+  <img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/OperatorConfiguration_Editor_Save.png" alt="Save Operator Settings" />
+  <p class="CenteredFigureLabel">Figure 15 &#8211; &quot;Operator Configuration File Editor&quot; Save Button</p>
+</div>
+
+<p>&#160;</p>
+<p>Make sure to save the settings with the save button highlighted above.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<p class="SectionRevisionHead"><a href="Turbo_Cmd_Line_Overrides.html">Turbo Command Line Overrides</a></p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell_Preferences.html">Back to Shell Preferences</a></p>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 [EV 2015A]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

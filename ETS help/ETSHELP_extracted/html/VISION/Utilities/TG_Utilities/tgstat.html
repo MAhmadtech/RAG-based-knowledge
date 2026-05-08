@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>tgstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="tgstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="tgstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">tgstat</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">tgstat(), ret;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">TG_STR</p></td>
+<td>
+<p class="TableCode">*tg_data</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">tgstat</span>(&amp;tg_data);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				border-spacing: 0px;
+				margin-top: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">tg_data:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Pointer to an array of type TG_STR which will be filled 
+ with the current settings.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 300px;"
+		width="300"
+		cellspacing="0">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeBlack">TG_STR tgdata;
+<p class="CodeBlack"> ret=<span class="CodePink">tgstat</span>(&amp;tg_data);<br />
+  &#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility either fills the structure pointer passed in with the tg's 
+ current information or displays a status screen if called from RAIDE.&#160;&#160;If called 
+ from RAIDE the syntax is:</p>
+
+<p class="CodeBlack">tgstat()<br />&#160;</p>
+
+<p>The structure definition for TG_STR can be found in the <span class="CourierSpan">cdef500d.h</span> header file.<br />
+<br />
+The <span class="CourierSpan">drvconnects</span> structure element specifies 
+ which drivers are connected to which tg.&#160;&#160;Each array element 
+ holds a '1' for a tg connected to a driver and '0' otherwise.&#160;&#160;For 
+ example a setup of</p>
+
+<p class="CodeBlack">tgconnect (TG0, "DRV1-DRV4, DRV6 ");</p>
+
+<p class="CodeBlack">tgconnect (TG9, "DRV47-DRV45 ");</p>
+
+<p>&#160;</p>
+
+<p>would return in the <span class="CourierSpan">drvconnect</span> array 
+ the following:</p>
+
+<p class="CodeBlack">drvconnect[0][0] = 0x005e</p>
+
+<p class="CodeBlack">drvconnect[2][1] = 0xe000</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">drvtiming</span> and <span class="CourierSpan">rcvtiming</span> 
+ structure elements will specify the edges that have been loaded into the 
+ tg's by calls to the <span class="CourierSpan">tgtiming() </span>utility.&#160;&#160;The first 
+ element of the drvtiming array will hold the time in nsec for the leading 
+ edge, the second element will hold the trailing edge.&#160;&#160;The <span class="CourierSpan">rcvtiming</span> array will hold the rcvr strobe 
+ timing in nsec.&#160;&#160;For example a setup of:</p>
+
+<p class="CodeBlack">tgtiming (DVR, TG0, 25.0, 50.0);</p>
+
+<p>&#160;</p>
+
+<p>would return in the <span class="CourierSpan">timing</span> array the 
+ following:</p>
+
+<p class="CodeBlack">drvtiming[0][0][0] = 25</p>
+
+<p class="CodeBlack">drvtiming[0][0][1] = 50</p>
+
+<p>&#160;</p>
+
+<p>A setup of:</p>
+
+<p class="CodeBlack">tgtiming (REC, TG2, 22.0 , 0.0);</p>
+
+<p>&#160;</p>
+
+<p>would return in the <span class="CourierSpan">timing</span> array the 
+ following:</p>
+
+<p class="CodeBlack">rcvtiming[0][2] = 22</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TG_utilities.html">Back to the Timing Generator (TG) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

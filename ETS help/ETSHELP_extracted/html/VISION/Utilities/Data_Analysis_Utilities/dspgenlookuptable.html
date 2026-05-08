@@ -1,0 +1,1501 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dspgenlookuptable( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dspgenlookuptable" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dspgenlookuptable"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dspgenlookuptable</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">dspgenlookuptable</span>(), resourceType, decodeMethod, 
+ outputFormat, site, status;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">PinGrpName</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<h4>Standard Mode</h4>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> 
+ = <span class="CodePink">dspgenlookuptable</span>(resourceType, 
+ <span class="CodeGray">pinGrpName</span>, decodeMethod, outputFormat, 
+ site = <span class="CodePurple">MS_ALL</span>);</p>
+
+<h4>Data-Packing Mode</h4>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> 
+ = <span class="CodePink">dspgenlookuptable</span>(resourceType, 
+ <span class="CodeGray">pinGrpName</span>, decodeMethod, outputFormat, 
+ site = <span class="CodePurple">MS_ALL</span>, dspDataPackingStr=<span class="CodePurple">NULL</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">resourceType</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The type of resource.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid value is DSP_DPU16.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pinGrpName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">NULL is accepted. If 
+ <span class="CourierSpan">pinGrpName</span> 
+ = NULL, only <span class="CourierSpan">decodeMethod</span> 
+ and <span class="CourierSpan">outputFormat</span> 
+ is updated. Therefore, you can change the DUT's decode method and 
+ data output format on the fly.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">decodeMethod</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">Method for converting output format of ADC-under-test 
+ to either a twos complement integer or a single precision floating point 
+ number.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">STRAIGHT_BINARY = 0<br />
+ONES_COMPLEMENT = 1</p>
+<p class="TableText25pxIndentProto"><span style="margin-top: 0; margin-bottom: 0;">TWOS_COMPLEMENT 
+ = 2<br />
+&#160;</span></p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">outputFormat</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">Selects output format of either twos complement 32 
+ bit integer or single precision floating point number.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">TWOS_COMPLEMENT_INT32 = 0</p>
+<p class="TableText25pxIndentProto">FLOATING_POINT_SP = 1<br />
+See Note 1 at the end of the Description section for<br />
+<span style="margin-left: 25px;">usage information for these options.<br />&#160;</span></p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">site</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The site number to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">DPIN_NO_SITE<br />
+MS_ALL<br />
+0 to MS_MAX_SITES<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">DspDataPackingStr</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">Pointer to a structure of type DSP_DATA_PACKING_STR 
+ as defined in cdef500.h:</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="CodeBlack"
+	style="margin-left: 12px;">typedef struct</p>
+<p class="CodeBlack"
+	style="margin-left: 12px;">{</p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">SHORT</span> 
+ <span class="CodeGray">stepsPerData</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">SHORT</span> 
+ <span class="CodeGray">resolution</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">int</span>* 
+ <span class="CodeGray">bitMaskPattern</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">BOOL</span> 
+ <span class="CodeGray">packingOrder</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">BOOL</span> 
+ <span class="CodeGray">doingDither</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">LPCTSTR</span> 
+ <span class="CodeGray">label</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 36px; color: #0000ff;">LPCTSTR* <span class="CodeGray">SerialBitMapping;</span></p>
+<p class="CodeBlack"
+	style="margin-left: 36px;"><span class="CodeBlue">int</span> 
+ <span class="CodeGray">reserved</span>;</p>
+<p class="CodeBlack"
+	style="margin-left: 12px;">}DSP_DATA_PACKING_STR<br />&#160;</p>
+<p class="SmallTableTextProto">Where...</p>
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				border-spacing: 0px;"
+		cellspacing="0">
+<col style="width: 125px;" />
+<col style="width: 225px;" />
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">stepsPerData:</p></td>
+<td style="border-top-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">The size of the data source block, which indicates 
+ how many steps of input data are to be packed into a 32-bit output frame.</p>
+<p class="SmallTableTextProto">Valid values are as follows:</p>
+<p class="SmallTableTextProto">SDR Mode: Any even or odd number<br />
+DDR Serial Mode: Any even or odd number<br />
+DDR Non-Serial (Parallel) Mode: 1 or any even number<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">resolution:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">The valid bits in a 32-bit output frame.<br />
+This value must not be greater than 32.</p>
+<p class="SmallTableTextProto">A value of '-1' indicates that every bit in a 
+ source block is packed to form the output frame.<span style="font-weight: bold;"><br />
+NOTE: If </span><span style="font-weight: bold; font-family: 'Courier New', monospace;">resolution</span><span 
+ style="font-weight: bold;"> is less than the total digits of the output 
+ frame, the least significant bits are masked out from the output frame.<br />
+&#160;</span></p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">bitMaskPattern:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">An array that indicates how each step is to be 
+ packed. This 
+ is used to extract a bit pattern from individual steps of data before 
+ packing. The 
+ size of this array is determined by <span class="CourierSpan">stepsPerData</span>.</p>
+<p class="SmallTableTextProto">'NULL' indicates that every valid bit of each 
+ step in a source block is to be packed to form the output frame.</p>
+<p class="SmallTableTextProto"><span style="font-weight: bold;">NOTE: The extracted 
+ pattern can only be a contiguous bit pattern that either starts from the 
+ first valid bit, or ends at the last valid bit.</span> </p>
+<p class="SmallTableHeadLeftProto"><span style="font-weight: bold;">This parameter 
+ is not applicable to serial mode data.</span></p>
+<p class="SmallTableHeadLeftProto">For serial mode data packing, use the '<span class="CourierSpan">SerialBitMapping</span>' 
+ parameter (see below).<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">packingOrder:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">Determines the order in which data is to 
+ be packed.<br />&#160;</p>
+<p class="SmallTableTextProto">'0' means the first-step input data 
+ in a source block is to become the most significant part of output frame.<br />&#160;</p>
+<p class="SmallTableTextProto">'1' means the last-step input data 
+ in a source block is to become the most significant part of output frame.</p>
+<p class="SmallTableTextProto"><span style="font-weight: bold;">This 
+ is not applicable to serial mode data.<br />
+&#160;</span></p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">doingDither:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">'FALSE' indicates that no QPLU dither is to be 
+ called later.</p>
+<p class="SmallTableTextProto">'TRUE' indicates that QPLU dither IS to be called 
+ later.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">label:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">A constant character pointer containing the name 
+ of a label in the digital pattern sequencer.<br />
+'NULL' is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace; margin-right: -1px;">SerialBitMapping:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">A constant pointer to an array of strings that 
+ indicate how each step of serial mode data frame is to be packed to form 
+ output data in the DPU-16 DSP. <!-- The following sentences 
+ added per DOCT-528 -->The number of strings in this array must match the 
+ value of <span class="CourierSpan">stepsPerData</span>. A 
+ mismatch between the size of this array and the value of <span class="CourierSpan">stepsPerData</span> can cause unpredictable results, 
+ including a possible test program crash.</p>
+<p class="SmallTableTextProto">When in serial mode, this parameter is mutually 
+ exclusive with <span class="CourierSpan">bitMaskPattern</span>, 
+ which means that when <span class="CourierSpan">SerialBitMapping</span> 
+ is defined for serial mode, the parameter <span class="CourierSpan">bitMaskPattern</span> 
+ is ignored.</p>
+<p class="SmallTableTextProto">When in nonserial mode, the parameter <span class="CourierSpan">bitMaskPattern</span> is used, and <span class="CourierSpan">SerialBitMapping</span> 
+ is ignored.</p>
+<p class="SmallTableTextProto">See the Example section for more information 
+ on the proper usage of these parameters.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;
+			border-left-style: None;"
+	width="125">
+<p class="SmallTableTextProto" style="font-family: 'Courier New', monospace;">Reserved:</p></td>
+<td style="border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="SmallTableTextProto">Reserved for future use.<br />
+&#160;</p></td></tr>
+</table>
+<p class="TableHeadLeftProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p style="margin-right: 0px;">&#160;</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="SmallTableTextProto" style="font-weight: bold; font-style: italic;">See the 
+ Example section below for <span class="CourierSpan">DspDataPackingStr</span> 
+ usage examples.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p style="margin-right: 0px;">&#160;</p></td>
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: 
+ SUCCESS (0) if OK; nonzero (fatal error number) on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>DspDataPackingStr Usage Examples:</h4>
+
+<h5><span class="CourierSpan">bitMaskPattern</span>&#160;&#160;(Non-Serial 
+ Data Packing)</h5>
+
+<p class="Normal-Indent"><a href="SDR_Non_Serial_Parallel_Data_Packing.html">SDR 
+ Parallel Data Packing </a></p>
+
+<p class="Normal-Indent"><a href="DDR_Non_Serial_Parallel_Data_Packing.html">DDR 
+ Parallel Data Packing </a></p>
+
+<h5><span class="CourierSpan">serialBitMapping</span>&#160;&#160;(Serial 
+ Data Packing)</h5>
+
+<p class="Normal-Indent"><a href="SDR_Serial_Data_Packing.html">SDR Serial 
+ Data Packing </a></p>
+
+<p class="Normal-Indent"><a href="DDR_Serial_Data_Packing.html">DDR Serial 
+ Data Packing </a></p>
+
+<p class="Normal-Indent"><a href="DDR_Serial_Data_Split.html">DDR Serial Data 
+ Split</a> <br />&#160;</p>
+
+<h4>Examples in this section are based on the following tester conditions:</h4>
+
+<p>Test system contains four DPU-16 boards: DPU16-0, DPU16-1, DPU16-4, and 
+ DPU16-5.</p>
+
+<p>Group '<span class="CourierSpan">myPinGrp</span>' 
+ is mapped in the Vector Editor as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 400px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="400">
+<col style="width: 20%;" />
+<col style="width: 20%;" />
+<col style="width: 20%;"/>
+<col style="width: 20%;" />
+<col style="width: 20%;" />
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableHeadProto">&#160;</p></td>
+<td style="width: 20%;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">site1</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">site2</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">site3</p></td>
+<td style="width: 20%;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">site4</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">LSB </p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO0 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO31 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO70 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO81</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">:</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO1 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO30 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO65 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO80</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">:</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO2 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO29 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO64 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO83</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">:</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO3 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO28 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO71 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO82</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">:</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO4 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO27 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO68 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO85</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">:</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO5 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO26 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO66 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO84</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">:</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO6 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO25 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO69 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO87</p></td></tr>
+
+<tr valign="top">
+<td style="width: 20%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">MSB</p></td>
+<td style="width: 20%;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO7 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO24 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO67 </p></td>
+<td style="width: 20%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="20%">
+<p class="TableTextCenterProto">IO86</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">//In UserInit()</p>
+<p class="CodeBlack"><span class="CodePink">dspgenlookuptable</span>(<span class="CodePurple">DSP_DPU16</span>, "myPinGrp", 
+ <span class="CodePurple">STRAIGHT_BINARY</span>, <span class="CodePurple">FLOATING_POINT_SP</span>, 
+ <span class="CodePurple">MS_ALL</span>);</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment">// Three look-up tables are generated for site2, 
+ site3 and site4.</p>
+<p class="CodeComment">// No look-up table is generated for site1 because 
+ the pins in site1</p>
+<p class="CodeComment">// are arranged in a monotonic fashion.</p>
+<p class="CodeComment">// You can view the look-up table using RAIDE.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Single Site Usage</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeBlack"><span class="CodePurple">FOR_EACH_SITE</span>(<span class="CodeGray">site</span>, MAX_NUM_DPUBRDS)</p>
+<p class="CodeBlack">{</p>
+<p class="Code75pxIndent"><span class="CodePink">namearray</span>("myCaptData", <span class="CodePurple">NAMEARRAY_DPIN_CAPTURE_DSP</span>, 
+ "myPinGrp", <span class="CodeRed">1</span>, capsize, 
+ <span class="CodeGray">site</span>);</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">//"myCaptData" is formatted 
+ as 'float' and is usable by other DSP math utilities, such as</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;"><span class="CodeBlue">double</span> 
+ <span class="CodeGray">dataAvg</span> = <span class="CodePink">dspaverage</span>("myCaptData", <span class="CodeRed">1</span>, capsize);</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">&#160;</p>
+<p class="CodeComment" style="margin-left: 75px;">//And more...</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">:</p>
+<p class="CodeBlack"
+	style="margin-left: 75px;">:</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Multisite Usage</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeBlack"><span class="CodePink">namearray</span>("myCaptData", <span class="CodePurple">NAMEARRAY_DPIN_CAPTURE_DSP</span>, 
+ "myPinGrp", <span class="CodeRed">1</span>, capsize, 
+ <span class="CodePurple">MS_ALL</span>);</p>
+<p class="CodeComment">// "myCaptData" is formatted as 'float' 
+ and is usable by other DSP math utilities, such as</p>
+<p class="CodeBlack">RESULTS_STR <span class="CodeGray">dataAvg</span>[MAX_NUM_DPUBRDS];</p>
+<p class="CodeBlack"><span class="CodePink">dspaverage</span>("myCaptData", <span class="CodeRed">1</span>, capsize);</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>(<span class="CodeGray">dataAvg</span>, MAX_NUM_DPUBRDS);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// And more...</p>
+<p class="Code75pxIndent">:</p>
+<p class="Code75pxIndent">:<br />&#160;</p>
+<p class="CodeComment">// Clear look-up tables potentially left in UserExit()</p>
+<p class="CodeBlack"><span class="CodePink">dspfreedata</span>( 
+ "AllLookupTables" );<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.07a</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan">dspgenlookuptable()</span> 
+ utility calculates a look-up table that DPU-16 boards use to format output 
+ data from an ADC-type DUT into a form usable by other DSP-based utilities. The table 
+ is computed according to customer-specified parameters and downloaded 
+ into DSP working memory as a named vector (similar to any other array 
+ residing in DSP memory). This 
+ look-up table serves two purposes. It translates DUT output pin-to-DPU-16 channel assignments so that 
+ DUTs can be wired arbitrarily to DPU-16 channels. And it translates ADC output formats into a single standard format 
+ usable by other DSP math utilities.</p>
+
+<p>&#160;</p>
+
+<p>Call this utility once at the beginning of test programs 
+ (for example, in <span class="CourierSpan">UserInit()</span>). Other DSP 
+ utilities that take advantage of it then automatically use the look-up 
+ table.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<ol style="list-style: decimal;"
+	type="1">
+	
+	<li class="numbered">If you select TWOS_COMPLEMENT_INT32 
+ as output format, after <span class="CourierSpan">namearray()</span> 
+ data is formatted as twos-complement integers, and the data 
+ is only directly usable by DSP-integer math utilities, such as <span class="CourierSpan">dspand()</span> and 
+ <span class="CourierSpan">dspshift()</span>. For data to be used by general DSP math utilities, you must convert integers to float by using <span class="CourierSpan">dspint2float()</span>.</li>
+	
+	<li class="numbered">The named vector 
+ space generated by this utility is not deleted using <span class="CourierSpan">dspfreedata_all()</span>. It is only 
+ deleted using <span class="CourierSpan">etsinit()</span> 
+ or <span class="CourierSpan">dspfreedata( 
+ "AllLookupTables")</span>.</li>
+</ol>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">6.0 [2015A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

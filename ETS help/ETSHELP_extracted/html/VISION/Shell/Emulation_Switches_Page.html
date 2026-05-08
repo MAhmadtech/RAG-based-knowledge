@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Shell Preferences - Emulation Switches Page</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+<style type="text/css" />
+<!--
+.style1 {
+	font-size: 12pt;
+	font-weight: bold;
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<h4>Emulation Switches Tab</h4>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="Normal-Indent">The Emulation Switches tab (Figure 1)
+allows you to change Global Compatibility Switches. These settings affect how
+some tester resources behave when operating in emulation mode.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_EmulationSwitchesTab.png" alt="Emulation Switches Tab" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Shell Preferences -
+Emulation Switches Tab</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5>'Global Compatibility Switches' Section</h5>
+
+<p class="Normal-Indent">The <strong>&quot;Enable Compatibility Errors&quot;</strong> switch
+enables and disables certain fatal errors that can occur when newer types of
+resources are emulating older resources and older ETS utilities are used in an
+application. This switch affects the following error:</p>
+
+<ul>
+<li class="basic"><u>An SPU-100 board emulating
+an FSS</u> &#8211; If <span class="CourierSpan"><a href="../Utilities/FSS_Utilities/fssset.html">fssset()</a></span> is called with the upper
+clamp programmed to a negative value, or with the lower clamp value programmed
+to a positive value, this returns a fatal error if the switch is
+set. If the switch is off, the invalid clamp value is modified
+to be as close as possible (usually at 0 V), and no errors are returned.</li>
+</ul>
+
+<p>&#160;</p>
+<p class="Normal-Indent">The <strong>&quot;Enable Compatibility Timing&quot;</strong> switch enables and disables
+ certain utility execution timing when newer types of resources are emulating
+ older resources and older ETS utilities are used in an
+ application. This switch affects utilities as follows:</p>
+<ul>
+<li class="basic"><u>An SPU-100 board emulating an FSS with the <span class="CourierSpan">fssmv()</span> and <span class="CourierSpan">fssmi()</span> utilities</u> &#8211; If this switch is off, <span class="CourierSpan"><a href="../Utilities/FSS_Utilities/fssmv.html">fssmv()</a></span> and <span class="CourierSpan"><a href="../Utilities/FSS_Utilities/fssmi.html">fssmi()</a></span> will
+run faster by up to 2&#160;ms than they would with an FSS
+board. If this switch is on, <span class="CourierSpan"><a href="../Utilities/FSS_Utilities/fssmv.html">fssmv()</a></span> and <span class="CourierSpan"><a href="../Utilities/FSS_Utilities/fssmi.html">fssmi()</a></span>
+have similar timing as with an FSS board.</li>
+
+<li class="basic"><u>An APU-12 board emulating an
+APU/APU-10 with the <span class="CourierSpan">apumv()</span> and <span class="CourierSpan">apumi()</span> utilities</u> &#8211; If this switch is off, <span class="CourierSpan"><a href="../Utilities/APU_Utilities/apumv.html">apumv()</a></span> and <span class="CourierSpan"><a href="../Utilities/APU_Utilities/apumi.html">apumi()</a></span> will run
+up to 2&#160;ms faster than they would with an APU/APU-10 board. If this
+switch is on, <span class="CourierSpan"><a href="../Utilities/APU_Utilities/apumv.html">apumv()</a></span> and <span class="CourierSpan"><a href="../Utilities/APU_Utilities/apumi.html">apumi()</a></span> will have timings similar to an APU/APU-10 board.</li>
+
+<li class="basic"><u>ISO-COMM 64 writes</u> &#8211; If this switch is off, writes run faster.</li>
+</ul>
+
+<p>&#160;</p>
+
+<h5><a name="EXECUTIONSPEED" id="EXECUTIONSPEED" />'Project Setting: Execution Speed' Section</h5>
+
+<p class="NOTE--Text" style="margin-left: 50px;">NOTE: This section is not visible on
+ETS-88 test systems or testers with 'Standard' licenses.</p>
+
+<p class="Normal-Indent">Use controls in this section to set
+the execution speed for the current project.</p>
+
+<ul>
+<li class="basic"><strong>&quot;Standard&quot;</strong> projects run
+the test application in non-turbo speed, regardless of whether the tester is
+capable of Turbo execution.</li>
+
+<li class="basic"><strong>&quot;Turbo&quot;</strong> projects attempt
+to run the project at Turbo speed. If a tester is not capable of
+Turbo execution, attempting to run a project set for Turbo execution speed returns fatal errors.</li>
+
+<li class="basic">If an application has been
+qualified to run on Turbo <b>and</b>
+Standard systems, you can check the <strong>&quot;Allow
+Turbo Applications to Run on Non-Turbo System&quot;</strong> checkbox to
+disable fatal errors normally returned when attempting to run a Turbo
+application on a Standard system. If you select this checkbox, a
+Standard system runs Turbo applications at Standard speed, and the message,
+&quot;Running turbo application on non-turbo system&quot; appears in the
+message handler.</li>
+</ul>
+
+<p class="Normal-Indent">If you started the shell with the <strong>-ots</strong> option, this section presents different choices. For more information, see <a href="Turbo_Cmd_Line_Overrides.html#otsOVERRIDE">-ots Override</a>.<!-- This line related to DOCT-784 --></p>
+
+<!-- <p>&#160;</p> --> 
+<p class="NOTE--Text" style="margin-left: 50px;">NOTE: See <a href="Turbo_Operation.html">Turbo Operation</a> for more information on setting turbo options.</p>
+
+<p>&#160;</p>
+
+<h5><a name="QMSDSPSettings" id="QMSDSPSettings" /><!-- DOCT-674 -->'QMS DSP Settings' Section</h5>
+
+<p class="Normal-Indent">The <strong>"Use Old QMS DSP Memory Management"</strong> switch disables enhancements to QMS DSP operation. These enhancements resolve data corruption issues with QMS DSP memory but can cause backwards compatibility issues for some applications.</p>
+<p class="Normal-Indent">Applications created with releases that <strong>do not</strong> have this switch have this switch set to <strong>on</strong> by default.</p>
+<p class="Normal-Indent">Applications created using the New Project wizard in releases that <strong>do</strong> have this switch have this switch set to <strong>off</strong> by default.</p>
+<p class="Normal-Indent">Run applications with this switch <strong>off</strong> if possible.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell_Preferences.html">Back
+to Shell Preferences</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Event_Log_Options_Tab.html">Event Log Options Tab</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [EV 2015A]</p>
+
+<p class="SectionRevisionNumber">&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

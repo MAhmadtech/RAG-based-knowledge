@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<title>Locating Hot Switching Using the Detection Tool</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+</head>
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h1>Locating Hot Switching Using the Detection Tool</h1>
+
+<p>&#160;</p>
+<p> The following topics describe information that is available when you enable Hot Switch Detection and provide rules for establishing detection message content:</p>
+
+<ul>
+  <li class="basic"><a href="#TESTFUNCNAME">Test Function Name</a> and <a href="#INTERPOSEFUNCDESC">Interpose Function Description</a></li>
+
+  <li class="basic"><a href="#SOURCEFILENAMELINENUM">Source Code File Name</a></li>
+    <li class="basic"><a href="#SOURCEFILENAMELINENUM">Source Line Number</a></li>
+</ul>
+
+<div class="figure" align="center">
+
+<p>&#160;</p>
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Message_Handler/HotSwitchDetectionReport.png" width="744" height="54" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Hot Switch Detection Message in Message Handler Window</p></div>
+<p>&#160;</p>
+<h2><a name="TESTFUNCNAME" id="TESTFUNCNAME" />Test Function Name</h2>
+<p>This is the name of the test function in which a hot switch event was detected. For example, in Figure 1, &quot;<span class="CourierSpan">ThisIsMyLabel</span>&quot; is the test function name.</p>
+<p>The following conditions determine if the test function name is included in the hot switch detection message.</p>
+<ul>
+<li class="basic"><b>Datasheet Program Flow</b><br/> 
+Was the program developed using the datasheet editor? If so, then the datasheet label represents the test function name.</li>
+ <li class="basic"><b>Source Code Program Flow</b><br/> 
+ Was the program developed using Visual Studio 2005 &quot;Source Code Program Flow&quot;? If so, then the user-supplied <span class="CourierSpan">desc</span> member of the PRG_FLOW object populates the test function name. If the program was developed using the <span class="CourierSpan">ADD_TEST()</span> macro, the <span class="CourierSpan">desc</span> member of the PRG_FLOW struct is the macro's first parameter and is pulled for the test function name. The rules that determine what is passed to the detection message are:
+ <ul>
+ <li class="level2">If <span class="CourierSpan">desc</span> is <b>not</b> NULL or empty, then test function name is the string you supply for <span class="CourierSpan">desc</span>.</li>
+  <li class="level2">If <span class="CourierSpan">desc</span> is NULL or empty string, then the hot switch detection message will not include the test function name.</li>
+ </ul>
+ </li>
+ </ul>
+<p>&#160;</p>
+<h2><a name="INTERPOSEFUNCDESC" id="INTERPOSEFUNCDESC" />Interpose Function Description</h2>
+<p>This is the TestMain function that includes the hot switch detection code.</p>
+<p>The interpose function description is always included for interpose functions that support hot switch detection.
+</p>
+<ul>
+<li class="basic"><span style="font-family: 'Courier New';">UserInit</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">UserExit</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">OnTestInit</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">OnTestExit</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">OnSot</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">OnTestStartup</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">OnTestCompletion</span></li>
+<li class="basic"><span style="font-family: 'Courier New';">OnInterlock</span></li>
+</ul>
+<p>&#160;</p>
+<p class="NOTEnew">NOTE: This list intentionally excludes any members of CTestMain that could take place inside another interpose function, such as <span style="font-family: 'Courier New';">OnLogData, OnUtilError</span>, etc.</p>
+
+<p>&#160;</p>
+<h2><a name="SOURCEFILENAMELINENUM" id="SOURCEFILENAMELINENUM" />Source Code File Name and Line Number</h2>
+<p>This is the name of the source code file (including the file location), and the line numbers in that file, that include fault condition that caused the hot switch violation. For example, in Figure 1, the first hot switch violation is found at line 629 of <span class="CourierSpan">c:\ets\apps\extrainfo\extrainfo.cpp</span>.<br />
+  <br />
+This feature is built into the Eagle Vision framework and relies on <span class="CodeBlue">#define</span> macros in the <span class="CourierSpan">util.h</span> file, which you <span class="CodeBlue">#include</span> when you rebuild your test application. Any libraries that call ETS utilities that could contain hot switch events also have these macros in effect after you rebuild those individual libraries.<br />
+  <br />
+Test applications or libraries must be built using 2015A or later software (using Visual Studio 2005 or later) to include the source code file name and line number in the detection message. These items are not included in detection messages for applications built with releases before 2015A that support the Hot Switch Tool or using VC6.<br />
+<br />
+To disable source code file names and line numbers from the hot switch detection message, add the following line to your code:</p>
+<p class="Code50pxIndent"><span class="CodeBlue">#define</span> HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</p>
+<p>&#160;</p>
+<p>You must place this line of code in your test application under the following conditions:</p>
+<ul>
+<li class="basic">The <span class="CodeBlue">#define</span> <span class="CourierSpan">HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</span> must occur before the <span class="CodeBlue">#include</span> for <span class="CourierSpan">util.h</span>.</li>
+<li class="basic">The <span class="CodeBlue">#define</span> <span class="CourierSpan">HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</span> must exist in all source code files that contain utility calls that could encounter a hot switch violation.</li> 
+  <ul>
+<li class="level2">One way you can do this is by placing the <span class="CodeBlue">#define</span> <span class="CourierSpan">HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</span> in a header file that is <span class="CodeBlue">#include</span>d in multiple source code files; for example, placing the <span class="CodeBlue">#define</span> before the <span class="CodeBlue">#include</span> for <span class="CourierSpan">util.h</span>.</li></ul>
+ <li class="basic">Any libraries that call ETS utilities that could contain hot switch events also need the <span class="CodeBlue">#define</span> <span class="CourierSpan">HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</span> and must be rebuilt to disable the macros from accessing these libraries.
+</li>
+</ul>
+ <p>Once the <span style="font-family: 'Courier New';">#define HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</span> is properly placed in the test application according to the guidelines, the test application must be rebuilt to disable the standard util.h macros. Figure 2 below provides an example of the defines required to include the source code file name and line number in detection messages.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<p class="CodeComment25pxIndent">//////////////////////////////////////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment25pxIndent">//                                                                          &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">// Hot switch detect tool source file/line number #defines &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//</p>
+<p class="CodeComment25pxIndent">// &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">//                     KEEP LAST IN UTIL.H !!! &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//</p>
+<p class="CodeComment25pxIndent">//                                                                          &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">//////////////////////////////////////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment25pxIndent">// Note that the comma operator (used in these macros) evaluates the expressions</p>
+<p class="CodeComment25pxIndent">// on both sides of the comma and then returns the result of the right-hand side expression.</p>
+<p class="CodeComment25pxIndent">// So, the result of these macros is to evaluate (in this case, call), both</p>
+<p class="CodeComment25pxIndent">// reportuserlineandsourcefile() and the utility API on the right-hand side of the comma,</p>
+<p class="CodeComment25pxIndent">// with the return value utility API on the right hand side being returned by the macro's</p>
+<p class="CodeComment25pxIndent">// overall expression.</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#ifndef </span>HOTSWITCHDETECT_DISABLE_LOGGING_SOURCE_FILE_AND_LINE_NUMBER</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#define </span><span class="CodePink">apu12set</span>(...) (reportuserlineandsourcefile(__LINE__, __FILE__),<span class="CodePink">apu12set</span>(__VA_ARGS__))</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#define</span> <span class="CodePink">apu12setcapload</span>(...) (reportuserlineandsourcefile(__LINE__, __FILE__),<span class="CodePink">apu12setcapload</span>(__VA_ARGS__))</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#define</span> <span class="CodePink">apu12setliveload</span>(...) (reportuserlineandsourcefile(__LINE__, __FILE__),<span class="CodePink">apu12setliveload</span>(__VA_ARGS__))</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#define</span><span class="CodePink"> apuset</span>(...) (reportuserlineandsourcefile(__LINE__, __FILE__),<span class="CodePink">apuset</span>(__VA_ARGS__))</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#define</span> <span class="CodePink">apusetcapload</span>(...) (reportuserlineandsourcefile(__LINE__, __FILE__),<span class="CodePink">apusetcapload</span>(__VA_ARGS__))</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#define</span> <span class="CodePink">apusetliveload</span>(...) (reportuserlineandsourcefile(__LINE__, __FILE__),<span class="CodePink">apusetliveload</span>(__VA_ARGS__))</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#endif</span></p>
+<p class="CodeComment25pxIndent">///////////////////////////////////////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment25pxIndent">//&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">//&#160;End Hot switch detect tool source file/line number #defines &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;//</p>
+<p class="CodeComment25pxIndent">//&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;&#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">//&#160;KEEP LAST IN UTIL.H !!!&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160; &#160; &#160;&#160;&#160;&#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">//&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;&#160;&#160;&#160;&#160;//</p>
+<p class="CodeComment25pxIndent">///////////////////////////////////////////////////////////////////////////////////////////////////////////</p>
+
+
+
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; <span class="CodeBlue">#define</span> Macro from Util.h</p></div>
+<p>&#160;</p>
+
+<p class="NOTEnew">NOTE: The initial version of the Hot Switch Detection Tool, released with EV 2014B_11, did not report the Test Function name in the violation messages. You can use any of the following methods to help narrow down where violations exist using the older version of the Hot Switch Detection Tool:</p>
+<ul>
+  <li class="basic">Call <span class="CourierSpan">etsmessage()</span> at the beginning of each test function (or in additional places, if desired). This function displays whatever string you pass to it in the Message Handler. Then configure the Hot Switch Detection Tool (using <span class="CourierSpan"><a href="hotswitchdetectsetup.html">hotswitchdetectsetup()</a></span>) to output to either the message handler or to both a file and the message handler. This method allows you to look at the Message Handler and see both the <span class="CourierSpan">etsmessage()</span> messages you added, and any hot switch violations, in chronological order. Adding more <span class="CourierSpan">etsmessage()</span> calls then allows you to narrow down where the violations happened.</li>
+
+  <li class="basic">Use <span class="CourierSpan"><a href="hotswitchdetect.html">hotswitchdetect()</a></span> to enable hot switch detection in a specific part of your application and disable it afterwards. This approach results in you only receiving hot switch violations for the section of application where detection was enabled, allowing you to determine whether that particular section of code caused a violation.</li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="HSDT_Tool.html" /><a href="HSDT_Tool.html">Back to Hot Switch Detection Tool</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.1 [EV 2015A]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40G: Retrigger Holdoff Function Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 VALUE="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Test 40G: Retrigger 
+ Holdoff Function Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the retrigger holdoff function of the 'start' and 'stop' 
+ inputs of each TMU.<br />
+<br />
+First, the stop retrigger holdoff is tested.&#160;&#160;The TMU is 
+ put in timer mode with 'start' connected to the QTMU's on-board diagnostic circuit 
+ at the positive slope with '0' holdoff and '0' retrigger holdoff.&#160;&#160;The 
+ 'stop' channel is connected to the same diag. signal with a negative slope, 
+ and the retrigger holdoff is moved from 80&#160;nsec to 220&#160;nsec 
+ in steps of 10&#160;nsec.&#160;&#160;The 
+ TMU is auto-armed to take one sample and the diag. circuit is run at 5&#160;MHz, 
+ which creates a clock with 100&#160;nsec half periods.&#160;&#160;At 
+ 'stop' holdoff less than 100&#160;nsec, the expected value is 100&#160;nsec.&#160;&#160;At 'stop' 
+ holdoffs between 100 and 200&#160;nsec, the expected value is the holdoff 
+ count.&#160;&#160;At 'stop' holdoffs greater than 200, the expected value 
+ is pushed to the next edge at 300&#160;nsec.</p>
+
+<p>&#160;</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../../Graphics/Drawings/Plots_and_Charts/Diag_Test_Signals/Test_40G_Signal.jpg" alt="image" /></p>
+
+<p>&#160;</p>
+
+<p>Next, the 'start' retrigger holdoff is tested.&#160;&#160;The 
+ TMU is put in Timer mode with the 'stop' channel connected to the diag. 
+ circuit at the positive slope with '0' holdoff and '0' retrigger holdoff.&#160;&#160;The 
+ 'start' channel is connected to the same diag. signal with a negative 
+ slope and the retrigger holdoff is moved from 70&#160;nsec to 230&#160;nsec 
+ in steps of 10&#160;nsec.&#160;&#160;The TMU is auto-armed to take one 
+ sample and the diag. circuit is run at 5&#160;MHz which creates a clock 
+ with 100&#160;nsec half periods.&#160;&#160;At 'start' holdoff less than 
+ 100&#160;nsec, the expected value is 100&#160;nsec.&#160;&#160;At 'start' 
+ holdoffs between 100 and 200&#160;nsec, the expected value is 200 minus 
+ the holdoff count.&#160;&#160;At 'start' holdoffs greater than 200, the 
+ expected value is pushed to the next edge at 100&#160;nsec.</p>
+
+<p>&#160;</p>
+
+<p style="text-align: center; margin-bottom: 0;"
+	align="center"><img src="../../../../Graphics/Drawings/Plots_and_Charts/Diag_Test_Signals/Test_40G_Signal2.jpg" alt="image" /> </p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40H_Start_Stop_Input_Holdoff_Function_Test.html">Test 40H: Start/Stop Input Holdoff Function Test</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

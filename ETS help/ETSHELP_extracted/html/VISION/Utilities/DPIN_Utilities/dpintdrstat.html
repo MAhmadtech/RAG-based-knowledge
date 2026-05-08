@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dpintdrstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dpintdrstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dpintdrstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dpintdrstat</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">retval, nCount, nRev;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">LPCTSTR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pTDRName;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">DPIN_TDRSTR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*pTDRStat;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">retval</span> = <span class="CodePink">dpintdrstat</span>(pTDRName, <span class="CodeGray">nCount</span>, 
+ pTDRStat, nRev=<span class="CodePurple">DPIN_TDRSTR_REV</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pTDRName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">A constant character pointer containing the assigned 
+ name of TDR <br />
+ results obtained 
+from the <span class="CourierSpan"><span class="CodePink">dpintdr</span>()</span> 
+ utility call.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nCount</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of TDR structures to return.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">pTDRStat</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">A pointer to an array of type DPIN_TDRSTR.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">The DPIN_TDRSTR structure is defined in the <span class="CourierSpan">cdef500d.h</span> header file.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nRev</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The revision of the DPIN_TDRSTR structure to be filled 
+ in.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">This is an optional parameter.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">The number of elements in the <span class="CourierSpan">pTDRStat</span> 
+ array or FAILURE if an error occurs.</p>
+
+<p class="Util-Text">If the return value is FAILURE, see the message handler 
+ for more information on the error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;">
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> 
+ Test1(<span class="CodeBlue">int</span> 
+ <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> 
+ <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent">:</p>
+<p class="CodeComment25pxIndent">//////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment25pxIndent">// 
+ Get TDR Offsets for the "All Pins" setup</p>
+<p class="CodeComment25pxIndent">//</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">count</span> = <span class="CodePink">dpintdrstat</span>("SDI_TDR", -<span class="CodeRed">1</span>, <span class="CodePurple">NULL</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span>(numPins 
+ &gt; <span class="CodeRed">0</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent">DPIN_TDRSTAT* 
+ <span class="CodeGray">pStat</span> = <span class="CodeBlue">new 
+ DPIN_STR</span>[<span class="CodeGray">count</span>];</p>
+<p class="Code50pxIndent"><span class="CodePink">dpintdrstat</span>("All 
+ Pins", <span class="CodeGray">count, pStat</span>);</p>
+<p class="CodeComment50pxIndent">// 
+ Do something with the data...</p>
+<p class="Code50pxIndent"><span class="CodeBlue">delete</span> <span class="CodeGray">pStat</span>; <span class="CodeGreen">// clean 
+ up</span></p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<font color="purple">MS_ALL</font>)); <span class="CodeGreen">// 
+ Return w/status</span></p>
+<p class="CodeBlack">} <span class="CodeGreen">// 
+ END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.06b</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility is primarily used in RAIDE to display the status of the 
+ saved TDR time offset information.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">pTDRName</span> 
+ holds the name of the TDR set that was calculated using the <span class="CourierSpan"><span class="CodePink">dpintdr</span>()</span> utility 
+ call. If 
+ this value is NULL, all TDR sets that have been stored are returned 
+ in <span class="CourierSpan">pTDRStat</span>.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">nCount</span> 
+ specifies the size of the array pointed to by <span class="CourierSpan">pTDRStat</span>. Make sure that the size of the array pointed 
+ to by <span class="CourierSpan">pTDRStat</span> 
+ is dimensioned correctly.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">pTDRStat</span> 
+ variable is a pointer to an array of type DPIN_TDRSTR. This 
+ structure is defined in the <span class="CourierSpan">cdef500d.h </span> header file.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Digital_Pin_Unit_DPIN_Utilities.html">Back to Digital Pin Unit (DPIN) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [2007B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

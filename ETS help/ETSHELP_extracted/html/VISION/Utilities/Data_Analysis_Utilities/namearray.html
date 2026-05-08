@@ -1,0 +1,1338 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>namearray( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="namearray" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="namearray"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">namearray</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"	width="70%">
+<p class="TableCode"><span class="CodePink">namearray</span>(), status, retVal;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">resourceType, pos_pin_group, slice_no, start, length, site;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">dataName, pinGrpName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">namearray</span>(dataName, resourceType, pos_pin_group, <span class="CodeGray">slice_no</span>);</p>
+
+<p class="Code25pxIndent"><span class="CodeGray">retVal</span> = <span class="CodePink">namearray</span>(dataName, resourceType, <span class="CodeGray">pinGrpName</span>, 
+ <span class="CodeGray">start</span>, <span class="CodeGray">length</span>, 
+ site=<span class="CodePurple">MS_ALL</span>);</p>
+
+<p class="NOTE--Text">NOTE: The second syntax is only used for the DPU-16.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">dataName</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Address of a string to be used in future references 
+ to this work area (15 characters max.).</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p>&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">ResourceType</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The type of resource.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p>&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows:</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+margin-left: 25px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 350px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="350">
+<col width="75%" />
+<col width="25%" />
+
+<tr valign="middle">
+<td class="basicell" style="width: 75%;" width="75%">
+<p class="TableTextProto">NAMEARRAY_QMS_DSP</p></td>
+<td class="basicell" style="width: 25%;" width="25%">
+<p class="TableTextProto">= 0</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_FSSADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 1</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_WCU</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 2</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_MPUADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 3</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_VI2KADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 4</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_APUADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 5</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_FSSAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 6</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_MPUAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 7</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_APUAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 8</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DPS</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 9</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DVI</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 10</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_LCB</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 11</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_PMCU17</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 12</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_PMCU_DIFFAMP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 13</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HOAL</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 14</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_APUPINADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 15</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DHVRADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 16</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DHVRAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 17</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_RTPHSD</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 18</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_RTPAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 19</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_RTPVI</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 20</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_RTPADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 21</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP500_AWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 22</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP500_VADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 23</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP500_IADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 24</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP100_AWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 25</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP100_VADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 26</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP100_IADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 27</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DPIN_DP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 28</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DPIN_RP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 29</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_QTMU</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 30</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP100_VADC_DSP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 31</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP100_IADC_DSP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 32</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_QHSUAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 33</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_QHSUPSQ</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 34</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_QHSUADC_DSP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 36</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HSDU</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 37</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DPIN_CAPTURE_DSP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 39</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPU_VADC_DSP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 40</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPU_IADC_DSP</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 41</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPUAWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 42</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPU_AWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 42</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPUVADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 43</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPU_VADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 43</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPUIADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 44</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_HPU_IADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 44</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP250AWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 45</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP250_AWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 45</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP250VADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 46</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP250_VADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 46</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP250IADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 47</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_SP250_IADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 47</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_APU12ADC</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 48</p></td></tr>
+
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_APU12AWG</p></td>
+  <td class="basicell"><p class="TableTextProto">= 49</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_IF_QHSUADC_DSP</p></td>
+  <td class="basicell"><p class="TableTextProto">= 58</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_IQ_QHSUADC_DSP</p></td>
+  <td class="basicell"><p class="TableTextProto">= 59</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_SP112VADC</p></td>
+  <td class="basicell"><p class="TableTextProto">= 61</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_SP112_VADC</p></td>
+  <td class="basicell"><p class="TableTextProto">= 61</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_SP112_IADC</p></td>
+  <td class="basicell"><p class="TableTextProto">= 62</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_SP112IADC</p></td>
+  <td class="basicell"><p class="TableTextProto">= 62</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_SP112_VADC_DSP</p></td>
+  <td class="basicell"><p class="TableTextProto">= 63</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_SP112_IADC_DSP</p></td>
+  <td class="basicell"><p class="TableTextProto">= 64</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">NAMEARRAY_DAAU_VADC</p></td>
+  <td class="basicell"><p class="TableTextProto">= 65</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">NAMEARRAY_DAAU_AWG</p></td>
+<td class="basicell">
+<p class="TableTextProto">= 66</p></td></tr>
+
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p>
+<p class="TableHeadLeftProto">NOTE: Numbers 35 and 38 are skipped intentionally.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"	rowspan="2">
+<p class="TableCode">pinGrpName</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pos_pin_group</p></td>
+<td colspan="2"	rowspan="1">
+<p class="TableTextProto">The position, pin, or group number of the resource.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">If <span class="CourierSpan">ResourceType</span> is...</p>
+<!--(Table)=========================================================-->
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+margin-left: 25px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 500px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="500">
+<col width="45%" />
+<col width="55%" />
+
+<tr valign="middle">
+<td class="basicell" style="width: 45%;" width="45%">
+<p class="SmallTableTextProto">NAMEARRAY_APUADC</p></td>
+<td class="basicell" style="width: 55%;" width="55%">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_APUAWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_APUPINADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_APU12ADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_APU12AWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DAAU_AWG</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is a pin number</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DAAU_VADC</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is a pin number</p></td>
+</tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DHVRADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DHVRAWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DPIN_CAPTURE_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a site number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DPIN_DP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a Digital pin</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DPIN_RP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a Digital pin</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DPS</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is not used</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_DVI</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is not used</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_FSSADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_FSSAWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HOAL</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a loop number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HPU_AWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HPU_IADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HPU_IADC_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HPU_VADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HPU_VADC_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_HSDU</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a channel number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_LCB</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is not used</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_MPUADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_MPUAWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_PMCU17</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is not used</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_PMCU_DIFFAMP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is not used</p></td></tr>
+
+<tr valign="middle">
+  <td class="basicell">
+  <p class="SmallTableTextProto">NAMEARRAY_QHSUADC_DSP</p></td>
+  <td class="basicell">
+  <p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_QHSUAWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_QHSUPSQ</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_QMS_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_QTMU</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a QTMU pin</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_RTPADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is the RTP ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_RTPAWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is the RTP ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_RTPHSD</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is the RTP ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_RTPVI</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is the RTP ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP100_AWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP100_IADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP100_IADC_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP100_VADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP100_VADC_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP112_AWG</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is an ISO-COMM position</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP112_IADC</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is an ISO-COMM position</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP112_IADC_DSP</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is an ISO-COMM position</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP112_VADC</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is an ISO-COMM position</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP112_VADC_DSP</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is an ISO-COMM position</p></td>
+</tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP250_AWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP250_IADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP250_VADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP500_AWG</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP500_IADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_SP500_VADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_VI2KADC</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is an ISO-COMM position</p></td></tr>
+
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_WCU</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+    is an ISO-COMM position</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_IF_QHSUADC_DSP</p></td>
+  <td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">NAMEARRAY_IQ_QHSUADC_DSP</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">'<span class="CourierSpan">pos_pin_group</span>' 
+ is a pin number</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p class="TableHeadLeftProto">NOTE: In the case of NAMEARRAY_DPIN_CAPTURE_DSP, valid ranges for the site number are 
+ as follows: MS_ALL or 0 to MS_MAX_SITES.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="TableCode">slice_no</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">For resources that support multiple time-sliced datasets, 
+ the slice number of the data to be read. Other 
+ resources are said to have one time slice number 1.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">For resources that support multiple time-sliced datasets, 
+ the slice number of the data to be read. Other 
+ resources are said to have one time slice number 1.</p>
+ <p>&#160;</p>
+<p class="TableTextProto">For RTPs, the <span class="CourierSpan">slice_no</span> 
+ is the channel number, VI number, or the group number of channels or VIs.<br />&#160;</p>
+<p class="TableTextProto">For SPU-100s, SPU-112s, and HPUs, the <span class="CourierSpan">slice_no</span> 
+ is used to name the data after running VI Control Based patterns.</p>
+ <p>&#160;</p>
+<p class="TableTextProto">For HPUs, QTMUs, SPU-100s, SPU-112s, and WCUs, the <span class="CourierSpan">slice_no</span> 
+ can be specified as -1, which creates a work area with 
+ all available time slices from the specified WCU, SPU-100, SPU-112, or QTMU.</p>
+ <p>&#160;</p>
+<p class="TableTextProto">For DPU-16s, if using the NAMEARRAY_DPIN_CAPTURE_DSP 
+ option, the <span class="CourierSpan">slice_no</span> 
+ is the number of samples (steps) that will be transferred from capture 
+ RAM to DSP memory. Note 
+ that the start step is always at the first step (step 1).<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">start</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Sample number that is the starting location in 
+ DPU-16s capture RAM.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">length</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Number of samples (steps) that will be transferred.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">site</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The site number.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p class="TableTextProto">MS_ALL or 0 to MS_MAX_SITES.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">retVal</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">If success, <span class="CourierSpan">retVal</span> 
+ is the total number of steps that transferred. Otherwise, it is -1.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p>&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">If successful, the function returns the number of 
+ steps transferred. Otherwise, it returns -1 for failure.</p>
+ 
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, <span class="CodeRed">50.0</span>)</p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodePurple">MCU_CLK</span>, <span class="CodeRed">500</span>, <span class="CodePurple">MCU_CLKA</span>, <span class="CodePurple">MCU_TRIGNORMAL</span>, <span class="CodeRed">0.0</span>)</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Digitize 500 points with QMS 0 and FSS 0</p>
+<p class="CodeBlack"><span class="CodePink">qmsset</span>(<span class="CodeRed">0</span>, <span class="CodePurple">QMS_5V</span>, <span class="CodePurple">QMS_100KHZ</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qmsadcmode</span>(<span class="CodeRed">0</span>, <span class="CodePurple">QMS_ADC16</span>);</p>
+<p class="CodeBlack"><span class="CodePink">fssset</span>(<span class="CodeRed">0</span>, <span class="CodePurple">FSS_FI</span>, <span class="CodeRed">5.0</span>, <span class="CodePurple">FSS_10MA</span>, <span class="CodePurple">FSS_NOCLAMP</span>, <span class="CodePurple">FSS_NOCLAMP</span>);</p>
+<p class="CodeBlack"><span class="CodePink">fssadcmode</span>(<span class="CodeRed">0</span>, <span class="CodePurple">FSS_MI</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"Seq1"</span>, 
+ <span class="CodeBrick">"500 ON"</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"Qms0, 
+ Fss0"</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">"Seq1"</span>, <span class="CodePurple">NULL</span>);</p>
+<p class="CodeBlack"><span class="CodePink">blockread</span>(<span class="CodeRed">0</span>, <span class="CodeRed">500</span>);</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"Voltage"</span>, <span class="CodePurple">NAMEARRAY_QMS_DSP</span>, 
+ <span class="CodeRed">0</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"Current"</span>, <span class="CodePurple">NAMEARRAY_FSSADC</span>, 
+ <span class="CodeRed">0</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Plot voltage vs. current</p>
+<p class="CodeBlack"><span class="CodePink">plotxy</span>(<span class="CodeBrick">"Voltage"</span>, <span class="CodeBrick">"Current"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">500</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodePink">groupset</span>(<span class="CodeRed">500</span>, <span class="CodeBrick">&quot;VMeas Grp&quot;</span>, <span class="CodeBrick">&quot;Qms0-Qms3&quot;</span>);</p>
+<p class="CodeBlack"><span class="CodePink">groupset</span>(<span class="CodeRed">600</span>, <span class="CodeBrick">&quot;IMeas Grp&quot;</span>, <span class="CodeBrick">&quot;Fss0-Fss1, Fss20-Fss21&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, <span class="CodeRed">50.0</span>)</p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodePurple">MCU_CLK</span>, <span class="CodeRed">500</span>, <span class="CodePurple">MCU_CLKA</span>, <span class="CodePurple">MCU_TRIGNORMAL</span>, <span class="CodeRed">0.0</span>)</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Digitize 500 points with QMS group 500 and FSS group 600</p>
+<p class="CodeBlack"><span class="CodePink">qmsset</span>(<span class="CodeRed">500</span>, <span class="CodePurple">QMS_5V</span>, <span class="CodePurple">QMS_100KHZ</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qmsadcmode</span>(<span class="CodeRed">500</span>, <span class="CodePurple">QMS_ADC16</span>);</p>
+<p class="CodeBlack"><span class="CodePink">fssset</span>(<span class="CodeRed">600</span>, <span class="CodePurple">FSS_FI</span>, <span class="CodeRed">5.0</span>, <span class="CodePurple">FSS_10MA</span>, <span class="CodePurple">FSS_NOCLAMP</span>, <span class="CodePurple">FSS_NOCLAMP</span>);</p>
+<p class="CodeBlack"><span class="CodePink">fssadcmode</span>(<span class="CodeRed">600</span>, <span class="CodePurple">FSS_MI</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"Group%d, Group%d"</span>, <span class="CodeRed">500</span>, <span class="CodeRed">600</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">"Seq1"</span>, <span class="CodePurple">NULL</span>);</p>
+<p class="CodeBlack"><span class="CodePink">blockread</span>(<span class="CodeRed">600</span>, <span class="CodeRed">500</span>);</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"VoltageG"</span>, <span class="CodePurple">NAMEARRAY_QMS_DSP</span>, <span class="CodeRed">500</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"CurrentG"</span>, <span class="CodePurple">NAMEARRAY_FSSADC</span>, <span class="CodeRed">600</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Plot Voltage vs. Current</p>
+<p class="CodeBlack"><span class="CodePink">plotxy</span>(<span class="CodeBrick">"VoltageG"</span>, <span class="CodeBrick">"CurrentG"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">500</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>DPU-16 Examples</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Transfer 2048 samples from DPU-16 capture RAM,</p>
+<p class="CodeComment">// starting from Location 1024.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// In SDR Mode</p>
+<p class="CodeBlack">retVal = <span class="CodePink">namearray</span>(<span class="CodeBrick">&quot;myDPU16SDR&quot;</span>, <span class="CodePurple">NAMEARRAY_DPIN_CAPTURE_DSP</span>, <span class="CodeBrick">"myDPU16Grp"</span>, <span class="CodeRed">1024</span>, <span class="CodeRed">2048</span>, <span class="CodePurple">MS_ALL</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// retVal=2048.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// In DDR Mode complied with software version prior to EV 2008.2.2.13</p>
+<p class="CodeBlack">retVal = <span class="CodePink">namearray</span>(<span class="CodeBrick">&quot;myDPU16DDR&quot;</span>, <span class="CodePurple">NAMEARRAY_DPIN_CAPTURE_DSP</span>, <span class="CodeBrick">"myDPU16Grp"</span>, <span class="CodeRed">1024/2</span>, <span class="CodeRed">2048/2</span>, <span class="CodePurple">MS_ALL</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// In DDR Mode complied with software version later than EV 2008.2.2.13, length matches number of samples returned</p>
+<p class="CodeBlack">retVal = <span class="CodePink">namearray</span>(<span class="CodeBrick">&quot;myDPU16DDR&quot;</span>, <span class="CodePurple">NAMEARRAY_DPIN_CAPTURE_DSP</span>, <span class="CodeBrick">"myDPU16Grp"</span>, <span class="CodeRed">1024</span>, <span class="CodeRed">2048</span>, <span class="CodePurple">MS_ALL</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// retVal=2048.</p>
+<p>&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<h5><a href="namearray.html#namearrayOverview">Overview</a></h5>
+
+<h5><a href="namearray.html#SPU_100_HPU_Notes">SPU-100, SPU-112, and HPU Notes</a></h5>
+
+<h5><a href="namearray.html#DPU_16_NOTES">DPU-16 Notes</a></h5>
+
+<h5><a href="namearray.html#QPLU_NOTES">QPLU Notes</a></h5>
+<p>&#160;</p>
+<!--(HR)============================================================-->
+<hr style="height: 4px;
+			float: alignleft;"
+	size="4"
+	align="left">
+
+
+<h4><a name="namearrayOverview"></a>Overview</h4>
+
+<p>This utility names and creates a work area for data from 
+ resources, either digitized data or AWG pattern data. It readies the data to be manipulated using data analysis 
+utilities.</p>
+
+<p class="NOTE--Text">NOTE: When <span class="CodePink">namearray</span><span class="CourierSpan">()</span> 
+ is called and no data is available (as in a case where all sites 
+ in a group are turned off), an empty work area is created. Creating 
+ this empty work area prevents fatal errors from being returned 
+ if any data analysis utilities are called for that work area.<br/><br/>
+ When <span class="CodePink">namearray</span><span class="CourierSpan">()</span> requests more points than available (as in the case where 1024 points were captured but 2056 were requested), no work area is created and an error is returned.</p>
+
+<p>The <span class="CourierSpan">resource</span> parameter can specify an 
+ AWG type, such as NAMEARRAY_FSSAWG, that creates a work area 
+ from a AWG pattern loaded into a resource. In 
+ this case the <span class="CourierSpan">dataName</span> parameter specifies 
+ both the work area name to create and the name of the AWG 
+ pattern loaded by the <a href="../FSS_Utilities/fssawgloader.html"><span class="CourierSpan">fssawgloader()</span></a> utility. If the 
+ resource has a master clock channel 
+ connected to it when the work area is created, a sample rate 
+ in time is associated with the work area. Otherwise 
+the work area is just created as sample data points.</p>
+
+<p class="NOTE--Text">NOTE: The name &quot;*&quot; (asterisk) is a reserved 
+ name. This one character name serves as a wildcard to the <a href="namearray_stat.html"><span class="CourierSpan">namearray_stat()</span></a> 
+ utility.</p>
+
+<p>If the <span class="CourierSpan">pos</span> parameter is a group number, 
+ between 256 and 32767, then <span class="CourierSpan">namearray()</span> 
+ stores the data for every resource in the group in the <span class="CourierSpan">dataName</span> 
+ work area. Every 
+ analysis utility that operates on the work area and doesn't 
+ return results, such as <a href="square.html"><span class="CourierSpan">square()</span></a> or <a href="add.html"><span class="CourierSpan">add()</span></a>, performs the operation on every 
+ resource's data in the work area. Analysis 
+ utilities that return data, such as <a href="average.html"><span class="CourierSpan">dspaverage()</span></a>, 
+ perform the operation on every resource's data and put the results 
+ in the Utility buffer space that <a href="../MS_Group_Utilities/groupgetresults.html"><span class="CourierSpan">groupgetresults()</span></a> 
+ returns.</p>
+
+<p>&#160;</p>
+
+<p>An example of a grouped <span class="CourierSpan">dataName</span> 
+ follows. This 
+ example group consists of two <span class="CodePink">namearray</span><span class="CourierSpan">()</span>'s, 
+ QMS0 and QMS10, where each QMS has captured 100 data points.</p>
+ 
+ <p>&#160;</p>
+
+<p class="Centered-Figure-Label"
+	style="margin-bottom: 0;"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/grpddtanamexmpl2_wmf.jpg" alt="image" /> </p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			float: alignleft;"
+	width="70%"
+	align="left">
+
+
+<p class="NOTE--Text"><a name="SPU_100_HPU_Notes"></a>SPU-100, SPU-112, and HPU NOTES:<br />
+<br />
+A <a href="blockread.html"><span class="CourierSpan">blockread()</span></a> 
+ is not required after digitizing when DSP functionality is enabled 
+ using <a href="dspmode.html"><span class="CourierSpan">dspmode()</span></a>. The measurement 
+ data is DMA'd directly to the DSP and is immediately available for <span class="CodePink">namearray</span><span class="CourierSpan">()</span> 
+ once the measurement is complete.</p>
+
+<p class="NOTE--Text" style="margin-left: 25px;">In this case, use one of the following <span class="CourierSpan">resourceType</span> values when calling <span class="CodePink">namearray</span><span class="CourierSpan">()</span>:</p>
+<p class="NOTE--Text" style="margin-left: 25px;">NAMEARRAY_SP100_VADC_DSP<br />
+NAMEARRAY_SP100_IADC_DSP<br />
+NAMEARRAY_SP112_VADC_DSP<br />
+NAMEARRAY_SP112_IADC_DSP<br />
+NAMEARRAY_HPU_VADC_DSP<br />
+NAMEARRAY_HPU_IADC_DSP<br />&#160;
+</p>
+<p class="NOTE--Text">A <span class="CodePink">blockread</span><span class="CourierSpan">()</span> 
+ is required when DSP functionality is not available or is disabled 
+ using <span class="CodePink">dspmode</span><span class="CourierSpan">()</span>.</p>
+
+<p class="NOTE--Text" style="margin-left: 25px;">In these cases, use one of the following <span class="CourierSpan">resourceType</span> values when calling <span class="CodePink">namearray</span><span class="CourierSpan">()</span>:</p>
+<p class="NOTE--Text" style="margin-left: 25px;">NAMEARRAY_SP100_VADC<br />
+NAMEARRAY_SP100_IADC<br />
+NAMEARRAY_SP112_VADC<br />
+NAMEARRAY_SP112_IADC<br />
+NAMEARRAY_HPU_VADC<br />
+NAMEARRAY_HPU_IAD</p>
+<p class="NOTE--Text">For ETS software Rev. 4.03 and greater, a <a href="../SPU-100_Utilities/sp100mvaccum.html"><span class="CourierSpan">sp100mvaccum()</span></a>/<a href="../SPU-100_Utilities/sp100miaccum.html"><span class="CourierSpan">sp100miaccum()</span></a> 
+ is now optional before naming a time slice after running VI Control 
+ Based patterns.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			float: alignleft;"
+	width="70%"
+	align="left">
+
+
+<p class="NOTE--Text"><a name="DPU_16_NOTES"></a>DPU-16 NOTES</p>
+
+<p class="NOTE--Text">If <a href="dspgenlookuptable.html"><span class="CourierSpan">dspgenlookuptable()</span></a> 
+ was not called before <span class="CodePink">namearray</span><span class="CourierSpan">()</span>, 
+ the data from <span class="CodePink">namearray</span><span class="CourierSpan">()</span> 
+ would be formatted as integers. Therefore, data would only be usable 
+ by DSP integer math utilities such as <a href="dspand.html"><span class="CourierSpan">dspand()</span></a> and 
+ <a href="dspshift.html"><span class="CourierSpan">dspshift()</span></a>. To use data from <span class="CodePink">namearray</span><span class="CourierSpan">()</span> 
+ with general DSP math utilities without a call to <span class="CodePink">dspgenlookuptable</span><span class="CourierSpan">()</span> 
+ first convert integers to floats using <a href="dspint2float.html"><span class="CourierSpan">dspint2float()</span></a>. For details 
+ see the <span class="CodePink">dspgenlookuptable</span><span class="CourierSpan">()</span> 
+ description.</p>
+
+<p>&#160;</p>
+
+<hr style="width: 70%;
+			float: alignleft;"
+	width="70%"
+	align="left">
+
+
+<p class="NOTE--Text"><a name="QPLU_NOTES"></a>QPLU NOTES</p>
+
+<p class="NOTE--Text">The QPLU uses a special version of the <span class="CodePink">namearray</span><span class="CourierSpan">()</span> utility. For information on <span class="CodePink">namearray</span><span class="CourierSpan">()</span> procedures for the QPLU, see the <a href="../QPLU_Utilities/namearray_QPLU.html"><span class="CourierSpan">namearray() [QPLU]</span></a> utility description.</p>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			float: alignleft;"
+	width="70%"
+	align="left">
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">9.1 [EV 2013A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Shell Preferences - Yield Settings Tab</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+<h4>Yield Settings Tab</h4>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="Normal-Indent">The Yield Settings Tab (Figure 1) provides global options for monitoring yield information during a test application run.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_YieldSettingsTab.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Shell Preferences, Yield Settings
+Tab</p><p>&#160;</p>
+<p class="Normal-Indent">Yield monitoring is disabled by default. To enable this feature, check the <strong>Enable</strong> checkbox.</p>
+<p>&#160;</p>
+<p class="Normal-Indent">The available yield monitoring options are as follows:</p>
+
+<ul>
+<li class="basic"><strong>Max Allowed Yield Difference:</strong> This is the maximum allowed limit for the difference in yields between the highest and lowest yielding sites. If the difference between any two sites exceeds this limit, a warning is returned showing which sites have exceeded the limit. You are prompted to abort or continue (see Figure 2). This is done after the test application's <a href="../Functions/Test_Control_Functions/ontestcompletion.html"><span class="CourierSpan">OnTestCompletion( )</span></a> and, if using the Integrated Handling Equipment Interface (IHD), <a href="../Functions/IHD_Functions/hdlbin.html"><span class="CourierSpan">HDLBin( )</span></a> functions.</li>
+<li class="basic"><strong>Minimum DUTs Tested per Site:</strong> This is the minimum number of DUTs a site must test before being yields are checked.</li>
+</ul>
+
+<p class="Normal-Indent">Since each site is independent, some sites may test enough DUTs to begin comparing yields while other sites have not reached the minimum.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTE: Yield monitoring settings should be large enough to avoid premature alerts at the start of a test run that may occur as part of normal failure rates.</p>
+<p>&#160;</p>
+<p class="Normal-Indent">If the yield limit is exceeded after the minimum number of DUTs have been tested, the Test Executive displays a warning similar to Figure 2, prompting you to stop or continue the test run.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/SiteToSiteYieldPrompt.png" alt="image" />&#160;</p>
+<p class="CenteredFigureLabel">Figure 2 &#8211; Limit Exceeded Warning Example</p>
+ 
+<p>&#160;</p>
+<p class="Normal-Indent">Click <strong>Yes</strong> to stop the test run. The Test Executive stops testing and exits to the Shell as if you pressed <strong>Quit</strong> and <strong>Exit</strong>, updating the log files normally.</p>
+<p>&#160;</p>
+<p class="Normal-Indent">Click <strong>No</strong> to continue the test run. These sites are not checked until they reach the &quot;Minimum DUTs Tested Per Site&quot; value again. However, the other sites continue to be checked.&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell_Preferences.html">Back to Shell Preferences</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [EV 2013A]</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

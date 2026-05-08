@@ -1,0 +1,729 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Smart Pin Unit Best Practices</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h2>SPU-100 and SPU-112 Best Practices</h2>
+<ul>
+<li class="basic"><a href="#ContinuousI">Using Continuous Current Mode</a></li>
+<li class="basic"><a href="#Standby">Using STANDBY Mode</a></li>
+<!--<li class="basic"><a href="#Resistance">Path Resistance To / From the DUT</a></li>
+ -->
+ <li class="basic"><a href="#SetCapLoad">Using <span class="CourierSpan">sp100setcapload()</span> and <span class="CourierSpan">sp112setcapload()</span></a></li>
+<li class="basic"><a href="#KELVIN">SPU-112 Kelvin Mode</a></li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3" />
+<h3><a name="ContinuousI" id="ContinuousI"></a>Using Continuous Current Mode</h3>
+<p>&#160;</p>
+<p>The SPU-100 and SPU-112<!-- and SPU2112 --> can force or supply current continuously on the 2&#160;A, 1&#160;A, 500&#160;mA, and lower ranges.</p>
+<p class="MsoNormal" style="text-autospace:none;"><span style="font-family:'Helv','sans-serif'; font-size:10.0pt; color:black; ">&#160;</span></p>
+<h4>Considerations When Using the SPU to Supply Continuous Power</h4>
+<ul>
+  <li class="basic">The software allows the SPU-100 and SPU-112 instruments to program up to 100&#160;V/500&#160;mA, 10&#160;V/2&#160;A, and 30&#160;V/1&#160;A continuously (examples: SP_FI and SP_FV modes). There is no software limitation on maximum pulse width.</li>
+ <li class="basic">Although an SPU can be programmed continuously, it cannot sustain maximum or near maximum current indefinitely without the possibility of sustaining damage (overstress) after about 2-3 seconds.</li>
+  <li class="basic">Normally, <abbr class="tooltip" title="Devices Under Test">DUTs</abbr> tested on Eagle test systems have fast test times, and patterns are used only to pulse current. So, SPU overstress is rarely an issue, as long as the SPU conditions before and after the pattern run do not demand high power.</li>
+ <li class="basic">More and more large scale applications are being developed on Eagle platforms where DUTs can have long test times that use an SPU as the DUT power supply. Without appropriate clamps set, a DUT fail short can overstress the SPU if the test time is long enough or &quot;stop on fail&quot; is disabled.</li>
+</ul>
+<p>&#160;</p>
+<h4>Recommended Safeguards When Using the SPU to Supply Continuous Power</h4>
+<ul>
+ <li class="basic"><span class="basic">Use caution when using the SPU 100&#160;V/500&#160;mA, 10&#160;V/2&#160;A, and 30&#160;V/1&#160;A ranges so as not to apply maximum or near maximum current for long periods of time (&gt;2 s).</span></li>
+ <li class="basic">During debug, make sure that a breakpoint is not set during a high current test.</li>
+  <li class="basic">Use patterns to pulse when possible. Since the SPU is used as a DUT power supply, this may not help. Again, lowering the current clamps between high current tests is the best way to manage the DUT power supply.</li>
+  <li class="basic">Make sure stop on fail is enabled (especially in production). This may be difficult to do when debugging, so remember these recommendations to avoid problems.</li>
+  <li class="basic">Go to a low power setting before datalogging. When a site fails, the program branches to a function called <span class="CourierSpan">OnFailSite()</span>. In <span class="CourierSpan">OnFailSite()</span>, instruments for the failed site are shut down. However, while the failed site is shutting down, sites that are still active are still powered. This means that any high power is still applied active sites.</li>
+  <li class="basic">Program current clamps to a low value between high current tests to limit SPU power requirements between tests. However, the voltage may also fall to unusable values as well. This can cause the DUT to reset, power down, or otherwise enter an undesirable state. Changing clamps on an SPU has minimal impact on test time.</li>
+</ul>
+
+
+<!--
+<p>&#160;</p>
+<h2>Recommended safeguards when using the SPU in FI mode for Regulator testing for RDSON or ILOAD</h2>
+<ol>
+<li class="numbered">Program voltage clamps to an appropriate value for the test.</li>
+<li class="numbered">Make sure stop on fail is enabled (especially in production).</li>
+<li class="numbered">During debug, make sure that a breakpoint is not set during a high current test. If the DUT is shorted, then this can overstress the SPU.</li>
+<li class="numbered">Use patterns to pulse high current. Using pattern control for FI mode is the best way to manage minimizing the amount of time high current is applied.</li>
+<li class="numbered">Make sure that high current is not being applied during the msLogResults statement (datalog call). The reason for this is that the way Eagle works for multisite testing is when a site fails, the program branches to a function called OnFailSite.&#160; In the OnFailSite routine, instruments for the failed site are shut down. However, while the failed site is shutting down, sites that are still active are still powered. So for the active sites, if there is high current, this is still applied. This is why instruments should be programmed to a lower current before the msLogResults (datalog) statement.</li>
+</ol>
+ -->
+<p class="NOTEnew">&gt;&gt; NOTE: An SPU can supply up to 2&#160;A of current continuously, but <span style="color:#000000">not</span> indefinitely.</p>
+
+<p>The SPU-112 includes temperature monitors on each channel's heat sink. If the heat sink overheats, the output amplifier is put in a safe state. This is secondary protection and should not be relied on for production. However, it should help protect the SPU in rare instances of overheating. Following the recommended safeguards described above provides the best protection.</p>
+<p>&#160;</p>
+
+<!--
+<h2 >SPU-100 and SPU-112 internal Supply Rail Values:</h2>
+<ul>
+  <li class="basic">115 V @ 0.5 A (for 100 V range)</li>
+  <li class="basic">38 V @ 1 A (for 30 V range)</li>
+    <li class="basic">28 V @ 2 A (for 10 V range)</li>
+</ul>
+<h4>SPU2112 internal Supply Rail Value - HC Path:</h4>
+<ul>
+  <li class="basic">90 V pulsed (for 12 A range &#8211; HC Path)</li>
+</ul>
+<h4>SPU2112 Rev 2 Temperature</h4>
+    <ul>
+      <li class="basic">2.5 degree C/Watt</li>
+      <li class="basic">43 - 63 degree C (80 degree C limit)</li>
+    </ul>
+ -->
+<p class="NOTEnew">&gt;&gt; NOTE: See the <a href="../Specifications/SPU-100_Specifications.html#SOA_DIAG">SPU-100</a> and <a href="../Specifications/SPU-112_Specifications.html#SOA_DIAG">SPU-112</a> SOA curves for power dissipation and safe operating characteristics of the resource.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="STANDBY" id="STANDBY"></a>Using STANDBY Mode</h3>
+
+
+<div align="center" style="margin-top:15px;">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/SPU-2112/Specialized/SPU-2112_BlockDiag_Standby_OFF%20(2).png" alt="Standby_SPU-112" />
+<p class="NOTEnew">&gt;&gt; NOTE: Optional external power booster applies to the SPU-112 only.</p>
+</div>
+<p>&#160;</p>
+
+<p>STANDBY mode is defined as:</p>
+
+<ul> 
+<li class="basic">Forcing 0&#160;mA into an internal &quot;home&quot; load</li>
+<li class="basic">On the 30&#160;V/100&#160;&#181;A range</li>
+<li class="basic">With the output switches left in their previous state</li>
+</ul>
+
+<p>This means that:</p>
+<ul>
+<li class="basic">Test time is saved because the output switches are not changing state.</li>
+<li class="basic">Resource life is extended because output switch actuations are reduced.</li>
+<li class="basic">There is a 51&#160;k&#937; &quot;home load&quot; from HIGH to LOW.</li>
+
+<li class="basic">Because the output switches are left in their previous state, when going from the 500&#160;mA, 1&#160;A, 5&#160;A, or 12&#160;A to STANDBY, the high current output switches are left ON.</li>
+<li class="basic">Utility timings for the SPU 'set' command are as follows:
+  <ul>
+    <li class="level2">FV/FI to OFF (~1.2&#160;ms) + OFF to FV/FI (~2.6&#160;ms) = 3.8&#160;ms.</li>
+ <li class="level2">FV/FI to STANDBY (~0.5&#160;ms) + STANDBY to FV/FI (~1.5&#160;ms) = 2.0&#160;ms.</li>
+ </ul>
+ Therefore, using STANDBY instead of OFF to switch to or from FV/FI mode saves about 1.8 ms (3.8-2.0).</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+<h4>Do's and Don'ts for STANDBY Mode</h4>
+<ul>
+
+<li class="basic"><span style="color:#F00">DON'T: Go from OFF to STANDBY. Floating resources lose all reference to earth ground.</span><br/>
+This can cause voltage or current surges when a resource is reconnected in the next test.</li>
+<li class="basic">DO: Go directly from OFF to the desired forcing mode.</li>
+
+<li class="basic"><span style="color:#F00">DON'T: Connect a resource to anything that can take the output of the resource beyond &#177;30&#160;V while in STANDBY.</span><br/>
+ Voltages beyond this can cause large amounts of current to flow and possibly damage the DIB hardware or the resource.</li>
+<li class="basic">DO: Turn the resource OFF if you expect large voltages on the output while a resource is not being used.</li>
+
+
+<li class="basic">DO: Come out of STANDBY by forcing 0 V in the same V and I range that was programmed when the resource went into STANDBY. 
+<!--*********IS THIS SPU-2112 ONLY???****************
+(A fatal error is returned if the range selections are not correct and the resource will remain in <strong>STANDBY</strong>.) --></li>
+
+<li class="basic"><span style="color:#F00">DONT: Go from DRIVER mode to STANDBY.</span><br/>
+It has limited usefulness because the output switches are temporarily turned OFF then ON. The time and switch actuation defeats the purpose of STANDBY.</li>
+<li class="basic">DO: Go from DRIVER mode to OFF instead.</li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<!--<hr align="left" width="75%" size="3px" />
+<h1><a name="Resistance" id="Resistance"></a>Path Resistance To and From the DUT</h1>
+<p>&#160;</p>
+<p>All ETS-800 Force lines are specified in the test system as 15 mil wide with 2&#160;oz copper and assuming worst case trace length of 17&quot. The DCR value at 50&#160;&#176;C is approximately 0.3&#160;&#937;.&#160; The SPU-2112 and SPMB Force Line typical use model, which traverses the path three times, has a contact resistance of approx. 0.9&#160;&#937;. This makes the worst case Force/Sense voltage separation of 10.8&#160;V for a 12&#160;A pulse. The maximum Pogo resistance is spec'd at no greater than 50 m&Omega;. You are responsible for maintaining necessary DIB contact resistance to match the requirements of the application.</p>
+<p>&#160;</p>
+ <p>&#160;</p>
+  -->
+
+<hr align="left" width="75%" size="3px" />
+<h3><a name="SetCapLoad" id="SetCapLoad"></a>Using <span class="CourierSpan">sp100setcapload</span><span class="CourierSpan">()</span> and <span class="CourierSpan">sp112setcapload</span><span class="CourierSpan">()</span></h3>
+<p>&#160;</p>
+<p>Notes for SPU-112 emulation of <span class="CourierSpan">sp100setcapload</span><span class="CourierSpan">()</span>:</p>
+
+<ol>
+  <li class="numbered">If the SPU-112 is already ON in the FI/FIAWG or FV/FAWG modes, and the Vrange changes from the 10&#160;V or 30&#160;V range to the 100&#160;V range, the SPU-112 goes through the OFF state, while the SPU-100 does not.</li>
+<li class="numbered">Effective with EV 2013A [2013.1.2.19] released in May 2014, the SPU-112 performs <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> differently than in previous releases so that it minimizes or eliminates glitches and droop when making voltage range changes on-the-fly. The following sections provide details on these changes.</li>
+</ol>
+
+<h5><a href="#2013A_setcapload_changes"><span class="CourierSpan">sp112setcapload()</span> Behavior Changes in 2013A [2013.1.2.19] for &quot;On-the-Fly&quot; Voltage Range Changes</a></h5>
+<h5><a href="#Scenarios">Sequencing Scenarios for Voltage Range Changes</a></h5>
+<h5><a href="#SetcaploadIrange">Using the Optional <span class="CourierSpan">SetcaploadIrange</span>Parameter</a></h5>
+<h5><a href="#ChangeIRange">Changing the Current Range Using the <span class="CourierSpan">irange</span> Parameter When Making Voltage Range Changes</a></h5>
+<h5><a href="#ExeTimeImpact">Impact of <span class="CourierSpan">sp112setcapload()</span> Behavior Changes on Execution Time During Voltage Range Changes</a></h5>
+<h5><a href="#TransTimeUse">Using the <span class="CourierSpan">transition_time</span> Parameter During Voltage Range Changes</a></h5>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" style="color: #0C0C0C;" />
+<h4><span class="CourierSpan"><a name="2013A_setcapload_changes" />sp112setcapload</span><span class="CourierSpan">()</span> Behavior Changes in 2013A [2013.1.2.19] for On-the-Fly Voltage Range Changes</h4>
+<p> 
+The following screen shots show before and after behaviors of <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> for voltage range changes made on-the-fly:<br />
+</p> 
+ <h5>Example #1</h5>
+<p>FROM: <span class="CourierSpan"><span class="CodePink">sp112setcapload</span>(SPU112_POS, SP_FV, 10.0, SP_10V, SP_2A, 3);</span></p>
+<p>TO:&#160;&#160;&#160;&#160; <span class="CourierSpan"><span class="CodePink">sp112setcapload</span>(SPU112_POS, SP_FV, 30.0, SP_30V, SP_1A, 3);</span></p>
+<p>TO:&#160;&#160;&#160;&#160; <span class="CourierSpan"><span class="CodePink">sp112setcapload</span>(SPU112_POS, SP_FV, 10.0, SP_10V, SP_2A, 3);</span> </p>
+
+<p>&#160;</p>
+
+<div align="center">
+<!--(TABLE)===============================================-->
+<table id="EXAMPLE1_PLOTS" cellpadding="2" cellspacing="0" style="width: 800px;" width="800">
+<col width="50%" />
+<col width="50%" />
+
+<tr valign="middle">
+<td style="width: 50%;" width="50%">
+<p class="TableTextCenterProto">
+<img src="../../../Graphics/Drawings/Plots_and_Charts/Capture_sp112setcapload_30V_10V_0_1uF_BEFORE_2013A-19.png" alt="setcapload BEFORE 2013A Build 19" width="400" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Before EV 2013A-19</p></td>
+<td style="width: 50%;" width="50%"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Plots_and_Charts/Capture_sp112setcapload_30V_10V_0_1uF_AFTER_2013A-19.png" alt="setcapload AFTER 2013A Build 19" width="400" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">After EV 2013A-19</p></td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<h5>Example #2</h5>
+<p>FROM: <span class="CodePink">sp112setcapload</span><span class="CourierSpan">(SPU112_POS, SP_FV, 10.0, SP_10V, SP_2A, 3); </span></p>
+<p>TO:&#160;&#160;&#160;&#160; <span class="CodePink">sp112setcapload</span><span class="CourierSpan">(SPU112_POS, SP_FV, 30.0, SP_100V, SP_500MA, 3);</span> </p>
+<p>TO:&#160;&#160;&#160;&#160; <span class="CodePink">sp112setcapload</span><span class="CourierSpan">(SPU112_POS, SP_FV, 10.0, SP_10V, SP_2A, 3);</span> </p>
+
+<p>&#160;</p>
+
+<div align="center">
+<!--(TABLE)===============================================-->
+<table id="EXAMPLE2_PLOTS" cellpadding="2" cellspacing="0" style="width: 800px;" width="800">
+<col width="50%" />
+<col width="50%" />
+
+<tr valign="middle">
+<td style="width: 50%;" width="50%"><p class="TableTextCenterProto"> <img src="../../../Graphics/Drawings/Plots_and_Charts/Capture_sp112setcapload_100V_10V_0_1uF_BEFORE_2013A-19.png" alt="setcapload BEFORE 2013A Build 19" width="400" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Before EV 2013A-19</p></td>
+<td style="width: 50%;" width="50%"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Plots_and_Charts/Capture_sp112setcapload_100V_10V_0_1uF_AFTER_2013A-19.png" alt="setcapload AFTER 2013A Build 19" width="400" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">After EV 2013A-19</p></td>
+</tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" style="color: #0C0C0C;" />
+<h4><a name="Scenarios" />Sequencing Scenarios for Voltage Range Changes</h4>
+<p>Because glitching is minimized or eliminated when forcing 0&#160;V, the following special cases change the voltage range to 0&#160;V <i>without temporarily changing the current range:</i></p>
+
+<div class="table" align="center">
+<p class="TableCaption">Table 1 &#8211; SPU-112 Sequencing for Special Voltage Range Change Cases</p>
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 650px;" width="650">
+<col width="50%" />
+<col width="50%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 50%;"
+width="50%">
+<p class="TableHeadProto">Voltage Range Change Case</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 50%;"
+width="50%"><p class="TableHeadProto"><span class="basic"> <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span></span>Sequence</p></th>
+</tr>
+<tr valign="top">
+<td class="basicell"><p class="TableTextProto">Voltage passes through 0 V by moving from a positive voltage to a negative voltage or vice versa.</p></td>
+<td class="basicell">
+<p class="TableTextProto">1.&#160;Temporarily stop at 0 V.</p>
+<p class="TableTextProto">2.&#160;Change vrange parameter.</p>
+<p class="TableTextProto">3.&#160;Continue to new output voltage.</p>
+</td>
+</tr>
+<tr valign="top">
+<td class="basicell"><p class="TableTextProto">Starting voltage is at 0 V.</p></td>
+<td class="basicell"><p class="TableTextProto">The voltage range change occurs at 0 V before transitioning to the new output voltage.</p></td>
+</tr>
+<tr valign="top">
+<td class="basicell"><p class="TableTextProto">New voltage is 0 V.</p></td>
+<td class="basicell"><p class="TableTextProto">The voltage range change occurs once the SPU-112 has moved to 0 V.</p></td>
+</tr>
+</table>
+</div>
+
+<p>For the above special cases, the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> execution time should be approximately the same as before 2013A-19.</p>
+<p>For the remaining voltage transition scenarios, the table below summarizes the sequencing that occurs as a function of which voltage range the SPU-112 is changing to or from:</p>
+<div class="table" align="center">
+<p class="TableCaption">Table 2 &#8211; SPU-112 Sequencing for General Voltage Range Change Cases</p>
+
+  <table class="proto" cellpadding="2" cellspacing="0" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 650px;" width="650">
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+    <tr>
+      <td rowspan="2" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;"
+width="25%"><p class="TableHeadLeftProto">Voltage Range<br />Change From:</p></td>
+      <td colspan="3" valign="top" style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #000000;
+border-bottom-width: 1px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;"><p class="TableHeadProto">Voltage Range Change To:</p></td>
+    </tr>
+    <tr>
+      <td style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 1px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #FFFFFF;
+width: 25%;"
+width="25%"><p class="TableHeadProto">10&#160;V Range</p></td>
+      <td style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 1px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #FFFFFF;
+width: 25%;"
+width="25%"><p class="TableHeadProto">30&#160;V Range</p></td>
+      <td style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 1px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #FFFFFF;
+width: 25%;"
+width="25%"><p class="TableHeadProto">100&#160;V Range</p></td>
+    </tr>
+    <tr valign="middle">
+      <td class="basicell" width="25%" nowrap="nowrap" valign="top"><p class="TableHeadLeftProto">10&#160;V Range</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Not applicable</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Scenario 1</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Scenario 2</p></td>
+    </tr>
+    <tr valign="middle">
+      <td class="basicell" width="25%" nowrap="nowrap" valign="top"><p class="TableHeadLeftProto">30&#160;V Range</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Scenario 1</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Not applicable</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Scenario 2</p></td>
+    </tr>
+    <tr valign="middle">
+      <td class="basicell" width="25%" nowrap="nowrap" valign="top"><p class="TableHeadLeftProto">100&#160;V Range</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Scenario 1</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Scenario 1</p></td>
+      <td class="basicell" width="25%" valign="top"><p class="TableTextCenterProto">Not applicable</p></td>
+    </tr>
+  </table>
+</div>
+
+<p>&#160;</p>
+<h5><a name="SC1" />Scenario 1 Sequence </h5>
+<p>To minimize glitching, above or below the present and new output voltages, <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> sequencing is as follows:</p>
+
+<ol>
+  <li class="numbered">If an invalid current range has been specified for the new voltage range, change the current range to the closest valid setting to the original selection.</li>
+  <li class="numbered">Compute an intermediate voltage that is half-way between the present voltage and the new voltage. If it cannot reach the middle voltage in both voltage ranges (which commonly happens when changing from or to the 10 V range), the SPU-112 uses the maximum voltage for the smaller voltage range.</li>
+  <li class="numbered">Transition to this intermediate voltage.</li>
+  <li class="numbered">Temporarily change to the <span class="CourierSpan">SP_10MA</span> (for 30 V range) or <span class="CourierSpan">SP_20MA</span> (for 10 V range) default current range, or to the current range specified by the <span class="CourierSpan">SetcaploadIrange</span> parameter (see <a href="#SetcaploadIrange">Using the Optional <span class="CourierSpan">SetcaploadIrange</span>Parameter</a>).</li>
+  <li class="numbered">Change the Vrange.</li>
+  <li class="numbered">Restore the current range.</li>
+  <li class="numbered">Transition from the intermediate voltage to the new voltage.</li>
+</ol>
+
+<p>Since EV computes the transition times for steps 3 and 7 ratiometrically from the user-specified <span class="CourierSpan">transition_time</span> parameter, this scenario’s execution time is only marginally slower (&lt;1 ms) than the sequence used in previous versions. See <a href="#TransTimeUse">Using the <span class="CourierSpan">transition_time</span> Parameter During Voltage Range Changes</a> for information on the use of the <span class="CourierSpan">transition_time</span> parameter.</p>
+<p>&#160;</p>
+
+<h5><a name="SC2" />Scenario 2 Sequence </h5>
+<p>To minimize glitching when transitioning to the 100&#160;V range, <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> sequencing is as follows:</p>
+<ol>
+  <li class="numbered">Transition to 0&#160;V.</li>
+  <li class="numbered">Temporarily turn OFF the SPU-112.</li>
+  <li class="numbered">Change the Vrange to 100&#160;V.</li>
+  <li class="numbered">Turn the SPU-112 on in FV or FVAWG mode using the user-specified current range.</li>
+  <li class="numbered">Transition to the new output voltage.</li>
+</ol>
+<p>For Scenario 2, because <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> must first transition to 0&#160;V and then from 0&#160;V instead of going directly from the present voltage to the new voltage, the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> execution time for this scenario is now up to 2X slower.</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" style="color: #0C0C0C;" />
+<h4><a name="SetcaploadIrange" />Using the Optional <span class="CourierSpan">SetcaploadIrange</span> Parameter</h4>
+<p>This parameter was introduced in 2013A (2013.1.2.19) in May 2014. <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> was rewritten to resolve several software bugs that were related to using this command while simultaneously changing the voltage range.<br /><br />
+The changes improved the glitching problem, but glitches can still occur with Vrange changes, especially when the SPU-112 is lightly loaded (&lt;0.1&#160;&#181;F) and you are using a higher current range (100&#160;mA or higher), or the load requires &gt;10&#160;mA during the Vrange change.<br />
+ <br /></p>
+<h5><a name="When_to_Use_SetcaploadIrange" />When to Use <span class="CourierSpan">SetcaploadIrange</span></h5>
+ <p>This optional parameter is only used during the following programming sequences and is ignored in all other cases except for error checking, which is performed even if this parameter is ignored:</p>
+
+<ul>
+  <li class="basic">The SPU-112 is already in the FV or FVAWG operating mode &#8211;AND&#8211;</li>
+  <li class="basic">The SPU-112 is programmed to the FV or FVAWG operating mode &#8211;AND&#8211;</li>
+  <li class="basic">The voltage range is changed to a new value*** &#8211;AND&#8211;</li>
+  <li class="basic">The new current range as specified by the <span class="CourierSpan">irange</span> parameter is set to the 100&#160;mA, 200&#160;mA, 500&#160;mA, 1&#160;A or 2&#160;A range.</li>
+</ul>
+
+<p class="Normal-Indent">*** Other than the 100&#160;V range. In this case, the SPU-112 goes through forcing 0&#160;V and then through the OFF state to get to the 100&#160;V range. Therefore, this optional parameter is ignored when changing to the 100&#160;V range.</p>
+<p>Under these conditions, when the voltage range changes, the 10&#160;mA or 20&#160;mA current range (depending on the present Vrange) is temporarily switched in for 300&#160;&#181;s to 500&#160;&#181;s (typical) to minimize output glitching. You can use <span class="CourierSpan">SetcaploadIrange</span> to specify what current range to use instead of the default 10&#160;mA or 20&#160;mA range.</p>
+
+<p>&#160;</p>
+<h5>Reducing Glitching During Voltage Range Changes</h5>
+<p>If SPU-112 glitching during Vrange change is unacceptably large, the following options are available (in order of effectiveness):</p>
+  <ul>
+  <li class="basic">Avoid Vrange changes by forcing voltages on the same Vrange.</li>
+<li class="basic">Force 0&#160;V, then change Vrange, then force the desired voltage.</li>
+<li class="basic">Use the optional <span class="CourierSpan">SetcaploadIrange</span> parameter to select a different current range to use during the voltage range change.</li>
+<li class="basic">Increase the capacitive load on the SPU while still using <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span>.</li>
+<li class="basic">Reduce the current range used during the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> call.</li>
+<li class="basic">Evaluate the need for using <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> by trying <span class="CodePink">sp112set</span><span class="CourierSpan">()</span> to see how much overshoot is present. If the overshoot is unacceptable, reduce the capacitive load and retry <span class="CodePink">sp112set</span><span class="CourierSpan">()</span>.</li>
+</ul>
+
+<h5>Using the #define SP_SETCAPLOAD_USE_DEFAULT_IRANGE</h5>
+<p>Using the <span class="CodeBlue">#define</span> <span class="CourierSpan">SP_SETCAPLOAD_USE_DEFAULT_IRANGE</span> enables the default 10&#160;mA/20&#160;mA (20&#160;mA if the Vrange is 10&#160;V, or 10&#160;mA if the Vrange is 30&#160;V) temporary range change described in <a href="#When_to_Use_SetcaploadIrange">When to Use <span class="CourierSpan">SetcaploadIrange</span></a>.</p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" style="color: #0C0C0C;" />
+<h4><a name="ChangeIRange" />Changing the Current Range Using the <span class="CourierSpan">irange</span> Parameter When Making Voltage Range Changes</h4>
+
+<ul>
+  <li class="basic">If you specify a different current range from the present current range in the <span class="CourierSpan">irange</span> parameter, it is changed at the beginning of the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> call, before the output voltage is moved.</li>
+ <li class="basic">Remember, however, that the current range is also associated with a given voltage range. The following current ranges all use the same current sense resistor for the 100&#160;V, 30&#160;V and 10&#160;V ranges (respectively).</li>
+</ul>
+ 
+<div align="center">
+
+  <!--(TABLE)===============================================-->
+  <table id="CURRENT_RANGES" class="proto" cellpadding="2" cellspacing="0" style="width: 400px;" width="400">
+<col width="33%" />
+<col width="33" />
+<col width="33%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 33%;"
+width="33%">
+<p class="TableHeadProto">100&#160;V Range</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 33%;"
+width="33%"><p class="TableHeadProto">30&#160;V Range</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 33%;"
+width="33%"><p class="TableHeadProto">10&#160;V Range</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">500&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto"> 1&#160;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">2&#160;A</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">100&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto">100&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto">200&#160;mA</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">10&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto">10&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto">20&#160;mA</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">1&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto">1&#160;mA</p></td>
+<td class="basicell"><p class="TableTextCenterProto">2&#160;mA </p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">200&#160;&#181;A </p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">20&#160;&#181;A</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td class="basicell"><p class="TableTextCenterProto">2&#160;&#181;A </p></td>
+</tr>
+
+</table>
+</div>
+<br /><li class="basic">Therefore, currents in excess of the user specified current range may be temporarily delivered, until the Vrange actually changes. This usually can happen when moving FROM the 10&#160;V range.</li>
+</ul>
+  <p>&#160;</p>
+  <hr align="left" width="50%" size="2px" style="color: #0C0C0C;" />
+<h4><a name="ExeTimeImpact" />Impact of <span class="CourierSpan">sp112setcapload()</span> Behavior Changes on Execution Time During Voltage Range Changes</h4>
+<p>The following points provide general guidelines for expected changes in execution time for <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span>as a result of the changes made to this utility in EV 2013A-19. The following is written as a C-style <span class="CourierSpan">if-else</span> construct to show how the <span class="CourierSpan">vrange</span> parameter setting of <span class="CourierSpan">SP_100V</span> supersedes the <span class="CourierSpan">irange</span> parameter in determining the change to execution time.<br />
+&#160;</p>
+<p><span class="CourierSpan">if</span></p>
+
+<ul>
+  <li class="basic">The <span class="CourierSpan">vrange</span> parameter is <span class="CourierSpan">SP_100V</span> and the present voltage range is 10&#160;V or 30&#160;V (changing to the 100&#160;V range), then expect up to 2X slower execution time to allow the SPU-112 to transition through 0&#160;V, then the OFF state, then from 0&#160;V to the new voltage.</li>
+</ul>
+
+<p><span class="CourierSpan">else<br />
+  {</span></p>
+
+<ul>
+  <li class="basic">If the voltage change goes through 0&#160;V (for example, -1&#160;V to 1&#160;V), or the present or new voltage is 0&#160;V, then there should be minimal change (&lt;100&#160; &#181;s) in execution time.</li>
+  <li class="basic">If the <span class="CourierSpan">irange</span> parameter in the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> call is a lower current range (1&#160;&#181;A to 20&#160;mA), then there should be minimal change (&lt;100 &#181;s) in execution time.</li>
+  <li class="basic">If the <span class="CourierSpan">irange</span> parameter in the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> call is a higher current range (100&#160;mA to 2&#160;A), then the execution time will be approximately 600 &#181;s slower than before.</li>
+  <li class="basic">If the <span class="CourierSpan">irange</span> parameter in the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> is SP_12A, then there should be no appreciable change in execution time, because the 12&#160;A range was not affected by the changes to <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span>.</li>
+</ul>
+
+<p><span class="CourierSpan">}</span></p>
+<p>&#160;</p>
+<hr align="left" width="50%" size="2px" style="color: #0C0C0C;" />
+<h4><a name="TransTimeUse" />Using the <span class="CourierSpan">transition_time</span> Parameter During Voltage Range Changes</h4>
+
+<p>Scenarios 1 and 2 described in <a href="#Scenarios">Sequencing Scenarios for Voltage Range Changes</a> above use an intermediate voltage (0&#160;V in Scenario 2). To help maintain existing execution times and dV/dT during execution of <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span>, intermediate transition times are computed ratiometrically from the user-supplied <span class="CourierSpan">transition_time</span> parameter using the following formulas.</p>
+
+
+<p>&#160;</p>
+<p><a href="#SC1">Scenario 1</a> (Temporarily forcing an intermediate voltage):</p>
+<p>The overall concept in Scenario 1 is to use fractional portions of the <span class="CourierSpan">transition_time</span> parameter </p>
+<ul>
+<li class="basic">TransTimeToVintermediate = fabs((Vintermediate-Vpresent) / (Vnew-Vpresent)
+ * transition_time)</li>
+<li class="basic">TransTimeToVnew =&#160;fabs((Vnew-Vintermediate) / (Vnew-Vpresent) * transition_time)</li></ul>
+
+<p><a href="#SC2">Scenario 2</a> (Passing through 0&#160;V and the OFF state when changing to the 100&#160;V range):</p>
+<ul>
+<li class="basic">TransTimeTo0V =&#160; (Vpresent) / (Vnew-Vpresent) * transition_time</li>
+<li class="basic">TransTimeToVnew =&#160;&#160; (Vnew) / (Vnew-Vpresent) * transition_time</li></ul>
+
+<p>Where:</p>
+<ul>
+<li class="basic">Vnew = The new voltage.</li>
+<li class="basic">Vpresent = The voltage that the SPU-112 is forcing before the <span class="CodePink">sp112setcapload</span><span class="CourierSpan">()</span> call.</li>
+<li class="basic">Vintermediate = The intermediate voltage computed as per the rules described in point 2 of <a href="#SC1">Scenario 1</a>.</li>
+<li class="basic"> transition_time = The user-specified <span class="CourierSpan">transition_time</span> parameter.</li>
+</ul>
+<p>&#160;</p>
+<p>Because the voltage in <a href="#SC2">Scenario 2</a> must go through 0&#160;V, execution time is longer than before EV 2013A-19.</p>
+<p>&#160;</p>
+
+<h5>Example: Transitioning from 6&#160;V on the 10&#160;V/2&#160;A Range to 24&#160;V on 30&#160;V/100&#160;mA Range Using a 3&#160;ms Transition Time.</h5>
+
+<ul>
+  <li class="basic">Change to the 100&#160;mA range, but the actual max current is 200&#160;mA because the Vrange is still the 10&#160;V range.</li>
+  <li class="basic">The computed &quot;half-way&quot; voltage is 15&#160;V ((6+24)/2.0), but use 10&#160;V as the intermediate voltage because 15&#160;V cannot be reached on the 10&#160;V range.</li>
+  <li class="basic">Transition to 10&#160;V in 0.66&#160;ms ((10V-6V)/(24V-6V)*3&#160;ms = 0.66&#160;ms).</li>
+  <li class="basic">Temporarily change to the 10&#160;mA/20&#160;mA current range.</li>
+  <li class="basic">Change the Vrange to the 30&#160;V range.</li>
+  <li class="basic">Restore the current range. At this point, the max current is now 100&#160;mA,</li>
+  <li class="basic">Transition from 10&#160;V to 24&#160;V in 2.33&#160;ms ((24&#160;V-10&#160;V)/(24&#160;V-6&#160;V)*3&#160;ms = 2.33&#160;ms).</li>
+</ul>
+
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="KELVIN" id="KELVIN"></a>SPU-112 Kelvin Mode</h3>
+
+<p>Kelvin mode,&#160;which uses a four-wire connection where the Force and Sense connections (both high and low) are made at the DUT, not only helps eliminate measurement errors, but can protect the instrument in certain test scenarios.</p>
+<ul>
+<li class="basic">SPU-112 Kelvin mode should generally be left ON.</li>
+<li class="basic">If you need to disable Kelvin mode temporarily (for example, if you are forcing a high current and you need to avoid the Kelvin alarm that will occur when the difference between the force and sense lines is &gt;1.67 V), use the <span class="CodePink">sp112kelvinmode</span><span class="CourierSpan">()</span> utility.</li>
+</ul>
+
+<p class="NOTEnew">&gt;&gt; NOTE: Additional resistance in the sense path that may be introduced by turning Kelvin mode off can cause FV and MV errors.</p>
+<p>&#160;</p>
+<h4>Why Keep Kelvin Mode ON in FV Mode?</h4>
+<p>&#160;</p>
+
+<div align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/SPU-112_KelvinMode_FVMode_Broken.png" width="775" alt="SPU-112 Kelvin Mode Circuit" /></div>
+
+<ul>
+<li class="basic">Maintains loop control if the sense line is not connected to the DUT.</li>
+<li class="basic">Keeps force and sense within 3.5&#160;V (circuit on both HI and LO side of SPU-112).</li>
+<li class="basic">There is no voltage feedback to the SPU if the DUT sense line has broken contact.</li>
+<ul>
+<li class="level2">SPU-112 output may ramp to compliance. This may adversely affect the DUT if current clamps are not properly set.</li>
+<li class="level2">DUT absolute maximum current may be exceeded.</li></ul></ul>
+<p>&#160;</p>
+<h4>Why Keep Kelvin Mode ON in FI Mode?</h4>
+<p>&#160;</p>
+
+<div align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/SPU-112_KelvinMode_FIMode_Broken.png" width="775" alt="SPU-112 Kelvin Mode Circuit" /></div>
+
+
+<ul>
+<li class="basic">Maintains VClamp control if the sense line is not connected to the DUT.</li>
+<li class="basic">Keeps FH within 3.5&#160;V of VClamp (circuit on both HI and LO side of SPU-112).</li>
+<li class="basic">Voltage clamps are not effective if the DUT sense line has broken contact.</li>
+<ul>
+<li class="level2">SPU-112 output may ramp to compliance. This can adversely affect the DUT if it is in high impedance state. For example, a DUT turns OFF (Hi-Z) during an ILIMIT ramp test when the threshold is reached.</li>
+<li class="level2">DUT absolute maximum voltage may be exceeded.</li></ul></ul>
+
+
+<!-- ********CAN WE FIX THIS FOR PUBLIC CONSUMPTION??
+<h2>Why is Photo Cell Used for this Circuit?</h2>
+<div align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/SPU-112_KelvinModeCircuit.png" width="775" alt="SPU-112 Kelvin Mode Circuit" /></div>
+
+
+<ul>
+<li class="basic">FH will be within 3.5 V of SH when sense connection is lost </li>
+<li class="basic">Lost sense connection will force a Kelvin alarm (3.5 V > 1.7 V) </li>
+<li class="basic">Kelvin alarms can be detected at low current </li>
+<li class="basic">Other ATE systems use fixed F/S resistor or back to back diodes </li>
+<li class="basic">Other ATE systems are unable to detect lost Kelvin at low instrument current levels </li></ul>
+ -->
+
+
+
+
+
+<h4>Kelvin Alarm Masking Guidelines</h4>
+<ul>
+<li class="basic">Force High contact/path resistance can cause false Kelvin alarms.</li>
+  <ul>
+    <li class="level2">You should only need to mask Kelvin alarms when pulsing high current or in cases where the difference between the force and sense lines is &gt;1.67 V.</li></ul>
+<li class="basic">Keep Kelvin alarms enabled during low current testing.</li>
+</ul>
+
+
+
+
+<p>&#160;</p><p>&#160;</p>
+<p class="SectionRevisionHead"><a href="SPU-100.html">Back to Smart Pin Unit 100 V/2 A (SPU-100) Overview</a></p><p>&#160;</p>
+<p class="SectionRevisionHead"><a href="SPU-112.html">Back to Smart Pin Unit 100 V/12 A (SPU-112) Overview</a></p>
+ 
+ 
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.1 [EV 2015A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

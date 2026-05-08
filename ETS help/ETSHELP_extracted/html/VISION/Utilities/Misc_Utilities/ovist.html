@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>ovist( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="ovist" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="ovist"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">ovist</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int[&#160;]<span class="CodePink">ovist</span>(), status;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">ovist</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<p class="Util-Text">none</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>:&#160;The OVI 
+ status immediately before the call to <span class="CourierSpan"><span class="CodePink">ovist</span>()</span>.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				width: 425px;"
+		width="425"
+		cellspacing="0">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeComment">/* Display an error condition if PS0 trips. */</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span>((<span class="CodePink">ovist</span>() &amp; 1) != 0)</p>
+<p class="CodeBlack"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"PS0 tripped.\n"</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility reports the occurrence of an overcurrent condition (OVI) 
+ on the PSB or PMU. OVIs 
+ most often occur directly after providing some DC stimulus, such as programming 
+ a DUT supply or forcing a voltage or current at a DUT pin. However, an OVI can, in principle, occur any time during a test, such as while a pattern 
+ is being run on a device. Once 
+ an OVI of any kind has occurred, you cannot program supplies 
+ or connect pins for PMU tests until a call to <span class="CourierSpan"><span class="CodePink">ovist</span>()</span> 
+ is made.</p>
+
+<p>&#160;</p>
+
+<p>A call to <span class="CourierSpan"><span class="CodePink">ovist</span>()</span> returns the current 
+ system OVI status word and then resets it to zero. At 
+ this time, tester power supplies can be reprogrammed and PMU tests 
+ executed. Note 
+ that a PSB OVI resets all power supplies to 0 V. Thus, after this type 
+ of OVI, all supplies that were in use before the OVI must be reprogrammed. The only 
+ other utility that resets the system OVI status is <span class="CourierSpan"><span class="CodePink">thinit</span>()</span>. A 1 in 
+ a given bit position of the status word indicates where the OVI has occurred. 
+ </p>
+
+<p class="Code25pxIndent">bits 15-5:&#160;Always LOW</p>
+
+<p class="Code25pxIndent">bit 4 :&#160;*</p>
+
+<p class="Code25pxIndent">bit 3 :&#160;PMU OVI</p>
+
+<p class="Code25pxIndent">bit 2 :&#160;PS2 OVI</p>
+
+<p class="Code25pxIndent">bit 1 :&#160;PS1 OVI</p>
+
+<p class="Code25pxIndent">bit 0 :&#160;PS0 OVI</p>
+
+<p>&#160;</p>
+
+<p>* This bit is set by measurement utilities to report ADC trips. It 
+ is normally LOW.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back to Miscellaneous Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

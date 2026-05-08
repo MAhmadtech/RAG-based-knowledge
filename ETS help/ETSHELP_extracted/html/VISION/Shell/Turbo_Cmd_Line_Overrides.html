@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<title>Turbo Command Line Overrides</title>
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+.style2 {
+	color: #000066;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p>&#160;</p>
+<h2>Turbo Command Line Overrides for Eagle Vision Projects</h2>
+
+<p>&#160;</p>
+<p><a href="#OVERRIDEFLAGS">Turbo Override Flags</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#otOVERRIDE">-ot Override</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#otsOVERRIDE">-ots Override</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#oatOVERRIDE">-oat Override</a></p>
+<p style="margin-left: 25px; text-indent: 25px;"><a href="#ocOVERRIDE">-oc Override</a></p>
+<p class="proto"><a href="#COMBINEOVERRIDES">Combining Override Flags</a></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" /> 
+<h4><a name="OVERRIDEFLAGS" id="OVERRIDEFLAGS"></a>Turbo Override Flags</h4>
+
+<p>The ETS Shell's command line interface allows you to customize how the Shell runs when a user logs in. The following command line overrides allow the user to temporarily override the <a href="Emulation_Switches_Page.html#EXECUTIONSPEED">Project Execution Speed</a> (Turbo) settings on the Emulation Switches Tab of the Shell Preferences.</p>
+<p>&#160;</p>
+
+<h5><a name="otOVERRIDE" id="otOVERRIDE"></a>-ot Override</h5>
+<p class="proto">Overrides, on a per project instance, the project's Turbo setting (the value in the <strong>Project Setting: Execution Speed</strong> check box on the <a href="Emulation_Switches_Page.html">Emulation Switches Tab</a>). This override forces the project setting into Turbo Mode with a temporary value of True. The project Turbo settings in Shell/Preferences/Emulation, the project engineering file and in the operator file are ignored. The override remains in effect for the specified project until the user either opens a new project, thereby disassociating the temporary project Turbo flag, or exits the shell, which also disassociates the temporary project Turbo flag.<br/><br/></p>
+
+
+<p style="text-align:center">Shellnt.exe &lt;project&gt; -ot</p>
+
+
+
+<p>&#160;</p>
+
+
+<h5><a name="otsOVERRIDE" id="otsOVERRIDE"></a>-ots Override</h5>
+
+<!-- This section added per DOCT-784 -->
+
+<p class="proto">Overrides the Turbo setting (the value in the <strong>Project Setting: Execution Speed</strong> check box on the <a href="Emulation_Switches_Page.html">Emulation Switches Tab</a>) for all projects you load and run in this instance of the shell. This override forces the project into Turbo mode with a temporary value of True. This override remains in effect until you close the shell. In effect, this flag applies the <strong>–ot</strong> override to any project loaded into the shell.<br /><br /></p>
+
+<p style="text-align:center">Shellnt.exe -ots</p>
+<br />
+
+<p class="proto">Since this forces all applications into Turbo mode, the <strong>Standard</strong> option in the <strong>Project Setting: Execution Speed</strong> group on the Emulation Switches Tab is not available, and the <strong>Allow Turbo Applications to Run on Non-Turbo System</strong> setting is available for all projects, as shown in the following figure.<br/></p>
+
+<div class="figure" align="center">
+<p class="CenteredText"></p>
+<img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ETS_Shell_Sys_Pref_Prop.png" alt="Emulation Switches Tab in System Turbo Override Mode" />
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Emulation Switches Tab in System Turbo Override Mode</p>
+</div>
+<p>&#160;</p>
+
+
+<h5><a name="oatOVERRIDE" id="oatOVERRIDE"></a>-oat Override</h5>
+
+<p class="proto">Overrides, on a per project instance, the project setting for <strong>Allow Turbo Applications to Run on Non-Turbo System</strong> (the value in the check box on the <a href="Emulation_Switches_Page.html">Emulation Switches Tab</a>). This override forces the project to allow turbo mode on a non-Turbo tester. All fatal errors normally related to running a turbo application on a standard non-Turbo tester are suppressed. The override remains in effect for the specified project until the user either opens a new project, thereby disassociating the temporary project Turbo flag, or exits the shell, which also disassociates the temporary project Turbo flag.<br/><br/></p>
+
+<p style="text-align:center">Shellnt.exe &lt;project&gt; -oat</p>
+
+
+<p>&#160;</p>
+<h5><a name="ocOVERRIDE" id="ocOVERRIDE"></a>-oc Override</h5>
+
+<p class="proto">Overrides, on a per project instance, the project setting for Application Development Computer Speed. The value for Application Development Computer Speed, set in <strong>Shell/Test Controls</strong>, is ignored for this instance and temporarily set to the maximum speed allowed for the tester PC. The override remains in effect for the specified project until the user either opens a new project, thereby disassociating the temporary project Turbo flag, or exits the shell, which also disassociates the temporary project Turbo flag.<br/><br/></p>
+
+<p style="text-align:center">Shellnt.exe &lt;project&gt; -oc</p>
+
+<p>&#160;</p>
+
+<h4><a name="COMBINEOVERRIDES" id="COMBINEOVERRIDES"></a>Combining Override Flags</h4>
+
+<p>You can use all three project-specific override flags (<strong>-ot</strong>, <strong>-oat</strong>, and <strong>-oc</strong>) in any combination. For example:</p>
+<p>&#160;</p>
+<h5>Shellnt.exe &lt;project&gt; -ot &#8211;oat &#8211;oc</h5>
+<p class="Normal-Indent">&lt;project&gt; will run in Turbo mode, ignore errors typically encountered when running a Turbo application on a non-Turbo system, and will run at the maximum CPU speed. If the application is run on a standard system, this override will suppress fatal errors.</p>
+<p>&#160;</p>
+
+<h5>Shellnt.exe &lt;project&gt; -ot &#8211;oc</h5>
+<p class="Normal-Indent">&lt;project&gt; will run in Turbo mode and will run at the maximum CPU speed. The setting for Allow Turbo Applications to Run on Non-Turbo Systems will be retrieved from the project settings. If allow turbo applications on non-turbo systems was not enabled on tester emulation page, and the system is standard, fatal errors are returned.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Turbo_Operation.html">Back to Turbo Operations</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell_Preferences.html">Back to Shell Preferences</a></p>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 [EV 2015A]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

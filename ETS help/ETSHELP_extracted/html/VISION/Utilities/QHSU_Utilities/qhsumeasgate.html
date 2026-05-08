@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qhsumeasgate( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qhsumeasgate" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qhsumeasgate"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qhsumeasgate</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<table class="util_declarations" cellpadding="2" cellspacing="0" style="width: 550px;" width="550">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td
+	width="30%" valign="top" style="width: 30%;">
+<p class="TableCode">int</p></td>
+<td valign="top" style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qhsumeasgate</span>(), status, pinGroup, samplesPerTrigger;</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">qhsumeasgate</span>(pinGroup, samplesPerTrigger);<br />&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+<tr valign="top">
+<td rowspan="2" style="width: 20%;" width="20%"><p class="TableCode">pinGroup</p></td>
+<td colspan="2"><p class="TableTextProto">The QHSU pin or group number.</p></td>
+</tr>
+<tr valign="top">
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">Valid values are 0 to 255 for individual pins, -1 for all pins present, or 256 to 32,767 for groups of pins.<br />&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">samplesPerTrigger</p></td>
+<td colspan="2"><p class="TableTextProto">The number of samples to take after a trigger has been sent to the QHSU pin.</p></td>
+</tr>
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">Valid values are 1 to 1,048,576.</p>
+</td>
+</tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: SUCCESS (0) if OK; nonzero (fatal error number) on error.<br />&#160;</p>
+ <p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeComment">//////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment">/// Example using a 25 MHz DDS as a clock source 
+ gated by PCLK.</p>
+<p class="CodeComment">//////////////////////////////////////////////////////////////////////</p>
+<p class="CodeBlack"><span class="CodePink">qhsumeasureset</span>(pin0, <span class="CodePurple">QHSU_PREC_16BIT</span>, <span class="CodePurple">QHSU_2V</span>, <span class="CodePurple">QHSU_NOFILTER</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qhsuclocksource</span>(pin0, <span class="CodePurple">QHSU_DDS</span>, <span class="CodeRed">25</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set the number of samples to 1024.</p>
+<p class="CodeBlack"><span class="CodePink">qhsumeasgate</span>(pin0, <span class="CodeRed">1024</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// The QHSU provides the clock frequency and the 
+ Master Clock provides </p>
+<p class="CodeComment">// the trigger in gate mode.</p>
+<p class="CodeComment">// Use a 1 us gate</p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, <span class="CodeRed">25.0</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodePurple">MCU_GATE</span>, <span class="CodeRed">25</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"FilterTest"</span>, <span class="CodeBrick">"CLEAR, 
+ 1 ON</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Run the clock</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"QHSU0"</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">"FilterTest"</span>, <span class="CodePurple">NULL</span>); <span class="CodeGreen">// NULL 
+ = No digital</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeComment">// Set the measure gate for all pins to 1024.</p>
+<p class="CodeBlack"><span class="CodePink">qhsuclocksource</span>(<span class="CodeRed">-1</span>, <span class="CodePurple">QHSU_DDS</span>, <span class="CodeRed">25</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qhsumeasgate</span>(<span class="CodeRed">-1</span>, <span class="CodeRed">1024</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="Util-Descript"><u>Description</u></p>
+
+<p>This utility is used when a pin is in 
+ <strong>measure only</strong> mode, and the clock source is QHSU_DDS. It programs 
+ the number of samples to take after a QHSU pin has been triggered by 
+ PCLK or a DPU. The sample counter resets when it reaches a terminal count, so multiple triggers are allowed. The maximum number of retriggers 
+ is based on the <span class="CourierSpan">samplesPerTrigger</span> 
+ value. The number of retriggers multiplied by the <span class="CourierSpan">samplesPerTrigger</span> 
+ count cannot exceed 1&#160;Meg (1024 * 1024). A fatal error is returned if 
+ the QHSU is retriggered before the sample counter reaches the terminal 
+ count.<br />
+ <br />
+ The number of <span class="CourierSpan">samplesPerTrigger</span> 
+ can be from 1 to 1 Meg (1,048,576) since there is only 1 Meg (1024 
+ * 1024) of sample RAM.<br />&#160;</p>
+<p class="NOTE--Text">NOTES:</p>
+
+<ul>
+
+<li class="basic">Calls to <span class="CourierSpan"><span class="CodePink">thinit</span>()</span> 
+ or <span class="CourierSpan"><span class="CodePink">qhsuinit</span>()</span> 
+ set the <span class="CourierSpan">samplesPerTrigger</span> 
+ value to 0.</li>
+
+<li class="basic">Use <span class="CourierSpan"><span class="CodePink">namearray</span>()</span> 
+ to move measured data to a named workspace.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="quad_high_speed_signal_unit_qhsu_utilities.html">Back to Quad High Speed Signal Unit (QHSU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 (EV 2016A [2016.1.2.GR])</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

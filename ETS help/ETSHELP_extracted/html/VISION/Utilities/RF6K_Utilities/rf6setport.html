@@ -1,0 +1,231 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html xmlns:mshelp="http://msdn.microsoft.com/mshelp">
+
+<head>
+
+<title>rf6setport( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="copyright" content="2015 Teradyne">
+<meta name="Microsoft.Help.Locale" content="en-us">
+<meta name="Microsoft.Help.TopicLocale" content="en-us">
+<meta name="Microsoft.Help.SelfBranded" content="true">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help">
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css">
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf6setport" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish" />
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax" />
+   <MSHelp:Attr Name="DocSet" Value="rf6setport" />
+   <MSHelp:Attr Name="DevLang" Value="C++" />
+   <MSHelp:Attr Name="TargetOS" Value="Windows" />
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf6setport</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">rf6setport</span>(), status,
+ port_group, src, mode;</p>
+
+<p class="CodeBlack">double&#160;&#160;&#160;&#160;freq0, level0, freq1, level1;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">rf6setport</span>(port_group, <span class="CodeGray">src</span>, <span class="CodeGray">mode</span>,
+ <span class="CodeGray">freq0</span>, <span class="CodeGray">level0</span>,
+ <span class="CodeGray">freq1</span> = 0.0, <span class="CodeGray">level1</span>
+ = 0.0);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">port_group</span>&#160;&#160;&#160; The
+ RF port or group number to be programmed.<br>
+Valid values are -1 to program all present ports or 256 &#8211; 32767 for groups
+ of ports.<br>
+Valid RF port numbers for an ETS-364 tester are as follows:<br>
+&#160;&#160;&#160;&#160;&#160;&#160; Scalar configuration: 8 &#8211; 15<br>
+&#160;&#160;&#160;&#160;&#160;&#160; Vector configuration: 4 &#8211; 7, 12 &#8211;
+ 15.<br>
+Additional ports available for ETS-600 testers are as follows:<br>
+&#160;&#160;&#160;&#160;&#160;&#160; Scalar configuration: 24 &#8211; 31<br>
+&#160;&#160;&#160;&#160;&#160;&#160; Vector configuration: 20 &#8211; 23, 28
+ &#8211; 31<br>&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">src</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+ Identifies the signal generator to be connected to the RF port.<br>
+Valid values:<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_SRC0&#160;= 0<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_SRC1&#160;= 1<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_COMB = 2<br>&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">mode</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+ Operational mode of RF port output section.<br>
+Valid values:<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_OFF = 0<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_ON = 1<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_NOISE_ON&#160;= 2<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_NOISE_OFF&#160;= 3<br>
+&#160;&#160;&#160;&#160;&#160;&#160; RF6_AUX = 4<br>&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">freq0</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+ The output frequency in MHz, when a single Source (RF6_SRC0 or RF6_SRC1)
+ is applied to the port.<br>Valid range is 40 MHz to 6.0 GHz.&#8211;<br>&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">level0</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;The
+ output power level at the RF port in dBm when using a single Source.<br>
+Valid range is -120.0 dBm to +10.0 dBm.</p>
+
+<p>&#160;</p>
+
+<h4>OPTIONAL PARAMETERS</h4>
+
+<p>These parameters are used only when src = RF6_COMB.</p>
+
+<p class="Util-Text"><span class="CourierSpan">freq1</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+ The output frequency of RF6_SRC1 in MHz when two signals are applied to
+ the same port.<br>Valid range is 40 MHz to 6.0 GHz.</p>
+
+<p class="Util-Text">&#160;</p>
+
+<p class="Util-Text"><span class="CourierSpan">level1</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+ The output power level of RF6_SRC1 in dBm.<br>
+&#160;Valid range is -120.0 dBm to +10.0 dBm.</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; Operation Successful</p>
+
+<p class="Util-Text">Nonzero &#8211; Failure</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLES</h2>
+
+<h4>Single Resource</h4>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeComment">// Apply a single tone to individual ports 8 and 9.</p>
+        <p class="CodeBlack"><span class="CodePink">rf6setport</span><span
+ style="color: #000000;">(8, </span><span class="CodePurple">RF6_SRC0</span><span
+ style="color: #000000;">, </span><span class="CodePurple">RF6_ON</span><span
+ style="color: #000000;">, 1234.0, -10.0);</span></p>
+        <p class="CodeBlack"><span class="CodePink">rf6setport</span><span
+ style="color: #000000;">(9, </span><span class="CodePurple">RF6_SRC1</span><span
+ style="color: #000000;">, </span><span class="CodePurple">RF6_ON</span><span
+ style="color: #000000;">, 1111.0, -15.0);</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>Grouped Resources</h4>
+<table width="800" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td><p class="CodeComment">// Apply 2 tones to all installed ports. </p>
+        <p class="CodeBlack"><span class="CodePink">rf6setport</span><span
+ style="color: #000000;">(-1, </span><span class="CodePurple">RF6_COMB</span><span
+ style="color: #000000;">, </span><span class="CodePurple">RF6_ON</span><span
+ style="color: #000000;">, 3000.0, 1.0, 3001.0, 1.0);</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility
+ sets up RF paths between the specified signal generators and
+ ports specified by <span class="CourierSpan">port_group</span>. 
+ It also configures port output circuits according to the <span class="CourierSpan">mode</span> parameter, sets up the
+ coarse and fine gains (vga's), and programs the R&amp;S generator's frequency
+ and level to achieve the desired output signal at RF ports.</p>
+
+<p>&#160;</p>
+
+<p>If you set the <span class="CourierSpan">src</span>
+ parameter to RF6_COMB, you must use the optional parameters <span class="CourierSpan">freq1</span>
+ and <span class="CourierSpan">level1</span> to program
+ RF6_SRC1. Otherwise, <span class="CourierSpan">freq0</span>
+ and <span class="CourierSpan">level0</span> program
+ RF6_SRC0 or RF6_SRC1 according to <span class="CourierSpan">src</span>.</p>
+
+<p>&#160;</p>
+
+<p>When specifying multiple ports, all ports are set to the same conditions.
+</p>
+
+<p>&#160;</p>
+
+<p>Setting <span class="CourierSpan">src</span> to RF6_COMB
+ generates a combined signal, which is the sum of RF6_SRC0 and RF6_SRC1. 
+ Combining a signal source with an AUX signal or the noise source is not
+ supported.</p>
+
+<p>&#160;</p>
+
+<p>Setting <span class="CourierSpan">mode</span> to RF6_OFF
+ disconnects all signal paths, and terminates the port with the internal
+ 50 <span style="font-family: Symbol;">W</span> load. </p>
+
+<p>&#160;</p>
+
+<p>Setting <span class="CourierSpan">mode</span> to RF6_NOISE_OFF
+ connects the noise generator to the port in the OFF state.</p>
+
+<p>&#160;</p>
+
+<p>You can also use <span class="CourierSpan"><span class="CodePink">rfsetport</span>()</span>
+ to turn off individual ports selectively by setting <span class="CourierSpan">mode</span>
+ to RF6_OFF. The utility keeps track of which ports are using
+ specific generators. When it detects that a generator is not in
+ use, it reduces that generator's output level to the minimum.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000_Utilities.html">Back to RF-6000 Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2007B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

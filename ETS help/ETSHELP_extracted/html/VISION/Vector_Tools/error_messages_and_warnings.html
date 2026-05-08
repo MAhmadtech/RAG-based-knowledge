@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Error Messages and Warnings</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Error Messages and Warnings</h2>
+
+<p>&#160;</p>
+
+<p>This section defines diagnostic messages and warnings issued 
+ by the compiler. These include the following:</p>
+
+<p>&#160;</p>
+
+<p>"Failure opening VIC file: xxxxx.xxx"</p>
+
+<p class="Normal-Indent">This message indicates that the attempt to open 
+ the source file (named xxxxx.xxx) failed.</p>
+
+<p>&#160;</p>
+
+<p>"Invalid record: (text of offending record)"</p>
+
+<p class="Normal-Indent">This message indicates that the compiler encountered 
+ a source record that could not be identified as either a vector record 
+ or a compiler directive. Compiler 
+ directives must begin with a dollar sign ($) in column one.</p>
+
+<p>&#160;</p>
+
+<p>"WARNING: No '$END' record. $END assumed."</p>
+
+<p class="Normal-Indent">This warning indicates that the compiler read the 
+ EOF mark on the source file. Although 
+ this is a recoverable error, source files should end with a '$END' record 
+ to verify that the file has not been inadvertently truncated.</p>
+
+<p>&#160;</p>
+
+<p>"TAG: nn exists, do you want to overwrite it (Y or N)? -"</p>
+
+<p class="Normal-Indent">This message indicates that a source file compiled 
+ to an existing tag number, and neither the Merge nor the Overwrite command 
+ line option was invoked. You are given the option of overwriting the tag, or retagging the 
+ new vector.</p>
+
+<p>&#160;</p>
+
+<p>"Compiler error - drv_val[nn]= mm" "Compiler error - 
+ rcv_val[nn]= mm"</p>
+
+<p class="Normal-Indent">These messages indicate a compiler error. Carefully 
+ check syntax in the vicinity of the error. If 
+ you cannot find the cause of the error, contact the Eagle Test Applications 
+ Department.</p>
+
+<p>&#160;</p>
+
+<p>"***** MODE Override - Card: nn must run in the RCV_MSK Mode."</p>
+
+<p class="Normal-Indent">This message should not occur. Check 
+ syntax.</p>
+
+<p>&#160;</p>
+
+<p>"step= nnnn Cannot open cards after step 510 ."</p>
+
+<p class="Normal-Indent">This message indicates that the source code introduced 
+ a card after 510 steps were compiled. The 
+ compiler memory management algorithm cannot open a card after approximately 
+ 510 steps have been programmed. This 
+ is a utility error, and the compile is aborted. If 
+ the data for a card does not occur until this late in the compile, then 
+ open the card at the beginning of the compile by naming it in a '$MODE:' 
+ record.</p>
+
+<p>&#160;</p>
+
+<p>"Undefined option record: (text of the offending record)"</p>
+
+<p class="Normal-Indent">This message indicates that a compiler directive 
+ record with an unrecognized keyword was encountered. Usually 
+ a misspelled or incomplete keyword. </p>
+
+<p>&#160;</p>
+
+<p>"Cannot load old vector: nn"</p>
+
+<p class="Normal-Indent">This message indicates that the compiler attempted 
+ to MERGE the new data with an old vector, and the old vector did not exist. 
+ </p>
+
+<p>&#160;</p>
+
+<p>"Vector size mismatch. Cannot 
+ merge. Old 
+ vector size: nnn New vector size: mmm"</p>
+
+<p class="Normal-Indent">This message indicates that the compiler attempted 
+ to merge the new data with an existing vector, and the vector lengths 
+ were different. Edit 
+ either the old vector (in VECED) or the source file to make their respective 
+ lengths equal.</p>
+
+<p>&#160;</p>
+
+<p>"Invalid card name: xxxxx" "Invalid mode name: xxxxx"</p>
+
+<p class="Normal-Indent">This message indicates that the $MODE parser encountered 
+ an unrecognized string when it was looking for a card (mode) name. "xxxxx" 
+ is the offending string.</p>
+
+<p>&#160;</p>
+
+<p>"Compiler expects ':'"</p>
+
+<p class="Normal-Indent">These messages indicate that various parsers 
+ discovered syntax anomalies. Check 
+ syntax on the offending lines.</p>
+
+<p>&#160;</p>
+
+<p>"Syntax error in field range (offending record)."</p>
+
+<p class="Normal-Indent">This message indicates that the compiler failed 
+ to parse a field range construct [ ( pp - qq ) ]. Check 
+ syntax on the offending line.</p>
+
+<p>&#160;</p>
+
+<p>"**** UTILITY ERROR - Aborting Compile ****"</p>
+
+<p class="Normal-Indent">This message indicates a utility error generated 
+ by the exit routine.</p>
+
+<p>&#160;</p>
+
+<p>"File library error dump:"</p>
+
+<p class="Normal-Indent">This message, followed by an error stack dump, indicates 
+ that the ETS file system encountered a utility error. Check 
+ the syntax in the vicinity of the error. If you cannot find the problem, 
+ call the Eagle Test Applications Department.</p>
+
+<p>&#160;</p>
+
+<p>"Input file too long. Compile 
+ terminated at step 65536."</p>
+
+<p class="Normal-Indent">This warning indicates that the source file contains 
+ data for more than 65536 steps. Since 
+ the Template file format does not accept vectors with more than 65536 
+ steps, the compiler forces a $END at 65536 steps.</p>
+
+<p>&#160;</p>
+
+<p>"Include nesting too deep. Compile 
+ aborted."</p>
+
+<p class="Normal-Indent">This message indicates that include files have been 
+ nested to a depth greater than 5. This 
+ is a utility error, and the compile is aborted.</p>
+
+<p>&#160;</p>
+
+<p>"FILE ERROR - Cannot open INCLUDE file: xxxxx.xxx"</p>
+
+<p class="Normal-Indent">This message indicates that the attempt to open 
+ the include file (named xxxxx.xxx) fails.</p>
+
+<p>&#160;</p>
+
+<p>"NO heap space! Compile aborted." </p>
+
+<p class="Normal-Indent">This message indicates that the compiler detected 
+ that it ran out of heap space. This 
+ is a utility error, and the compile is aborted.</p>
+
+<p>&#160;</p>
+
+<p>"***** 'esave( )' failed. Probably 
+ out of disk space."</p>
+
+<p class="Normal-Indent">This message indicates that the file system returned 
+ an error when trying to write the output file. This 
+ usually indicates insufficient disk space for output file creation.</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

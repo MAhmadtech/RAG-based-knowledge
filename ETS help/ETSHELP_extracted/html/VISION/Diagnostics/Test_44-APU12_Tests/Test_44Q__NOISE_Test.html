@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 44Q: NOISE Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 44Q: NOISE Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks for noise issues.&#160;&#160;This 
+ test only runs on diagnostic level 3, and does not use the diagnostic 
+ board.&#160;&#160;This 
+ test will only run in -debug mode.&#160;&#160;This 
+ test does not run with R1 APU-12 boards.</p>
+
+<p>&#160;</p>
+
+<p>The test calls <span class="CourierSpan">apu12set()</span> 
+ to force 0 volts in the 3.6V, 10mA range.&#160;&#160;The 
+ high side output relay is opened and the high side F/S relay is closed.&#160;&#160;The low 
+ side output relay is opened, and the low side F/S relay and low side park 
+ relays are closed.&#160;&#160;The 
+ APU-12 pin is set to digitize voltage and the master clock is setup to 
+ run at 100kHz for 32K points.&#160;&#160;The 
+ pattern is run and the digitized data is <span class="CourierSpan">namearray()</span>'ed.&#160;&#160;The first 
+ test is to check the <span class="CourierSpan">stddev()</span> 
+ of the work area.&#160;&#160;Then, 
+ the work area data is clipped with the <span class="CourierSpan">clip()</span> 
+ utility to "avg - 3*stddev" and "avg + 3*stddev".&#160;&#160;This is 
+ done to remove any outlying data values.&#160;&#160;Then, 
+ a peak-to-peak measurement is made on the clipped work area.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>Lastly, a <span class="CourierSpan">spectrum()</span> 
+ is done on the work area, and the peak noise value is checked out to 25kHz.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_44_-_analog_pin_unit_12_apu-12.html">Back to Test 44 - Analog Pin Unit 12 (APU-12)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_44R__WHEREAT_Test.html">Test 44R: WHEREAT Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

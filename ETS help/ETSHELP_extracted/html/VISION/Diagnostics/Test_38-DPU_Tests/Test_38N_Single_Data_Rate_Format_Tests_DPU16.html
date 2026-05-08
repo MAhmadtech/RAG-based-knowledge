@@ -1,0 +1,512 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38N: Single Data Rate Format Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38N: Single Data Rate Format Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">PSQ 
+ Module</li>
+ 
+<li class="basic">PEM 
+ Modules</li>
+ 
+<li class="basic">Diagnostic 
+ DUT Board &#8211; DPIN_IN, DPIN_OUT, DPIN_INOUT Tests</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test checks all formats in single data rate mode across all pin 
+ types (IN, OUT, IN or OUT, IN and OUT).&#160; Periods are split into three 
+ sections: early, middle, and end.&#160; Receive strobes are then placed 
+ in each section to verify the Driver data in that portion of the period.&#160; 
+ Data failures as well as passes are expected during the pattern run.&#160; 
+ Drive and Receive levels are 5.0, 0,0 (Drive), 4.0, 1.0 (Receive), and 
+ 3.0 (VTT).</p>
+
+<p>&#160;</p>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>This test additionally reads limits from the DG_UNCAL.LIM file for determining 
+ the pattern rate and master clock frequency.&#160; There are two pattern 
+ rates and master clock frequencies that are tested: one set for un-calibrated 
+ boards, and the other for calibrated boards.&#160; </p>
+
+<p>&#160;</p>
+
+<p>Un-calibrated boards will run with a master clock frequency set to 50 
+ MHz and a vector divide set to 10, for a vector rate of 5MHz.&#160; Additionally, 
+ a timing edge "fudge factor" of 10 ns will be applied to each Receive 
+ edge for failure detection.</p>
+
+<p>&#160;</p>
+
+<p>Calibrated Boards will run with a master clock frequency set to 35 and 
+ a vector divide set to 1, for a vector rate of 35 MHz.&#160; Additionally, 
+ a timing edge "fudge factor" of -25 ns will be applied to each Receive 
+ edge for failure detection.</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing the incorrect number of failures generates 
+ the following error:</p>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "SDR FORMAT: &lt; test label&gt; &lt;pattern frequency&gt; 
+ Failure Count"</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing unexpected failures, or an incorrect failure, 
+ generates the following error:</p>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "SDR FORMAT&lt; test label&gt; &lt;pattern frequency&gt; 
+ Fail Data @STEP&lt;step&gt;"</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing the incorrect number of captures generates 
+ the following error:</p>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "SDR FORMAT: &lt; test label&gt; &lt;pattern frequency&gt; 
+ Capture Count"</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing incorrect or unexpected capture data generates 
+ the following errors:</p>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "SDR FORMAT&lt;test label&gt; &lt;pattern frequency&gt; 
+ Capt Data @STEP&lt;step&gt;"</p>
+
+<p>&#160;</p>
+
+<p>This test has the following subtests:<br />&#160;</p>
+
+<h4>DPIN_INandOUT (Drive and Receive on the same step)</h4>
+
+<p class="Normal-Indent">This test places all pins in the IN and OUT mode 
+ &#8211; Drive and Receive in the same step.&#160; Next it opens the output relays 
+ to disconnect the pins from the outside world.&#160; </p>
+
+<p class="Normal-Indent">This test contains two parts: </p>
+
+<ul>
+<li class="basic"><strong>Non-Tristate Formats</strong>: This test will run at two vector rates: the 
+ default vector rate dependent on calibration (5MHz un-calibrated or 35 
+ MHz calibrated) and 6&#160;kHz.&#160; The 6kHz rate is only run when the diagnostics 
+ are run in Debug Mode.</li>
+
+<li class="basic"><strong>Tristate Formats</strong>: This test uses the per-pin VI in the DPIN_LOAD 
+ resistive load mode to pull the pin to a specified voltage when the format 
+ goes tristate.&#160; When in this resistive load, the PPVI is forcing 
+ 2 volts in the 8 mA current range.&#160; This test runs at a 2.5 MHz digital 
+ period.</li>
+ </ul>
+
+<p>&#160;</p>
+
+<h4>VALID / MIDBAND Receiver</h4>
+
+<p class="Normal-Indent">This test places all pins in the IN and OUT mode 
+ &#8211; Drive and Receive in the same step.&#160; Next it opens the output relays 
+ to disconnect the pins from the outside world.&#160; </p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">This test uses the same vectors for all non-tristate 
+ formats as in test 1 described above.&#160; At the beginning of the test, 
+ it calls <span style="font-family: 'Courier New';">dpincomparemode()</span> 
+ to switch the compare mode from MIDBAND to VALID mode.&#160; After testing 
+ each format, calls <span style="font-family: 'Courier New';">dpincomparemode()</span> 
+ to switch the vector back to MIDBAND mode.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">This test will run at the default vector rate dependent 
+ on calibration (5&#160;MHz un-calibrated or 35 MHz calibrated)</p>
+
+<p>&#160;</p>
+
+<h4>VTT Tests</h4>
+
+<p class="Normal-Indent">This test places all pins in the IN and OUT mode 
+ &#8211; Drive and Receive in the same step.&#160; Next it opens the output relays 
+ to disconnect the pins from the outside world.&#160; </p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">This test checks the VTT Mode using DPIN_NF, DPIN_FZ, 
+ DPIN_ZZ, and DPIN_ZS formats.&#160; The NF case checks 'T' elements in 
+ the data.&#160; The FZ case checks the pattern to make sure it stays at 
+ the 'T' level for the entire pattern run.&#160; The ZZ and ZS formats 
+ check to see if we can output formatted VTT levels.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">This test will run at the default vector rate dependent 
+ on calibration (5&#160;MHz un-calibrated or 35 MHz calibrated)</p>
+
+<p>&#160;</p>
+
+<h4>DPIN_IN to DPIN_OUT &#8211; Drive to Receive (Lower Eight Drive, 
+ Upper Eight Receive)</h4>
+
+<p class="Normal-Indent"><i><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i>.&#160; 
+ This test utilizes the connections on the Diagnostic DUT Board to 
+ check the operation of the DPIN_IN (Drive only) and DPIN_OUT (Receive 
+ only) modes.&#160; It uses the Diagnostic DUT Board paths through the 
+ backplane to adjacent pins according to the following table:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-top: 5px;
+				margin-bottom: 5px;
+				width: 200px;"
+                cellpadding="2"
+		cellspacing="0"
+		width="200">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td width="100"
+	bgcolor="#C0C0C0" style="background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"><p class="TableHeadProto">Channel</p></td>
+<td width="100"
+	bgcolor="#C0C0C0" style="background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;">
+<p class="TableHeadProto">Connection</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">IO 0</p></td>
+<td style="border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">IO 9</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 8</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 11</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 10</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 13</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 5</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 12</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 6</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 15</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">IO 7</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 14</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="Normal-Indent">This test first assigns the lower eight pins on the 
+ DPU-16 board to the DPIN_IN (Drive only) mode, and the upper eight pins 
+ to the DPIN_OUT (Receive only) mode.&#160; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test contains the following parts: </p>
+
+<ul>
+<li class="basic"><strong>Non Tristate Formats</strong>: This test runs at a 5 MHz digital period.</li>
+<li class="basic"><strong>Tristate Formats</strong>: This test uses the per-pin VI in the DPIN_LOAD 
+ resistive load mode to pull the pin to a specified voltage when the format 
+ goes tristate.&#160; When in this resistive load, the PPVI is forcing 
+ 2 volts in the 8 mA current range.&#160; This test runs at a 1.25 MHz 
+ digital period.</li>
+ </ul>
+
+<p>&#160;</p>
+
+<h4>DPIN_IN to DPIN_OUT &#8211; Drive to Receive (upper eight Drive, 
+ lower eight Receive)</h4>
+
+<p class="Normal-Indent"><i style="font-style: italic;"><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i><u>.&#160; 
+ </u>This test utilizes the connections on the Diagnostic DUT Board to 
+ check the operation of the DPIN_IN (Drive only) and DPIN_OUT (Receive 
+ only) modes.&#160; It uses the Diagnostic DUT Board paths through the 
+ backplane to adjacent pins according to the table above.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test first assigns the lower eight pins on the 
+ DPU-16 board to the DPIN_OUT (Receive only) mode, and the upper eight 
+ pins to the DPIN_IN (Drive only) mode.&#160; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test contains the following parts: </p>
+
+<ul>
+<li class="basic"><strong>Non Tristate Formats</strong>: This test runs at a 5 MHz digital period.</li>
+<li class="basic"><strong>Tristate Formats</strong>: This test uses the per-pin VI in the DPIN_LOAD 
+ resistive load mode to pull the pin to a specified voltage when the format 
+ goes tristate.&#160; When in this resistive load, the PPVI is forcing 
+ 2 volts in the 8 mA current range.&#160; This test runs at a 1.25 MHz 
+ digital period.</li>
+ </ul>
+
+<p>&#160;</p>
+
+<h4>DPIN_INOUT &#8211; Drive On One Step, Receive on Next</h4>
+
+<p class="Normal-Indent"><i style="font-style: italic;"><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i><u>.&#160; 
+ </u>This test places all the pins on the board in the DPIN_INOUT mode 
+ &#8211; Drive on one step, Receive on the next.&#160; It utilizes the Diagnostic 
+ DUT Board pin connections described above to test this mode.&#160; This 
+ test combines the two previous tests into one test.&#160; In the first 
+ half of a pattern run, the lower eight pins are driving while the upper 
+ eight pins are receiving.&#160; Half way through running a pattern, the 
+ modes of the pins change &#8211; the upper eight pins become the Drivers and 
+ lower eight pins become the Receivers.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">This test contains the following parts: </p>
+
+<ul>
+<li class="basic"><strong>Non Tristate Formats</strong>: This test runs at a 5 MHz digital period.</li>
+<li class="basic"><strong>Tristate Formats</strong>: This test uses the per-pin VI in the DPIN_LOAD 
+ resistive load mode to pull the pin to a specified voltage when the format 
+ goes tristate.&#160; When in this resistive load, the PPVI is forcing 
+ 2 volts in the 8 mA current range.&#160; This test runs at a 1.25 MHz 
+ digital period.</li>
+ </ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AC_Tests_DPU_16.html">Back to DPU-16 
+ AC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38O_Double_Data_Rate_Format_Tests_DPU16.html">Test 
+ 38O: Double Data Rate Format Tests</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

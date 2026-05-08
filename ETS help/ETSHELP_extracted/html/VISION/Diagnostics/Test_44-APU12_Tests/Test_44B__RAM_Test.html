@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 44B: RAM Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 44B: RAM Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the 256K AWG RAM and 256K ADC RAM of an APU-12 board.&#160;&#160;It runs 
+ on all three diagnostic levels, and does not use the diagnostic board.&#160;&#160;The AWG 
+ RAM is only checked on APU-12 R2 and greater boards.&#160;&#160;The 
+ AWG RAM is checked for each pin on the bank.&#160;&#160;The 
+ ADC RAM is only one per bank.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>First, an address bus test is performed for each RAM by walking a 1 
+ through the 18 address bits, and writing an alternating 0xAA55, 0x55AA 
+ pattern through the addresses.&#160;&#160;It 
+ then reads back the data for each address bit and verifies the proper 
+ data.&#160;&#160;The 
+ first address that passes is saved for the next test.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>Next, a data bus test is done.&#160;&#160;At 
+ the first good address, a walking 1 through 0's is written and read through 
+ the data bus bits.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>Last, a full cell test is done through all 256K addresses.&#160;&#160;This 
+ part of the RAM test only runs on level 3, and it will also only run on 
+ the first lap of a diagnostic run.&#160;&#160;At 
+ each address the inverted address value is written for the entire 256K, 
+ and then the data is read back and verified.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_44_-_analog_pin_unit_12_apu-12.html">Back to Test 44 - Analog Pin Unit 12 (APU-12)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_44C__EEPROM_Test.html">Test 44C: EEPROM Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>GetSTDFTestNum( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="GetSTDFTestNum" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="GetSTDFTestNum"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">GetSTDFTestNum</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent">int&#160;&#160;<span class="CodePink">GetSTDFTestNum</span>(), ETSTestNum, ETSSubtestNum;</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">STDFTestNumber = <span class="CodePink">GetSTDFTestNum</span>(ETSTestNum, ETSSubtestNum);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+	<td rowspan="2" colspan="1" style="width: 20%;" width="20%"><p class="TableCode">ETSTestNum:</p></td>
+	<td colspan="2"><p class="TableTextProto">ETS test number.</p></td>
+</tr>
+
+<tr valign="top">
+	<td style="width: 10%;" width="10%"><p>&#160;</p></td>
+	<td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+</tr>
+
+
+<tr valign="top">
+    <td rowspan="2"><p class="TableCode">ETSSubtestNum:</p></td>
+    <td colspan="2"><p class="TableTextProto">ETS subtest number.</p></td>
+  </tr>
+
+<tr valign="top">
+	<td style="width: 10%;" width="10%"><p>&#160;</p></td>
+	<td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+</tr>  
+
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">An STDF test number on success or -1 on failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> STDFTestNumber;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">double</span> Result;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodePink">SetTestNumber</span>(TestNmbr[DSIndex]);</p>
+  <p class="Code25pxIndent"><span class="CodePink">SetSubTestNumber</span>(SubTestNmbr[DSIndex]);</p>
+  <p class="Code50pxIndent">.</p>
+  <p class="Code50pxIndent">.</p>
+  <p class="Code50pxIndent">.</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodePink">msLogResult</span>(MS_SITE1,  DSIndex, Result);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment25pxIndent">// Get the STDF test number of the  test we just logged.</p>
+  <p class="Code25pxIndent">STDFTestNumber = <span class="CodePink">GetSTDFTestNum</span>();</p>
+  <p class="CodeBlack">}</p>
+  <p class="CodeBlack">&#160;</p>
+  </td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This function only works if you select &quot;STDF V4 Datalog Format&quot; in the <a href="../../Shell/TECP_Datalogging_Options_Window.html">Datalog Options</a> settings of the ETS Test Executive Control Panel.</p>
+<p>&#160;</p>
+<p>This function has two  modes, one with two valid parameters specified and one with no parameters specified. </p>
+<p>&#160;</p>
+<p> When called without parameters, this function returns the STDF test number associated with the most recent datalogging statement in the current iteration of the test loop. If no test has occurred during the current iteration of the test loop, this function fails and returns -1.</p>
+<p>&#160;</p>
+<p> When called with valid ETS test and subtest numbers, this function returns the STDF test number corresponding to the ETS test and subtest numbers. If the parameters do not refer to a test that has run during the current iteration of the test loop, the function fails and returns -1.</p>
+<p>&#160;</p>
+<p>This function relates ETS test and subtest numbers  to an STDF test number using the current STDF test number  format. You can set or get the current STDF test number format by calling <span class="CourierSpan"><a href="../Miscellaneous_Functions/SetTestMainVariable.html">SetTestMainVariable( )</a></span> or <span class="CourierSpan"><a href="../Miscellaneous_Functions/GetTestMainVariable.html">GetTestMainVariable( )</a></span> with the  STDF_TESTNUMBER_FORMAT parameter.</p>
+<p style="margin-bottom: 0">&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.4&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

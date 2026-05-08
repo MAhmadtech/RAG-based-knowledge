@@ -1,0 +1,5637 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dpingetcapturedata( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dpingetcapturedata" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dpingetcapturedata"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dpingetcapturedata</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" style="width: 550px;" width="550" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">dpingetcapturedata</span>(), 
+ retval, type, 
+ count, site;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">name;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">PINT64</p></td>
+<td>
+<p class="TableCode">pArray;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">retval</span> 
+ = <span class="CodePink">dpingetcapturedata</span>(<span class="CodeGray">name, type, count, </span>pArray<span class="CodeGray">, site</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">name</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr>
+	<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+	<td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="CodeBlack">type</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The type of digital status data to retrieve.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows:</p>
+<p class="TableText25pxIndentProto">DPIN_CAPTDATA = 0&#160;<br />
+ DPIN_CAPTALL = 1<br />
+ &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="CodeBlack">count</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of captured steps to read.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">-1 indicates all steps.</p>
+<p class="TableTextProto">If <span class="CourierSpan">count</span> is 0, the utility returns 0.<br />
+ &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="CodeBlack">pArray</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to an array of type INT64, which is filled 
+ in with data <br />
+ specified by 
+the function call.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="CodeBlack">site</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">The site number to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid ranges are as follows:</p>
+<p class="TableText25pxIndentProto">DPIN_IGNORE_SITES<br />
+ DPIN_NO_SITE<br />
+ 0 to MS_MAX_SITES.<br />
+ MS_ALL is invalid.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<p><span class="CourierSpan">retval</span>:</p>
+<p class="Normal-Indent">If <span class="CourierSpan">count</span> is -1, or greater than 0:</p>
+<p class="Normal-Indent-More">On a failure, the utility returns FAILURE (-1); 
+ otherwise, the utility returns the maximum number of capture steps across 
+ pins specified in <span class="CourierSpan">name</span>.</p>
+<p class="Normal-Indent">If <span class="CourierSpan">count</span> is 0:</p>
+<p class="Normal-Indent-More">The utility returns 0.</p>
+<p class="NOTE--Text">NOTE: Data returned for serial mode pins is 
+ N bits wide, 
+ where N is 
+ the serial frame size. For 
+ example, if Pin0 is a serial pin with a frame width of 4, the data returned 
+ will be 4 bits wide for each step returned.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> 
+ <span class="CodeBrick">Test1</span>(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, 
+ <span class="CodeBlue">LPCTSTR</span> 
+ <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent">:</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Run digital pattern "Test1"</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(<span class="CodePurple">NULL</span>, "Test1");</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Get capture data from Test1.</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">site</span>;</p>
+<p class="Code25pxIndent"><span class="CodePurple">FOR_EACH_SITE</span>(<span class="CodeGray">site</span>, <span class="CodePurple">NUM_SITES</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment50pxIndent">// Get capture for each site.</p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">count</span> = <span class="CodePink">dpingetcapturedata</span>("Data Bus", <span class="CodePurple">DPIN_CAPTALL</span>, 
+ -<span class="CodeRed">1</span>, <span class="CodePurple">NULL</span>, 
+ <span class="CodeGray">site</span>);</p>
+<p class="Code50pxIndent">if(<span class="CodeGray">count</span>)</p>
+<p class="Code50pxIndent">{</p>
+<p class="Code75pxIndent"><span class="CodeBlue">PINT64</span> 
+ <span class="CodeGray">pData</span> 
+ = <span class="CodeBlue">new INT64</span>[<span class="CodeGray">count</span>];</p>
+<p class="Code75pxIndent"><span class="CodePink">dpingetcapturedata</span>("Data Bus", <span class="CodePurple">DPIN_CAPTALL</span>, 
+ <span class="CodeGray">count, pData,</span> 
+ <span class="CodeGray">site</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment75pxIndent">// Do something with the data.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="Code75pxIndent"><span class="CodeBlue">delete</span> <span class="CodeGray">pData</span>; <span class="CodeGreen">// clean 
+ up</span></p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL)); <span class="CodeGreen">// 
+ Return w/status</span></p>
+<p class="CodeBlack">} <span class="CodeGreen">// 
+ END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS 
+ Software Rev. 4.0</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<h4><a href="dpingetcapturedata.html#Overview">Overview</a></h4>
+
+<h4><a href="dpingetcapturedata.html#DPU-8-Specific">DPU-8 
+ Information</a></h4>
+
+<h4><a href="dpingetcapturedata.html#DPU-16-Specific">DPU-16 
+ Information</a></h4>
+
+<h4><a href="dpingetcapturedata.html#HowTos">Procedures: Setting Up Capture Steps, Masking Data, Shifting Data</a></h4>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;"
+	align="center"
+	size="4"
+	color="#000080">
+
+
+<h2><a name="Overview"></a>Overview</h2>
+
+<p>This utility reads a number of steps specified by <span class="CourierSpan">count</span> 
+ from the receiver capture RAM.</p>
+
+<p>&#160;</p>
+<p>After running the test 
+ program to capture data with the digital receivers, the capture data 
+ results in the <span class="CourierSpan">pArray</span> ("pData" in the example above) is ordered according to the order 
+ specified by the <span class="CourierSpan">name</span> parameter. That is, the first pin specified in <span class="CourierSpan">name</span> 
+ is the LSB 
+ (right-most data), and the last one is the MSB 
+ (left-most data).</p>
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">name </span>parameter specifies pins from which to read capture data. It 
+ can take names assigned in the Vector Editor and grouped pin names created 
+ using the <span class="CourierSpan"><a href="dpingroup.html">dpingroup()</a></span> utility, as well 
+ as a list of digital pin names of the form:</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">"DP0, DP1, DP5-DP10"&#160;or&#160;"RP2, RP3, 
+ RP15-RP23" <strong>(DPU-8 boards)</strong></p>
+
+<p class="Normal-Indent">"IO0, IO1, IO5-IO10" <strong>(DPU-16 
+ boards)</strong></p>
+
+<p>&#160;</p>
+
+<p>Valid keywords for <span class="CourierSpan">name</span> 
+ are DP#, IO#, 
+ or RP#. Separate 
+ individual digital pins using commas. Use 
+ a hyphen '-' to specify a range of digital pins. Mixtures 
+ of DPs, RPs, 
+ and IOs 
+ in <span class="CourierSpan">name</span> return a fatal error. If 
+ <span class="CourierSpan">name</span> is DPU_ALL_PINS, 
+ then capture data from all pins in the test system is returned in 
+ <span class="CourierSpan">pArray</span>.</p>
+
+<p class="NOTE--Text">NOTE: If <span class="CourierSpan">name</span> contains a combination of pins in different 
+ modes, a fatal utility error is returned. See 
+ the DPU-8 and DPU-16 sections below for more information.</p>
+
+<p>The <span class="CourierSpan">type</span> parameter specifies how 
+ data is placed in the <span class="CourierSpan">pArray</span>. If 
+ <span class="CourierSpan">type</span> is DPIN_CAPTDATA, the <span class="CourierSpan">pArray</span> is filled with 1's for high 
+ receive voltage levels and 0's for low receive voltage levels. For 
+ example:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent">type&#160;= 
+ DPIN_CAPTDATA</p>
+
+<p class="Code50pxIndent">name
+ = "Pin1,Pin2,Pin3,Pin4,Pin5,Pin6"</p>
+
+<p class="Code50pxIndent">*pArray 
+ = 0 0 1 1 
+ 0 0 1</p>
+
+<p>&#160;</p>
+
+<p>The 1's in this example indicate that the received voltage threshold 
+ was greater than the high receiver value. The 
+ 0's indicate that the voltage threshold received was lower than the low 
+ receiver value. (See <a href="dpinlevel.html"
+						style="font-family: 'Courier New', monospace;">dpinlevel()</a> 
+ for information on setting the driver and receiver voltage thresholds.) In the 
+ example, the LSB of data in <span class="CourierSpan">pArray</span> 
+ corresponds to Pin1, and the MSB of data in <span class="CourierSpan">pArray</span> 
+ corresponds to Pin6.</p>
+
+<p>&#160;</p>
+
+<p>For the DPIN_CAPTDATA data type, this utility can only retrieve data 
+ for pin groups containing 64 or fewer pins. If the <span class="CourierSpan">name</span> 
+ parameter specifies a pin group with more than 64 pins, a fatal error is returned. To retrieve more than 64 pins, create multiple groups of no more 
+ than 64 pins and call this function multiple times.</p>
+
+<p>&#160;</p>
+
+<p>If a MidBand state is encountered while reading data for the DPIN_CAPTDATA 
+ type, the ALARM_DPU_RCVMID 
+ hardware alarm is returned. If 
+ the illegal condition is ever encountered (see Pin 3's data in the example 
+ that follows), the ALARM_DPU_RCVBAD 
+ hardware alarm is returned regardless of the <span class="CourierSpan">type</span> of data being 
+ read from the capture RAM. See 
+ the <a href="../Alarm_Utilities/alarmset.html"
+		style="font-family: 'Courier New', monospace;">alarmset()</a> 
+ utility for information on enabling and disabling hardware 
+ alarms. When 
+ an alarm occurs, a zero is placed in the array at the alarming position.</p>
+
+<p>&#160;</p>
+
+<p>If the <span class="CourierSpan">typ</span>e parameter is DPIN_CAPTALL, 
+ data used to fill in the <span class="CourierSpan">pArray</span> 
+ contains interleaved, 2 bit values. The 
+ example that follows contains data for six pins. The 
+ array will contain 12 data points that are interleaved states for 
+ each pin.</p>
+
+<p class="Code50pxIndent">type
+ = DPIN_CAPTALL</p>
+
+<p class="Code50pxIndent">name 
+ = "Pin1,Pin2,Pin3,Pin4,Pin5,Pin6"</p>
+
+<p class="Code50pxIndent">*pArray
+ = 0 0 0 
+ 1 1 0 1 1 
+ 0 1 0 0</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: center;
+				margin-top: 5px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 525px;"
+		cellspacing="0"
+		width="525">
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+<col style="width: 43px;" />
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1"
+	style="width: 86px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="86">
+<p class="TableHeadProto">Pin 6</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 86px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="86">
+<p class="TableHeadProto">Pin 5</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 86px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="86">
+<p class="TableHeadProto">Pin 4</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 86px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="86">
+<p class="TableHeadProto">Pin 3</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 86px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="86">
+<p class="TableHeadProto">Pin 2</p></td>
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 86px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="86">
+<p class="TableHeadProto">Pin 1</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 43px;
+			padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="43">
+<p class="TableTextCenterProto">0</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>Each 2&#160;bit combination defines the state of a pin when the data 
+ was captured. States are defined as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				margin-top: 5px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 400px;"
+		cellspacing="0"
+		width="400">
+<col style="width: 50px;" />
+<col style="width: 50px;" />
+<col style="width: 400px;" />
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="width: 100px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">State</p></td>
+
+<td style="width: 400px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="400">
+<p class="TableHeadProto">Description</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 50px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 400px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="400">
+<p class="TableTextProto">Low voltage threshold</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 50px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 400px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="400">
+<p class="TableTextProto">Midband/valid voltage threshold</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 50px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 400px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="400">
+<p class="TableTextProto">Illegal condition</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 50px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="50">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 400px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"
+	width="400">
+<p class="TableTextProto">High voltage threshold</p></td></tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>Due to interleaving 2&#160;bit values, this data 
+ type can only retrieve data for pin groups containing no more than 32 
+ pins.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">count</span> parameter specifies 
+ the number of captured data steps to retrieve. If 
+ <span class="CourierSpan">count</span> is -1, then all captured steps 
+ are returned in the array. A 
+ <span class="CourierSpan">count</span> of -1 is typically used to determine 
+ the number of items needed to size the <span class="CourierSpan">pArray</span> variable correctly. In 
+ this case, you should pass <span class="CourierSpan">pArray</span> 
+ in as NULL. See 
+ the example above.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: Make sure that <span class="CourierSpan">pArray</span> 
+ is dimensioned correctly. The 
+ array should contain at least <span class="CourierSpan">count</span> 
+ number of elements to prevent stack overflow or other program crash errors.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">site </span>parameter specifies 
+ pins to retrieve capture data on a per-site basis. This 
+ parameter is required. If 
+ <span class="CourierSpan">site</span> is DPIN_IGNORE_SITES 
+ (-3), all pins in the specified group <span class="CourierSpan">name</span> 
+ are programmed, regardless of any site assignments. A 
+ <span class="CourierSpan">site</span> value of MS_ALL 
+ is invalid and returns a fatal error.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: All digital pins have a site number associated 
+ with them. By 
+ default, pins that are not assigned in the vector file's pin map are assigned 
+ to DPIN_NO_SITE. After a 
+ <span class="CourierSpan">thinit()</span> 
+ call, all digital pins are assigned to the DPIN_NO_SITE 
+ site. To 
+ program pins regardless of their site information use the DPIN_IGNORE_SITES 
+ keyword.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="DPU-8-Specific"></a>DPU-8 Information</h2>
+
+<p>A combination of MUX 
+ mode and normal mode pins in the <span class="CourierSpan">name</span> parameter returns fatal errors. 
+ <br />&#160;</p>
+
+<h4>MUX Mode 
+ Capture</h4>
+
+<p>If <span class="CourierSpan">name</span> represents pins that are in MUX 
+ output mode, this function return two steps of data for each pin 
+ in the list. Even elements of <span class="CourierSpan">pArray</span> contain 'A' channel data, and odd elements contain 'B' channel data. For 
+ example, say we captured five MUX 
+ mode steps of data as follows:</p>
+
+<p class="Code50pxIndent">type 
+ = DPIN_CAPTDATA</p>
+
+<p class="Code50pxIndent">name
+ = "Pin1,Pin2,Pin3,Pin4,Pin5,Pin6"<br />&#160;</p>
+ 
+ 
+
+<p>Data in <span class="CourierSpan">pArray</span> 
+ is arranged as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				background-color: #ffffff;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 500px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 20%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Mux<br />
+Step</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto"><span class="CourierSpan">pArray</span><br />
+Index</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">Binary Data</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin6</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin5</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin4</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin3</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin2</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">000001</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">1B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">000010</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">2A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">000100</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">2B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">001000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">3A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">010000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">3B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">5</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">100001</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">4A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">6</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">100010</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">4B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">7</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">100100</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">5A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">8</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">101000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">5B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">9</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">110000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+</table>
+</div>
+<p class="Normal-Indent">&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="DPU-16-Specific"></a>DPU-16 Information</h2>
+
+<ul>
+	
+	<li class="basic">DPU-16 boards 
+ only use one comparator when capturing data. Consequently, 
+ DPU-16 boards cannot capture MidBand states, and therefore do not return 
+ any MidBand or bad-state alarms. </li>
+	
+	<li class="basic">Returned 
+ DPIN_CAPTALL 
+ data is based on the state of one receive comparator. If the comparator is TRUE, '11' is placed in <span class="CourierSpan">pArray</span> 
+ for the pin. If 
+ the comparator is FALSE, '00' is placed in <span class="CourierSpan">pArray</span>.</li>
+	
+	<li class="basic">For patterns 
+ containing dual threshold receive pins, the low receive comparator fills 
+ the capture RAM on a capture command.</li>
+	
+	<li class="basic">For single 
+ threshold mode receive pins, the high receive comparator fills the capture 
+ RAM on a capture command.</li>
+	
+	<li class="basic">A combination 
+ of OFF, DDR, 
+ SDR, differential, 
+ and serial mode pins in the <span class="CourierSpan">name</span> 
+ parameter returns fatal errors. </li>
+	
+	<li class="basic">Retrieving capture data for serial support pins (pins that lend their 
+ memory for shared serial pin modes) returns a fatal utility error.</li>
+</ul>
+
+<h4>DDR Mode 
+ Capture</h4>
+
+<p>If <span class="CourierSpan">name</span> 
+ represents pins that are in DDR 
+ output mode, this utility returns two steps of data for each pin in 
+ the list. Even elements of <span class="CourierSpan">pArray</span> 
+ contain 'A' step data, and odd elements of <span class="CourierSpan">pArray</span> 
+ contain 'B' step data. For 
+ example, say we captured five DDR 
+ mode steps of data as follows:</p>
+
+<p class="Code50pxIndent">type
+ = DPIN_CAPTDATA</p>
+
+<p class="Code50pxIndent">name
+ = "Pin1,Pin2,Pin3,Pin4,Pin5,Pin6"<br />&#160;</p>
+
+<p>Data in <span class="CourierSpan">pArray</span> 
+ would be arranged as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				background-color: #ffffff;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 500px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 20%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+<col style="width: 10%;" />
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Mux<br />
+Step</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto"><span class="CourierSpan">pArray</span><br />
+Index</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto">Binary Data</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin6</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin5</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin4</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin3</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin2</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="10%">
+<p class="TableHeadProto">Pin1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">000001</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">1B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">000010</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">2A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">000100</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">2B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">001000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">3A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">010000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">3B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">5</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">100001</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">4A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">6</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">100010</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">4B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">7</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">100100</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="10%">
+<p class="TableTextCenterProto">5A</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">8</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">101000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">5B</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">9</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">110000</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 10%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="10%">
+<p class="TableTextCenterProto">0</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h4>Serial Mode Capture</h4>
+
+<p>If <span class="CourierSpan">name</span> 
+ represents pins that are in serial output mode, data returned 
+ is N bits 
+ wide, where N 
+ is the serial frame size. For 
+ example, if Pin1, and Pin2 are serial pins with a frame width of 4, the 
+ data returned will be 4 bits wide for each step returned. </p>
+
+<p class="Code50pxIndent">type
+ = DPIN_CAPTDATA</p>
+
+<p class="Code50pxIndent">name 
+ = "Pin1,Pin2"<br />&#160;</p>
+
+<p>Data in <span class="CourierSpan">pArray</span> 
+ is arranged as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				background-color: #ffffff;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 350px;"
+		cellspacing="0"
+		width="350">
+<col style="width: 16%;" />
+<col style="width: 20%;" />
+<col style="width: 30%;" />
+<col style="width: 17%;" />
+<col style="width: 17%;" />
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="16%">
+<p class="TableHeadProto">Step</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="20%">
+<p class="TableHeadProto"><span class="CourierSpan">pArray</span><br />
+Index</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="30%">
+<p class="TableHeadProto">Binary Data</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="17%">
+<p class="TableHeadProto">Pin2</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="17%">
+<p class="TableHeadProto">Pin1</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="16%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">00000001</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0000</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0001</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">11110010</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1111</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0010</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">00110100</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0011</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0100</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">11001000</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1100</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1000</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">5</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">01101001</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0110</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1001</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">6</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">5</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">00001010</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0000</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1010</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">7</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">6</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">11111100</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1111</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1100</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">8</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">7</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">00111110</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0011</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1110</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="16%">
+<p class="TableTextCenterProto">9</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">8</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">11001111</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1100</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">1111</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 16%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="16%">
+<p class="TableTextCenterProto">10</p></td>
+<td style="width: 20%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="20%">
+<p class="TableTextCenterProto">9</p></td>
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextCenterProto">01100000</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0110</p></td>
+<td style="width: 17%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="17%">
+<p class="TableTextCenterProto">0000</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<ul>
+	
+	<li class="basic">Serial mode 
+ pins have a direction qualifier, MSB or LSB first. The 
+ capture RAM has no knowledge of whether a step has a serial instruction 
+ on it or not. Consequently, data is always modified to reflect the 
+ MSB or LSB first qualifier.</li>
+	
+	<li class="basic">For nonserial 
+ steps, only one bit of data in the returned frame is valid. This 
+ data corresponds to the master pin.</li>
+	
+	<li class="basic">For LSB-first 
+ serial pins with steps without serial instructions, the master pin's data 
+ can be found in the MSB of the data in <span class="CourierSpan">pArray</span> 
+ for the step.</li>
+	
+	<li class="basic">For MSB-first 
+ serial pins with steps without serial instructions, the master pin's data 
+ can be found in the LSB of the data in <span class="CourierSpan">pArray</span> 
+ for the step.</li>
+</ul>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="HowTos"></a>Procedures</h2>
+
+<h4>Setting Up Capture Steps</h4>
+
+<p>Capture steps in a digital vector pattern are set up in the Vector 
+ Editor as follows:</p>
+
+<p style="text-indent: -25px; margin-left: 50px;" ><span style="font-weight: bold;">1.</span> 
+ In the Vector Editor, select <span style="font-style: italic;">Edit &#8211; 
+ PSQ Map Editor</span>.</p>
+
+<p style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold;">2.</span> 
+ Create a PSQ Group Name called "Capture Data" in the PSQ Map Editor:<br />&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/psq_map_edit-psq_setup.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Creating PSQ Group Names<br />&#160;</p>
+
+<p style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold;">3.</span> 
+ Place "Capture Data" in the desired vector steps. If 
+ it was added properly in the previous step, this group should be available 
+ from the pull-down list in the desired steps' Capture column cell.<br />&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/psq_capturedata_entry.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Adding PSQ Groups to Vector Steps<br />&#160;</p>
+
+<p>Once you set up the capture steps, you need to add code similar 
+ to the following to your test program to get the capture data after running 
+ the test:<br />&#160;</p>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr>
+<td nowrap class="nowrap"
+	COLSPAN="1"
+	style="width: 619px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: solid;
+			border-top-width: 0.0pt;
+			border-top-color: #000000;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 1px;
+			padding-bottom: 1px;"
+	valign="top"
+	width="619">
+
+<p class="CodeComment">// Get all capture data taken from running 
+ Test1.</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> 
+ <span class="CodeGray">site</span>;</p>
+<p class="CodeBlack"><span class="CodePurple">FOR_EACH_SITE</span>(site, 
+ <span class="CodePurple">NUM_SITES</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// 
+ Get the capture for each site.</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> 
+ <span class="CodeGray">count</span> = <span class="CodePink">dpingetcapturedata</span>("A0, 
+ A2", <span class="CodePurple">DPIN_CAPTALL</span>, 
+ -<span class="CodeRed">1</span>, <span class="CodePurple">NULL</span>, 
+ <span class="CodeGray">site</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">count</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeBlue">PINT64</span> <span class="CodeGray">pData</span> = <span class="CodeBlue">new 
+ INT64</span>[<span class="CodeGray">count</span>];</p>
+<p class="Code50pxIndent"><span class="CodePink">dpingetcapturedata</span>("A0, 
+ A2", <span class="CodePurple">DPIN_CAPTALL</span>, <span class="CodeGray">count, 
+ pData, site</span>);</p>
+<p class="CodeComment50pxIndent">//pData[0] is the 
+ 1st step captured</p>
+<p class="CodeComment50pxIndent">//pData[1] is the 
+ 2nd step 
+ captured</p>
+<p class="CodeComment50pxIndent">//data 
+ is returned as A2, A0 for each step</p>
+<p class="Code50pxIndent"><span class="CodeBlue">delete</span> <span class="CodeGray">pData</span>; <span class="CodeGreen">// clean 
+ up</span></p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>After running a test program to capture data with the digital 
+ receivers, capture data results in the <span class="CourierSpan">pArray</span> 
+ ("<span class="CourierSpan">pData</span>" in 
+ the example above) is ordered according to the order specified by 
+ the <span class="CourierSpan">name</span> parameter 
+ ('A0, A2' for the example above). That is, the first pin specified in <span class="CourierSpan">name</span> is the 
+ LSB (right-most data), and the last one is the MSB (left-most data).</p>
+
+<p>&#160;</p>
+
+<p>The following are example returns 
+ based on the setup shown in Figure 2 above and with different <span class="CourierSpan">name</span> and <span class="CourierSpan">type</span> 
+ parameters.</p>
+
+<ol style="list-style: upper-alpha;"
+	type="A">
+	
+	<li class="letteredUC">If 
+ the test program reads:</li>
+</ol>
+
+<p class="Code50pxIndent"><span class="CodePink">dpingetcapturedata</span>("A0, 
+ A2", <span class="CodePurple">DPIN_CAPTDATA</span>, <span class="CodeGray">count, 
+ pData, site</span>);<br />&#160;</p>
+
+<p class="Normal-Indent">then data for both vector steps is returned as:</p>
+
+<p class="Normal-Indent"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/dpingetcapturedata_return01.png" alt="image" /></p>
+
+<p class="Normal-Indent">or:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 50px;
+				width: 150px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="150">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A2</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A0</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">0</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<ol start="2"
+	style="list-style: upper-alpha;"
+	type="A">
+	
+	<li class="letteredUC">If 
+ the test program reads:</li>
+</ol>
+
+<p class="Code50pxIndent"><span class="CodePink">dpingetcapturedata</span>("A2, 
+ A0", <span class="CodePurple">DPIN_CAPTDATA</span>, <span class="CodeGray">count, 
+ pData, site</span>);<br />&#160;</p>
+
+<p class="Normal-Indent">then data for both steps is returned as:</p>
+
+<p class="Normal-Indent"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/dpingetcapturedata_return02.png" alt="image" /></p>
+
+<p class="Normal-Indent">or:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 50px;
+				width: 150px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="150">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A0</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A2</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">0</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">1</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<ol start="3"
+	style="list-style: upper-alpha;"
+	type="A">
+	
+	<li class="letteredUC">If 
+ the test program reads:</li>
+</ol>
+
+<p class="Code50pxIndent"><span class="CodePink">dpingetcapturedata</span>("A0, 
+ A2", <span class="CodePurple">DPIN_CAPTALL</span>, <span class="CodeGray">count, 
+ pData, site</span>);<br />&#160;</p>
+
+<p class="Normal-Indent">then data for both steps is returned as:</p>
+
+<p class="Normal-Indent"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/dpingetcapturedata_return03.png" alt="image" /></p>
+
+<p class="Normal-Indent">or:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 50px;
+				width: 150px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="150">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A2</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A0</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">00</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<ol start="4"
+	style="list-style: upper-alpha;"
+	type="A">
+	
+	<li class="letteredUC">If 
+ the test program reads:</li>
+</ol>
+
+<p class="Code50pxIndent"><span class="CodePink">dpingetcapturedata</span>("A2, A0", DPIN_CAPTALL, <span class="CodeGray">count, 
+ pData, site</span>);<br />&#160;</p>
+
+<p class="Normal-Indent">then data for both steps is returned as:</p>
+
+<p class="Normal-Indent"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/dpingetcapturedata_return04.png" alt="image" /></p>
+
+<p class="Normal-Indent">or:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 50px;
+				width: 150px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="150">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A0</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A2</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">00</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Masking Data</h4>
+
+<p>To mask data, AND
+ the original data in <span class="CourierSpan">pData</span> 
+ with a representation of the bits you want. For example, to get the following return:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 50px;
+				width: 150px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				margin-top: 10px;"
+		cellspacing="0"
+		width="150">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A2</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">A0</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">00</p></td>
+<td style="width: 50%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextCenterProto">11</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>the test code would be:<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// 1100 mask for 1st capturedata 
+ vector step allows </p>
+
+<p class="CodeComment50pxIndent">// data for A0 to be placed in 'outData'.</p>
+
+<p class="CodeComment50pxIndent"><span style="margin-bottom: 0;">// outData 
+ then becomes equal to 1100.</span></p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> 
+ &#160;<span class="CodeGray">outData</span> 
+ = (<span class="CodeBlue">int</span>) 
+ <span class="CodeGray">pData</span>[<span class="CodeRed">0</span>] 
+ &amp; <span class="CodeRed">0xC</span>; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">The next capture data vector step would be:<br />&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodeGray">outData</span> 
+ = (<span class="CodeBlue">int</span>) 
+ <span class="CodeGray">pData</span>[<span class="CodeRed">1</span>] 
+ &amp; <span class="CodeRed">0xC</span>; <span class="CodeGreen">// 
+ outData becomes 
+ 0.</span></p>
+
+<p>&#160;</p>
+
+<h4>Shifting Data</h4>
+
+<p>C 
+ includes standard commands for shifting data: shift left (&lt;&lt;) and 
+ shift right (&gt;&gt;). These commands are used as shown below:</p>
+
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">data</span> = <span class="CodeRed">0x9F</span>; <span class="CodeGreen">// 10011111</span></p>
+
+<p class="Code50pxIndent"><span class="CodeGray">data</span> 
+ = <span class="CodeGray">data</span> 
+ &gt;&gt; <span class="CodeRed">4</span>; 
+ <span class="CodeGreen">// data now equals 0x9 (1001)<br />&#160;</span></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Digital_Pin_Unit_DPIN_Utilities.html">Back to Digital Pin Unit (DPIN) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

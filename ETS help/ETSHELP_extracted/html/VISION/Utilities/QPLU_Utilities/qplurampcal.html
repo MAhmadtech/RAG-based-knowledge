@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplurampcal( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplurampcal" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplurampcal"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qplurampcal</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Declarations Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qplurampcal</span>() Status, Pin, DmmAddr, NPLC, CalDataSize;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">RampName, ReadFile;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">*CalData;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">Status = <span class="CodePink">qplurampcal</span>(Pin, RampName, CalData, CalDataSize, DmmAddr=METERA_3458, NPLC=10, ReadFile=NULL);<br />
+&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Arguments Table)=========================================================-->
+
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Pin</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The QPLU pin to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">Valid range is 0 &#8211; 1023.</p></td></tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">RampName</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to a string name of the loaded ramp table to calibrate.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">An empty string (&quot;&quot;) is accepted.</p></td></tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">CalData</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to an array of doubles that returns the change in reading between <span class="CourierSpan"><span class="CodePink">qplurampcal</span>()</span> calls.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">The size of this array must be at least 201 points.<br />
+  This is an array of differences between what was just measured by the DMM and what is in the cal table.<br />
+Only differences for unique codes in the table are returned.<br />
+This data may not completely fill the array depending on ramp conditions.</p></td></tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">CalDataSize</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">An integer value representing the size of the <span class="CourierSpan">CalData</span> array parameter.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+  <p class="SmallTableTextProto"></p></td></tr>
+<tr>
+  <td><p class="SmallTableTextProto">&#160;</p></td>
+  <td><p class="SmallTableTextProto">&#160;</p></td>
+  <td><p class="SmallTableTextProto">&#160;</p></td>
+</tr>
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">DmmAddr</p></td>
+  <td colspan="2" rowspan="1"><p class="TableTextProto">The GPIB address of the 3458 multimeter.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid values are as follows:</p>
+    <p class="TableText25pxIndentProto">METERA_3458 = -2<br />
+    METERB_3458 = -1<br />
+    1 &#8211; 32 (Excluding address 16. GPIB address 16 is reserved for internal ETS usage.)</p></td>
+</tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">NPLC</p></td>
+  <td colspan="2" rowspan="1"><p class="TableTextProto">Number of power line cycles for the 3458A measurement.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Defaults to 10 if not set.</p></td>
+</tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">ReadFile</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to a character string containing the full path and file name of a file where pre-existing calibration data could be read.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">The default value is NULL, which means the calibration data is calculated.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Returns Table)-->
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="5%" />
+<col width="85%" />
+
+<tr>
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 85%;"
+	width="85%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+  <tr>
+    <td><p class="TableTextRightProto">1662</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Specified QPLU pin is not in test system.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1663</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid QPLU pin or group number.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1664</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Heap allocation error.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1713</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid <span class="CourierSpan">numsamples</span> parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1782</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Pedestal voltage table search failure.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1792</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid DMM address parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1804</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid <span class="CourierSpan">RampName</span> parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1857</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Ramp table not found.</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> calData[300];&#160;&#160;&#160;<span class="CodeGreen">// The size should be at least 201</span></p>
+<p class="CodeComment25pxIndent">&#160;</p>
+<p class="CodeComment25pxIndent">// Single Resource</p>
+<p class="CodeComment25pxIndent">// Use default parameters of NPLC=0 and ReadFile=NULL (not shown)</p>
+<p class="Code25pxIndent"><span class="CodePink">qplurampcal</span>(0, <span class="CodePurple">&quot;Selected&quot;</span>, calData, 100, METERA_3458);<br />
+  &#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));&#160;&#160;<span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="Normal-Indent">N/A</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility calibrates a table of pedestal voltages. A 3458 multimeter is required for this calibration, and you must connect the meter inputs to the QPLU pin. The table of pedestal voltages is calibrated and stored in the QPLU pins' calibration table. These calibration values are temporary and are not stored in the QPLU pins' calibration EEPROM.<br />&#160;</p>
+<p>One calibration table is stored per ramp table. Each ramp table 
+ holds its own unique calibration data. Thus, you should calibrate all ramp tables, 
+ even if tables overlap. However, if overlapping tables use a different 
+path into the device under test, calibration data is unique for each path. Use the <span class="CourierSpan"><span class="CodePink">qplurampselect</span>()</span> utility to select the cal table in which the data is to be stored for each 
+calibration. <br />&#160;</p>
+<p>You can also use this utility to read an existing calibration data file. If the <span class="CourierSpan">ReadFile</span> parameter contains the full path to a file containing calibration data, new calibration values are not calculated. Instead, calibration values are read from the file. If the file name provided does not exist, new calibration values are calculated and stored in the file given in the <span class="CourierSpan">ReadFile</span> parameter.<br />
+&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">1.2 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

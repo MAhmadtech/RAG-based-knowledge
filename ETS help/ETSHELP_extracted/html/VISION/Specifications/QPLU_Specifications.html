@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>QPLU Specifications</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h1>QPLU Specifications</h1>
+<p>&#160;</p>
+<ul>
+<li class="basic"><a href="#Digitizer">Digitizer</a></li>
+<li class="basic"><a href="#PedestalDAC">Pedestal DAC</a></li>
+<li class="basic"><a href="#DitherDAC">Dither DAC</a></li>
+<li class="basic"><a href="#CombinedOutput">Combined Output</a></li>
+<li class="basic"><a href="#CommonModeOutput">Common Mode Output</a></li>
+<li class="basic"><a href="#ReferenceOutputs">Reference Outputs (2)</a></li>
+<li class="basic"><a href="#MeasurementADC">Measurement ADC</a></li>
+<li class="basic"><a href="#GNDReferenceDriver">GND Reference Driver</a></li>
+<li class="basic"><a href="#NOTES">Notes</a></li>
+</ul>
+<p>&#160;</p>
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+ 
+
+<h3 id="Digitizer">Digitizer</h3>
+<ul>
+<li class="basic">Memory Depth (Per Channel): 256k</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+
+
+<h3 id="PedestalDAC">Pedestal DAC</h3>
+
+<ul>
+<li class="basic">Voltage Range: &#177;11.5 V (plus 5% overrange)</li>
+<li class="basic">Resolution: 16 bits</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+
+
+<h3 id="DitherDAC">Dither DAC</h3>
+
+<ul>
+<li class="basic">Voltage Ranges: &#177;1.2 V, &#177;120 mV, &#177;12 mV</li>
+<li class="basic">Resolution: 16 bits</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+
+
+<h3 id="CombinedOutput">Combined Output</h3>
+
+<ul>
+<li class="basic">Voltage Range: &#177;11.5 V (plus 5% overrange)</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+<!--(Table)=========================================================-->
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+margin-left: 50px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 600px;"
+		width="600"
+		cellspacing="0">
+<col width="15%" />
+<col width="25%" />
+<col width="30%" />
+<col width="30%" />
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 15%;"
+width="15%">
+<p class="TableHeadProto">Dither Range</p></th>
+
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;"
+width="25%">
+<p class="TableHeadProto">Resolution</p></th>
+
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%">
+<p class="TableHeadProto">Short Term Absolute Accuracy (&lt;24 Hrs)</p></th>
+
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 30%;"
+width="30%">
+<p class="TableHeadProto">Short Term Relative Accuracy (Dither DAC Change Only, &lt;1 s)</p></th>
+</tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;1.2 V</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">38.1 &#956;V (~19.3 bits)</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;(80 &#956;V &#177; 0.0002% Value)</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;(40 &#956;V &#177; 0.01% Change)</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;120 mV</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">3.81 &#956;V (~22.5 bits)</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;(8 &#956;V &#177; 0.00005% Value)</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;(4 &#956;V &#177; 0.01% Change)</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;12 mV</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">381 nV (~26 bits)</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;(6 &#956;V &#177; 0.00005% Value)</p></td>
+<td class="basicell">
+<p class="SmallTableTextProto">&#177;(2 &#956;V &#177; 0.01% Change)</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+margin-left: 50px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 600px;"
+		width="600"
+		cellspacing="0">
+<col width="10%" />
+<col width="45%" />
+<col width="45%" />
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadLeftProto">Calibrated Absolute Accuracy <br />
+<span class="unbold">(for any random voltage)</span></p></td>
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="SmallTableTextProto">&#177;(15 &#956;V &#177; 0.0002% Value)</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			background-color: #c0c0c0;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadLeftProto">Stability</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="SmallTableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			background-color: #e1e1e1;
+            width: 10%;"
+	bgcolor="#E1E1E1"
+	width="10%">
+<p class="TableHeadLeftProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			background-color: #e1e1e1;
+            width: 45%;"
+	bgcolor="#E1E1E1"
+	width="45%">
+<p class="SmallTableHeadLeftProto">Over Temperature</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+            width: 45%;"
+	width="45%">
+<p class="SmallTableTextProto">0.25 ppm per degree C</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			background-color: #e1e1e1;"
+	bgcolor="#E1E1E1">
+<p class="TableHeadLeftProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			background-color: #e1e1e1;"
+	bgcolor="#E1E1E1">
+<p class="SmallTableHeadLeftProto">Short Term (24 Hour) Stability</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="SmallTableTextProto">1 ppm</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			background-color: #e1e1e1;"
+	bgcolor="#E1E1E1">
+<p class="TableHeadLeftProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			background-color: #e1e1e1;"
+	bgcolor="#E1E1E1">
+<p class="SmallTableHeadLeftProto">Long Term Stability</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="SmallTableTextProto">0.05 ppm/hr</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadLeftProto">Noise</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="SmallTableTextProto">&lt;50 nV/root Hz (0.1 Hz to 1 MHz)</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadLeftProto">Output</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="SmallTableTextProto">Single-Ended or Differential</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+
+
+<h3 id="CommonModeOutput">Common Mode Output</h3>
+
+<ul>
+<li class="basic">Voltage Range: &#177;11.5 V (plus 5% overrange)</li>
+<li class="basic">Resolution: 366 &#181;V (16 bits)</li>
+<li class="basic">Stability: &#160;0.3 ppm per degree C</li>
+<li class="basic">Long Term Stability: 0.05 ppm/Hr</li>
+<li class="basic">Noise: &#160;&lt;25 nV/root Hz (0.1 Hz to 10 kHz)</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+
+
+<h3 id="ReferenceOutputs">Reference Outputs (2)</h3>
+<ul>
+<li class="basic">Voltage Range: &#177;11.5 V (plus 5% overrange)</li>
+<li class="basic">Resolution: 366 &#956;V (16 bits)</li>
+<li class="basic">Stability: 0.3 ppm per degree C</li>
+<li class="basic">Long Term Stability: 0.05 ppm/hr</li>
+<li class="basic">Noise: &lt;25 nV/root Hz (0.1 Hz to 10 kHz)</li>
+<li class="basic">Output: Single-Ended</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+
+
+<h3 id="MeasurementADC">Measurement ADC</h3>
+<ul>
+<li class="basic">Voltage Range: &#177;11.5 V</li>
+</ul>
+<p class="BodyTextULTRATight">&#160;</p>
+
+
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+margin-left: 50px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 725px;"
+		width="725"
+		cellspacing="0">
+<col width="15%" />
+<col width="10%" />
+<col width="23%" />
+<col width="27%" />
+<col width="13%" />
+<col width="12%" />
+
+  <tr valign="middle">
+    <th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 15%;"
+width="15%">
+<p class="TableHeadProto">Measurement Range</p></th>
+    <th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%">
+<p class="TableHeadProto">Resolution</p>
+<p class="TableHeadProto">(16 Bits)</p></th>
+    <th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 23%;"
+width="23%">
+<p class="TableHeadProto">Absolute</p>
+<p class="TableHeadProto">Accuracy</p></th>
+    <th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 27%;"
+width="27%">
+<p class="TableHeadProto">Relative Accuracy</p>
+<p class="TableHeadProto">(Same range, &lt;1 s)</p></th>
+    <th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 13%;"
+width="13%">
+<p class="TableHeadProto">Stability</p></th>
+    <th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 12%;"
+width="12%">
+<p class="TableHeadProto">Long-Term</p>
+<p class="TableHeadProto">Stability</p></th>
+  </tr>
+  
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextCenterProto">&#177;10 V</p>
+    <p class="TableTextCenterProto">(Max input voltage &#177;14.5 V)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">305 &#181;V</p></td>
+    <td class="basicell"><p class="TableTextProto">&#177;(1 mV + 0.001% rdg)</p></td>
+    <td class="basicell"><p class="TableTextProto">&#177;(800 &#181;V + 0.01% of change)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1 ppm per &deg;C</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1 ppm/hr</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextCenterProto">&#177;1.0 V</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">30.5 &#181;V</p></td>
+    <td class="basicell"><p class="TableTextProto">&#177;(150 &#181;V + 0.001% rdg)</p></td>
+    <td class="basicell"><p class="TableTextProto">&#177;(80 &#181;V + 0.01% of change)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1 ppm per &deg;C</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1 ppm/hr</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextCenterProto">&#177;100 mV</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">3.05 &#181;V</p></td>
+    <td class="basicell"><p class="TableTextProto">&#177;(20 &#181;V + 0.001% rdg)</p></td>
+    <td class="basicell"><p class="TableTextProto">&#177;(10 &#181;V + 0.01% of change)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1 ppm per &deg;C</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">1 ppm/hr</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+<h3 id="GNDReferenceDriver">GND Reference Driver</h3>
+
+<ul>
+<li class="basic">Bandwidth: &lt;100 Hz</li>
+<li class="basic">Voltage Range from System Ground: &#177;0.6 V</li>
+<li class="basic">DUT Ground Sense (Channels 1-4) Input Resistance to Chassis Ground: 10.1&#160;K&#937; typical</li>
+<li class="basic">Ground Force (Channels 1-4) Input Resistance to Chassis Ground: 100&#160;&#937; typical</li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	align="left" />
+<h3 id="NOTES">NOTES</h3>
+<ul>
+<li class="basic">Each of the four channels has its own DUT Ground Sense and Ground Force lines.</li>
+<li class="basic">If the Resource Ground is left open, the channel may still function, but the noise level of the channel will increase significantly. Make sure to ground each channel&rsquo;s DUT Ground Sense and Ground Force lines at the DUT.</li>
+</ul>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Resources/QPLU.html">Back 
+ to Quad Precision Linearity Unit (QPLU) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Resources/QPLU_Block_Diagram.html">QPLU Block 
+ Diagram</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.1 [EV 2016A GR]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

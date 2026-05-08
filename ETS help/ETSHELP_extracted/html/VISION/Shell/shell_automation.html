@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Shell Automation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Shell Automation</h1>
+
+<p>&#160;</p>
+
+<p>This section describes Shell Satellite programs and command line syntax and options for those programs. Use this information to create custom scripts for automating the operation 
+ of the Shell and parts of the Shell's interface.</p>
+
+<p>&#160;</p>
+
+<h4><a href="Shell_Automation.html#Shell_Command_Line_Interface">Shell Command 
+ Line Interface</a></h4>
+
+<h4><a href="Shell_Automation.html#Datalog_Formatter_Reporter_Command_Line_Interface">Datalog 
+ Formatter / Reporter Command Line Interface</a></h4>
+
+<h4><a href="Shell_Automation.html#Project_Copy_Command_Line_Interface">Project 
+ Copy Command Line Interface</a></h4>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+
+<h2><a name="Shell_Command_Line_Interface"></a>Shell Command Line 
+ Interface</h2>
+
+<p>The ETS Shell command line interface allows you to customize how the 
+ Shell runs when a user logs in. Among 
+ other things, it lets you automatically select and run a test program, 
+ and change the default startup from Operator to System Engineer privilege 
+ mode.</p>
+
+<p>&#160;</p>
+
+<h4>Command Line Syntax</h4>
+
+<p class="CodeBlack" style="text-indent:25px">SHELLNT.EXE &lt;project&gt; -a&lt;value&gt; -b&lt;password&gt; -x&lt;level&gt; -d -h -f -o&lt;value&gt; -min -q</p>
+
+<p>&#160;</p>
+
+<h4>Command Line Options</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col width="20%" />
+<col width="25%" />
+<col width="55%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 20%;" width="20%">
+<p class="TableCode">&lt;project&gt;</p></td>
+<td class="basicell" style="width: 25%;" width="25%">
+<p class="TableHeadProto">Initial Project</p></td>
+<td class="basicell" style="width: 55%;" width="55%">
+<p class="TableTextProto">Automatically load the <span class="CourierSpan">&lt;project&gt;</span> 
+ specified.<br />
+In System Engineer Mode, <span class="CourierSpan">&lt;project&gt;</span> 
+ is loaded from last project selection drive.<br />
+In Operator Mode, <span class="CourierSpan">&lt;project&gt;</span> 
+ is loaded from the operator selection drive.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">a&lt;value&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Auto Options</p></td>
+<td class="basicell">
+<p class="TableTextProto">Allow automatic/unattended 
+ operation of the Shell's project selection and run functions.<br />
+Valid options are as follows:</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold; font-family: 'Courier New', monospace;">q</span> 
+ &#8211; <span style="font-weight: bold;">Auto Quit:</span>&#160;&#160;Automatically 
+ quit the Shell after a test program is run.</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold; font-family: 'Courier New', monospace;">r</span> 
+ &#8211; <span style="font-weight: bold;">Auto Run:</span> Automatically run 
+ the project specified.</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold; font-family: 'Courier New', monospace;">t</span> 
+ &#8211; <span style="font-weight: bold;">Auto Test:</span> Combination of q 
+ and r values.</p></td></tr>
+
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">b&lt;password&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Bypass the Login Dialog</p></td>
+<td class="basicell">
+<p class="TableTextProto">For System Engineer modes, the <span class="CourierSpan">&lt;password&gt;</span> 
+ that accompanies this option must match the password that would normally 
+ be typed in at the Login dialog box.<br />
+For Operator Mode, no password is required, and <span class="CourierSpan">&lt;password&gt;</span> 
+ can be blank.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">x&lt;level&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Security Level Option</p></td>
+<td class="basicell">
+<p class="TableTextProto">Default is Operator mode.<br />
+Valid levels are <span style="font-weight: bold;">0</span> (Operator), 
+ <span style="font-weight: bold;">1</span>, <span style="font-weight: bold;">2</span> 
+ (System Engineer), <span style="font-weight: bold;">3</span> (Administrator)</p></td></tr>
+ 
+ <tr valign="top">
+<td class="basicell">
+<p class="TableCode">c&lt;path-and-filename&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Configuration Default</p></td>
+<td class="basicell">
+<p class="TableTextProto">Uses values from the specified defaults preference to set the initial state of selected settings for the current execution of the Shell by a Systems Engineer.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">d</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Debug Mode</p></td>
+<td class="basicell">
+<p class="TableTextProto">This option displays the normally hidden batch 
+ file windows that are invoked when spawning Shell satellite 
+ programs. This 
+ option is useful for debugging CUSTOMER.BAT custom scripts.</p></td></tr>
+
+
+
+<tr valign="top">
+  <td class="basicell"><p class="TableCode">h</p></td>
+  <td class="basicell"><p class="TableHeadProto">Help</p></td>
+  <td class="basicell"><p class="TableTextProto">Displays a usage dialog box with this list of command 
+ line options.</p></td>
+</tr>
+<tr valign="top">
+  <td class="basicell"><p class="TableCode">f</p></td>
+  <td class="basicell"><p class="TableHeadProto">Full Path Option</p></td>
+  <td class="basicell"><p class="TableTextProto">Modifies the Initial Project to use a full path to a project in the ets\apps directory on a mapped drive.</p>
+<p class="TableTextProto">Syntax for the path to the project is &lt;drive&gt;:\ets\apps\&lt;project&gt;</p></td>
+</tr>
+
+<tr valign="top">
+  <td class="basicell"><p class="TableCode">o&lt;value&gt;</p></td>
+  <td class="basicell"><p class="TableHeadProto">Application Setting Overrides</p> <!-- DOCT-674 --> </td>
+  <td class="basicell"><p class="TableTextProto">These options override a project's Turbo and Computer Speed settings.<br />
+    Valid options for are as follows:</p>
+    <p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;">t&#160;&#8211;&#160;Override Turbo Setting: Overrides the project speed setting and forces the project to run as if this setting was turbo.</p>
+    <p class="SmallTableTextProto" style="text-indent: -30px; margin-left: 50px;">at&#160;&#8211;&#160;Override Allow Turbo on Non-Turbo: Overrides the project emulation setting and forces the project to run as if Allow Turbo on Non Turbo was checked.</p>
+    <p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;">c&#160;&#8211;&#160;Override Computer Speed: Overrides the application development computer speed set in Computer Settings and forces the application to run at the maximum supported speed for the computer on which the project is running. </p>
+    <p class="SmallTableTextProto" style="text-indent: -30px; margin-left: 50px;">qn&#160;&#8211;&#160;Use new QMS DSP Memory management: Same as unchecking the "Use Old QMS DSP Memory Management" switch. <!-- DOCT-674 --> </p> 
+    <p class="SmallTableTextProto" style="text-indent: -30px; margin-left: 50px;">qo&#160;&#8211;&#160;Use old QMS DSP Memory Management: Same as checking the "Use Old QMS DSP Memory Management" switch. <!-- DOCT-674 --> </p> 
+    <p class="TableTextProto">For more information, see <a href="Emulation_Switches_Page.html#QMSDSPSettings" title="'QMS DSP Settings' Section">QMS DSP Settings</a> in the Emulation Switches section.</p></td>
+</tr>
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">min</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Run Minimized</p></td>
+<td class="basicell">
+<p class="TableTextProto">Runs the Shell and Test Executive programs in minimized mode. That is,the Shell main screen and Test Executive windows is minimized to the taskbar until you maximize them or exit the shell.</p></td></tr>
+<tr valign="top">
+  <td class="basicell"><p class="TableCode">pdc</p></td>
+  <td class="basicell"><p class="TableHeadProto">Prevent Default Calibration</p></td>
+  <td class="basicell"><p class="TableTextProto">Checks the calibration status of all resources in the test system. Application test programs are prevented from running if any uncalibrated resources are detected.</p></td>
+</tr>
+<tr valign="top">
+  <td class="basicell"><p class="TableCode">q</p></td>
+  <td class="basicell"><p class="TableHeadProto">QMS Calibration</p></td>
+  <td class="basicell"><p class="TableTextProto">Works the same as setting the &quot;Require Focused QMS Cal DIB for Cal and Check&quot; option on the Administrator Shell's <a href="../Administrator_Shell/AdminShell-CalSettings.html">Calibration Settings</a> page, causing the <a href="Shell_Settings_Tab.html#DEFAULT_CAL_SETTINGS">Deny Application Run</a> feature to treat all QMS boards as uncalibrated unless they are calibrated using an ASM4731 Focused QMS Calibration DIB.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<hr align="left" width="75%" size="3px" />
+
+<h2><a name="Datalog_Formatter_Reporter_Command_Line_Interface"></a>Datalog 
+ Formatter/Reporter Command Line Interface</h2>
+
+<p>The Datalog Formatter/Reporter program allows you to print 
+ the contents of a datalog file in readable format. It 
+ allows you to generate raw datalog results reports, summary reports, 
+ and statistical reports.</p>
+
+<p>&#160;</p>
+
+<h4>Command Line Syntax</h4>
+
+<p class="CodeBlack" style="margin-left:25px;">DLOGFRMT.EXE -i&lt;filename&gt; -o&lt;filename&gt; -d -s 
+ -v -c -l&lt;lines&gt; -w&lt;chars&gt; -f -h -p -q&lt;option&gt; -t&lt;title&gt; 
+ </p>
+
+<p>&#160;</p>
+
+<h4>Command Line Options</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col width="20%" />
+<col width="25%" />
+<col width="55%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 20%;" width="20%">
+<p class="TableCode">c</p></td>
+<td class="basicell" style="width: 25%;" width="25%">
+<p class="TableHeadProto">CSV Report</p></td>
+<td class="basicell" style="width: 55%;" width="55%">
+<p class="TableTextProto">Sets the report output format. Normally 
+ in readable text, when this option is selected, the report is generated 
+ in CSV format.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">d</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Datalog Report</p></td>
+<td class="basicell">
+<p class="TableTextProto">Generates a Raw Datalog Report for the input file specified 
+ by the -i option.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">f</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Display Report Format Dialog</p></td>
+<td class="basicell">
+<p class="TableTextProto">Displayed by default.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">h</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Help</p></td>
+<td class="basicell">
+<p class="TableTextProto">Displays a usage dialog box with this list of options.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">i&lt;filename&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Input Datalog File</p></td>
+<td class="basicell">
+<p class="TableTextProto">Specifies the input datalog file for which to generate 
+ reports. If 
+ this parameter is not set, a file selection dialog box is presented 
+ to select an input file.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">l&lt;lines&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Lines per Page</p></td>
+<td class="basicell">
+<p class="TableTextProto">Sets the number of lines per page when sending the 
+ formatted report to a printer. The 
+ default is 60 lines per page.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">o&lt;filename&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Report File</p></td>
+<td class="basicell">
+<p class="TableTextProto">Sets the name of the output file that contains 
+ the formatted results of the selected reports. If 
+ this option is omitted, the report is sent to the standard out device.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">p</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Send Report to Printer</p></td>
+<td class="basicell">
+<p class="TableTextProto">Sends the report to the Windows default printer.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">q&lt;option&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Quick Report Mode (Uses default values)</p></td>
+<td class="basicell">
+<p class="TableTextProto">Generates one of the reports (datalog, summary, 
+ or statistical) without displaying any UI. Options are as follows:</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold;">a</span> 
+ &#8211; <span style="font-weight: bold;">All Reports</span> (All Tests/All 
+ Sites)</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold;">d</span> 
+ &#8211; <span style="font-weight: bold;">Datalog Report</span> (All Tests/All Sites)</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold;">s</span> 
+ &#8211; <span style="font-weight: bold;">Summary Report</span> (Failures/Site Totals Only)</p>
+<p class="SmallTableTextProto" style="text-indent: -25px; margin-left: 50px;"><span style="font-weight: bold;">v</span> 
+ &#8211; <span style="font-weight: bold;">Histogram Report</span> (All Tests/Site Totals Only<span style="font-weight: bold;"><br />
+NOTE: This option inhibits display of all input dialogs. Use 
+ -f to view the report format dialog after using this option.</span></p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">s</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Summary Report</p></td>
+<td class="basicell">
+<p class="TableTextProto">Generates a Summary Report for the input file specified 
+ by the -i option.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">t&lt;title&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Report Title</p></td>
+<td class="basicell">
+<p class="TableTextProto">Allows you to rename the title of 
+ the requested reports. If 
+ this option is not set, the default title (the name of the file specified 
+ by the -i option) is used.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">v</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Statistical Report</p></td>
+<td class="basicell">
+<p class="TableTextProto">Generates the Histogram/Statistical Report for the 
+ file specified by the -i option.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">w&lt;chars&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Characters per Line</p></td>
+<td class="basicell">
+<p class="TableTextProto">Sets the number of characters per line in the output 
+ report file. The 
+ default is 80.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<hr align="left" width="75%" size="3px" />
+
+<h2><a name="Project_Copy_Command_Line_Interface"></a>Project Copy Command 
+ Line Interface</h2>
+
+<p>The <span style="font-style: italic;">Project Copy</span> program lets 
+ you rename an existing project and copy it to another one. It 
+ uses the current project selection drive when scanning the command line 
+ switches for the source project. The 
+ current project selection drive is the drive that was referenced when 
+ the last project was selected from the Shell using the <span style="font-style: italic;">Project 
+ &#8211; Open</span> command or <span style="font-weight: bold;">Select Test</span> 
+ button.</p>
+
+<p>&#160;</p>
+
+<h4>Command Line Syntax</h4>
+
+<p class="CodeBlack" style="margin-left:25px">PROJECTCOPY.EXE -c&lt;source&gt; -e&lt;source&gt; -d&lt;destination&gt; 
+ -a&lt;value&gt; -r&lt;value&gt; -f &lt;name&gt; -s&lt;name&gt; -q -h</p>
+
+<p>&#160;</p>
+
+<h4>Command Line Options</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col width="20%" />
+<col width="25%" />
+<col width="55%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 20%;" width="20%">
+<p class="TableCode">c &lt;source&gt;</p></td>
+<td class="basicell" style="width: 25%;" width="25%">
+<p class="TableHeadProto">Copy Project</p></td>
+<td class="basicell" style="width: 55%;" width="55%">
+<p class="TableTextProto">Specifies the test name to copy. The 
+ name must exist in the TOC file from the current application selection 
+ drive. If it does not, the program aborts.<span style="font-weight: bold;"><br />
+This is a required parameter for </span><span style="font-weight: bold; font-style: italic;">Copy</span><span 
+ style="font-weight: bold;"> operations.</span></p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">e &lt;source&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Edit Project</p></td>
+<td class="basicell">
+<p class="TableTextProto">Specifies the test name to edit. The 
+ name must exist in the TOC file from the current application selection 
+ drive. If it does not, the program aborts.<span style="font-weight: bold;"><br />
+This is a required parameter for </span><span style="font-weight: bold; font-style: italic;">Edit</span><span 
+ style="font-weight: bold;"> operations.</span></p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">d &lt;destination&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Destination Project Name</p></td>
+<td class="basicell">
+<p class="TableTextProto">Sets the destination project name. The 
+ primary use of this option is for scripting in both <span style="font-style: italic;">Project 
+ Copy</span> and <span style="font-style: italic;">Edit</span> modes.<span 
+ style="font-weight: bold;"><br />
+This is a required parameter for </span><span style="font-weight: bold; font-style: italic;">Copy</span><span 
+ style="font-weight: bold;"> scripting, and optional for </span><span style="font-weight: bold; font-style: italic;">Edit</span><span 
+ style="font-weight: bold;"> scripting.</span></p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">a &lt;value&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Copy All Files Flag Override</p></td>
+<td class="basicell">
+<p class="TableTextProto">This flag overrides settings in the registry for the 
+ "Copy All" checkbox option. This 
+ option is primarily used for scripting. It defaults to TRUE for the <span style="font-style: italic;">Edit</span> mode of operation.<br />
+Valid selections for <span class="CourierSpan">&lt;value&gt;</span> 
+ are <span style="font-weight: bold;">0</span> and <span style="font-weight: bold;">1</span>.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">r &lt;value&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Replace and Modify<br />
+Flag Override</p></td>
+<td class="basicell">
+<p class="TableTextProto">This flag overrides settings in the registry for 
+ the "Replace and Modify" check box option. This 
+ option is primarily used for scripting.<br />
+Selections for <span class="CourierSpan">&lt;value&gt;</span> 
+ are <span style="font-weight: bold;">0</span> and <span style="font-weight: bold;">1</span>.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">f &lt;name&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Family Name</p></td>
+<td class="basicell">
+<p class="TableTextProto">Specifies a new family name designation for the project 
+ in <span style="font-style: italic;">Copy</span> and <span style="font-style: italic;">Edit</span> 
+ modes. This 
+ option is primarily used for scripting.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">s &lt;name&gt;</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Sub-Family Name</p></td>
+<td class="basicell">
+<p class="TableTextProto">Specifies a new sub-family name designation for the 
+ project in <span style="font-style: italic;">Copy</span> and <span style="font-style: italic;">Edit</span> 
+ modes. This 
+ option is primarily used for scripting.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">q</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Script Mode</p></td>
+<td class="basicell">
+<p class="TableTextProto">Puts the program into script mode. No 
+ user interface dialog boxes (except for the completion dialog box) are 
+ displayed unless an error occurs based on the command line inputs.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableCode">h</p></td>
+<td class="basicell">
+<p class="TableHeadProto">Help</p></td>
+<td class="basicell">
+<p class="TableTextProto">Displays a usage dialog box with these options.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell.html">Back to Shell Overview</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.0 [EV 2015A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 41A: DPU S-Line Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 41A: DPU S-Line Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the paths from the DPU pins to the TMUs on the QTMU 
+ board on the same side of the tester.&#160;&#160;It checks the paths from 
+ DPU0 - DPU7 to QTMU0, and the paths from DPU8 - DPU15 to QTMU1.&#160;&#160;For 
+ each DPU pin, it checks all four S-lines to the QTMU. </p>
+
+<p>&#160;</p>
+
+<p>The first part of the test checks the S-lines using the DRV output of 
+ the DPU.&#160;&#160;The digital period is set to 2&#160;MHz with the DPU 
+ pin set to NF at driver levels of 0.1&#160;V and 5.0&#160;V.&#160;&#160;The 
+ TMU is connected to the DRV outputs of the DPU pin with the start on the 
+ POS edge, the stop on the NEG edge and arming set to AUTO.&#160;&#160;A 
+ pattern is run which toggles the driver pin from high to low on alternating 
+ steps and the TMU is measured to make sure it reads 500&#160;nsec.&#160;&#160;The 
+ TMU is connected to the next S-line and the test is run again.&#160;&#160;This 
+ pattern is repeated for all eight pins on each DPU board.&#160;&#160;Then, 
+ the entire test is repeated for the next TMU on the QTMU board. </p>
+
+<p>&#160;</p>
+
+<p>Next, the test checks for inversion on the four S-lines.&#160;&#160;It 
+ uses the same setup as the previous step except the pattern is only 20 
+ steps long and the driver only goes high on the second and ninth steps.&#160;&#160;The 
+ TMU is auto-armed to take only one sample.&#160;&#160;If the S-line is 
+ not inverted, the TMU will read 500&#160;nsec.&#160;&#160;If it is inverted, 
+ the TMU will start on the falling edge of step two and 'stop' on the rising 
+ edge of step nine to get a reading of 3000&#160;nsec.&#160;&#160;If the 
+ four S-lines have passed so far, the test checks different combinations 
+ of the S-lines with the DRV, RCVL and RCVH outputs.&#160;&#160;For each 
+ TMU to each DPU pin, the setup from the first test is run in the following 
+ combinations: </p>
+
+<ul>
+	
+	<li class="basic">S0 DRV output 
+ to S2 DRV output, </li>
+	
+	<li class="basic">S0 DRV output 
+ to S3 DRV output, </li>
+	
+	<li class="basic">S1 DRV output 
+ to S2 DRV output, </li>
+	
+	<li class="basic">S1 DRV output 
+ to S3 DRV output, </li>
+	
+	<li class="basic">S0 RCVL output 
+ to S2 RCVH output, </li>
+	
+	<li class="basic">S1 RCVH output 
+ to S3 RCVL output, </li>
+	
+	<li class="basic">S0 DRV output 
+ to S1 RCVH output, </li>
+	
+	<li class="basic">S0 RCVL output 
+ to S0 RCVL output, </li>
+	
+	<li class="basic">S1 RCVH output 
+ to S1 RCVH output. </li>
+</ul>
+
+<p>Finally, the test runs the same setup again, but time across DPU pins.&#160;&#160;It connects 
+ the start to the first pin on the DPU board, then the stop to all the 
+ other pins on the DPU board in turn.&#160;&#160;The setup is from pin0 
+ RCVL to pinX RCVH and the expected value is 500&#160;nsec.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_41_digital_integration_test.html">Back to Test 41 - Digital Integration Test</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_41B_QTMU_Crossover_Line_Test.html">Test 41B: QTMU Crossover 
+ Line Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,2566 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>CUSTOMER.BAT Batch File</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>CUSTOMER.BAT Batch File</h1>
+
+<p>&#160;</p>
+
+<p>The CUSTOMER.BAT file is a user-customizable batch file that is called 
+ at various times by the ETS Shell. Here 
+ you can perform customer-specific tasks that are not currently handled 
+ by the ETS Shell. This topic describes the Hooks/Labels in the CUSTOMER.BAT 
+ file and when they are called by the ETS Shell system.</p>
+
+<p>&#160;</p>
+
+<h4><a href="CUSTOMER.BAT_Batch_File.html#Environment_Variables">Environment 
+ Variables</a></h4>
+
+<h4><a href="CUSTOMER.BAT_Batch_File.html#CUSTOMER_BAT_Labels">CUSTOMER.BAT 
+ Labels</a></h4>
+
+<h5><a href="CUSTOMER.BAT_Batch_File.html#Shell_Operations">Shell Operations</a><a 
+ href="CUSTOMER.BAT_Batch_File.html#Datasheet_Operations"><br />
+Datasheet Operations</a><a href="CUSTOMER.BAT_Batch_File.html#Data_Analysis_Operations"><br />
+Data Analysis Operations</a><a href="CUSTOMER.BAT_Batch_File.html#Tester_Maintenance_Operations"><br />
+Tester/Maintenance Operations</a></h5>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+<h2><a name="Environment_Variables"></a>Environment Variables </h2>
+
+<p>The following is a list of ETS Shell environment variables that can 
+ be used from the CUSTOMER.BAT file. Any 
+changes to the environment are lost on completion of ETS Shell's batch file.<br />&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">AUTO_CLR</p></td>
+<td style="width: 450px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable signals the Test Executive to automatically 
+ delete existing datalog files when it tries to open them for writing new 
+ datalog information. If 
+ this switch is <b>not</b> set, then when the test program is started, you are prompted to overwrite an existing datalog file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">CONFIG_DIR</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the directory path to the Project 
+ Directory (usually something like C:\ets\apps\example\).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">CONFIG_ROOT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the application name (such as Example).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">DATA_ROOT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the vector data file 
+ without the file's .VEC extension (such as Example).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">DLOG_ROOT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the datalog file without 
+ the file's extension .STD_? or .LOG (such as TEST_0").</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">DS_ROOT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the data sheet file 
+ without the file's .DS extension (such as RoomTemp).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">DSP_DIR</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the directory where DADiSP is installed 
+ (such as C:\DSP4\).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">DSP_ROOT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the DADiSP Macro file 
+ without the file's .DSP extension (such as FFT_Site1").</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">DUT_SERIAL#</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the DUT serial number (such as 1000"). It is updated 
+ in the environment after the Test Executive returns control to the 
+ Shell.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">ETS_TEMP_DIR</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the temporary directory path name 
+ where the ETS Shell puts temporary files. This 
+ variable is set under the shell Configuration Preferences menu for both 
+ operator and system engineer login privileges. When 
+ logged into the shell in operator mode, the variable contains the operator's 
+ temporary path. When 
+ logged into the shell in system engineer mode, the variable contains the 
+ system engineer's temporary path.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">FAMILY_NAME</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the project's Family Name (such as 
+ Voltage Regulators").</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">LOT#</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the LOT number as entered in the 
+ Shell (such as 135ab3fz0") </p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">OPERATOR_ID</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the Operator ID field entered using 
+ the Shell (such as Valued Eagle Customer).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">OPERDIR</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the path to the Operator Privilege 
+ level's working directory (such as C:\ets\WORK\).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SEC_LVL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the Current Security level for 
+ the Shell. If 
+ SEC_LVL = 0, the Shell is in the Operator Mode. Otherwise, the Shell is 
+ in the System Engineer Mode.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_CPP</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn01.cpp)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_DSP</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn08.dsp)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_DSW</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn09.dsw)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_H</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn02.h)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_PDS</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn10.pds)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_RC</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn03.rc)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SKELETON_RCH</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the skeleton source 
+ file including the file's extension (such as "skeltn04.h)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">STATION_ID</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the Station ID number as entered 
+ by the Shell (such as Station Alpha).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SUBFAM_NAME</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the project's SubFamily Name (such as 
+ 5V).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SUBLOT_NUMBER</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the SUBLOT number as entered in 
+ the Shell (such as 135ab3fz0")</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SYSDICT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the full path name for the System 
+ Dictionary file (such as C:\ets\BIN\SHELL\TEST.INI). The 
+ system dictionary file holds the current configuration for the loaded 
+ Shell application project.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SYSDIR</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the path name to the location of 
+ the ETS Shell programs (such as C:\ets\BIN\SHELL\).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SYSDRIVE</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the Drive letter where the Shell 
+ System files are located (such as C:).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">SYSVER</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the version number for the ETS 
+ Shell System (such as Version 2.12a).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">TEST_NAME</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the project's Test Name (such as ExampleDemo).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">TEST_ROOT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the name of the user's DLL without 
+ the file's .DLL extension (such as Example").</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">TSTR</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">This variable holds the number name of the tester 
+ connected to the computer (such as 1"). Use 
+ this variable to generate encrypted and STDF datalog file names. You 
+ set up this variable outside the ETS Shell system.</p></td></tr>
+</table>
+
+<p style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;">&#160;</p>
+
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="CUSTOMER_BAT_Labels"></a>CUSTOMER.BAT Labels</h2>
+
+<p>The following is a description of the Hooks/Labels in the CUSTOMER.BAT 
+ file and when they are called by the ETS Shell system. In 
+ general, avoid using the batch-command 'exit' to return control to 
+ the caller. Instead, place a 'goto end' at the end of any routines you 
+add.<br />&#160;</p>
+
+<h5><a href="CUSTOMER.BAT_Batch_File.html#Shell_Operations">Shell Operations</a></h5>
+
+<h5><a href="CUSTOMER.BAT_Batch_File.html#Datasheet_Operations">Datasheet 
+ Operations</a></h5>
+
+<h5><a href="CUSTOMER.BAT_Batch_File.html#Data_Analysis_Operations">Data 
+ Analysis Operations</a></h5>
+
+<h5><a href="CUSTOMER.BAT_Batch_File.html#Tester_Maintenance_Operations">Tester/Maintenance 
+ Operations</a></h5>
+
+<p>&#160;</p>
+
+<h4><a name="Shell_Operations"></a>Shell Operations</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 10px;
+				width: 600px;
+				margin-top: 10px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doBACKUP</p></td>
+<td style="width: 450px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The Backup test/application general exit and error 
+ recovery label. Commands 
+ following this label run after the user exits the ETS Project Backup Dialog 
+ Box.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDELETE</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The delete test/application general exit and error 
+ recovery label. Commands 
+ following this label run after the user deletes a Shell Test Project.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doENTER</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">About to enter ETS Shell System. Commands 
+ following this label run after the Shell Login Dialog box is displayed 
+ and just before displaying the Shell main screen.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doEXIT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">About to exit ETS Shell System. Commands 
+ following this label run after the Shell's main window closes and before 
+ the ETS Shell application removes itself from memory. This 
+ label applies to application operations.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doMSDEV</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">About to run MSDEV (or alternate code-development environment). Commands 
+ following this label run just before executing the Developer Studio 
+ editor.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPOSTNEW</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The New Test/Application Configuration Program successfully 
+ executed. Commands 
+ following this label run after the user successfully creates a new test 
+ program.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPOSSEC</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The Shell Security Level has just been changed. No 
+ Shell batch files or system files currently call this label. It 
+ is included in the CUSTOMER.BAT file for backward compatibility with older 
+ Shell revisions.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPOSTSEL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The test/application selector successfully exited. Commands 
+ following this label run when you select a test program from the 
+ Test Selector Dialog Box and before the Shell is actually set up to use 
+ the new application.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPRENEW</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The New Test/Application Configuration program is about 
+ to be executed. Commands 
+ following this label run just before the Test Creation Dialog Box opens.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPRESEC</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The Shell Security Level is about to be changed. No 
+ Shell batch files or system files currently call this label. It 
+ is included in the CUSTOMER.BAT for backward compatibility with older 
+ Shell revisions.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPRESEL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The new test/application selector is about executed. Commands 
+ following this label run just before the Test Selector Dialog Box opens.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doRESEXIT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The Restore test/application general exit and error 
+ recovery label. Commands 
+ following this label run after the user exits the ETS Project Restore 
+ Dialog Box.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doRESPRE</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">A test/application to be restored is about to be selected. Commands 
+ following this label run before the ETS Project Restore Dialog Box opens.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doSELQUIT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">The user quit test/application selector. Commands 
+ following this label run when you click the Cancel button on the Test 
+ Selector Dialog Box.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doTEST</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Test/application may have executed (stand-alone, or 
+ under debugger or development environment). Commands 
+ following this label run when you exit the Developer Studio or 
+ on exiting the Test Executive and returning control to the Shell 
+ (<b>not</b> Developer Studio) </p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doTESTEDT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">A test/application has been reconfigured (file names 
+ have been changed). Commands 
+ following this label run after you exit the Project Edit Dialog 
+ Box.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doTESTSEL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">A new test/application has been selected. Commands 
+ following this label run when the Shell has been set up to use the application 
+ selected from the Test Selector Dialog Box.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4><a name="Datasheet_Operations"></a>Datasheet Operations</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 10px;
+				width: 600px;
+				margin-top: 10px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDLDISP</p></td>
+<td style="width: 450px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Datalog file has been displayed. Commands 
+ following this label run after you view a datalog file and exit 
+ Notepad.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDLFILT</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Filtered datalog file has been created. Commands 
+ following this label run after you run the Datalog Filter program.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDLPRN</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Datalog file has been printed. Commands 
+ following this label run after you print a datalog file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDLSEL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Datalog file has been selected Commands 
+ following this label run after you select a datalog file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDSED</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>DataSheet file has been edited. Commands 
+ following this label run after you edit a DataSheet file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDSSEL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>DataSheet file has been selected. Commands 
+ following this label run after you select a new DataSheet file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDSPRN</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>DataSheet file has been printed. Commands 
+ following this label run after you print a DataSheet file. This 
+ label applies to datalog file operations.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPOSTXFER</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Datalog and summary files have just been sent to another directory. Commands 
+ following this label run after the Test Executive has successfully queued 
+ and directed the Shell to transfer the datalog files.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doPREXFER</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Datalog and summary files are about to be sent to another directory. Commands 
+ following this label run just before the Test Executive queues the datalog 
+ files to the \ets\queued.log directory. It 
+ is not called before the Shell's deferred time interval transfer operation.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doSUMDISP</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Summary information has been displayed. Commands 
+ following this label run after you view the Summary section of a 
+ datalog file and exit notepad.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doSUMPRN</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p>Summary information has been printed. Commands 
+ following this label run after you print the Summary section of 
+ a datalog file.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4><a name="Data_Analysis_Operations"></a>Data Analysis Operations</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 10px;
+				width: 600px;
+				margin-top: 10px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doCORE</p></td>
+<td style="width: 450px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Correlation has been run. Commands 
+ following this label run after running the ETS Correlation program.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDSP</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">DSP environment has been run. Commands 
+ following this label run after exiting the DADiSP program before and returning 
+ to the ETS Shell.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDSPED</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">DSP macro-file has been edited. Commands 
+ following this label run after you edit a DADiSP Macro File.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDSPSEL</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">DSP macro-file has been selected. Commands 
+ following this label run after you select a DADiSP Macro File.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doGFXDISP</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Distribution graphs have been displayed. Commands 
+ following this label run after exiting the DADiSP Histogram Results Viewer 
+ and before returning to the ETS Shell.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doSTDISP</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Datalog statistics have been displayed. Commands 
+ following this label run after Viewing the statistical results in a datalog 
+ file.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4><a name="Tester_Maintenance_Operations"></a>Tester/Maintenance Operations</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-left: 10px;
+				margin-top: 10px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doCAL</p></td>
+<td style="width: 450px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Tester may have been autocalibrated. Commands 
+ following this label run after running the ETS System Auto Calibration 
+ Program.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doCALED</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Tester calibration data may have been changed. Commands 
+ following this label run after running the ETS System Calibration Editor 
+ Program.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doCLI</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Tester debugger has been executed. Commands 
+ following this label run after starting the ETS RAIDE debug environment.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="150">
+<p class="TableTextProto">doDIAG</p></td>
+<td style="width: 450px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 5px;
+			padding-bottom: 5px;"
+	width="450">
+<p class="TableTextProto">Tester diagnostics have executed. Commands 
+ following this label run after running the ETS System Diagnostics Program.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Recognized_File_Types.html">Back to Recognized File Types</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Test_Program_Development/Making_a_Customer_DLL.html">Customer 
+ DLL Files</a></p>
+ 
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

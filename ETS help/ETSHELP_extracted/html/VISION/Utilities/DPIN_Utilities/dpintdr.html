@@ -1,0 +1,880 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dpintdr( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dpintdr" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dpintdr"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dpintdr</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">retval, nLoad;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">LPCTSTR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pPinList, pTDRName;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">nDHi, nDLo, nTarget, nHiLim, nLoLim, nStep;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">retval</span> 
+ = <span class="CodePink">dpintdr</span>(pPinList, pTDRName, <span class="CodeGray">nLoad, nDLevel, nRLevel, nPeriod, nStep</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pPinList</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">pTDRName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">A constant character pointer containing the name to 
+ assign to TDR <br />
+results obtained from this function call.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nLoad</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The type of loading on the pin.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid loading: DPIN_TDR_OPEN.</p></td></tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Default is DPIN_TDR_OPEN.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nDLevel</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The high driver voltage to force.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range: +0.1 V to 7.0 V. <br />
+Default is 2.0 V.<br />
+See Description section below.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nRLevel</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The receiver high voltage level at which to trigger 
+ the comparators when<br />
+detecting the full wave reflection back from the DUT socket.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range: +0.1 V to 7.0 V.<br />
+Default is 1.5 V.<br />
+See Description section below.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nPeriod</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The period of the TDR measurement.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range = 20 ns to 81900 ns.<br />
+Default is 200 ns.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">nStep</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The step size in ns to move the receive strobe while 
+ searching for the <br />
+full wave reflection back from the DUT.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range = 0.1 to nPeriod/16.<br />
+Default is 0.5 ns.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				margin-left: 25px;
+				width: 500px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="500">
+<col style="width: 50px;" />
+<col style="width: 50px;" />
+<col style="width: 350px;" />
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: none;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: none;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Operation successful</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1094</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Invalid pin list</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1438</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Specified TDR name doesn't exist or is invalid</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1438</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Invalid load type</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1111</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Invalid driver high voltage level</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1113</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Driver high level must be greater than the low level</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1114</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Invalid high receiver level</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="50">
+<p class="TableTextRightProto">1116</p></td>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 350px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="350">
+<p class="TableTextProto">Receiver high level must be greater than the low level</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 650px;"
+		cellspacing="0"
+		width="650">
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CDigital_Example::<span class="CodePink">UserInit</span>(void)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">:</p>
+<p class="CodeBlack">:</p>
+<p class="CodeComment">&#160;&#160;&#160;&#160;//////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment25pxIndent">// 
+ TDR the specified pins and apply the TDR offset to the cal data.</p>
+<p class="CodeComment25pxIndent">//</p>
+<p class="Code25pxIndent"><span class="CodePink">dpintdr</span>(&quot;IO8,IO104&quot;, 
+ &quot;SDI_TDR&quot;);</p>
+<p class="CodeBlack">:</p>
+<p class="CodeBlack">:</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodePurple">TRUE</span>;</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.06b</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This
+ utility performs time domain reflectometry (TDR) on pins specified 
+ in <span class="CourierSpan">pPinList</span>. The TDR result is then applied to the path offset 
+ calibration for the specified pins to adjust edge placement based 
+ on additional cable lengths and DUT board geometries. This 
+ utility is primarily used in the <span class="CourierSpan"><span class="CodePink">UserInit</span>()</span> 
+ function. Because the utility runs a pattern, make 
+ sure that the state of the DUT hardware is safe. This is a 
+ DPU-16 only utility and returns fatal errors when called on a DPU-8 
+ equipped test system. The following utilities are affected by the calibration factors generated by <span class="CourierSpan"><span class="CodePink">dpintdr</span>()</span>:</p>
+<ul>
+  <li class="basic"><span class="CourierSpan"><span class="CodePink">dpintimeset</span>()</span></li>
+  <li class="basic"><span class="CourierSpan"><span class="CodePink">dpintiming</span>()</span></li>
+  <li class="basic"><span class="CourierSpan"><span class="CodePink">qtmumt</span>()</span></li>
+  <li class="basic"><span class="CourierSpan"><span class="CodePink">qtmustart</span>()</span></li>
+  <li class="basic"><span class="CourierSpan"><span class="CodePink">qumustop</span>()</span></li>
+</ul>
+<p><span class="CourierSpan">pPinList</span> specifies pins to program. It 
+ can take names assigned in the Vector Editor, grouped pin names created 
+ using the <span class="CourierSpan"><span class="CodePink">dpingroup</span>()</span> 
+utility, as well as a list of digital pin names of the form:</p>
+
+<p class="Code50pxIndent">&quot;IO0, IO1, IO5-IO10&quot;<br />&#160;</p>
+
+<p>The valid keyword for <span class="CourierSpan">name</span> is IO#. Separate digital 
+ pins using commas. Use a hyphen '-' to specify a range of digital 
+ pins. If <span class="CourierSpan">name</span> is DPU_ALL_PINS, then the drive and receive levels 
+ for all pins in the tester are programmed. </p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">pTDRName</span> 
+ specifies a name for the TDR measurement taken by this 
+ utility. You use this name later in the <span class="CourierSpan"><span class="CodePink">dpintdrselect</span>()</span> 
+ utility to set up calibration factors for subsequent pattern runs.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">nLoad</span> 
+ specifies the type of loading on DUT pins on 
+ which the TDR measurement is taken. The DPIN_TDR_OPEN 
+ define specifies that pins specified by <span class="CourierSpan">pPinList</span> 
+ are opened (not terminated) during the TDR measurement. This 
+ parameter is optional and defaults to DPIN_TDR_OPEN.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">nDLevel</span> 
+ is the driver high voltage level that is forced that corresponds 
+ to a '1' or '0' in the digital pattern. The valid range for 
+ driver voltage levels is +7.0 to +0.1 V (for DPU-16 boards). <span class="CourierSpan">nDLevel</span> 
+ must be at least 0.1 V or a fatal error is returned. 
+ <span class="CourierSpan">nDLevel</span> 
+ is optional and defaults to 2.0 V. The low level of the generated 
+ pulse is set to 0 V.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">nRLevel</span> 
+ is the receiver high voltage threshold. This is the 
+ value that this utility uses to determine the pass/fail state of each 
+ pin specified by <span class="CourierSpan">pPinList</span>. A 
+ fatal error is returned if <span class="CourierSpan">nRLevel</span> 
+ is less than 0.1 V or greater than <span class="CourierSpan">nDLevel</span>. This 
+ parameter is optional and defaults to 1.5 V.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">nPeriod</span> 
+ specifies the digital period through which the receive 
+ strobe passes while making a TDR measurement. This parameter 
+ is optional and defaults to 200 ns.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan">nStep</span> 
+ specifies the value to increment the receive strobe 
+ by while performing a TDR measurement. Set it based 
+ on desired measurement resolution and expected path delays. This 
+ parameter is optional and defaults to 0.5 ns. The figure 
+ below shows the use of <span class="CourierSpan">nStep</span>.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Block_Diagrams/Application_Setups/dpintdr_nstep_diagram.png" alt="image" /></p>
+
+<p>&#160;</p>
+
+<h4>TDR METHOD</h4>
+
+<p class="Normal-Indent">This method uses the Master Clock to run a single 
+ step pattern on each DPU in parallel. The master clock is set 
+ to 50 MHz, and an appropriate divider is passed to the <span class="CourierSpan"><span class="CodePink">dpinperiod</span>()</span> 
+ utility based on <span class="CourierSpan">nPeriod</span>. The 
+ steps of this process are as follows:</p>
+
+<ol>
+	
+	<li class="numbered">Set up the 
+ drive and receive high levels to <span class="CourierSpan">nDLevel</span> 
+ and <span class="CourierSpan">nRLevel</span> 
+ respectively.</li>
+	
+	<li class="numbered">Shmoo a single 
+ step pattern using the DPIN_KT format.</li>
+	
+	<li class="numbered">Starting at 
+ 0 ns, step the receive strobe edge by <span class="CourierSpan">nStep</span> 
+ until all pins in <span class="CourierSpan">pPinList</span> 
+ have failed.</li>
+	
+	<li class="numbered">If the receive 
+ strobe reaches <span class="CourierSpan">nPeriod</span> 
+ ns and pins still haven't failed based on <span class="CourierSpan">nLoad</span>, 
+ return a fatal error.</li>
+	
+	<li class="numbered">Cleanup &#8211; restore 
+ Master Clock frequency to pre-TDR state.</li>
+</ol>
+
+<p class="Normal-Indent">The resulting measurement is stored on a per-pin 
+ basis under the <span class="CourierSpan">pTDRName</span> variable. When a TDR name is selected, calibration data 
+ for pins in <span class="CourierSpan">pPinList</span> 
+is modified using the TDR data.</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<p class="NOTE--Text"
+	style="margin-left: 30px;">If the boards are 
+ not calibrated, a utility error is returned</p>
+ 
+<p class="NOTE--Text"
+	style="margin-left: 30px;">This utility runs 
+ a single step pattern and expects either shorted or open pin connections. If 
+ these connections are not present, results are unpredictable.</p>
+
+<p class="NOTE--Text"
+	style="margin-left: 30px;">This utility can 
+ be called for DPU-16 boards only. It returns fatal errors on test systems equipped with DPU-8 boards.</p>
+
+<p class="NOTE--Text"
+	style="margin-left: 30px;">Calling <span class="CourierSpan"><span class="CodePink">dpintdr</span>()</span> 
+ with an existing <span class="CourierSpan">pTDRName</span> 
+ overwrites the old <span class="CourierSpan">pTDRName</span> 
+ values with the results of this run.</p>
+
+<p class="NOTE--Text"
+	style="margin-left: 30px;">Once TDR data 
+ is measured and loaded into the tester, it is used by <a href="../QTMU_Utilities/qtmumt.html"><span class="CourierSpan">qtmumt()</span></a> when measuring the interval time between 
+ <span class="CourierSpan">Start</span> and <span class="CourierSpan">Stop</span> 
+ signals going to QTMU.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Digital_Pin_Unit_DPIN_Utilities.html">Back 
+ to Digital Pin Unit (DPIN) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.1 [2011B GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

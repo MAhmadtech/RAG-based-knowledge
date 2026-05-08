@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Shell Main Screen, The</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<p class="Chapter">Networking</p>
+
+<p>&#160;</p>
+
+<p>This topic describes the networking capability of the ETS Shell and its use in the Operator (production) and System Engineer (development) environments. The ETS Shell can be used to access existing projects on other nodes of the network, as well as to transfer datalog files to other nodes on the network.<br />
+  <br />
+ETS Shell Networking requires mounted drives for project selection and datalog file transfer. A mounted drive is a partition that is mapped to an empty folder on another partition that has been formatted as NTFS. Once a drive has been mounted (using Explorer or other mount drive commands), Shell networking capability depends on permissions set by the drive's owner.</p>
+<p></p>
+<p>&#160;</p>
+<h4><a href="#Network_Proj_Selection">Network Project Selection</a></h4>
+<h4><a href="#Network_DLogFile_Xfer">Network Datalog File Transfer</a></h4>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="Network_Proj_Selection" />Network Project Selection</h3>
+<p>To select a network-based project, click the Select Test button on the main Shell or select Open from the Project menu. Once invoked, the ETS Project Selector window (Figure 1) appears.</p>
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ProjectSelector.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; ETS Project Selector, System Engineer Mode</p>
+</div>
+<p>&#160;</p>
+<p class="NOTEnew">&gt;&gt; NOTE: By default, the Operator privilege level does not have access to this drive selector. A System Engineer must enable operator access to network projects using the <a href="Operator_Settings_Tab.html">Operator Settings tab</a> of the Shell Preferences control panel.</p>
+
+<p>To open a project on the network, use the <strong>Drives:</strong> drop-down list to select the network-mounted drive where the project exists. The list of projects then updates based on the new drive. The selector searches the \ets\apps path on the selected drive to create the project list. If the drive has no \ets\apps path, the pop-up in Figure 2 opens indicating that no projects could be found.</p>
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/NetworkProjectSearchFail.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 2 &#8211; Notification of No Network Projects Found</p>
+</div>
+<p>&#160;</p>
+<p>To select a project from an unmounted network location, click the <strong>Browse</strong> button to mount a new network drive.</p>
+<p>&#160;</p>
+<p>At the Operator privilege, newly selected projects are copied to the local \ets\work directory to eliminate network trafficking and down time. System Engineers operate directly on the project on the mounted drive. (The project is not copied from the remote network node to the local drive.)</p>
+<p>&#160;</p>
+<p>When using the Microsoft Visual Studio&reg; environment, builds, debug sessions, and general editing of the project files are done over the network. This may be slow due to high traffic network nodes. To remedy this situation, you can use Windows&reg; Explorer to copy the entire project folder from the remote mounted drive's \ets\apps directory to the local drive's \ets\apps directory. You must then reselect the project on the local drive. When completed with the editing/debugging, you then move the entire folder from the local drive's \ets\apps directory (using Windows&reg; Explorer) to the remotely mounted drive's \ets\apps directory.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="Network_DLogFile_Xfer"></a>Network Datalog File Transfer</h3>
+<h5><a href="#Network_DLogFileTransfer_Overview">Overview</a></h5>
+<h5><a href="#Init_Xfer_Process">Initiating the Transfer Process</a></h5>
+<h5><a href="#The_Process">Datalog File Transfer Process</a></h5>
+<h5><a href="#Network_DLogFileXfer_Setup">Network Datalog File Transfer Setup</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<h4><a name="Network_DLogFileTransfer_Overview"></a>Overview</h4>
+<p>Datalog files are always created in the local &quot;\ets\work&quot; folder for both the System Engineer and Operator privilege levels. After datalog files are closed, they are transferred to the locations set up on the <a href="Log_File_Transfer_Settings_Tab.html">Log File Settings</a> and <a href="Operator_Settings_Tab.html">Operator Settings</a> tabs of the Shell Preferences control panel. Datalog files are initially created in the local &quot;\ets\work&quot; directory so that data can be captured regardless of network traffic or crashes affecting the contents of the file.</p>
+<p>&#160;</p>
+<p>In System Engineer mode, datalog files can be transferred to both the project folder (the folder containing the source code) and some other folder. The datalog destination directories are set up on the <a href="Log_File_Transfer_Settings_Tab.html">Log File Settings</a> tab of the Shell Preferences control panel and are stored on a per-project basis.</p>
+<p>&#160;</p>
+<p>In Operator mode, datalog files are always transferred to a folder other than the project folder. This folder is set up by a System Engineer using the <a href="Operator_Settings_Tab.html">Operator Settings</a> tab of the Shell Preferences control panel. The Operator mode can also optionally delete the source datalog file from the \ets\work directory. This lets the operator generate a report using the contents of the last file to which data was logged. The datalog destination directories set up on the Operator Settings page override the settings stored on a per-project basis for system engineers when the shell is using Operator mode.</p>
+<p>&#160;</p>
+<p>When sending datalog files to another folder, file name collisions could occur if the file being transferred matches one in the destination directory. The Shell provides several file name collision prevention options. These options are described in the Append Time and Date Stamp to Log File Names and Log File Name Collision Options sections of the <a href="Log_File_Transfer_Settings_Tab.html">Shell Preferences &#8211; Log File Transfer Settings Tab</a> topic.</p>
+<p>&#160;</p>
+<h4><a name="Init_Xfer_Process"></a>Initiating the Transfer Process</h4>
+<p>The datalog file transfer occurs when you exit the Test Executive, change the name of the datalog file through the control panel, and during calls to <a href="../Functions/Datalog_Functions/logsetfilename.html"><span class="CourierSpan">LogSetFileName()</span></a> and <span class="CourierSpan"><a href="../Functions/Datalog_Functions/lognewsublot.html">LogNewSubLot()</a></span>. If the network is down when the files are to be transferred, the files remain in a datalog queue for deferred transfer. If the network is up when the files are to be transferred, all files in the queue, along with the current file, are transferred. ETS defines a network as down if the Shell cannot find the destination directory when the log file transfer is attempted. Therefore, make sure that the logging folder set up on the  <a href="Log_File_Transfer_Settings_Tab.html">Log File Settings</a> or <a href="Operator_Settings_Tab.html">Operator Settings</a> tabs of the Shell Preferences control panel exist, or log files will remain in the queue indefinitely.<br />
+  <br />
+If the network is still down when you exit the Test Executive, the Shell tries to transfer the queued datalog files at user-specified intervals from 1 minute to 8 hours apart. Transfer of datalog files could then happen while you are editing code in the developer or while changing shifts / programs to run, or at other times. The  Shell suspends transfer of queued datalog files while the Test Executive is running to prevent network traffic from affecting test execution times.</p>
+<p>&#160;</p>
+<h4><a name="The_Process"></a>Datalog File Transfer Process</h4>
+<p>The following steps describe what happens when a datalog file is transferred.</p>
+<p class="NOTEnew">NOTE: These steps are performed automatically by the Test Executive program as instructed by the Shell Configuration/Preferences menu options. These steps occur when you exit the Test Executive or the <a href="../Functions/Datalog_Functions/logsetfilename.html"><span class="CourierSpan">LogSetFileName()</span></a> and <span class="CourierSpan"><a href="../Functions/Datalog_Functions/lognewsublot.html">LogNewSubLot()</a></span> functions are called from a test program.</p>
+<ol>
+  <li class="numbered">Call the user batch file &quot;CUSTOMER.BAT&quot; with the <span class="CourierSpan">doPREXFER</span> hook. This step allows you to customize the predatalog transfer process based on individual preferences. Here you can perform pretransfer operations such as logging on to a remote network server (such as a PCNFSD or NIS server).</li>
+  <li class="numbered">In Operator mode, if the &quot;Keep a Local Copy of Datalog File&quot; switch is selected (See the &quot;Operator Settings&quot; section on page -), all datalog files from the local &quot;\ets\work&quot; directory are copied into the local queued directory &quot;\ets\queued.log&quot;. Otherwise, after they are copied to the queued directory, they are deleted from the &quot;\ets\work&quot; directory (optionally using the Windows&reg; Recycle Bin).<br />
+    In System Engineer mode, all datalog files from the local &quot;\ets\work&quot; directory are moved to the local queued directory &quot;\ets\queued.log.&quot; (Moving implies that the original copy no longer exists in the source directory after the operation completes.)</li>
+  <li class="numbered">For each file to be transferred, add an entry to the ETS Shell's datalog file queue in the Windows&reg; XP Registry. The entry contains source and destination file names for each file to be transferred. If the Shell is set up to transfer the datalog files to a directory other than the Project directory and if the Shell Configuration/Preferences switch &quot;Append Time and Date Stamp&quot; is selected, the destination file name entries in the Registry are modified to include their creation time and date stamp.</li>
+  <li class="numbered">Direct the ETS Shell to send all queued files now. The Shell then checks for the existence of the transfer directory. If the transfer path is found, the queued files are then moved from the queued directory to the transfer directory. If during the transfer process a file name collision occurs, the shell acts as directed by collision options under the Configuration/Preferences menu.</li>
+</ol>
+    <p class="NOTEnew">&gt;&gt; NOTE: Datalog transfer does not create the target directory. You must ensure that this directory exists before the transfer begins. If the target directory does not exist or is unavailable (network is down), the files remain in the queue until the queue is either cleared or the directory becomes available.</p>
+<ol start="5">
+<li class="numbered">Call the user batch file &quot;CUSTOMER.BAT&quot; with the <span class="CourierSpan">doPOSTXFER</span> hook. This step allows you to customize the postdatalog transfer process based on individual preferences. Here, you can perform posttransfer operations such as logging off a remote network server (such as a PCNFSD or NIS server).</li>
+</ol>
+<p>&#160;</p>
+<h4><a name="Network_DLogFileXfer_Setup"></a>Network Datalog File Transfer Setup</h4>
+<p>The ETS Shell has two methods for controlling transfer of datalog files: the System Engineer method (local to each project) and the Operator method (global across all projects). System Engineers must set up the datalog file transfer location for the Operator privilege.</p>
+<p>&#160;</p>
+<h5>System Engineer Datalog File Transfer Setup</h5>
+<p>Set up the Network Datalog File Transfer option for system engineers by opening  the <a href="Log_File_Transfer_Settings_Tab.html">Log File Settings</a> tab of the Shell Preferences control panel (using the <em>Configuration &#8211; Shell Preferences</em> menu command from the Shell main screen):</p>
+
+<p>&#160;</p>
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_LogFileSettings_NetworkLogfileSetup.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; System Engineer Network Log File Transfer Setup</p>
+</div>
+<p>&#160;</p>
+<p>To transfer datalog files to another location, check the &quot;Send Log Files to Other Folder&quot; checkbox, enter the logging folder path, and select the other options as required. These settings are saved on a per-project basis. That is, if you select a different project, you must re-enter the logging folder for that project.<br />
+  <br />
+  See the the Shell Preferences &#8211; <a href="Log_File_Transfer_Settings_Tab.html">Log File Settings</a> topic for more on this screen.</p>
+<p>&#160;</p>
+<h5>Operator Log File Transfer Setup</h5>
+<p>Set up the Network Datalog File Transfer option for operators by opening  the <a href="Operator_Settings_Tab.html">Operator Settings</a> tab of the Shell Preferences control panel (using the <em>Configuration &#8211; Shell Preferences</em> menu command from the Shell main screen):</p>
+
+<p>&#160;</p>
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_OperatorSettingsTab_OperatorLogfileTransferSetup.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 4 &#8211; Operator Log File Transfer Setup</p>
+</div>
+<p>&#160;</p>
+<p>In Operator mode, datalog files are always sent to a location other than the local project folder. Changes made on this screen are saved on a global basis; that is, all projects have the same Operator Settings options. Make sure to set up both the Logging Folder path as well as the Operator Project Selection Drive, if you want other values than the defaults.</p>
+<p>&#160;</p>
+<h5>Datalog Transfer Notes</h5>
+<ul>
+  <li class="basic">The logging folder path must exist and include a network mounted drive letter.</li>
+  <li class="basic">Avoid using the &quot;\ets\work&quot; directory as the transfer target because The Operator mode erases the &quot;\ets\work&quot; directory while selecting test projects.</li>
+  <li class="basic">Keep a Copy in Project Folder: This option is for the Operator datalog Transfer setup only. When selected, this option keeps a copy of the transferred datalog file in the local &quot;\ets\work&quot; directory. When not selected, datalog files in the &quot;\ets\work&quot; directory are deleted (optionally using the recycle bin).</li>
+  <li class="basic">Append Time and Date Stamp: When selected, appends the file's creation time and date stamp as follows: &lt;filename&gt;_ETShms_mdy where the hms is the hour, minute, and second of the file creation, and mdy is the month, day and 4-digit year of the file creation.</li>
+</ul>
+<p>&#160;</p>
+    <h5>Managing the Datalog File Queue</h5>
+  <p>The ETS Shell provides a number of options for customizing the datalog file queue. To set up Datalog file queue options, open the <a href="Queue_Settings_Tab.html">Queue Settings</a> tab of the Shell Preferences control panel (using the <em>Configuration &#8211; Shell Preferences</em> menu command from the Shell main screen):</p>
+  
+  <p>&#160;</p>
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_QueueSettings_Networked.png" alt="image" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 5 &#8211; Queue Settings Tab</p>
+</div>
+    <p>&#160;</p>
+    <p>System Engineers can use this tab to view the contents of the datalog queue and to try to resolve queue backup issues. The queue list shows the source and destination file names, as well as the number of transmission attempts. After resolving destination conflicts (verifying that the destination directory exists or the network returns to the up state), the System Engineer can instantly try to send the queued items. Use the <strong>Empty Queue</strong> button to erase the files from the queue list and remove them from the local &quot;\ets\queued.log&quot; directory (optionally using the Windows&reg; Recycle Bin).<br />
+      <br />
+      System Engineers can also change the interval at which the Shell retries the transfer process (from 1 minute to 8-hour intervals). To prevent fluctuations in test time due to the file transfer process, this transfer delay is suspended when the Shell detects the Test Executive process running in the system. Also, the System Engineer can set a queue warning limit, which sends warning messages to the ETS Message Handler when the number of files in the queue is greater than the limit.</p>
+
+<p></p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Shell.html">Back to Shell Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Recognized_File_Types.html">Recognized File Types</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [EV 2014B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

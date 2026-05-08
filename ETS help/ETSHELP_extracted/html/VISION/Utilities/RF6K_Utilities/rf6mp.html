@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf6mp( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf6mp" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf6mp"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf6mp</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">double&#160;&#160;&#160;&#160;<span class="CodePink">rf6mp</span>() retval;</p>
+
+<p class="CodeBlack">int&#160;&#160;&#160;&#160;&#160;&#160; procmode, startbin, 
+ stopbin, format, listStep, start, points;</p>
+
+<p class="CodeBlack">char&#160;&#160;&#160;&#160;&#160; *srcDataName, *dstDataName;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">retval</span> 
+ = <span class="CodePink">rf6mp</span>(srcDataName, dstDataName, 
+ procmode, startbin, stopbin, format, listStep = -1, start = 0, points = 0);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table
+		width="100%"
+		cellspacing="0"
+		style="width: 100%; border-spacing: 0px;
+		border-spacing: 0px;">
+  <col style="width: 20.0%;">
+  <col style="width: 6.5%;">
+  <col style="width: 73.5%;">
+  <tr valign="top">
+    <td
+	width="15%" colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack"><span class="CourierSpan">srcDataName</span></p></td>
+    <td colspan="2"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Address of a string of the &quot;work area&quot; specified by <a href="../Data_Analysis_Utilities/namearray.html"><span class="CourierSpan">namearray( )</span></a>.<br />&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td
+	width="15%" colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">dstDataName</p></td>
+    <td colspan="2"
+	rowspan="1" style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Address 
+ of a string of the work area produced by the internal DSP 
+ routines.<br />&#160;</p></td>
+    
+  </tr>
+  <tr valign="top">
+    <td
+	width="15%" colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">procmode</p></td>
+    
+    <td colspan="2"
+	rowspan="1"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Specifies the processing mode of the baseband signal. Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td
+	width="6%" colspan="1"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td
+	width="79%" colspan="1"
+	style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p>RF6_RMS = 0</p>
+      <p> RF6_FFT = 1</p>
+      <p> RF6_FFT_NOP 2<br />&#160;</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="2"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">When <span class="CourierSpan">procmode</span> is RF6_RMS, 
+ the routine calculates and returns the RMS value of the acquired signal.<br />&#160;</p>     
+      <p class="TableTextProto">When <span class="CourierSpan">procmode</span> 
+        is RF6_FFT, the routine runs an FFT using the <span class="CourierSpan"><a href="../Data_Analysis_Utilities/dspspectrum.html">dspspectrum()</a></span> utility and returns the integrated power from <span class="CourierSpan">startbin</span> 
+        to <span class="CourierSpan">stopbin</span>.<br />&#160;</p> <p class="TableTextProto">When <span class="CourierSpan">procmode</span> 
+        is RF6_FFT_NOP, the routine behaves the same way as RF6_FFT but does not 
+        run <span class="CourierSpan"><span class="CodePink">dspspectrum</span>()</span>, 
+        allowing retrieval of results from different regions of the spectrum 
+        without the additional run time of <span class="CourierSpan"><span class="CodePink">dspspectrum</span>()</span>. For this 
+        to work correctly, you must acquire the data, call <span class="CourierSpan">namearray()</span>, 
+        and call <span class="CourierSpan">rf6mp()</span> with RF6_FFT the first time, then use RF6_FFT_NOP for subsequent runs 
+    on the same acquired data.<br />&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">startbin,</p>    <p class="CodeBlack">stopbin</p></td>
+    <td colspan="2"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">When <span class="CourierSpan">procmode</span> 
+ is RF6_FFT, <span class="CourierSpan">startbin</span>, 
+ and <span class="CourierSpan">stopbin</span> specify 
+ the <b><u>zero-based</u></b> range of bins that is used to calculate 
+ the results.<br />&#160;</p>      
+    <p class="TableTextProto">Valid values are 0 to half the number of digitized points. Setting both <span class="CourierSpan">startbin</span> 
+ and <span class="CourierSpan">stopbin</span> to -1 selects 
+ the fundamental bin of the input signal spectrum.<br />&#160;</p></td>
+</tr>
+  
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">format</p></td>
+    <td colspan="2"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Specifies the return format. Valid values are as follows:
+    </p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">&#160;</p></td>
+    <td colspan="1"
+	style="width: 73.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;">
+      <p>RF6_LOGMAG = 0 [dBm]</p>
+      <p>RF6_LINMAG = 1 [V RMS]<br />&#160;</p>
+  </td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">listStep</p></td>
+    <td colspan="2"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The list mode step number. This optional parameter is valid only when this function is called to measure power during list mode operations. For nonlist operation, default value of -1 is used.</p>
+    <p class="TableTextProto"> Valid range for list mode operation is 1 to the total number of steps in the current list.<br />&#160;</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">start</p></td>
+    <td colspan="2"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The sample point to use for the first point to start the spectrum.<br />
+This parameter is valid for list mode operations only. It is ignored for nonlist mode.<br />&#160;</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1" class="Code"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="CodeBlack">points</p></td>
+    <td colspan="2"
+	style="width: 6.5%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"> <p class="TableTextProto">The number of points to use for the spectrum.</p>
+      <p class="TableTextProto"> Valid values for list mode operation are: 64, 128, 256, 512, 1024, 2048, 4096, 
+      8192, 16384, 32768, and 65536.</p>
+      <p class="TableTextProto"> This parameter is ignored in nonlist mode.<br />&#160;</p>
+   </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">retval</span>:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ The measured power. For group measurements, the value is from the 
+ first RF port in the group.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeComment">// Set up and measure the RF power on port 0, using 
+ the 5 MHz LP filter </p>
+<p class="CodeComment">// and -10 dBm range. QHSU pin 0 is used to 
+ digitize the IF signal:</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">measPower</span><span 
+ style="color: #000000;">;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">double</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">mclk</span><span 
+ style="color: #000000;"> = 25.0;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">int</span><span style="color: #000000;">&#160;&#160;&#160; 
+ </span><span class="CodeGray">clockRatio</span><span style="color: #000000;"> 
+ = 25;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">double</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">qhsuSampleFreq</span><span 
+ style="color: #000000;"> = 15.0;</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">rf6setmeasfreq</span><span 
+ style="color: #000000;">(4500.0, </span><span class="CodePurple">RF6_5MHZ_LP</span><span 
+ style="color: #000000;"> , 10.0, 4096);</span></p>
+<p class="CodeBlack"><span class="CodePink">rf6setmeasrange</span><span 
+ style="color: #000000;">(0, -10);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set up the MCU and QHSU for digitizing:</p>
+<p class="CodeBlack"><span class="CodePink">mcusetref</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_EXTERNAL</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_MAIN</span><span 
+ style="color: #000000;">, </span><span class="CodeGray">mclk</span><span 
+ style="color: #000000;">); </span></p>
+<p class="CodeBlack"><span class="CodePink">mcuclksource</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CLKA</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_MAIN</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CH15</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_GATE</span><span 
+ style="color: #000000;">, </span><span class="CodeGray">clockRatio</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_CLKA</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_TRIGNORMAL</span><span 
+ style="color: #000000;">, 0.0);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CH15</span><span 
+ style="color: #000000;">, </span><span style="color: #000077;">"RF6 DIGITIZER SEQ"</span><span style="color: #000000;">, </span><span 
+ style="color: #000077;">"CLEAR, 100 OFF, 1 ON"</span><span style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CH15</span><span 
+ style="color: #000000;">, </span><span style="color: #000077;">"QHSU0"</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"
+	style="text-indent: -81.0pt; margin-left: 156px;">
+<span class="CodePink">qhsumeasureset</span>(0, QHSU_HISPEED_14BIT_RF6, <span class="CodePurple">QHSU_1V</span>, QHSU_MEA_5MHZ, <span class="CodePurple">QHSU_PLUS_NEG_TERM</span>, 0.0);</p>
+<p class="CodeBlack"><span class="CodePink">qhsumeasgate</span><span 
+ style="color: #000000;">(0, 4096);</span></p>
+<p class="CodeBlack"><span class="CodePink">qhsuclocksource</span><span 
+ style="color: #000000;">(0, </span><span class="CodePurple">QHSU_DDS</span><span 
+ style="color: #000000;">, </span><span class="CodeGray">qhsuSampleFreq</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Digitize:</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span><span 
+ style="color: #000000;">(</span><span style="color: #000077;">"RF6 
+ DIGITIZER SEQ"</span><span style="color: #000000;">, </span><span class="CodePurple">MCU_NODIGITAL</span><span style="color: #000000;">, 
+ 1);</span></p>
+<p class="CodeBlack"><span class="CodePink">namearray</span><span 
+ style="color: #000000;">( </span><span style="color: #000077;">RF6MEASDATA"</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">NAMEARRAY_QHSUADC_DSP</span><span 
+ style="color: #000000;">, 0, 1);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Measure power at the fundamental bin:</p>
+<p class="CodeBlack"><span class="CodeGray">measPower</span><span 
+ style="color: #000000;"> = </span><span class="CodePink">rf6mp</span><span 
+ style="color: #000000;">(</span><span style="color: #000077;">"RF6MEASDATA"</span><span 
+ style="color: #000000;">, </span><span style="color: #000077;">"RF6FFT_DATA"</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">RF6_FFT</span><span 
+ style="color: #000000;">, -1, -1,</span> <span class="CodePurple">RF6_LOGMAG</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<p class="CodeComment">// Assuming RF6 Measure ports 0-4 are physically connected 
+ to QHSU pins 0-4...</p>
+<p class="CodeComment">// Set up and measure the RF power on Group ports 
+ 0-4, using the 5 MHz LP</p>
+<p class="CodeComment">// filter and -10 dBm range.&#160; </p>
+<p class="CodeBlack"><span class="CodeBlue">#define </span><span class="CodePurple">QHSU_GP</span><span style="color: #000000;"> 1000</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define </span><span class="CodePurple">RFM_GP</span><span style="color: #000000;">&#160;&#160; 
+ 2000</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define </span><span class="CodePurple">NUM_SITES</span><span style="color: #000000;"> 
+ 4</span></p>
+<p class="CodeBlack"><span class="CodeBlue">double</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">mclk</span><span 
+ style="color: #000000;"> = 25.0;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">int</span><span style="color: #000000;">&#160;&#160;&#160; 
+ </span><span class="CodeGray">clockRatio</span><span style="color: #000000;"> 
+ = 25;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">double</span><span 
+ style="color: #000000;"> </span><span class="CodeGray">qhsuSampleFreq</span><span 
+ style="color: #000000;"> = 15.0;</span></p>
+<p class="CodeBlack"><span style="color: #000000;">RESULTS_STR </span><span class="CodeGray">results</span><span style="color: #000000;">[</span><span class="CodePurple">NUM_SITES</span><span style="color: #000000;">];</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">rf6setmeasfreq</span><span 
+ style="color: #000000;">(4500.0, </span><span class="CodePurple">RF6_5MHZ_LP</span><span 
+ style="color: #000000;">, 10.0, 4096);</span></p>
+<p class="CodeBlack"><span class="CodePink">rf6setmeasrange</span><span class="CodePurple">RFM_GP</span><span 
+ style="color: #000000;">, -10);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set up the MCU and QHSU for digitizing:</p>
+<p class="CodeBlack"><span class="CodePink">mcusetref</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_EXTERNAL</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_MAIN</span><span 
+ style="color: #000000;">, </span><span class="CodeGray">mclk</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcuclksource</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CLKA</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_MAIN</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CH15</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_GATE</span><span 
+ style="color: #000000;">, </span><span class="CodeGray">clockRatio</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_CLKA</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">MCU_TRIGNORMAL</span><span 
+ style="color: #000000;">, 0.0);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CH15</span><span 
+ style="color: #000000;"> , </span><span style="color: #000077;">"RF6 
+ DIGITIZER SEQ"</span><span style="color: #000000;">, </span><span 
+ style="color: #000077;">"CLEAR, 100 OFF, 1 ON"</span><span style="color: #000000;">);</span></p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">MCU_CH15</span><span 
+ style="color: #000000;">, </span><span style="color: #000077;">"GROUP%d"</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">QHSU_GP</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"
+	style="margin-left: 1.5in; text-indent: -1.0in;"><span class="CodePink">qhsumeasureset</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">QHSU_GP</span><span 
+ style="color: #000000;">, QHSU_HISPEED_14BIT_RF6, </span><span class="CodePurple">QHSU_1V</span><span 
+ style="color: #000000;">, QHSU_MEA_5MHZ, </span><span class="CodePurple">QHSU_PLUS_NEG_TERM</span><span 
+ style="color: #000000;">, 0.0 );</span></p>
+<p class="CodeBlack"><span class="CodePink">qhsumeasgate</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">QHSU_GP</span><span 
+ style="color: #000000;">, 4096);</span></p>
+<p class="CodeBlack"><span class="CodePink">qhsuclocksource</span><span 
+ style="color: #000000;">(</span><span class="CodePurple">QHSU_GP</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">QHSU_DDS</span><span 
+ style="color: #000000;">, </span><span class="CodeGray">qhsuSampleFreq</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Digitize:</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span><span 
+ style="color: #000000;">(</span><span style="color: #000077;">"RF6 
+ DIGITIZER SEQ"</span><span style="color: #000000;">, </span><span class="CodePurple">MCU_NODIGITAL</span><span style="color: #000000;">, 
+ 1);</span></p>
+<p class="CodeBlack"><span class="CodePink">namearray</span><span 
+ style="color: #000000;">(</span><span style="color: #000077;">"RF6MEASDATA"</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">NAMEARRAY_QHSUADC_DSP</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">QHSU_GP</span><span 
+ style="color: #000000;">, 1);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Measure power at the fundamental bin:</p>
+<p class="CodeBlack"><span class="CodePink">rf6mp</span><span 
+ style="color: #000000;">(</span><span style="color: #000077;">"RF6MEASDATA"</span><span 
+ style="color: #000000;">, </span><span style="color: #000077;">"RF6FFT_DATA"</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">RF6_FFT</span><span 
+ style="color: #000000;">, -1, -1, </span><span class="CodePurple">RF6_LOGMAG</span><span 
+ style="color: #000000;">);</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get results:</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span><span 
+ style="color: #000000;">(</span><span class="CodeGray">results</span><span 
+ style="color: #000000;">, </span><span class="CodePurple">NUM_SITES</span><span 
+ style="color: #000000;">);</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility 
+ calls the DSP routines necessary to convert digitized data to 
+ an RF power level at the specified port or group of ports. It returns 
+ the power for the first port in the group. You can obtain results for the other 
+ ports in the group by calling the <span class="CourierSpan"><a href="../MS_Group_Utilities/groupgetresults.html">groupgetresults( )</a></span> 
+ utility.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000_Utilities.html">Back to RF-6000 Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

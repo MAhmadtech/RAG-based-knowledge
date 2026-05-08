@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 11G: Sine Wave Force/Digitize Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 11G: Sine Wave Force/Digitize Test</h2>
+
+<p>&#160;</p>
+
+<p>This test forces and digitizes a sine wave.&#160;&#160;It 
+ tests the AWG for forcing an arbitrary function.&#160;&#160;This 
+ test loads a sine wave into the AWG module's RAM and forces it out as 
+ current and voltage waveforms.&#160;&#160;The 
+ routine digitizes the output sine waveform and compares it to the one 
+ it forced.<br />
+<br />
+The voltage tests calculate a buffer of 4096 values from the function equation:</p>
+
+<p class="Normal-Indent">FSS 2000: 30 * sin(x * PI / 180) (x = 0 to 4096)<br />
+FSS 2010: 10 * sin(x * PI / 180) (x = 0 to 4096)</p>
+
+<p>The FSS is put into either the DRV or FV mode and the buffer is loaded 
+ into the AWG RAM.&#160;&#160;The 
+ FSS is then set to digitize voltage with no divide ratio (1), and the 
+ pattern is run at different frequencies.<br />
+<br />
+The current test calculates a buffer of 4096 values from the function equation:</p>
+
+<p class="Normal-Indent">100 * sin(x * PI / 180) (x = 0 to 4096)</p>
+
+<p>The FSS is put into FI mode and the buffer is loaded into the AWG RAM.&#160;&#160;The FSS 
+ is then set to digitize voltage with no divide ratio (1), and the internal 
+ 100&#160;&#937; resistor is switched in.&#160;&#160;The 
+ pattern is run at different frequencies.</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h5>Level 1 : DRV mode, '4096' pattern, 100&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data.</h5>
+
+<ul>
+  <li class="basic">FV mode, '4096' pattern, 20&#160;kHz, <span class="CourierSpan">blockread()</span> used to read data.</li>
+	
+	<li class="basic">FI 
+ mode, '4096' pattern, 20&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data for the FSS-2000.</li>
+	
+	<li class="basic">FI 
+ mode, '1000' pattern, 1&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data for the FSS-2010.</li>
+</ul>
+
+<h5>Level 2 : In addition to Level 1 tests</h5>
+
+<ul>
+	
+	<li class="basic">DRV 
+ mode, '1024' pattern, 10&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data.</li>
+	
+	<li class="basic">FV 
+ mode, '1024' pattern, 10&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data.</li>
+</ul>
+
+<h5>Level 3 : In addition to Level 1 and 2 tests </h5>
+
+<ul>
+	
+	<li class="basic">DRV 
+ mode, '4096' pattern, 100&#160;kHz, <span class="CourierSpan">blockread(-1)</span> 
+ used to read.</li>
+	
+	<li class="basic">DRV 
+ mode, '4096' pattern, 100&#160;kHz, <span class="CourierSpan">fssdataread(-1)</span> 
+ used to read.</li>
+	
+	<li class="basic">DRV 
+ mode, '4096' pattern, 100&#160;kHz, <span class="CourierSpan">fssadcread()</span> 
+ used to read data.</li>
+	
+	<li class="basic">DRV 
+ mode, '100 'pattern, 1&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data.</li>
+	
+	<li class="basic">FV 
+ mode, '100' pattern, 1&#160;kHz, <span class="CourierSpan">blockread()</span> 
+ used to read data.</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11_Floating_Signal_Source_Boards_FSS.html">Back to Test 11 - Floating Signal Source Boards (FSS)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11H_Voltage_Clamp_Test.html">Test 11H: Voltage Clamp Test</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

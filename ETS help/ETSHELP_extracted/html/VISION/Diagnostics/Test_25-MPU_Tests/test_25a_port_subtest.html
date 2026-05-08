@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 25A: Port Subtest</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 25A: Port Subtest</h2>
+
+<p>&#160;</p>
+
+<p>This test has four parts. </p>
+
+<h6>Parts 1 &amp; 2</h6>
+
+<p class="Normal-Indent">The first two parts test the PLDs by marching a 
+ '1 through 0s' in all ports, and marching a '0 through 1s' in selected 
+ ports.&#160;&#160;Since all digital logic on the MPU is in the PLDs (with 
+ the exception of digital logic on other modules such as ISO-COMM), if 
+ the first two sections of the port test pass, all of the bits internal 
+ to the PLDs can be set and reset.&#160;&#160;This does not guarantee the 
+ PLDs are OK, but it goes a long way to that end.&#160;&#160;It also suggests 
+ the 16-bit ISO-COMM data bus, address, and control lines are working.&#160;&#160;This 
+ is important since it means the databus is probably intact to other modules, 
+ and not stuck high or low on any bit.<br />
+<br />
+If the port test fails everything, suspect the PLDs and ISO-COMM modules.&#160;&#160;Make sure 
+ they are seated, and then try swapping them out (remember to reprogram 
+ the PLDs).</p>
+
+<p class="NOTE--Text">NOTE: One PLD is associated with the high order data 
+ bus (D15-D8) while the other is associated with the low order data bus 
+ (D7-D0).</p>
+
+<p class="Normal-Indent">If a specific failure occurs on either of the first 
+ two port tests, use the CLI to set up a loop at the failing port address 
+ that sets the port to the expected data (reported by the MPU diagnostic) 
+ and then back to zero, and scope the data lines.&#160;&#160;If the data 
+ lines look ok, scope the address lines and other control lines.<br />
+<br />
+The port tests are Level 1 tests.</p>
+
+<h6>Parts 2 &amp; 3</h6>
+
+<p class="Normal-Indent">The other two ports test the AWG RAM in a manner 
+ very similar to the FSS test.&#160;&#160;A failure on either of these 
+ tests implies a bad connection to the AWG or a faulty AWG module.<br />
+<br />
+On Level 3 an auto-increment RAM test is done in addition to the port test.&#160;&#160;All 4096 
+ addresses of the RAM are first tested with a 'marching 1s' pattern, then 
+ with a 'marching 0s' pattern, and finally with a 'AAAA 5555' pattern.&#160;&#160;In addition, 
+ a manual-increment RAM test is done in addition to other tests.&#160;&#160;It 
+ starts somewhere within the address space of the RAM and tests 1024 addresses 
+ with a 'AAAA 5555' pattern, manually writing a new address each time.<br />
+<br />
+The AWG RAM tests are Level 3 tests.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_25_medium_power_unit_mpu.html">Back to Test 25 - Medium Power Unit (MPU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_25B_FIFO_Subtest.html">Test 25B: FIFO Subtest</a></p>
+
+<p>&#160;</p>  
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

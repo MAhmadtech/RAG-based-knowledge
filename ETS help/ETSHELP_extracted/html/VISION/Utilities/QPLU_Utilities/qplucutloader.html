@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplucutloader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplucutloader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplucutloader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+.style1 {font-family: "Courier New", Courier, monospace}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span style="color:fuchsia">qplucutloader</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+  <col style="width: 175px;" />
+  <col style="width: 450px;" />
+  <tr valign="top">
+    <td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175"><p class="CodeBlack">int</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450"><p class="CodeBlack"><span class="CodePink">qplucutloader</span>() ret, pin, size, DutType, range;</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175"><p class="CodeBlack">LPCTSTR</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"><p class="CodeBlack">name;</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175"><p class="CodeBlack">QPLU_CUT_TABLE</p></td>
+    <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450"><p class="CodeBlack">*table;</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qplucutloader</span>(<span class="CodeGray">pin</span>, <span class="CodeGray">name</span>, 
+ DutType, <span class="CodeGray">table</span>, <span class="CodeGray">size</span>, 
+<span class="CodeGray">range</span>);<br />&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto"><span class="CourierSpan">pin</span></p></td>
+    <td colspan="2" style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">The QPLU pin to program.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto"></p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="500"><p class="TableTextProto">Valid range is 0 &#8211; 1023, or 1024 &#8211; 32767 for groups of pins.<br />
+      -1 sets all QPLU pins.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="500"><p class="TableTextProto"></p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto"><span class="CourierSpan">name</span></p></td>
+    <td colspan="2" style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">The name to assign to the CUT table.<br />
+    <span class="Util-Text">This is the name that is supplied to <span class="CourierSpan"><span class="CodePink">qplucutselect</span>()</span>.</span></p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="500"><p class="TableTextProto">This string is limited to 10 characters. Additional characters are 
+ truncated.<br />
+An empty string (&quot;&quot;) is accepted if <span class="CourierSpan">DutType</span> is set to QPLU_CLEAR.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"></p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"><span class="CourierSpan">DutType</span></p></td>
+    <td colspan="2" style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">The DUT type to be used with the CUT table.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">Valid values are as follows:</p>   
+      <p class="TableText25pxIndentProto">QPLU_CLEAR = -1<br />
+  QPLU_ADC = 0<br />
+  QPLU_DAC = 1</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"></p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"><span class="CourierSpan">table</span></p></td>
+    <td colspan="2" style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">A pointer to the array of structures that holds the codes of interest.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">NULL is accepted if <span class="CourierSpan">DutType</span> is set to QPLU_CLEAR.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"></p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"><span class="CourierSpan">size</span></p></td>
+    <td colspan="2" style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">The number of elements in the <span class="CourierSpan">table</span> array.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">Valid range is 0 &#8211; 65536.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto"></p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto"><span class="CourierSpan">range</span></p></td>
+    <td colspan="2" style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">The value to which the Dither DAC was programmed.</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150"><p class="TableTextProto"></p></td>
+    <td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">&#160;</td>
+    <td style="width: 500px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="500"><p class="TableTextProto">Valid values are as follows:</p>   
+      <p class="TableText25pxIndentProto">QPLU_12MV<br />
+  QPLU_120MV<br />
+  QPLU_1p2V</p>      
+    <p class="TableTextProto">This is an optional parameter (default = QPLU_120MV).</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table style="background-color: #ffffff;
+				margin-left: 25px;
+				border-collapse: collapse;">
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1662</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Specified QPLU pin is not in test system.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1663</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid QPLU pin or group number.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1667</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">DutType</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1704</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid CUT <span class="CourierSpan">name</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1705</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid CUT <span class="CourierSpan">size</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1689</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Invalid dither <span class="CourierSpan">range</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1784</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Error loading CUT into DSP memory.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextRightProto">1785</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="300">
+<p class="TableTextProto">Error clearing CUT from DSP memory.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 700px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="700">
+  <col style="width: 100%;" />
+  <tr valign="top">
+    <td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+    <p class="CodeComment">// Test Function: Test1</p>
+    <p class="CodeBlack">QPLU_CUT_TABLE <span class="CodeGray">Codes</span>[TABLESIZE+<span class="CodeRed">1</span>];</p>
+    <p class="CodeBlack">BOOL CExample::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> <span class="CodeGray">i</span> = <span class="CodeRed">0</span>; <span class="CodeGray">i</span> &lt; <span class="CodeRed">128</span>; <span class="CodeGray">i</span>++)</p>
+      <p class="Code25pxIndent">{</p>
+      <p class="CodeComment50pxIndent">// Create a twos complement 16 bit code list from 0xffc0 to 0x0040</p>
+      <p class="Code50pxIndent"><span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].DUTCode 
+      = (<span class="CodeBlue">signed</span> <span class="CodeBlue">short</span>)(<span class="CodeRed">0xffc0</span> + (<span class="CodeGray">i</span>));</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">ADCSign</span> = (<span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].DUTCode 
+      &gt;&gt; <span class="CodeRed">15</span>) &amp; <span class="CodeRed">1</span>;</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">double</span> <span class="CodeGray">ADCCode</span> = (<span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].DUTCode 
+        &amp; <span class="CodeRed">0x7fff</span>) / pow(<span class="CodeRed">2</span>.<span class="CodeRed">0</span>, <span class="CodeRed">15</span>);<br />
+  &#160;</p>
+      <p class="CodeComment50pxIndent">// 4.096 is the DUT reference voltage</p>
+      <p class="Code50pxIndent"><span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].PedestalVoltage 
+        = (-<span class="CodeRed">4</span>.<span class="CodeRed">096</span> * <span class="CodeGray">ADCSign</span>) 
+          + (<span class="CodeGray">ADCCode</span> * <span class="CodeRed">4</span>.<span class="CodeRed">096</span>);</p>
+      <p class="Code25pxIndent">}<br /></p>
+      <p class="Code25pxIndent"><span class="CodePink">qplucutloader</span>(<span class="CodeRed">0</span>, 
+          <span class="CodePurple">"DNL"</span>, QPLU_ADC, <span class="CodeGray">Codes</span>, <span class="CodeRed">128</span>, QPLU_120MV);<br />
+      </p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 700px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="700">
+  <col style="width: 100%;" />
+  <tr valign="top">
+    <td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%"><p class="CodeComment">// Test Function: Test1</p>
+      <p class="CodeBlack">QPLU_CUT_TABLE <span class="CodeGray">Codes</span>[TABLESIZE+<span class="CodeRed">1</span>];</p>
+      <p class="CodeBlack">BOOL CExample::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent">.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> <span class="CodeGray">i</span> = <span class="CodeRed">0</span>; <span class="CodeGray">i</span> &lt; <span class="CodeRed">128</span>;<span class="CodeGray">i</span>++)</p>
+      <p class="Code25pxIndent">{</p>
+      <p class="CodeComment50pxIndent">// Create a twos complement 16 bit code list from 0xffc0 to 0x0040</p>
+      <p class="Code50pxIndent"><span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].DUTCode 
+        = (<span class="CodeBlue">signed</span> <span class="CodeBlue">short</span>)(<span class="CodeRed">0xffc0</span> + (<span class="CodeGray">i</span>));</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">ADCSign</span> =(<span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].DUTCode 
+        &gt;&gt; <span class="CodeRed">15</span>) &amp; <span class="CodeRed">1</span>;</p>
+      <p class="Code50pxIndent"><span class="CodeBlue">double</span> <span class="CodeGray">ADCCode</span> = (<span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].DUTCode 
+        &amp; <span class="CodeRed">0x7fff</span>) / pow(<span class="CodeRed">2</span>.<span class="CodeRed">0</span>, <span class="CodeRed">15</span>);<br />
+  &#160;</p>
+      <p class="CodeComment50pxIndent">// 4.096 is the DUT reference voltage</p>
+      <p class="Code50pxIndent"><span class="CodeGray">Codes</span>[<span class="CodeGray">i</span>].PedestalVoltage 
+        = (-<span class="CodeRed">4</span>.<span class="CodeRed">096</span> * <span class="CodeGray">ADCSign</span>) 
+      + (<span class="CodeGray">ADCCode</span> * <span class="CodeRed">4</span>.<span class="CodeRed">096</span>);</p>
+      <p class="Code25pxIndent">}</p>
+      <p class="Code25pxIndent">&#160;</p>
+      <p class="Code25pxIndent"><span class="CodePink">groupset</span>(GP_QPLU, <span class="CodeBrick">"GP_QPLU"</span>, <span class="CodeBrick">"QPLU%d, 
+        QPLU%d, QPLU%d, QPLU%d"</span>, QPLU_S1, QPLU_S2, QPLU_S3, QPLU_S4);</p>
+      <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE1</span>, 
+        "QPLU%d", QPLU_S1);</p>
+      <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE2</span>, 
+        "QPLU%d", QPLU_S2);</p>
+      <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE3</span>, 
+        "QPLU%d", QPLU_S3);</p>
+      <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE4</span>, 
+        "QPLU%d", QPLU_S4);</p>
+      <p class="Code25pxIndent"><span class="CodePink">qplucutloader</span>(GP_QPLU, "DNL", QPLU_ADC, <span class="CodeGray">Codes</span>, <span class="CodeRed">128</span>, QPLU_120MV );</p>
+      <p class="CodeBlack">&#160;</p>
+      <p class="Code25pxIndent"> TRUE;</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+
+<p>In this example, a code list for a 16-bit, twos complement DUT is generated. A total of 128 codes are generated from 0xffc0 to 0x0040. 
+ The pedestal voltage is calculated, and then the <span class="CourierSpan">code[]</span> 
+ array is CUT-loaded into the DSP for ADC testing. The name of the 
+ CUT table in this case is &quot;DNL&quot;.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility loads a Code Under Test (CUT) table for a specified QPLU 
+ pin. The CUT table is automatically stored as DSP work areas on 
+ the DPU-16 board that is associated with each QPLU pin.</p>
+
+<p>&#160;</p>
+
+<p>If the <span class="CourierSpan">pin</span> parameter 
+ is in the range of 0 &#8211; 1023, a single QPLU pin is programmed. If <span class="CourierSpan">pin</span> 
+ is in the range of 1024 &#8211; 32767, it represents a group number that has 
+ been programmed by a <span class="CourierSpan"><span class="CodePink">groupset</span>()</span> 
+ call. All QPLU pins in that group that are present in the 
+ tester and members of an active site are programmed. 
+ Use a call to the <span class="CourierSpan"><span class="CodePink">msGroupSite</span>()</span> 
+ utility to assign QPLU pins to sites. Using -1 for 
+ <span class="CourierSpan">pin</span> programs 
+ all QPLU pins.<br />&#160;</p>
+
+<p>Much of the functionality of this utility depends on the DUT type &#8211;</p>
+
+<ul>
+<li class="basic">If the <span class="CourierSpan">DutType</span> parameter 
+ is set to QPLU_ADC, then the CUT table is loaded for use when the 
+ QPLU pin is placed into QPLU_ADC mode using the <span class="CourierSpan"><span class="CodePink">qplumode</span>()</span> 
+ utility.<br />
+ <br />
+ The <span class="CourierSpan">name</span> parameter is 
+ used to create two DSP work areas:</li>
+</ul>
+
+<table style="margin-left: 50px; margin-top: 10px; margin-bottom: 15px;" width="578" border="0" cellspacing="0" cellpadding="2">
+  <tr>
+    <td style="width: 125px;"><p class="TableTextProto"><span class="CourierSpan">'name'_Code</span></p></td>
+    <td style="width: 445px;"><p class="TableTextProto">The DSP work area holding CUT DUTCode entries.</p></td>
+  </tr>
+  <tr>
+    <td style="width: 125px;"><p class="TableTextProto"><span class="CourierSpan">'name'_Ped</span></p></td>
+    <td style="width: 445px;"><p class="TableTextProto">The DSP work area holding Pedestal DAC codes for each DUTCode.</p></td>
+  </tr>
+</table>
+
+<p class="NOTE--Text">NOTE: You can estimate he DAC voltage by taking the DAC count shown in the '_PED' work area, multiplying by 0.00036347873, and subtracting 12.008775. This is the approximate Pedestal DAC Voltage at the QPLU output, before the user's DUT board amplifier gain and offset are applied.</p>
+
+<p class="Normal-Indent">The <span class="CourierSpan"><span class="CodePink">qplucutselect</span>()</span> 
+ utility also uses the <span class="CourierSpan">name</span> 
+ parameter to select the appropriate CUT table.<br />
+<br />
+For QPLU_ADC <span class="CourierSpan">DutType</span>s, 
+ the <span class="CourierSpan">table</span> parameter is 
+ a structure of type QPLU_CUT_TABLE, which is defined as follows:<br />&#160;</p>
+
+<p class="CodeBlack"><span class="CodeBlue">typedef struct qplu_cut_table</span></p>
+
+<p class="CodeBlack">{</p>
+
+<p class="CodeComment50pxIndent">// This represents the integer value for the desired DUT code for QPLU_ADC</p>
+<p class="CodeBlack"
+	style="margin-left: 25px;">int<span style="color: #000000;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ </span><span class="CodeGray">DUTCode</span>;<br />&#160;</p>
+
+<p class="CodeComment" style="margin-left: 75px;">// This represents the voltage value desired on the Pedestal DAC.</p>
+<p class="CodeBlack"
+	style="margin-left: 25px;">double<span style="color: #000000;">&#160;&#160;&#160; 
+ </span><span class="CodeGray">PedestalVoltage</span>;<br />&#160;</p>
+
+<p class="CodeBlack"><span style="color: #000000;">} </span><span class="CodeBlue">QPLU_CUT_TABLE</span>;<br />
+</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<ul>
+<li class="basic">If 
+ <span class="CourierSpan">DutType</span> 
+ is set to QPLU_DAC, then the CUT table is loaded for use when the 
+ QPLU pin is placed in QPLU_DAC mode via the <span class="CourierSpan">qplumode()</span> 
+ utility.&#160; <br />
+<br />
+The <span class="CourierSpan">name</span> parameter is 
+ used to create two DSP work areas for each CUT table:</li>
+
+  <table style="margin-left: 50px; margin-top: 10px; margin-bottom: 15px;" width="578" border="0" cellspacing="0" cellpadding="2">
+    <tr>
+      <td style="width: 125px;"><p class="TableTextProto"><span class="CourierSpan">'name'_Rdgs</span></p></td>
+      <td style="width: 445px;"><p class="TableTextProto">The DSP work area holding the average of the ADC readings taken per Pedestal DAC voltage.</p></td>
+    </tr>
+    <tr>
+      <td style="width: 125px;"><p class="TableTextProto"><span class="CourierSpan">'name'_Ped</span></p></td>
+      <td style="width: 445px;"><p class="TableTextProto">The DSP work area holding the Pedestal DAC codes for each DUTCode.</p></td>
+    </tr>
+  </table>
+<p class="Normal-Indent">The <span class="CourierSpan"><span class="CodePink">qplucutselect</span>()</span> 
+ utility also uses the <span class="CourierSpan">name</span> parameter to select the appropriate CUT table.&#160; 
+ <br />
+<br />
+For QPLU_DAC <span class="CourierSpan">DutType</span>s, 
+ the <span class="CourierSpan">table</span> parameter is 
+ a structure of type QPLU_CUT_TABLE, which is defined as follows:<br />&#160;</p>
+
+<p class="CodeBlack"><span class="CodeBlue">typedef struct qplu_cut_table</span></p>
+
+<p class="CodeBlack">{</p>
+<p class="CodeComment" style="margin-left: 50px;">// This represents the number of ADC readings to take at <br />
+  // 
+  each pedestal voltage for QPLU_DAC.</p>
+  <p class="CodeBlack"
+	style="margin-left: 175px; text-indent: -100px;">int&#160;&#160;&#160;&#160;&#160;&#160; 
+    <span class="CodeGray">ADCReadings</span>;<br />&#160;</p>
+  <p class="CodeComment" style="margin-left: 50px;">// This represents the voltage value desired on the Pedestal DAC.</p>
+  <p class="CodeBlack"
+	style="margin-left: 175px; text-indent: -100px;">double&#160;&#160;&#160; <span class="CodeGray">PedestalVoltage</span>;<br />&#160;</p>
+  <p class="CodeBlack">} <span class="CodeBlue">QPLU_CUT_TABLE</span>;</p>
+
+</ul>
+<p>&#160;</p>
+
+<p>To clear all tables loaded into a QPLU pin's work space, call <span class="CourierSpan"><span class="CodePink">qplucutloader</span>()</span> 
+ with <span class="CourierSpan">DutType</span> set 
+ to QPLU_CLEAR. All other parameters are ignored, and any 
+ pointers can be specified as NULL. Clearing individual CUT tables 
+is not supported.</p>
+<p class="Normal">&#160;</p>
+<p class="NOTE--Text">NOTE: Since the <span class="CourierSpan"><span class="CodePink">qplucutloader</span>()</span> utility allocates memory during normal operation, the allocated memory must be freed when the CUT table is no longer needed, or if <span class="CourierSpan"><span class="CodePink">qplucutloader</span>()</span> is to be called again using the same CUT table name. To free this memory, call <span class="CourierSpan"><span class="CodePink">qplucutloader</span>()</span> using <span class="CourierSpan"> DutType</span> set to QPLU_CLEAR in either the <span class="CourierSpan"><span class="CodePink">OnTestCompletion</span>()</span> or <span class="CourierSpan"><span class="CodePink">OnTestExit</span>()</span> function in the application program.</p>
+<p>&#160;</p>
+
+<p class="Normal">The Pedestal DAC voltage can be calibrated using a 3458A multimeter and 
+ the <span class="CourierSpan"><span class="CodePink">qplucutcal</span>()</span> utility. 
+ See the <span class="CourierSpan"><a href="qplucutcal.html">qplucutcal()</a></span> description for more information.</p>
+
+<p>&#160;</p>
+
+<p class="Normal">The Dither DAC range must be specified so that the Dither DAC settings 
+ can be properly calculated using the correct resolution and cal factors 
+for that range.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionHead">2.1 [2009B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

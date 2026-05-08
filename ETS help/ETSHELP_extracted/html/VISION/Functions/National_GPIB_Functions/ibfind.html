@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBFIND</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBFIND" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBFIND"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBFIND</span></h1>
+
+<p class="Util-Descript">Board-Level/Device-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Normal-Indent">Open and initialize an interface or a user-configured 
+ device descriptor.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibfind (char *udname)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibfind (udname$, ud%)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">ud% = ilfind (udname$)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">udname</span>&#160;A user-configured 
+ device or interface name</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text">Function Return&#160;&#160;The interface or device descriptor, 
+ or a -1</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">ibfind</span> is used to acquire a descriptor 
+ for an interface or user-configured device; this interface or device descriptor 
+ can be used in subsequent traditional NI-488.2 calls.<span class="CourierSpan"><br />
+<br />
+ibfind</span> performs the equivalent of an <span class="CourierSpan">ibonl 
+ 1</span> to initialize the interface or device descriptor.&#160;&#160;The 
+ unit descriptor returned by <span class="CourierSpan">ibfind</span> remains 
+ valid until the interface or device is put offline using <span class="CourierSpan">ibonl 0</span>.<br />
+<br />
+If <span class="CourierSpan">ibfind</span> is unable to get a valid descriptor, 
+ a &#8211;1 is returned; the ERR bit is set in <span class="CourierSpan">ibsta</span> 
+ and</p>
+
+<p><span class="CourierSpan">iberr</span> contains EDVR.</p>
+
+<p class="NOTE--Text">NOTE: Unit descriptors are allocated on a per process 
+ basis, so it is not possible to share them between processes.&#160;&#160;If 
+ you pass a unit descriptor from one process to a second process, all NI-488.2 
+ calls using that descriptor in the second process will return EDVR.</p>
+
+<p class="NOTE--Text">NOTE: Using <span class="CourierSpan">ibfind</span> 
+ to obtain device descriptors is useful only for compatibility with existing 
+ applications.&#160;&#160;New 
+ applications should use <span class="CourierSpan">ibdev</span> instead 
+ of <span class="CourierSpan">ibfind</span>. <span class="CourierSpan">ibdev</span> 
+ is more flexible, easier to use, and frees the application from unnecessary 
+ device name requirements.</p>
+
+<h2>Possible Errors</h2>
+
+<p class="Util-Text">EBUS&#160;Device-level: No devices are connected to 
+ the GPIB.</p>
+
+<p class="Util-Text">ECIC&#160;Device-level: The access interface is not 
+ Controller-In-Charge.&#160;&#160;For 
+ more information, refer to the NI-488.2 online help.&#160;&#160;For 
+ instructions on accessing the online help, refer to the Using the NI-488.2 
+ Documentation section in About This Manual.</p>
+
+<p class="Util-Text">EDVR&#160;Either <span class="CourierSpan">udname</span> 
+ is not recognized as an interface or device name or the NI-488.2 driver 
+ is not installed.</p>
+
+<p class="Util-Text">ENEB&#160;The interface is not installed or is not properly 
+ configured.</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

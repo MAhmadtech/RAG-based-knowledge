@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 15I: VI2K AWG Looping Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 15I: VI2K AWG Looping Test</h2>
+
+<p>&#160;</p>
+
+<h3>Goal:</h3>
+
+<p class="Normal-Indent">Test the LOOPBACK and initial starting location 
+ characteristics of the current and voltage AWG modules.&#160;&#160;This 
+ is a LEVEL 3 diagnostic only.</p>
+<p class="Normal-Indent">&#160;</p>
+<h3>Description:</h3>
+
+<p class="Normal-Indent">The following is a description for the AWG loop 
+ back test which consists of two parts - the loop back test and the offset/loop 
+ back test.&#160;&#160;First we need to create a buffer containing 4096 
+ data points - first 2048 points set to 0, last 2048 points set to 10. </p>
+<p class="Normal-Indent">&#160;</p>
+<h5>Test the AWG for loopback as follows:</h5>
+
+<ul>
+	
+	<li class="basic">Load the 
+ voltage AWG RAM with the pattern described above, and the current AWG 
+ RAM with the current clamp value.</li>
+	
+	<li class="basic">Set up the 
+ Master Clock based on the TG or MCB board in the system.&#160;&#160;For 
+ the MCB, the Master Clock frequency will be 20&#160;MHz, with a divide 
+ ratio of 200 to produce a 100&#160;kHz clock pulse.&#160;&#160;For the 
+ TG board the clock frequency will be set to 100&#160;kHz.&#160;</li>
+	
+	<li class="basic">Run the clock 
+ and digitizer to clock out a random number of cycles (number between 4296 
+ and 6144 cycles).</li>
+	
+	<li class="basic">Read 4096 
+ bytes from the ADC FIFO and compare the values read to the expected values 
+ based on the number of cycles clocked out.</li>
+</ul>
+
+<h5>Test the AWG for new starting location.</h5>
+
+<ul>
+	
+	<li class="basic">Set a new 
+ AWG RAM starting position randomly near the middle of the AWG address 
+ space (random starting location between 200 and 2048).</li>
+	
+	<li class="basic">Run the Master 
+ Clock and digitizer for 4096 cycles.</li>
+	
+	<li class="basic">Read 4096 
+ bytes from ADCs FIFO and compare them to the expected values contained 
+ in the created buffer offset by the random starting location.</li>
+</ul>
+
+<p>Perform this test for both the FVAWG and FIAWG output modes in the 20&#160;V 
+ and 10&#160;mA ranges (2K diagnostic resistor used in FIAWG output mode).</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_15_vi_2000.html">Back to Test 15 - VI-2000</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_15J_VI2K_V_I_Mode_Force_Static_Voltage_Test.html">Test 15J - VI2K V/I Mode Force Static Voltage Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 45E: Master Clock</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 45E: Master Clock</h2>
+
+<p>&#160;</p>
+
+<p>This test points power supply voltages to each ADC through the diagnostic 
+ MUX, digitizes these voltages, and averages them for the DC measured value.&#160; 
+ Using various HPU clock ratios, the test then compares the number of digitized 
+ points to the number of clocks the Master clock should have sent to the 
+ HPU.&#160; It then compares each digitized point to the average value.&#160; 
+ </p>
+
+<p>&#160;</p>
+
+<p>The test checks three specific clocking scenarios:</p>
+
+<ol>
+<li class="numbered">VADC clocked only by using HPU_MIADC_OFF in <span class="CourierSpan">hpuadcmode()</span></li>
+
+<li class="numbered">IADC clocked 
+ only by using HPU_MVADC_OFF in <span class="CourierSpan">hpuadcmode()</span></li>
+
+<li class="numbered">Both VADC and 
+ IADC clocked simultaneously</li>
+ </ol>
+
+
+
+<p>This test uses the +3.3&#160;V supply to check VADC, and the -3.9&#160;V 
+ supply to check the IADC.&#160; The 3.3&#160;V expected value is 3.3 * 
+ 100.0 / 5.0 since it is checked in the 100&#160;V range, and the -3.9&#160;V 
+ expected current value is -3.9 * 100.0 / 5.0 since it is checked in the 
+ 100&#160;mA range.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_45_-_high_power_unit_hpu-25_100.html">Back to Test 45 &#8211; High Power Unit (HPU-25/100)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_45F_Output_Continuity.html">Test 45F: Output Continuity</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.0</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

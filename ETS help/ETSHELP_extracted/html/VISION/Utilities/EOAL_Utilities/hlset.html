@@ -1,0 +1,516 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hlset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hlset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hlset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hlset</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">hlset</span>(), status, loop, noninvert, invert, 
+ gain, comp, invertloopout;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hlset</span>(loop, noninvert, invert, gain, comp, invertloopout);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">loop</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The op-amp loop to set for testing.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p>&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are 0 &#8211; 5, -1 to set all loops present, 
+ and 256 &#8211; 32767 groups of loops.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">noninvert</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The source resistor for the noninverting DUT input.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p>&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">HL_POS_DISCON<br />
+HL_POS_SRC_NONE<br />
+HL_POS_SRC_10K<br />
+HL_POS_SRC_1MEG<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">invert</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The source resistor for the inverting DUT input.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p>&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">HL_NEG_DISCON<br />
+HL_NEG_SRC_NONE<br />
+HL_NEG_SRC_10K<br />
+HL_NEG_SRC_1MEG<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">gain</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The loop gain.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p>&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are: </p>
+<p class="TableText25pxIndentProto">HL_OPEN_GAIN<br />
+HL_21X_GAIN<br />
+HL_201X_GAIN<br />
+HL_2001X_GAIN<br />
+HL_EXT_GAIN (external resistor on DUT board)<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">comp</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Choice of compensation capacitor between the loop amplifier 
+ output and its inverting input.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p>&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">HL_NO_COMP<br />
+HL_10NF_COMP<br />
+HL_330NF_COMP<br />
+HL_EXT_COMP (external capacitor on DUT board)<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">invertloopout</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Invert the loop amp's output.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p>&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are HL_NOINVERT and HL_INVERT.<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: SUCCESS (0) if 
+ OK; nonzero (fatal error number) on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 550px;"
+		width="550"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="CodeComment">/* Find the input offset voltage of the op-amp 
+ in <br />
+LOOP 0 using 2001X loop gain and external compensation. */</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_NONE, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack">Vos = <span class="CodePink">hldcm</span>(0, HL_VOS, 
+ HL_PASS1, 0, 100, 5);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/* Find the input offset current of the op-amp 
+ in LOOP 0 */</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_NONE, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack">Vosio1 = <span class="CodePink">hldcm</span>(0, HL_IOS, 
+ HL_PASS1, 0, 100, 5);</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_10K, 
+ HL_NEG_SRC_10K, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack">Ios = <span class="CodePink">hldcm</span>(0, HL_IOS, 
+ HL_PASS2, 0, 100, 5);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/* Find the input bias current of the noninverted 
+ input of <br />
+the op-amp in LOOP 0 */</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_NONE, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack">Vosib1 = <span class="CodePink">hldcm</span>(0, HL_IB, 
+ HL_PASS1, 0, 100, 5);</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_10K, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack">Ibpos = <span class="CodePink">hldcm</span>(0, HL_IB, 
+ HL_PASS2, 0, 100, 5);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/* Find the open loop gain of the op-amp in LOOP 
+ 0 */</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_NONE, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack"><span class="CodePink">hllooprefset</span>(0, 10.0);</p>
+<p class="CodeComment">/* The loopref Voltage 
+ is saved for this pass */</p>
+<p class="CodeBlack">Vosav1 = <span class="CodePink">hldcm</span>(0, HL_AVOL, 
+ HL_PASS1, 0, 100, 5);</p>
+<p class="CodeBlack"><span class="CodePink">hllooprefset</span>(0, -10.0);</p>
+<p class="CodeComment">/* Pass 2 returns the 
+ final result */</p>
+<p class="CodeBlack">Avol = <span class="CodePink">hldcm</span>(0, HL_AVOL, 
+ HL_PASS2, 0, 100, 5);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/* Find the common mode rejection ratio of the 
+ op-amp in LOOP 0 */</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_NONE, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack"><span class="CodePink">hlcmrefset</span>(0, HL_VCM_ON, 
+ 2.0);</p>
+<p class="CodeComment">/* The cmref Voltage 
+ is saved for this pass */</p>
+<p class="CodeBlack">Vcmrr1 = <span class="CodePink">hldcm</span>(0, HL_CMRR, 
+ HL_PASS1, 0, 100, 5);</p>
+<p class="CodeBlack"><span class="CodePink">hlcmrefset</span>(0, HL_VCM_ON, 
+ 8.0);</p>
+<p class="CodeComment">/* Pass 2 returns the 
+ final result */</p>
+<p class="CodeBlack">Vcmrr = <span class="CodePink">hldcm</span>(0, HL_CMRR, 
+ HL_PASS2, 0, 100, 5);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/* Find the power supply rejection ratio of the 
+ op-amp in <br />
+LOOP 0. DP_LDPS0 is connected to the positive rail of the op-amp.*/</p>
+<p class="CodeBlack"><span class="CodePink">hlset</span>(0, HL_POS_SRC_NONE, 
+ HL_NEG_SRC_NONE, HL_2001X_GAIN,</p>
+<p class="Code50pxIndent">HL_EXT_COMP, HL_NOINVERT);</p>
+<p class="CodeBlack"><span class="CodePink">dpsset</span>(DPS_LDPS0, 5.0);</p>
+<p class="CodeBlack">Vpsrr1 = <span class="CodePink">hldcm</span>(0, HL_PSRR, 
+ HL_PASS1, 0, 100, 5);</p>
+<p class="CodeBlack"><span class="CodePink">dpsset</span>(DPS_LDPS0, 15.0);</p>
+<p class="CodeBlack">Vpsrr2 = <span class="CodePink">hldcm</span>(0, HL_PSRR, 
+ HL_PASS2, 0, 100, 5);</p>
+<p class="CodeBlack">Vpsrr = (Vpsrr2 - Vpsrr1) / (15.0 - 5.0);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/* Vout test: Use an External load on DUT board 
+ and an APU to <br />
+measure voltage when the load is in and out.*/</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility provides a low level method of setting up 
+ the HOAL circuitry for op-amp testing. Various 
+ DC tests can be performed when used with <span class="CourierSpan"><span class="CodePink">hldcm</span>()</span>. You 
+ select the input resistor source needed for both the noninverting and 
+ inverting inputs of the DUT. By 
+ specifying both <span class="CourierSpan">HL_POS_DISCON</span> and <span class="CourierSpan">HL_NEG_DISCON</span>, the output connection 
+ to the HOAL is also disconnected. The 
+ loop gain and the choice of inverting the loop amp's output are also selected. If external 
+ gain is used (<span class="CourierSpan">HL_EXT_GAIN</span>), you must scale 
+ on measuring using <span class="CourierSpan"><span class="CodePink">hldcm</span>().</span> The 
+ loop amp compensation capacitors are selected as well. </p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: Compensation caps and inverting the loop amp's 
+ output may be required for AC testing. These 
+ should be set with this utility before calling <span class="CourierSpan"><span class="CodePink">hlacset</span>()</span> 
+ for the proper usage.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hex_op_amp_loop_hoal_utilities.html">Back to Embedded Op Amp Loop (EOAL) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

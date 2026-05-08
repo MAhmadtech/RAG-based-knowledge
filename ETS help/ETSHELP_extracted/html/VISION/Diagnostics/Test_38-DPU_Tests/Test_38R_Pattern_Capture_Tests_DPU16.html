@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38R: Pattern Capture Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38R: Pattern Capture Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">PSQ 
+ Module</li>
+ 
+<li class="basic">PEM 
+ Modules</li>
+ 
+<li class="basic">Diagnostic 
+ DUT Board &#8211; DDR Capture Tests</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test checks the operation of the Capture Op-Code during a pattern 
+ run.&#160; It forces failures and captures and compares the results to 
+ expected values.&#160; It also tests the PSQ BURST op-code in the context 
+ of pattern captures commands.</p>
+
+<p style="text-align: justify;">&#160;</p>
+
+<p style="text-align: justify;">The test runs a DPIN_NF (no format) pattern 
+ at a 5 MHz vector rate, using Drive levels of 5.0 and 0.0, and Receive 
+ levels of 4.0 and 1.0.&#160; Pins are in the SDR, DPIN_INandOUT pin mode 
+ and type.</p>
+
+<p>&#160;</p>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing the incorrect number of failures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "CAPTURE&lt;<span style="color: #000000;"> test label&gt; &lt;pattern 
+ frequency&gt; Failure Count</span>"<br />&#160;</p>
+
+<p>A pattern run containing unexpected failures or an incorrect failure 
+ generates the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "CAPTURE &lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Fail Data @STEP&lt;step&gt;</span>"<br />&#160;</p>
+
+<p>A pattern run containing the incorrect number of captures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "CAPTURE &lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Capture Count</span>"<br />&#160;</p>
+
+<p>A pattern run containing incorrect or unexpected capture data generates 
+ the following errors:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "CAPTURE &lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Capt Data @STEP&lt;step&gt;</span>"<br />&#160;</p>
+
+<p>This test contains the following subtests:</p>
+
+<p>&#160;</p>
+
+<h4>SDR Capture Tests</h4>
+
+<p class="Normal-Indent">This test verifies the capture capability of the 
+ DPU-16 boards in Single Data Rate (SDR) mode.&#160; The test runs a simple 
+ capture test, then forces failures comparing the failures against the 
+ captures and reports errors. &#160;Additionally, it runs a bursting pattern 
+ and verifies that the capture mechanism correctly captures on each burst 
+ step.<br />
+<br />
+The pattern is run using the DPIN_NF (no format) format.&#160; Drive Levels 
+ are 5.0, 0.0, and Receive Levels are 4.0, 1.0; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">This test additionally reads limits from the DG_UNCAL.LIM 
+ file for determining pattern rate and master clock frequency.&#160; There 
+ are two pattern rates and master clock frequencies that are tested.&#160; 
+ One set for un-calibrated boards, the other for calibrated boards.&#160; 
+ Un-calibrated boards will run with a master clock frequency set to 50 
+ MHz and a vector divide set to 10 for a vector rate of 5MHz.&#160; Calibrated 
+ Boards will run with a master clock frequency set to 45 and a vector divide 
+ set to 1 for a vector rate of 45 MHz.&#160; </p>
+
+<p>&#160;</p>
+
+<h4>DDR Capture Tests</h4>
+
+<p class="Normal-Indent">This test verifies the capture capability of the 
+ DPU-16 boards in Double Data Rate (DDR) mode.&#160; The test runs a simple 
+ capture test, then forces failures comparing the failures against the 
+ captures and reports errors.<br />
+<br />
+The pattern is run using the DPIN_NF (no format) format.&#160; Drive Levels 
+ are 3.0, 0.0, and Receive Levels are 1.75, 1.25.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AC_Tests_DPU_16.html">Back to DPU-16 AC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38S_Pattern_PSQ_Opcode_Tests_DPU16.html">Test 38S: PSQ Op-Code 
+ Tests</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

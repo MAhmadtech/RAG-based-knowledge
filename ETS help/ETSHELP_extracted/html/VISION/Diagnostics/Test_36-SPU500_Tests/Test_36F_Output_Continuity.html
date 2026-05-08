@@ -1,0 +1,569 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 36F: Output Continuity</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 36F: Output Continuity</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the output relays for shorts or opens and most importantly 
+ checks for continuity out to the diagnostic DUT board.&#160;&#160;First, 
+ the Home Load and Output Disable relays are checked without the use of 
+ any Diagnostic Board.&#160;&#160;This is done by forcing a voltage across 
+ the 1&#160;M&#937; load on the Diagnostic Board is 
+ then checked.&#160;&#160;Once 
+ continuity is established a check for shorts in the Force High and Low 
+ relays as well as the Soft On high and low relays is performed.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: For TEST G, H, I and J, the following acronyms 
+ are used to describe the setup and measurement of the SPU-500 on all reports:</p>
+
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;
+				width: 150px;"
+		cellspacing="0"
+		width="150">
+<col style="width: 50px;" />
+<col style="width: 100px;" />
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 150px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="SmallTableTextCenterProto">Set Up</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="50">
+<p class="SmallTableTextCenterProto">DRV</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="SmallTableTextProto">Driver Mode</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="50">
+<p class="SmallTableTextCenterProto">FV</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="SmallTableTextProto">V/I Mode - Force Voltage</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="50">
+<p class="SmallTableTextCenterProto">FI</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="SmallTableTextProto">V/I Mode - Force Current</p></td></tr>
+
+<tr valign="top">
+<td style="width: 50px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="50">
+<p class="SmallTableTextCenterProto">HL</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="SmallTableTextProto">1 M&#937; 
+ Home Load</p></td></tr>
+</table>
+</div>
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: aligncenter;
+				border-spacing: 0px;
+				width: 400px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="400">
+<col style="width: 100px;" />
+<col style="width: 300px;" />
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 400px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="400">
+<p class="TableHeadProto">Measurement Type</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">MV</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Voltage measurement using <span class="CourierSpan">sp500mv()</span> 
+ (uses Accumulator)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">MI</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Current measurement using <span class="CourierSpan">sp500mi()</span> 
+ (uses Accumulator)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">SIMMV</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Simultaneous Voltage measurement.&#160;&#160;This 
+ measurement is done as a result of performing a <span class="CourierSpan">sp500mi()</span> 
+ (uses Accumulator)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">SIMMI</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Simultaneous Current measurement.&#160;&#160;This 
+ measurement is done as a result of performing a <span class="CourierSpan">sp500mv()</span> 
+ (uses Accumulator)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">AVGV</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Voltage measurement done with a <span class="CourierSpan">namearray()</span> 
+ and <span class="CourierSpan">average()</span> 
+ (pulls data from the FIFOs).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">AVGI</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Current measurement done with a <span class="CourierSpan">namearray()</span> 
+ and <span class="CourierSpan">average()</span> 
+ (pulls data from the FIFOs).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">SIMAVGV</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Voltage measurement done with a <span class="CourierSpan">namearray()</span> 
+ and <span class="CourierSpan">average()</span>.&#160;&#160;This measurement 
+ is done as a result of digitizing Current (pulls data from the FIFOs).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100">
+<p class="TableTextCenterProto">SIMAVGI</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="300">
+<p class="TableTextProto">Current measurement done with a <span class="CourierSpan">namearray()</span> 
+ and <span class="CourierSpan">average()</span>.&#160;&#160;This measurement 
+ is done as a result of digitizing Voltage (pulls data from the FIFOs).</p></td></tr>
+</table>
+</div>
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<p>Here are some examples:</p>
+
+<p>&#160;</p>
+
+<p><span style="font-weight: bold;">DVRSIMAVGI</span> &#8211; The SPU is forcing 
+ a voltage in driver mode and making a simultaneous current measurement 
+ by calling <span class="CourierSpan">namearray</span><span class="CourierSpan">()</span> and <span class="CourierSpan">average</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<p><span style="font-weight: bold;">FIAVGV</span> &#8211; The SPU is forcing 
+ current in V/I mode and making a voltage measurement by calling <span class="CourierSpan">namearray</span><span class="CourierSpan">()</span> and <span class="CourierSpan">average</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<p><span style="font-weight: bold;">FVMV</span> &#8211; The SPU is forcing voltage 
+ in V/I mode and making a voltage measurement with <span style="font-family: 'Courier New';">sp500mv</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_36_smart_pin_unit_500_v_50_ma_spu_500.html">Back to Test 36 - Smart Pin Unit 500 V / 50 mA (SPU-500)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_36G_Driver_Mode_FV_MV_MI.html">Test 36G: Driver Mode FV MV/MI </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

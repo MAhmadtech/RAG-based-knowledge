@@ -1,0 +1,767 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dpinvecblockwrite( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dpinvecblockwrite" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dpinvecblockwrite"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dpinvecblockwrite</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="450">
+<p class="TableCode">dpinvecblockwrite(), ret, type offset, count, site;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;"
+	width="150">
+<p class="TableCode">LPCTSTR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="450">
+<p class="TableCode">name, label;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;"
+	width="150">
+<p class="TableCode">INT64</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="450">
+<p class="TableCode">*array;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">dpinvecblockwrite</span>(<span class="CodeGray">name,label,type</span>,<span class="CodePurple">offset</span>,<span class="CodeGray">count</span>,<span class="CodeBlue">array</span>,<span class="CodeGray">site</span>=<span class="CodePurple">MS_ALL</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				border-top: 0.0px;
+				border-bottom: 0.0px;
+				border-left: 0.0px;
+				border-right: 0.0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">name</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="150">
+<p class="TableCode">label</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="650">
+<p class="TableTextProto">A constant character pointer containing the name of 
+ label in the digital pattern sequencer.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="150">
+<p class="TableCode">type</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="650">
+<p class="TableTextProto">The type of digital status data to write.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are:<br />
+DPIN_DRVDATA = 0<br />
+DPIN_DRVALL = 1<br />
+DPIN_RCVDATA = 2<br />
+DPIN_RCVALL = 3</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="150">
+<p class="TableCode">offset</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="650">
+<p class="TableTextProto">The number of steps past the step specified by <span class="CourierSpan">label</span> to start writing data to.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="150">
+<p class="TableCode">count</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="650">
+<p class="TableTextProto">The number of steps to write.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="150">
+<p class="TableCode">array</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="650">
+<p class="TableTextProto">A pointer to an array of type INT64 containing the 
+ digital data for the function call.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="150">
+<p class="TableCode">site</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-width: 0.0px;
+			border-right-width: 0.0px;
+			border-bottom-width: 0.0px;"
+	width="650">
+<p class="TableTextProto">The site number to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-top: 0.0px;
+			border-bottom: 0.0px;
+			border-left: 0.0px;
+			border-right: 0.0px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 650px;"
+		cellspacing="0"
+		width="650">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> 
+ <span class="CodeBrick">Test1</span>(<span class="CodeBlue">int</span> 
+ <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> 
+ <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Update test numbering 
+ information</p>
+<p class="Code25pxIndent"><span class="CodePink">SetTestNumber</span> 
+ (<span class="CodeGray">TestNmbr</span>[<span class="CodeGray">DSIndex</span>]);</p>
+<p class="Code25pxIndent"><span class="CodePink">SetSubTestNumber</span>(<span class="CodeGray">SubTestNmbr</span>[<span class="CodeGray">DSIndex</span>]);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// The master clock 
+ frequency must be programmed before dpintiming</p>
+<p class="CodeComment25pxIndent">// can be called.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuset</span>(MCU_MAIN, 
+<span class="CodeRed">50</span>); 
+ <span class="CodeGreen">// 50 MHz clock frequency.</span></p>
+<p class="Code25pxIndent"><span class="CodePink">dpinperiod</span>(<span class="CodeRed">10</span>); <span class="CodeGreen">// Set 
+ digital frequency to 5 MHz</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Set up timing 
+ and levels for all pins in the test system.</p>
+<p class="Code25pxIndent"><span class="CodePink">dpintiming</span>("Data Bus", <span class="CodePurple">NULL, DPIN_NF</span>, 
+ <span class="CodeRed">20</span>, <span class="CodeRed">40</span>, 
+ 30);</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinlevel</span>("Data Bus", <span class="CodePurple">NULL</span>, <span class="CodeRed">5</span>, <span class="CodeRed">0</span>, 
+ <span class="CodeRed">4</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Force data on 
+ pins at label "Query Receivers", then modify the </p>
+<p class="CodeComment25pxIndent">// starting condition 
+ for label Test1</p>
+<p class="Code25pxIndent"><span class="CodeBlue">INT64</span> 
+ <span class="CodeGray">initial_cond, test;</span></p>
+<p class="Code25pxIndent">FOR_EACH_SITE(<span class="CodeGray">site</span>, 
+ <span class="CodePurple">NUM_SITES</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodePink">dpinforce</span>("Data Bus", "Label, Query Receivers", <span class="CodeRed">5.0</span>, 
+ <span class="CodeRed">0.0</span>, <span class="CodeGray">site</span>);</p>
+<p class="Code50pxIndent"><span class="CodePink">dpinstrobe</span>("Data Bus", <span class="CodePurple">DPIN_CAPTALL</span>, 
+ &amp;<span class="CodeGray">initial_cond, site</span>);</p>
+<p class="Code50pxIndent"><span class="CodePink">dpinvecblockread</span>("Data 
+ Bus", "Test1", <span class="CodePurple">DPIN_RCVALL</span>, 
+ <span class="CodeRed">0</span>, <span class="CodeRed">1</span>, 
+ &amp;<span class="CodeGray">test, site</span>);</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span>(test 
+ != initial_cond)</p>
+<p class="Code75pxIndent"><span class="CodePink">dpinvecblockwrite</span>("Data Bus", "Test1", <span class="CodePurple">DPIN_RCVALL</span>, 
+ <span class="CodeRed">0</span>, <span class="CodeRed">1</span>, 
+ &amp;<span class="CodeGray">test, site</span>);</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Now run the pattern. First pattern 
+ step should always pass.</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(<span class="CodePurple">NULL</span>, "Test1");</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Log the results of 
+ the failing pins.</p>
+<p class="Code25pxIndent"><span class="CodePink">msLogResultAll</span>(<span class="CodeGray">DSIndex</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(msSiteStat(MS_ALL)); <span class="CodeGreen">// 
+ Return w/status</span></p>
+<p class="CodeBlack">} <span class="CodeGreen">// 
+ END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility writes <span class="CourierSpan">count</span> steps of data 
+ starting from the step specified by <span class="CourierSpan">label</span> 
+ + <span class="CourierSpan">offset</span> for the pin group in 
+ <span class="CourierSpan">name</span>. </p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">name</span> parameter specifies 
+ to which pins digital data is to be written. It 
+ can take names assigned in the Vector Editor, grouped pin names created 
+ using the <span class="CourierSpan">dpingroup()</span> utility, or 
+ a list of digital pin names of the form:</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">"DP0, DP1, DP5-DP10" &#160;or 
+ &#160;"RP2, RP3, 
+ RP15-RP23" <strong>(DPU-8 boards)</strong></p>
+
+<p class="Normal-Indent">"IO0, IO1, IO5-IO10" <strong>(DPU-16 
+ boards)</strong></p>
+
+<p>&#160;</p>
+
+<p>Valid keywords for <span class="CourierSpan">name</span> 
+ are DP#, RP#, and IO#. Separate 
+ digital pins using commas. Use 
+ a hyphen '-' to specify a range of digital pins. Mixtures of DPs, RPs, and IOs in <span class="CourierSpan">name</span> 
+ return a fatal error. When 
+ specifying individual pins or a range of pins, you must set the <span class="CourierSpan">site</span> parameter to DPIN_IGNORE_SITES. Otherwise, a fatal utility error is returned.</p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">name</span> is DPU_ALL_PINS, then all 
+ pins defined in the Vector Editor are programmed. If 
+ <span class="CourierSpan">name</span> is DPU_ALL_UNMAPPED_PINS, then all 
+ pins that were not assigned in the Vector Editor are programmed. If <span class="CourierSpan">name</span> is DPU_ALL_HDW_PINS, then all pins 
+ in the test system are programmed. The 
+ keywords DPU_ALL_PINS, DPU_ALL_UNMAPPED_PINS, and DPU_ALL_HDW_PINS are 
+ defined in the <span class="CourierSpan">cdef500d.h </span> header file.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">type</span> parameter directs the call to 
+ write data to specific areas in the driver or receiver RAMs. Values for this parameter are DPIN_DRVDATA, DPIN_DRVALL, DPIN_RCVDATA, 
+ and DPIN_RCVALL. See 
+ the <span class="CourierSpan"><a href="dpinvecblockread.html">dpinvecblockread()</a></span> 
+ function for a description on how the array should be filled based 
+ on data type.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">site </span>parameter specifies 
+ pins to write digital data to on a per-site basis. This 
+ parameter is not optional and must be supplied by the user. If 
+ <span class="CourierSpan">site</span> is MS_ALL, all pins that have been 
+ associated with a site are written. If 
+ <span class="CourierSpan">site</span> is DPIN_IGNORE_SITES (-3), all 
+ pins in the specified group <span class="CourierSpan">name</span> are 
+ written, regardless of any site assignments.</p>
+ 
+ <p>&#160;</p>
+
+<p>If you use MS_ALL, use the following syntax as if there are four pins of data to write:</p>
+
+<p>MSB [Site4, Site3, Site2, Site1] LSB</p>
+
+<p>&#160;</p>
+
+<p>Array elements must be filled like this for each step 
+being written. This allows you to specify different data for each site while doing a single <span class="CourierSpan"><a href="dpinvecblockwrite.html">dpinvecblockwrite()</a></span> call. Example:</p>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment25pxIndent">// Data variables</p>
+<p class="Code25pxIndent"><span class="CodeBlue">const unsigned int iSTEPS</span> <span class="CodeGray">= 4;</span></p>
+<p class="Code25pxIndent"><span class="CodeBlue">INT64</span> <span class="CodeGray">test[</span><span class="CodeBlue">iSTEPS</span><span class="CodeGray">] = {0};</span></p>
+ <p class="Code25pxIndent"><span class="CodePink">dpinvecblockwrite</span> 
+ ("PinAInAOut", "WritePt", <span class="CodePurple">DPIN_DRVDATA</span>, <span class="CodeRed">0</span>, <span class="CodeBlue">iSTEPS</span>, <span class="CodeGray">test</span>, <span class="CodeBlue">MS_ALL</span>);</p>
+</td></tr>
+</table>
+
+ 
+<p>&#160;</p>
+<p class="NOTE--Text">NOTE: When writing to DDR pins, the number of steps written must be an even number, or unexpected behavior may result.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Digital_Pin_Unit_DPIN_Utilities.html">Back to Digital Pin Unit (DPIN) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">2.0 [2011A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>alarmset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="alarmset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="alarmset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">alarmset</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+<div align="left">
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">alarmset</span>( ), status, alarmType, state;</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">alarmset</span>(alarmType, state);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">alarmType</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The type of alarm to enable or disable.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid values are as follows:</p>
+<!--(Table)=========================================================-->
+<div align="center">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 575px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="575">
+<col width="40%" />
+<col width="10%" />
+<col width="50%" />
+
+<tr valign="middle">
+<td class="basicell" style="width: 40%;" width="40%">
+<p class="TableTextProto">ALARM_ALL</p></td>
+<td class="basicell" style="width: 10%;" width="10%">
+<p class="TableTextCenterProto">= -1 =</p></td>
+<td class="basicell" style="width: 50%;" width="50%">
+<p class="TableTextProto">All alarms except debug mode alarms.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_DEBUGMODE</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 0 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Debug mode alarm checking.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_KELVIN</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 1 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Kelvin Detect.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_CLAMP</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 2 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Clamps, voltage, and current.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_SOA</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 3 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">SOA, Save Operation Range.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_TEMPERATURE</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 4 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Temperature alarms.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_RAILDROOP</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 5 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Rail Droop.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_OVERRANGE</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 6 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Over Range on measurement.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_INTERLOCK</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 7 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Interlock.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_FATALERROR</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 8 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Utility fatal error.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_VOUTERR</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 9 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Output Voltage Error.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_OVERVOLTAGETRIP</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 10 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Over Voltage alarms.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_DPU_RCVMID</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 11 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">DPU Mid-Band alarms.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_DPU_RCVBAD</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 12 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">DPU Receive Illegal State alarm.</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_MCU_TIMEOUT</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 13 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">MCU Channel timeout alarm</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_OVERCURRENT</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 14 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Over Current alarms</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">ALARM_PIN_MISSING</p></td>
+<td class="basicell">
+<p class="TableTextCenterProto">= 15 =</p></td>
+<td class="basicell">
+<p class="TableTextProto">Resource pin missing from active site</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">state</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">0 = alarm type disabled.<br />
+1 = alarm type enabled</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">alarmset</span><span class="CourierSpan">()</span> utility enables or disables the specified 
+ alarm conditions for all resources. For 
+ all alarm types other than ALARM_DEBUGMODE, the alarm conditions may still 
+ occur and are still checked. This 
+ utility only inhibits reporting of an alarm by the <a href="alarmstat.html"><span class="CourierSpan">alarmstat()</span></a> utility. The 
+ ALARM_ALL type operates on all alarm types except the ALARM_DEBUGMODE 
+ type.</p>
+
+<p>&#160;</p>
+
+<p>The ALARM_DEBUGMODE alarm enables or disables additional alarm checking. If DEBUG 
+ MODE is enabled, then all resources in the test system that are in a forcing 
+ state are checked for alarm conditions, instead of only the resource 
+ that is being measured. This 
+ mode is used for engineering debug work because it increases 
+ test time considerably. You can also turn 
+ ALARM_DEBUGMODE on by setting a switch on the TestExecutive 
+ Controls screen.</p>
+
+<p>&#160;</p>
+
+<p>Checking for alarm conditions occurs at the end of the 
+ following utilities:</p>
+
+<!--(Table)=========================================================-->
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<table class="borderless"
+		style="border: none;
+border-collapse: collapse;
+border-spacing: 0px;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 0px;
+margin-right: 0px;
+width: 300px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="300">
+<col width="50%" />
+<col width="50%" />
+
+<tr valign="middle">
+<td style="width: 50%;"
+	width="50%">
+<p class="TableCode"><span class="CodePink">apumi</span>()</p></td>
+<td style="width: 50%;"
+	width="50%">
+<p class="TableCode"><span class="CodePink">apumv</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">apu12mi</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">apu12mv</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">blockread</span>()</p></td>
+<td>
+<p class="TableCode">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">dhvrstat</span>()</p></td>
+<td>
+<p class="TableCode">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">fssmi</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">fssmv</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">hlacm</span>()</p></td>
+<td>
+  <p class="TableCode"><span class="CodePink">hldcm</span>()</p></td></tr>
+
+<tr valign="middle">
+  <td><p class="TableCode"><span class="CodePink">hpumi</span>()</p></td>
+  <td><p class="TableCode"><span class="CodePink">hpumv</span>()</p></td>
+</tr>
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">hpumiaccum</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">hpumvaccum</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">hlacm</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">hldcm</span>()</p></td></tr>
+
+
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">mclkstop</span>()</p></td>
+<td>
+<p class="TableCode">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">mcurun</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">mcustop</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">mpumi</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">mpumv</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">namearray</span>()</p></td>
+<td>
+<p class="TableCode">&#160;</p></td></tr>
+
+<tr valign="middle">
+  <td><p class="TableCode"><span class="CodePink">qmsmv</span>()</p></td>
+  <td><p class="TableCode">&#160;</p></td>
+</tr>
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">sp100mi</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">sp100mv</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">sp100miaccum</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">sp100mvaccum</span>()</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">sp100set</span>()</p></td>
+<td>
+<p class="TableCode">&#160;</p></td></tr>
+<tr valign="middle">
+  <td><p class="TableCode"><span class="CodePink">sp112mi</span>()</p></td>
+  <td><p class="TableCode"><span class="CodePink">sp112mv</span>()</p></td>
+</tr>
+<tr valign="middle">
+  <td><p class="TableCode"><span class="CodePink">sp112miaccum</span>()</p></td>
+  <td><p class="TableCode"><span class="CodePink">sp112mvaccum</span>()</p></td>
+</tr>
+<tr valign="middle">
+  <td><p class="TableCode"><span class="CodePink">sp112set</span>()</p></td>
+  <td><p class="TableCode"><span class="CodePink">sp112setcapload</span>()</p></td>
+</tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode"><span class="CodePink">sp500mi</span>()</p></td>
+<td>
+<p class="TableCode"><span class="CodePink">sp500mv</span>()</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>A call to <a href="../Init_Utilities/thinit.html"><span class="CourierSpan">thinit()</span></a> disables all alarm 
+ conditions. When 
+ the ETS Shell program creates a new test program, it includes a call to 
+ <span class="CodePink">alarmset</span><span class="CourierSpan">()</span> in the <a href="../../Functions/Test_Control_Functions/UserInit.html"><span class="CourierSpan">UserInit()</span></a> function to enable alarm conditions.</p>
+
+<p>&#160;</p>
+
+<h5>ALARMS THAT ARE ALWAYS CHECKED</h5>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 575px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="575">
+<col width="25%" />
+<col width="75%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 25%;" width="25%">
+<p class="TableTextProto">APU:</p></td>
+<td class="basicell" style="width: 75%;" width="75%">
+<p class="TableTextProto">OverRange on the APU that is being measured or blockread.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">APU-12</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Temperature on the APU-12 pin that is being 
+ measured or blockread.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">DHVR:</p></td>
+<td class="basicell">
+<p class="TableTextProto">Output Voltage, Temperature, Interlock.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">FSS:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange on FSS that is being measured or blockread.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">HOAL:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange</p></td></tr>
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">HPU:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Interlock, Temperature, Kelvin, and Rail Droop on HPU that is being measured or blockread.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">HSDU:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange on HSDU channel during <a href="../Data_Analysis_Utilities/namearray.html"><span class="CourierSpan">namearray()</span></a></p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">MPU:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Kelvin, SOA, Temperature, Rail Droop, 
+ and Interlock on MPU being measured or blockread.</p></td></tr>
+
+<tr valign="top">
+  <td class="basicell">
+  <p class="TableTextProto">QHSU:</p></td>
+  <td class="basicell">
+  <p class="TableTextProto">OverRange on the QHSU pin during <span class="CodePink">namearray</span><span class="CourierSpan">()</span></p></td></tr>
+
+<tr valign="top">
+  <td class="basicell"><p class="TableTextProto">QMS:</p></td>
+  <td class="basicell"><p class="TableTextProto">OverRange on the QMS pin that is being measured or used during <span class="CodePink">namearray</span><span class="CourierSpan">()</span>.</p></td>
+</tr>
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">SPU-100:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Interlock, Temperature, Kelvin on 
+ the SPU-100 that is being measured or blockread.</p></td></tr>
+<tr valign="top">
+  <td class="basicell"><p class="TableTextProto">SPU-112:</p></td>
+  <td class="basicell"><p class="TableTextProto">OverRange, Clamps, Interlock, Temperature, Kelvin on the SPU-112 that is being measured or blockread.</p></td>
+</tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">SPU-500:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Temperature and Interlock on the SPU-500 
+ that is being measured or blockread.</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h5>ALARMS THAT ARE CHECKED AFTER <span class="CodePink">mclkstop</span><span class="CourierSpan">()</span>, 
+  <span class="CodePink">mcustop</span><span class="CourierSpan">()</span>, 
+ or <span class="CodePink">mcurun</span><span class="CourierSpan">()</span></h5>
+
+<!--(Table)=========================================================-->
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 575px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="575">
+<col width="25%" />
+<col width="75%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 25%;" width="25%"><p class="TableTextProto">HPU:</p></td>
+<td class="basicell" style="width: 75%;" width="75%"><p class="TableTextProto">Rail Droop, Temperature, and Interlock.</p></td>
+</tr>
+<tr valign="top">
+<td class="basicell"><p class="TableTextProto">MCU:</p></td>
+<td class="basicell">
+<p class="TableTextProto">Any channels that didn't finish before the timeout 
+ period.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">MPU:</p></td>
+<td class="basicell">
+<p class="TableTextProto">Clamps, SOA, Rail Droop on all MPUs that were just 
+ run by the <a href="../MCLK_Utilities/mclkstart.html"><span class="CourierSpan">mclkstart()</span></a></p></td></tr>
+ 
+<tr valign="top">
+  <td class="basicell"><p class="TableTextProto">QHSU:</p></td>
+  <td class="basicell"><p class="TableTextProto">OVIs on QHSU pins that just ran during <a href="../MCU_Utilities/mcurun.html"><span class="CourierSpan">mcurun()</span></a> or <span class="CodePink">mclkstart</span><span class="CourierSpan">()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">SPU-112:</p></td>
+<td class="basicell">
+<p class="TableTextProto">Rail Droop, Temperature, and Interlock.</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h5>ALARMS THAT ARE CHECKED ONLY IN ALARM_DEBUGMODE</h5>
+
+<!--(Table)=========================================================-->
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 575px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="575">
+<col width="25%" />
+<col width="75%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 25%;" width="25%">
+<p class="TableTextProto">APU:</p></td>
+<td class="basicell" style="width: 75%;" width="75%">
+<p class="TableTextProto">OverRange, Clamps on all APUs in force mode.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">APU-12:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Temperature, Clamps on all APU-12 pins in 
+ force mode.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">DHVR:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Temperature and Interlock on all 
+ SPU-500s in force mode.</p></td></tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">FSS:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps on all FSSs in force mode.</p></td></tr>
+<tr valign="top">
+<td class="basicell"><p class="TableTextProto">HPU:</p></td>
+<td class="basicell"><p class="TableTextProto">OverRange, Clamps, Interlock, Temperature, Kelvin, and Rail Droop on all HPUs in force mode.</p></td>
+</tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">MPU:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Kelvin, SOA, Temperature, Rail Droop, 
+ Interlock on all MPU's in force mode.</p></td></tr>
+
+<tr valign="top">
+  <td class="basicell">
+  <p class="TableTextProto">SPU-100:</p></td>
+  <td class="basicell">
+  <p class="TableTextProto">OverRange, Clamps, Interlock, Temperature, Kelvin on all SPU-100s in force mode.</p></td></tr>
+<tr valign="top">
+<td class="basicell"><p class="TableTextProto">SPU-112:</p></td>
+<td class="basicell"><p class="TableTextProto">OverRange, Clamps, Interlock, Temperature, Kelvin on all SPU-112s in force mode.</p></td>
+</tr>
+
+<tr valign="top">
+<td class="basicell">
+<p class="TableTextProto">SPU-500:</p></td>
+<td class="basicell">
+<p class="TableTextProto">OverRange, Clamps, Temperature and Interlock on SPU-500 
+ that is being measured or blockread.</p></td></tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="alarm_utilities.html">Back to Alarm Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber">8.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

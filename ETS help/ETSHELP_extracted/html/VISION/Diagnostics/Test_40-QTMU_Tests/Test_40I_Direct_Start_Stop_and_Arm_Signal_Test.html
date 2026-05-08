@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40I: Direct Start, Stop and Arm Signal Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 40I: Direct Start, Stop and Arm Signal Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the direct 'start', 'stop', and 'arm' signals of each 
+ TMU. <br />
+<br />
+First, &#177;15&#160;V from the QTMU's on-board diagnostic circuit is hooked up to the 
+ direct inputs of each TMU.&#160;&#160;The direct 'start' and 'stop' paths are set to -18&#160;V, the diagnostic circuit is run at 312&#160;kHz, and the TMU 
+ is checked to make sure it doesn't make a measurement.&#160;&#160;This checks that 
+ the DACs can actually be moved. <br />
+<br />
+Secondly, the 'start' and 'stop' channels are set from -13&#160;V 
+ to +13&#160;V in steps of two, making a reading of the 312&#160;kHz signal 
+ at each voltage setting.&#160;&#160;Then, 'start' and 'stop' are set to +18&#160;V 
+ and checked to make sure the TMU doesn't make a measurement. <br />
+<br />
+Finally, the direct paths are checked all the way to the DUT board 
+ by using MCU channels as inputs.&#160;&#160;The diagnostic DUT board can connect each TMU's 
+ 'start' to MCU channel 0, 'stop' to MCU channel 1, and direct 'arm' to MCU 
+ channel 2.&#160;&#160;The master clock channels are run at 1&#160;MHz, and each TMU is 
+ checked that it can read the 1&#160;MHz period.&#160;&#160;The test runs each TMU 
+ in AUTOMCU mode to check just the direct 'start' and 'stop'.&#160;&#160;Then, 
+ it runs the TMUs in DIRECT arming mode to make sure the direct arming 
+ path works.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40J_AUTOMCU_DIRECTMCU_Arming_Modes_Test.html">Test 40J: AUTOMCU/DIRECTMCU Arming Modes Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

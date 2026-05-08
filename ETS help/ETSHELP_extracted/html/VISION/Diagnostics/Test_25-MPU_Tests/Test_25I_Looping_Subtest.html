@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 25I: Looping Subtest</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 25I: Looping Subtest</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the looping and initial starting location characteristics 
+ of the MPUs AWG module.&#160;&#160;It does this by loading patterns into 
+ the AWG module, then starting the MCB clock with <span class="CourierSpan">mckstart()</span>/<span class="CourierSpan">mclkstop()</span> sequence, and then reading out 
+ the digitized data.&#160;&#160;It does this under a variety of conditions 
+ to make sure the pattern is stored correctly in the AWG module and that 
+ the pattern can be started from different starting addresses.&#160;&#160;This 
+ test is very similar to the corresponding FSS test.</p>
+
+<p class="NOTE--Text">NOTE: The ADC module, and much of the MPU force circuitry 
+ must be working for this test to pass.&#160;&#160;A failure does not necessarily 
+ mean the AWG module is defective.</p>
+
+<ul>
+	
+	<li class="basic">Create a 
+ buffer of 4096 data points - first 2048 bytes = 0, last 2048 bytes = 10</li>
+	
+	<li class="basic">Set MPU to 
+ force a static voltage of 0&#160;V</li>
+	
+	<li class="basic">Load AWG 
+ RAM with buffer described above</li>
+	
+	<li class="basic">Set up the 
+ MPU's ADC to measure voltages no clock divide ratio (1)</li>
+	
+	<li class="basic">Set Master 
+ Clock frequency to 100&#160;kHz</li>
+	
+	<li class="basic">Run Master 
+ Clock in single shot mode for 6144 cycles</li>
+	
+	<li class="basic">Read 4096 
+ bytes in from ADC<br />
+	The read values should be reversed in comparison to the created buffer
+	<ul>
+	<li class="level2">First 
+ 2048 bytes = 10</li>
+	
+	<li class="level2">Last 
+ 2048 bytes = 0</li>
+	</ul>
+    </li>
+	<li class="basic">Check signal 
+ read by ADC to expected values in created buffer</li>
+	
+	<li class="basic">Set a new 
+ AWG RAM starting position near the middle of the AWG address space</li>
+	
+	<li class="basic">Run Master 
+ Clock in 'single shot' mode for 2068 clock cycles</li>
+	
+	<li class="basic">Read 2068 
+ bytes in from the MPU's ADC and compare them to the expected values contained 
+ in the created buffer</li>
+</ul>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_25_medium_power_unit_mpu.html">Back to Test 25 - Medium Power Unit (MPU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_25J_Relay_Subtest.html">Test 25J: Relay Subtest</a></p>
+
+<p>&#160;</p> 
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

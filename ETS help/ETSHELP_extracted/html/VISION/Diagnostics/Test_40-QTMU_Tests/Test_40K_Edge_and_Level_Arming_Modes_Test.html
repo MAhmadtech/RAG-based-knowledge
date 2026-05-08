@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40K: Edge and Level Arming Modes Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 40K: Edge and Level Arming Modes Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the edge and level arming modes of each TMU. <br />
+<br />
+MCU channel 2 is connected to each TMU's direct arming path on the 
+ diagnostic DUT board.&#160;&#160;The MCU Channel 2 is run at 1&#160;MHz, and each 
+ TMU's 'start' and 'stop' inputs are connected to the QTMU's on-board diagnostic circuit, which 
+ is also run at 1&#160;MHz.&#160;&#160;The TMU is put in the edge arming 
+ mode, with the source set to DIRECTMCU and the number of samples at 10.&#160;&#160;The following 
+ sequence runs, arming the TMU at each "1 ON" event: </p>
+
+<p>&#160;</p>
+
+<p>"EdgeArm", "CLEAR, 1 OFF, 1 ON, 20 OFF, 1 ON, 20 OFF, 
+ 1 ON, 20 OFF"</p>
+
+<p>&#160;</p>
+
+<p>The TMU is checked to make sure it gets three slices of 10 points 
+ each.&#160;&#160;Then, the TMU is put in level arming mode, with the source 
+ set to DIRECTMCU and the number of samples set to 10.&#160;&#160;The 
+ following sequence runs, arming the TMU for each "20 ON" event:</p>
+
+<p>&#160;</p>
+
+<p>"LevelArm", "1 OFF, 20 ON, 1 OFF, 20 ON, 1 OFF, 20 ON, 
+ 1 OFF, 20 ON, 1 OFF"</p>
+
+<p>&#160;</p>
+
+<p>The TMU is checked to make sure it gets four slices of 10 points each.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40L_Crossover_Lines_Test.html">Test 40L: Crossover Lines Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

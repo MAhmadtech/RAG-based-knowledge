@@ -1,0 +1,952 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qpludithermode( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qpludithermode" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qpludithermode"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #800080;
+}
+
+A:link {
+	color: #0000ff;
+}
+.style1 {color: #660000}
+.style3 {font-family: "Courier New", Courier, monospace}
+.style4 {font-size: 9pt}
+
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qpludithermode</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode"><span class="CodePink">qpludithermode</span>() ret, pin;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">LPCTSTR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">SD_Decisions, SD_ConvsPerDecision;</p></td></tr>
+<tr valign="top">
+  <td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"><p class="CodeBlack">unsigned int</p></td>
+  <td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"><p class="CodeBlack">SD_Avg_Holdoff, sparkleLimit, lock;</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">SD_Pos_Stepsize, SD_Neg_Stepsize;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack"
+	style="margin-left: 225px; text-indent: -175px; margin-right: 50px;">ret = <span class="CodePink">qpludithermode</span>(<span class="CodeGray">pin</span>, SD_Pos_Stepsize, SD_Neg_Stepsize, 
+ SD_Decisions, SD_Avg_Holdoff, SD_ConvsPerDecision, sparkleLimit, <span class="CodeGray">lock</span>);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Arguments Table Pt.1)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="175">
+<p class="TableCode">pin</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;">
+<p class="TableTextProto">The QPLU pin from which to get status data.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid  range is 0 &#8211; 1023 or 1024 &#8211; 32767 for groups of pins.<br />
+-1 sets all QPLU pins.</p></td></tr>
+<tr>
+	<td>&#160;</td>
+	<td>&#160;</td>
+	<td>&#160;</td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="175">
+<p class="TableCode">SD_Pos_Stepsize</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;">
+<p class="TableTextProto">The step size for the Slow Dither phase of the dither algorithm when the 
+ decision is to step the servo loop in the positive direction.<br />
+This value is in either volts or LSB counts depending on the <span class="CourierSpan">LSBSize</span> parameter of <span class="CourierSpan"><span class="CodePink">qpluinterceptmode</span>()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+  <p class="TableTextProto">Valid range is the <span class="CourierSpan">DitherRange</span> 
+ from <span class="CourierSpan"><span class="CodePink">qpluservoset</span>()</span> if <span class="CourierSpan">LSBSize</span> = QPLU_USE_VOLTS.<br />
+Valid range is 0 &#8211; 65535 counts if <span class="CourierSpan">LSBSize</span> ! = QPLU_USE_VOLTS.</p></td></tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="175">
+  <p class="TableCode">SD_Neg_Stepsize</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;">
+<p class="TableTextProto">The step size for the Slow Dither phase of the dither algorithm when the 
+ decision is to step the servo loop in the negative direction.<br />
+This value is in either volts or LSB counts depending on the <span class="CourierSpan">LSBSize</span> parameter of <span class="CourierSpan"><span class="CodePink">qpluinterceptmode</span>()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+  <p class="TableTextProto">Valid range is the <span class="CourierSpan">DitherRange</span> 
+ from <span class="CourierSpan"><span class="CodePink">qpluservoset</span>()</span> if <span class="CourierSpan">LSBSize</span> = QPLU_USE_VOLTS.<br />
+Valid range is 0 &#8211; 65535 counts if <span class="CourierSpan">LSBSize</span> ! = QPLU_USE_VOLTS.</p></td></tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;">
+            <p class="TableCode">SD_Decisions</p></td>
+  <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The number of decisions of the Slow Dither phase of the dither algorithm.<br />
+This value is specified as a label from the digital vector pattern. The <span class="CourierSpan"><span class="CodePink">qpludithermode</span>()</span> utility takes the loop count from the step that contains this label. If the step does not have a loop count, it is set to 1 by default.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">A NULL for this parameter is taken as a value of 0.<br />
+A value of 0 for <span class="CourierSpan">SD_Decisions</span> means the Slow Dither section is skipped.<br />
+Valid values are 0 &#8211; 65535.</p></td>
+</tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">SD_Avg_Holdoff</p></td>
+  <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The number of decisions to ignore at the beginning of the Slow Dither 
+ phase for the average calculation.<br />
+ The remaining decisions are used 
+ to find 
+ the DUT average servo voltage for the Slow Dither With Average phase of the dither algorithm.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid values are 0 &#8211; <span class="style3">SD_Decisions</span>.</p></td>
+</tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">SD_ConvsPerDecision</p></td>
+  <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The number of DUT conversions to average before deciding the direction 
+ for the next dither in the Slow Dither and Slow Dither With Average phases 
+ of the dither algorithm.<br />
+This value is specified as a label from the digital vector pattern.&#160; 
+ <br />
+ The <span class="CourierSpan"><span class="CodePink">qpludithermode</span>()</span> utility takes the loop count from the step that contains this label.
+ <br />
+ If the step does not have a loop count, it is set to 1 by default.<br />
+ A NULL for this parameter is also taken as a value of 1.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td width="25" style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td width="575" style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto"> Valid values are 0 &#8211; 512.</p></td>
+</tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">sparkleLimit</p></td>
+  <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto"><strong><em>(Not implemented as of ETS Software Rev. 2009B)</em></strong></p>
+    <p class="TableTextProto">The maximum deviation from a DUT conversion of interest.<br />
+      Any DUT codes returned beyond this maximum deviation set the QPLU_SPARKLE_CODE_FOUND 
+      flag. Sparkle codes are checked in both the Slow Dither and Slow 
+    Dither With Average phases of the dither algorithm.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">A value of 0 indicates that sparkle codes are not checked.<br />
+This parameter is reserved for future use.</p></td>
+</tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+<tr valign="top">
+  <td colspan="1"
+	rowspan="2"
+	style="width: 175px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"><p class="TableCode">lock</p></td>
+  <td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">The number of DUT code reversals that are required to set the locked flag.<br />
+This value is counted in the Fast Dither and Slow Dither phases of the 
+ algorithm.</p></td>
+  
+</tr>
+<tr valign="top">
+  
+  <td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"><p class="TableTextProto">&#160;</p></td>
+  <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"><p class="TableTextProto">Valid values are any values less than or equal to the sum of FD_Decisions 
+ as declared in <span class="CourierSpan"><span class="CodePink">qpluinterceptmode</span>(),</span> plus <span class="CourierSpan">SD_Decisions</span> as 
+ described above.<br />
+A value of 0 indicates that code lock is not checked.</p></td>
+</tr>
+<tr>
+  <td>&#160;</td>
+  <td>&#160;</td>
+  <td>&#160;</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Returns Table)=========================================================-->
+<table style="background-color: #ffffff;
+				margin-left: 25px;
+				border-collapse: collapse;">
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1662</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Specified QPLU pin is not in test system.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1663</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid QPLU pin or group number.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1675</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid vector label.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1682</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">SD_decisions</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1683</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">SD_</span><span class="CourierSpan">ConvsPerDecision</span> parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1684</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid SD step size parameter (pos or neg)</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1685</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">SD_Avg_Holdoff</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1686</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">Invalid <span class="CourierSpan">lock</span> 
+ parameter.</p></td></tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableTextRightProto">1671</p></td>
+<td style="width: 25px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="25">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="width: 300px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="300">
+<p class="TableTextProto">QPLU pins in the group are not in the same state.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 750px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="750">
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;">
+  <p class="CodeComment">// Test Function: Test1</p>
+  <p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodePink">qpluinterceptmode</span>(<span class="CodeRed">0</span>, <span class="CodeRed">300</span>, <span class="CodeBrick">"FourDithers_TI_Decisions"</span>, <span class="CodeBrick">"FourDithers_TransIncept_Convs"</span>, <span class="CodeRed">0.5</span>, <span class="CodeBrick">"FourDithers_FD_Decisions"</span>, <span class="CodeBrick">"FourDithers_FastDither_Convs"</span>, <span class="CodeRed">125e-6</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">qpludithermode</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0.1</span>, <span class="CodeRed">0.1</span>, <span class="CodeBrick">"FourDithers_SD_Decisions"</span>, <span class="CodeRed">20</span>, <span class="CodeBrick">"FourDithers_SlowDither_Convs"</span>, <span class="CodeRed">100</span>, <span class="CodeRed">8</span>);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));&#160;&#160; <span class="CodeGreen">// Return w/status</span></p>
+  <p class="CodeBlack">} <span class="CodeGreen">// 
+    END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<h3>Grouped Resources</h3>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 750px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="750">
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;">
+  <p class="CodeComment">// Test Function: Test1</p>
+  <p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span> Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodePink">groupset</span>(GP_QPLU, <span class="CodeBrick">"GP_QPLU"</span>, <span class="CodeBrick">"QPLU%d, 
+    QPLU%d, QPLU%d, QPLU%d"</span>, QPLU_S1, QPLU_S2, QPLU_S3, QPLU_S4);</p>
+  <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE1</span>, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S1);</p>
+  <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE2</span>, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S2);</p>
+  <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE3</span>, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S3);</p>
+  <p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(<span class="CodePurple">MS_SITE4</span>, <span class="CodeBrick">"QPLU%d"</span>, QPLU_S4);</p>
+  <p class="Code25pxIndent"><span class="CodePink">qpluinterceptmode</span>(GP_QPLU, <span class="CodeRed">300</span>, <span class="CodeBrick">"TI_Decisions"</span>, <span class="CodeBrick">"FourDithers_TransIncept"</span>, <span class="CodeRed">0.5</span>, <span class="CodeBrick">"FD_Decisions"</span>, <span class="CodeBrick">"FourDithers_FastDither"</span>, <span class="CodeRed">125e-6</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">qpludithermode</span>(GP_QPLU, <span class="CodeRed">0.1</span>, <span class="CodeRed">0.1</span>, <span class="CodeBrick">"SD_Decisions"</span>, <span class="CodeRed">20</span>, <span class="CodeBrick">"FourDithers_SlowDither"</span>, <span class="CodeRed">100</span>, <span class="CodeRed">8</span>);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));&#160;&#160; <span class="CodeGreen">// Return w/status</span></p>
+  <p class="CodeBlack">} <span class="CodeGreen">// 
+    END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets up the parameters in the Slow Dither and Slow Dither 
+With Average phases of the rapid dither servo loop algorithm. These parameters are used when the QPLU pin is set to QPLU_ADC in <span class="CourierSpan"><span class="CodePink">qplumode</span>()</span>. This command is not used if the QPLU is set to QPLU_DAC in <span class="CourierSpan"><span class="CodePink">qplumode</span>()</span>.</p>
+
+<p>&#160;</p>
+
+<p>Setting the <span class="CourierSpan">pin</span> parameter 
+ in the range of 0 &#8211; 1023 programs a single QPLU pin. A <span class="CourierSpan">pin</span> 
+ value between 1024 &#8211; 32767 represents a group number that has been programmed 
+ by a <span class="CourierSpan"><span class="CodePink">groupset</span>()</span> call. All QPLU pins in that group that are present in the tester and 
+ members of an active site are programmed. Use the <span class="CourierSpan"><span class="CodePink">msGroupSite</span>()</span> utility to assign 
+ QPLU pins to sites. -1 for <span class="CourierSpan">pin</span> 
+ programs all QPLU pins.</p>
+
+<p>&#160;</p>
+
+<p>Phases of the rapid dither servo loop algorithm are as follows:</p>
+
+<ul>
+	
+	<li class="basic"><b>Transition 
+ Intercept</b>: See <span class="CourierSpan"><a href="qpluinterceptmode.html">qpluinterceptmode()</a></span>.</li>
+	
+	<li class="basic"><b>Fast 
+ Dither</b>: See <span class="CourierSpan"><a href="qpluinterceptmode.html">qpluinterceptmode()</a></span>.</li>
+	
+	<li class="basic"><b>Slow 
+ Dither</b>: In this phase the servo takes much smaller steps (typically 
+ 0.1 DUT LSB) to the DUT code of interest. This phase determines 
+ the DUT transition voltage. It also supports multiple conversions 
+ per decision and can be skipped by programming the number of steps to 
+ 0 (although this is rarely desired). The number of steps is the 
+ number of decisions, and hence the number of servo loop changes, not 
+ the number of DUT conversions.<br />
+	<br />
+	Additionally,  Slow Dither checks for code "lock" if it has 
+ not already been achieved in Fast Dither. Code lock
+ is defined as the point at which a user-specified number of transitions 
+ (that is, changes in dither direction) occurs.</li>
+	
+	<li class="basic"><b>Slow 
+ Dither With Average (SDWA)</b>: This phase is similar to Slow Dither in that it uses the specified <span class="CourierSpan">SD_Pos_Stepsize/SD_Neg_Stepsize</span> and <span class="CourierSpan">SD_ConvsPerDecision</span> 
+ parameters. The major differences from Slow Dither are as follows:</li>
+	<ul>
+	<li class="level2">Code lock is not checked.</li>
+	
+	<li class="level2">The average Dither 
+ DAC voltage is measured and recorded using the QPLU ADC.</li></ul>
+</ul>
+
+<p class="Normal-Indent"
+	style="margin-left: 27.0pt;">Additionally, after SDWA is complete, 
+ the average error is calculated. This average error data is available 
+ using the <span class="CourierSpan"><span class="CodePink">namearray</span>()</span> utility. The QPLU returns the absolute calibrated voltage transitions for each 
+ code in your CUT table. You can then use this data for analysis 
+ and data logging purposes.<br />
+  <br />
+ To simplify debugging, after this phase is complete, the Dither 
+ DAC is set to the average value calculated. This can be helpful 
+ during debug because it allows you to make a direct measurement at the 
+ DUT input of what the DSP thinks is the average voltage for the target 
+code in the Code Under Test (CUT) table.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 27.0pt;">An example vector pattern that includes all four dither phases is shown 
+below.</p>
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/QPLU_Four_Dither_Example_FULL.png" alt="image" /></p>
+
+<p>&#160;</p>
+<p>In this example, the four phases of rapid dither are represented as 
+nested loops with a grand loop of two iterations (as shown in lines 1 through 32).</p>
+
+<ul>
+<li class="basic">Line 
+ 2 defines the fact that 97 DUT codes are to be tested in the Code 
+ Under Test (CUT) table.</li>
+
+<li class="basic">Lines 
+ 5 through 13 define the Transition Intercept phase.</li>
+
+<li class="basic">Lines 
+ 14 through 22 define the Fast Dither phase.</li>
+
+<li class="basic">Lines 
+ 23 through 32 define the Slow Dither and Slow Dither With Average phases.</li>
+</ul>
+
+<p>To ensure that the DPU DSP and the DUT remain in step with 
+ each other, <span class="CourierSpan"><span class="CodePink">qpluinterceptmode</span>()</span> 
+ and <span class="CourierSpan"><span class="CodePink">qpludithermode</span>()</span> 
+ extract relevant rapid dither parameters (such as conversions per decision and decisions per phase) directly from the vector 
+file.</p>
+
+<p>&#160;</p>
+
+<p>In the figure above, <span class="CourierSpan"><span class="CodePink">qpludither</span>()</span> 
+ extracts the following values from this vector tag:</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">SD_Decisions = 500 (from line 23, using the label 
+ &quot;<span style="font-family: 'Courier New'; color: #A31515;">SD_Decisions</span><span 
+ style="color: #A31515;">&quot;</span>),</p>
+
+<p class="Normal-Indent">SD_ConvsPerDecision = 2 (from Line 24, using the label 
+ &quot;<span style="font-family: 'Courier New'; color: #A31515;">4D_SlowDither</span><span style="color: #A31515;">&quot;</span>).</p>
+
+<p>&#160;</p>
+
+<p>These parameters, derived from the vector file, are also used to define 
+ the Transition Intercept and Fast Dither phases of rapid dither. Use <span class="CourierSpan"><span class="CodePink">qpluinterceptmode</span>()</span> 
+ to define these parameters.</p>
+
+<p>&#160;</p>
+
+<p>Because the last parameter of <span class="CourierSpan"><span class="CodePink">qpluinterceptmode</span>()</span> 
+ was used in this example, the parameters <span class="CourierSpan">SD_Pos_Stepsize</span> and <span class="CourierSpan">SD_Neg_Stepsize</span> are expressed in DUT LSBs (at 125&#160;&#181;V per LSB as shown in the example). These step sizes are independent of each other to facilitate handling 
+DUTs that have hysteresis on their input.</p>
+
+<p>&#160;</p>
+
+<p>In the example, &quot;SD_Avg_Holdoff&quot; is set to 20. This means that 
+ the Slow Dither phase is 20 decisions long (or 40 conversions at 2 conversions 
+ per decision), and the Slow Dither With Average phase is 1880 decisions 
+long (SD_Decisions-SD_Avg_Holdoff=1900-20=1880).</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">sparkleLimit</span> 
+ in the example is set to 100. This means that any code captured 
+ during the conversion (starting with the SDWA phase) that is greater than 
+ &#177;100 codes from the code under test is flagged as a sparkle code 
+using the bit-weighed keyword &quot;QPLU_RDITH_SPARKLE_CODE_FOUND&quot;.</p>
+
+<p>&#160;</p>
+
+<p>Finally, <span class="CourierSpan">lock</span> is 
+ set to 8 in this example. This means that the rapid dither algorithm 
+ is defined as being locked on to the code under test if eight or more 
+ reversals in direction are counted. Code lock detection and counting 
+ starts in Fast Dither and stops at the end of Slow Dither, or when lock is achieved (whichever is earlier). At the 
+ beginning of each code under test, rapid dither assumes that it is not 
+ locked on to the code under test until the prescribed number 
+ of reversals is counted. If code lock is not achieved, then the 
+ code under test is flagged as a nonlocked code using the bit-weighed 
+keyword &quot;QPLU_RDITH_NO_CODE_LOCK&quot;.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTE:</p>
+<p class="NOTE--Text" style="margin-left: 25px;">
+ To maintain consistent precision in the computed results, the DPU-16 DSP sums the accumulated DUT data for each decision as a 32&#160;bit integer. For instance, in the dither example from above:<br />
+&#160;</p>
+<p class="Normal-Indent">'SD_ConvsPerDecision = 2' means two summations for each <span class="CourierSpan">SD_Decisions</span>. <br />
+&#160;</p>
+<p class="NOTE--Text" style="margin-left: 25px;">Hence, as DUT data widths go to 24&#160;bits and beyond, you must pay close attention to the possibility of this 32&#160;bit integer rolling over if the DUT code is near the DUT end points and too many conversions per decision are requested. Such a rollover would not return an alarm, but the dither results (especially the QPLU debug plot) in such a situation would intermittently look drastically different from the expected result.<br />
+ <br />
+In general, the maximum number of conversions per decision is limited to 512. For devices 24&#160;bits or greater, the maximum number of conversions per decision is based on the DUT data width and can be estimated as follows:</p>
+<p class="Normal-Indent">Max Conversions / Decision = 2<sup>(32 - DUT Data Width)</sup></p>
+<p class="NOTE--Text" style="margin-left: 25px;">Example for a 28 bit device:</p>
+<p class="Normal-Indent">Max Conversions / Decision = 2<sup>(32 - 28)</sup> = 2<sup>4</sup> = 16.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.4 [2009B (2009.2.2.19)]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

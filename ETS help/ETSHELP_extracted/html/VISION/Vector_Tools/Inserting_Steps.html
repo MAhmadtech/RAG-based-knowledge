@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Inserting Steps</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Inserting Steps</h2>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="825">
+
+<tr valign="middle">
+<td	width="415">
+<p class="TableTextProto">To insert steps into the currently selected sheet, 
+ click the <span style="font-style: italic;">Insert &#8211; Steps</span> menu 
+ item (keyboard access: &lt;ALT&gt;&#160;+&#160;&lt;I&gt;&#160;+&#160;&lt;T&gt;) 
+ or right-click in any data cell in the Grid View and select the <span 
+ style="font-style: italic;">Insert Steps</span> menu item.</p></td>
+<td width="400">
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/Insert-StepsMenu.jpg" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Inserting Steps<br />
+&#160;</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">Selecting <span style="font-style: italic;">Insert 
+ &#8211; Steps</span> opens one of the Insert Steps windows shown below depending 
+ on the DPU board in use. (Note the different remaining step count values.) In Figure 2b, &quot;DPU 16 4M&quot; refers to a DPU-16 with 4M memory while &quot;DPU 16 8M&quot; refers to a DPU-16 with 8M memory.</p></td>
+</tr>
+
+<tr valign="middle">
+<td>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/InsertStepsDialog.jpg" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 2a &#8211; Insert Steps Dialog for DPU-8<br />
+&#160;</p></td>
+<td>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/InsertSteps_DPU16.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 2b &#8211; Insert Steps Dialog for DPU-16<br />
+(showing steps for 4M and 8M memory versions)<br />
+&#160;</p></td></tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The Insert Steps window displays the sheet into which 
+ new steps will be inserted. The 
+ window also shows where in the sheet the new steps will 
+ be inserted. For 
+ example, if the &quot;Insert before step&quot; value is '1' the new steps 
+ will be inserted before the first step in the sheet.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">&quot;Total step count in file&quot; and &quot;Remaining 
+ step count in file&quot; are information fields you can use to help determine 
+ the number of steps that should be inserted.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1">
+<p class="NOTE--Text">NOTE: <br />
+DPU-8 &#8211; The vector file is only saved if the total step count is less 
+ than or equal to 1,048,576 steps (1 Mega Step).<br />
+DPU-16 and DPU16-8M &#8211; The vector file is only saved if the total step 
+ count is less than or equal to 8,388,608 steps (8 Mega Steps). Only 
+ 4,194,304 steps can be used for DPU-16 resources, whereas DPU16-8M resources 
+ can use the entire range.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The &quot;Number of steps to add:&quot; field is the 
+ actual number of new steps that will be inserted before the insertion 
+ step. Use the up and down arrows to increase or decrease the 
+ number of steps to add.</p></td>
+</tr>
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1">
+<p class="NOTE--Text">NOTE: <br />
+DPU-8 &#8211; The maximum number of steps that can be processed is limited 
+ to 1 Mega Step (1,048,576 steps).<br />
+DPU-16 &#8211; The maximum number of steps that can be processed is limited 
+ to 4 Mega Steps (4,194,304 steps). The Vector Editor does not examine the config.ets to limit the maximum number of steps in the file.<br />
+DPU16-8M &#8211; The maximum number of steps that can be processed is 
+ limited to 8 Mega Steps (8,388,608 steps).<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="middle">
+<td>
+<p class="TableTextProto">The Vector Editor displays the warning message 
+ in Figure 3 whenever the number of steps exceeds 4,194,304. This 
+ is the maximum number of steps that a DPU-16 can use. DPU16-8M 
+ resources can use up to 8,388,608 steps. Ignore this warning if the vector file will be used with a DPU16-8M.<br />
+&#160;</p></td>
+<td>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/4Megastep_Step_Size_Warning.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; Step Size Warning<br />
+&#160;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p>The Vector Editor displays the warning message shown in Figure 4 whenever the number of steps added crosses the 4,194,304 step size. This warning appears whether using a DPU-16 instrument with either 4M or 8M memory. (The Vector Editor does not examine the config.ets to limit the maximum number of steps in the file.)</p>
+<br />&#160;</td>
+<td>
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/4Megastep_Step_Exceeds_Memory_Size_Warning.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 4 &#8211; Memory Step Usage Warning<br />
+&#160;</p></td></tr>
+
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">New steps are inserted before the selected step and 
+ filled in with the default data (as shown below). The default 
+ data for drivers is a zero (0) and the receiver default is expected low 
+ (L).</p></td>
+</tr>
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="2">
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/SheetW9InsertedSteps.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 5 &#8211; Sheet with Nine New Steps Inserted</p></td>
+</tr>
+</table>
+
+<p class="CenteredText">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Common_Tasks_New_Data.html">Back 
+ to Common Tasks &#8211; New Data</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Creating_Groups.html">Creating Groups</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.2 [2014B GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

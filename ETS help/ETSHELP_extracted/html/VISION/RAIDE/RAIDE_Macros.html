@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>RAIDE Macros</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>RAIDE Macros</h1>
+
+<p>&#160;</p>
+
+<p>RAIDE macros are procedures written using Utility and RAIDE Command 
+ Line commands. Using 
+ RAIDE macros, you can simplify debugging procedures by combining repetitive 
+ or complex, time-consuming tasks into a single operation. You access macros 
+ using the <span style="font-style: italic;">Tools/Macros</span> 
+ pull down menu, the Macro Bar, and the Macro View.</p>
+
+<p>&#160;</p>
+
+<p>RAIDE stores macros in text files called macro files. A macro file has a RAIDE file extension and can contain one or more macros. The number of macros you can create and use is unlimited.</p>
+
+<p>&#160;</p>
+
+<p>You install macro files from the Macro File Manager tab of the Macro 
+ Customize dialog box (<span style="font-style: italic;">Tools / Macros 
+ / Customize</span> command). Once 
+ installed, macros load automatically whenever you start RAIDE. They 
+ are available to all projects, but they are independent of projects. Each 
+ Shell Application Project maintains its own list of macro files to load. When a new application is loaded, RAIDE loads the associated macro 
+ files automatically.</p>
+
+<p>&#160;</p>
+
+<p>RAIDE macro files resemble Windows profile files. Each 
+ macro name is enclosed in brackets [&#160;] followed by the optional button 
+ assignment for this macro. The 
+ macro's commands follow the button assignment. File-based comments (lines that are ignored by the macro installation process) begin 
+ with a semi-colon character ';'. Lines 
+ that begin with a pound character '#' are comments that are displayed 
+ during execution of the macro. The 
+ following is an example of a macro contained in a macro file:</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 450px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="450">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="Code25pxIndent">[Measurement Loop]</p>
+<p class="CodeComment25pxIndent">; This is an example of a measurement loop macro. 
+ <br />
+; These lines are not displayed when <br />
+; editing the macro. Automatically assign this <br />
+; macro to Tool Button 16</p>
+<p class="Code25pxIndent">Button Assignment=16</p>
+<p class="CodeComment25pxIndent"># Force 10 V with an FSS</p>
+<p class="Code25pxIndent"
+	style="margin-top: 0; margin-bottom: 0;">fssset(0,FSS_FV,10.0,FSS_1A,FSS_NOCLAMP,FSS_NOCLAMP)&#160;</p>
+<p class="CodeComment25pxIndent"># Begin the measurement loop</p>
+<p class="Code25pxIndent"
+	style="margin-top: 0; margin-bottom: 0;">beginloop 5 1&#160;</p>
+<p class="Code25pxIndent"
+	style="margin-top: 0; margin-bottom: 0;">fssmv(0,100,1000.0)&#160;</p>
+<p class="Code25pxIndent"
+	style="margin-top: 0; margin-bottom: 0;">endloop&#160;</p>
+<p class="CodeComment25pxIndent"># Turn the FSS off</p>
+<p class="Code25pxIndent"
+	style="margin-top: 0; margin-bottom: 0;">fssset(0,FSS_OFF,10.0,FSS_1A,FSS_NOCLAMP,FSS_NOCLAMP)&#160;</p>
+<p class="Code25pxIndent">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<ul>
+<li class="basic"><a href="Editing_Creating_Macros.html">Editing/Creating Macros</a></li>
+<li class="basic"><a href="../ACE_GrACE/ACE_Function_Editor_Dialog_Box.html">ACE Function Editor Dialog Box</a></li>
+<li class="basic"><a href="Installing_new_RAIDE_Macro_Files.html">Installing New RAIDE Macro Files</a></li>
+<li class="basic"><a href="Assigning_RAIDE_Macros_to_Tool_Bar_Buttons.html">Assigning RAIDE Macros to Tool Bar Buttons</a></li>
+<li class="basic"><a href="Running_RAIDE_Macros.html">Running RAIDE Macros</a></li>
+<li class="basic"><a href="Deleting_RAIDE_Macros.html">Deleting RAIDE Macros</a></li>
+<li class="basic"><a href="Macro_Bar_RAIDE.html">Macro Bar</a></li>
+<li class="basic"><a href="Macro_View_RAIDE.html">Macro View</a></li>
+</ul>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RAIDE_Environment.html">Back to ETS RAIDE Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Volatility_of_the_RAIDE_Features.html">Volatility of the RAIDE Features</a></p>
+ 
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hcmuxacpreader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hcmuxacpreader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hcmuxacpreader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.rh1Normal {
+margin-top:0in;
+margin-right:.1in;
+margin-bottom:2.4pt;
+margin-left:.1in;
+tab-stops:.1in .25in .5in .75in 1.0in 1.25in 1.5in 1.75in 2.0in 2.25in 2.5in 2.75in 3.0in 3.25in 3.5in 3.75in 4.0in 4.25in 4.5in 4.75in 5.0in 5.25in 5.5in;
+font-size:10.0pt;
+font-family:"Arial","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hcmuxacpreader</span>( )</h1>
+ 
+ <h2>DECLARATIONS</h2>
+ <table cellspacing="0" cellpadding="2" style="margin-left: 40px;">
+ <tr>
+ <td width="125">
+ <p class="TableCode">int</p></td>
+ <td width="400" nowrap="nowrap">
+ <p class="TableCode"><span class="CodePink">hcmuxacpreade</span>r(), status;</p></td>
+ </tr>
+ <tr>
+ <td>
+ <p class="TableCode">int</p></td>
+ <td>
+ <p class="TableCode">MuxNumber, SizeACP;</p></td>
+ </tr>
+ <tr>
+ <td>
+ <p class="TableCode">char</p></td>
+ <td>
+ <p class="TableCode">*NameACP;</p></td>
+ </tr>
+ <tr>
+ <td nowrap="nowrap">
+ <p class="TableCode">unsigned char[]</p></td>
+ <td>
+ <p class="TableCode">FSRelaysStatesACP;</p></td>
+ </tr>
+</table>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+ 
+ <p class="CodeBlack">status = <span class="CodePink">hcmuxacpreader</span>(<span class="CodeGray">MuxNumber</span>, <span class="CodeGray">NameACP</span>, <span class="CodeGray">FSRelaysStatesACP</span>, <span class="CodeGray">SizeACP</span>);</p>
+ 
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+ <table cellspacing="0" cellpadding="2" style="margin-left: 40px;">
+ <tr>
+ <td width="135">
+ <p class="TableCode">MuxNumber</p></td>
+ <td width="400" nowrap="nowrap">
+ <p class="TableTextProto">The multiplexer number, 0 &#8211; 15.</p></td>
+ </tr>
+ <tr>
+ <td>
+ <p class="TableCode">NameACP</p></td>
+ <td>
+ <p class="TableTextProto">The name of a loaded pattern.</p></td>
+ </tr>
+ <tr>
+ <td wrap="nowrap">
+ <p class="TableCode">FSRelaysStatesACP</p></td>
+ <td>
+ <p class="TableTextProto">The ACP content array, which is filled by the utility.</p>
+ </td>
+ </tr>
+ <tr>
+ <td nowrap="nowrap">
+ <p class="TableCode">SizeACP</p></td>
+ <td>
+ <p class="TableTextProto">The size of the <span class="CourierSpan">FSRelaysStatesACP</span> array.</p></td>
+ </tr>
+</table>
+
+<p>&#160;</p>
+<h2>RETURNS</h2>
+ 
+ <table style="background-color: #ffffff;
+				margin-left: .25in;
+				border-collapse: collapse;">
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">0</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Operation successful</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1812</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Specified HCMFB is not in the test system</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1817</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Incorrect <span class="CourierSpan">MuxNumber</span> parameter is detected</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1821</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Failure caused by use of incorrect ACP size</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1831</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto"><span class="CourierSpan">NameACP</span> does not exist and the pattern is not loaded</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1868</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">ACP Name parameter error</p></td>
+   </tr>
+   <tr>
+     <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1869</p></td>
+     <td style="width: 30px;"
+	width="30"><p class="TableTextCenterProto">&#8211;</p></td>
+     <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Parameter array is not initialized properly</p></td>
+   </tr>
+ </table>
+<p class="Util-Text">&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLES</h2>
+<h4>Single Resource</h4>
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+ 
+ <p class="CodeBlack">BOOL CUserApp<span class="CodePurple">::</span><span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span><span class="CodePurple">)</span></p>
+
+ <p class="CodeBlack">{</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE;</span></p>
+ <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP1<span class="CodePurple">[</span><span class="CodeRed">5</span><span class="CodePurple">]</span> = {<span class="CodeRed">0xC0</span>, <span class="CodeRed">0x30</span>, <span class="CodeRed">0x0C</span>, <span class="CodeRed">0x03</span>, <span class="CodeRed">0x20</span>};</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> ACP2<span class="CodePurple">[</span><span class="CodeRed">7</span><span class="CodePurple">]</span> = {<span class="CodeRed">0x40</span>, <span class="CodeRed">0x10</span>, <span class="CodeRed">0x04</span>, <span class="CodeRed">0x01</span>, <span class="CodeRed">0xC0</span>, <span class="CodeRed">0x30</span>, <span class="CodeRed">0x0C</span>};</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// To Load Pattern1 on multiplexer 0.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Pattern1"</span>, ACP1, <span class="CodeRed">5</span>);</p>
+ <p class="Code25pxIndent"><span class="CodePurple">&#160;</span></p>
+ <p class="CodeComment25pxIndent">// To Load Pattern2 on multiplexer 7.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">7</span>, <span class="CodeBrick">"Pattern2"</span>, ACP2, <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// To Load Pattern3 on multiplexer 8.</p>
+ <p class="Code25xIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"> <span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>( <span class="CodeRed">8</span>, <span class="CodeBrick">"Pattern3"</span>, ACP2, <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment25pxIndent">// To Load Pattern4 on multiplexer 15.</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxacploader</span>(<span class="CodeRed">15</span>, <span class="CodeBrick">"Pattern4"</span>, ACP2, <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS)</span></p>
+ <p class="Code25pxIndent">{</p>
+ <p class="CodeComment50pxIndent">// To Handle the Failure.</p>
+ <p class="Code25pxIndent">}</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodePurple">.</span></p>
+ <p class="Code25pxIndent"><span class="CodePurple">.</span></p>
+ <p class="Code25pxIndent"><span class="CodePurple">&#160;</span></p>
+ <p class="Code25pxIndent"><span class="CodeBlue">return </span>status<span class="CodePurple">;</span></p>
+ <p class="CodeBlack">}</p>
+ <p>&#160;</p>
+ <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, <span class="CodeBlue">LPCTSTR</span> TestLabel<span class="CodePurple">)</span></p>
+ <p class="CodeBlack">{</p>
+ <p>&#160;</p>
+ <p class="CodeComment">// Arrays &amp; Status</p>
+ <p class="CodeBlack"><span class="CodeBlue">int</span> status = <span class="CodePurple">FAILURE;</span></p>
+ <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span> PatternsACP<span class="CodePurple">;</span></p>
+ <p>&#160;</p>
+ <p class="CodeComment">// Only read the first two elements of Pattern1 and update the PatternACP array.</p>
+ <p class="CodeBlack"><span class="CodeBlue">if</span>(status == <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="Code25pxIndent">status = <span class="CodePink">hcmuxacpreader</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Pattern1"</span>, &amp;PatternsACP, <span class="CodeRed">2</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment">// Read the elements in Pattern2 and update the PatternACP</p>
+<p class="CodeComment">// array.</p>
+ <p class="CodeBlack"><span class="CodeBlue">if</span>(status == <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="Code25pxIndent">status = <span class="CodePink">hcmuxacpreader</span>(<span class="CodeRed">7</span>, <span class="CodeBrick">"Pattern2"</span>, &amp;PatternsACP, <span class="CodeRed">7</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment">// Read Pattern3 and update the PatternACP array. Note that</p>
+ <p class="CodeComment">// using a larger size than the actual pattern is allowed by this utility if</p>
+ <p class="CodeComment">// it does not exceed the upper boundary limit of 1024.</p>
+ <p class="CodeBlack"><span class="CodeBlue">if</span>(status == <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="Code25pxIndent">status = <span class="CodePink">hcmuxacpreader</span>(<span class="CodeRed">8</span>, <span class="CodeBrick">"Pattern3"</span>, PatternsACP, <span class="CodeRed">10</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeComment">// Read the first element of Pattern4.</p>
+ <p class="CodeBlack"><span class="CodeBlue">if</span>(status == <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="Code25pxIndent">status = <span class="CodePink">hcmuxacpreader</span>(<span class="CodeRed">15</span>, <span class="CodeBrick">"Pattern4"</span>, &amp;PatternsACP, <span class="CodeRed">1</span>);</p>
+ <p>&#160;</p>
+ <p class="CodeBlack"><span class="CodeBlue">if(</span>status != <span class="CodePurple">SUCCESS</span>)</p>
+ <p class="CodeBlack">{</p>
+ <p class="CodeComment25pxIndent">// To Handle the Failure.</p>
+ <p class="CodeBlack">}</p>
+ <p>&#160;</p>
+ <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));</p>
+ <p>&#160;</p>
+ <p class="CodeBlack">}</p></td></tr>
+</table>
+
+ <p>&#160;</p><p>&#160;</p>
+ <h4>Grouped Resources</h4>
+ <p class="NormalIndent">Since groups can only load the same pattern, the utility retrieves pattern information only if the utility is invoked for a member of the group.</p>
+ <p>&#160;</p>
+ <p>&#160;</p>
+<h2>RELEASE</h2>
+
+ <p>ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+ <p>This utility reads back the loaded multiplexer patterns, identifiable by the parameters <span class="CourierSpan">NameACP</span> and <span class="CourierSpan">MuxNumber</span>.</p>
+ <p>&#160;</p>
+ <p>The utility fills the patterns made of the output force/sense relay states and stores them in the <span class="CourierSpan">FSRelaysStatesACP</span>array. The number of patterns read and placed in the array is defined by the <span class="CourierSpan">SizeACP</span> parameter. This placeholder array is made of single byte elements, each reflecting a single pattern.</p>
+ <p>&#160;</p>
+ <p>The size of each placeholder can indicate the entire pattern for an ACP. You can also specify to start from the first pattern element of a loaded ACP. The utility checks the size parameter to assure it is greater than zero (0) and less than or equal to the maximum allowed ACP pattern size of 1024. If the parameter is larger than the maximum pattern length size of 1024, the entire pattern is read. </p>
+ <p>&#160;</p>
+ <p>See the <a href="hcmuxacpstat.html"><span class="CourierSpan">hcmuxacpstat( )</span></a> utility for more information about the loaded control patterns for instances before the call of the <a href="hcmuxacpselect.html"><span class="CourierSpan">hcmuxacpselect( )</span></a> utility.</p>
+<p>&#160;</p>
+ <p>Successful execution of this utility returns zero (0), while a failure results in return of an applicable error code.</p>
+ <p>&#160;</p>
+ <p>&#160;</p>
+ <p class="SectionRevisionHead"><a href="hcmfb_utilities.html">Back to High Current Multiplexer Family Board (HCMFB aka HCMUX) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+ <p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber" >1.0 [2008B]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

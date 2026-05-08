@@ -1,0 +1,611 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>TCB Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>TCB Theory of Operation</h1>
+
+<p>&#160;</p>
+
+<p>The TCB is the central control unit for the digital subsystem of the 
+ ETS-88. It 
+ combines functionality that was formerly divided amongst several resources 
+ &#8211; system master clocking, isolated communications, test head interfacing, 
+ and programmable control bits &#8211; into a single board.</p>
+
+<ul>
+<li class="basic"><a href="TCB_Theory.html#TCB_ISO_COMM">Isolated Communications (ISO-COMM)</a></li>
+<li class="basic"><a href="TCB_Theory.html#TCB_MCU">Master Clock</a></li>
+<li class="basic"><a href="TCB_Theory.html#TCB_C_BITS">Programmable Control Bits (C-Bits)</a></li>
+<li class="basic"><a href="TCB_Theory.html#TCB_THIB">Test Head Interface</a></li>
+</ul>
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 75%; height: 4px; color: #000080;" />
+
+
+<h2><a name="TCB_ISO_COMM"></a>Isolated Communications (ISO-COMM)</h2>
+
+<p>&#160;</p>
+
+<p>The ISO-COMM portion of the TCB serves as the communication interface 
+ with resources located in the FR Cage (including APU-12s and HPUs). This 
+ communication with floating resources is composed of two 
+ parts: ISO-COMM data and the Pattern Clock (P-Clock).<br />&#160;</p>
+
+<p>The P-Clock is a Master Clock signal that has been connected to a resource 
+ using the <span class="CourierSpan">mcuconnect()</span> 
+ utility. Floating 
+ resources use these clock signals as the clock input for their onboard 
+ AWGs or digitizers. Using 
+ the P-Clock signal allows the resources to operate synchronously.<br />&#160;</p>
+
+<p>P-Clock signals originate from the Master Clock portion of the TCB. Each of 
+ the eight Master Clock signals is connected, through the backplane, to 
+ the ISO-COMM section of the TCB. After 
+ entering the TCB, these clock signals are routed to any number of ISO-COMM 
+ channels. An 
+ individual clock channel can be routed to more than one ISO-COMM channel, 
+ but an ISO-COMM channel can be connected to only one clock channel. Each 
+ Master Clock signal enters the ISO-COMM section of the TCB through only 
+ one connection.<br />&#160;</p>
+
+<p>ISO-COMM channel assignments are determined by the slot placement of 
+ the ISO-COMM modules. Each 
+ ISO-COMM channel controls one position of the FR Cage. ISO-COMM 
+ floating resource (Logical ISO-COMM channel) assignments are listed in 
+ the table below.</p>
+
+<p class="NOTE--Text">NOTE: Logical assignments are determined by the Config.ets 
+ file. For 
+ informational purposes, physical ISO-COMM channel assignments are also 
+ shown.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 400px;
+				border-left-style: Solid;
+				border-left-width: 4px;
+				border-right-style: Solid;
+				border-right-width: 4px;
+				border-top-style: Solid;
+				border-top-width: 4px;
+				border-bottom-style: Solid;
+				border-bottom-width: 4px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				margin-left: 50px;"
+		cellspacing="0"
+		width="400">
+<col style="width: 225px;" />
+<col style="width: 175px;" />
+
+<tr valign="top">
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="225">
+<p class="TableHeadProto">Floating Resource Position</p></td>
+<td style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="175">
+<p class="TableHeadProto">Physical ISO-COMM Channel</p></td></tr>
+
+<tr valign="top">
+<td style="width: 225px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="225">
+<p class="TableTextProto">0, Pos 1, Pos 4, <br />
+Pos 5, Pos 8, Pos 9, <br />
+Application Board Pos 42, <br />
+Application Board Pos 43</p></td>
+<td style="width: 175px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="175">
+<p class="TableTextProto">0 &#8211; 7 Config.ets 
+ <br />
+&quot;ICOM0&quot; </p></td></tr>
+
+<tr valign="top">
+<td style="width: 225px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="TableTextProto">Pos 2, Pos 3, Pos 6, <br />
+Pos 7, Pos 10, Pos 11, <br />
+Pos 14, Pos 15</p></td>
+<td style="width: 175px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="TableTextProto">8 &#8211; 15 Config.ets <br />
+&quot;ICOM1&quot;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 225px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="TableTextProto">Pos 12, Pos 13, Pos 16, <br />
+Pos 17, Pos 20, Pos 21, <br />
+Pos 24, Pos 25</p></td>
+<td style="width: 175px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="TableTextProto">16 &#8211; 23 Config.ets <br />
+&quot;ICOM2&quot;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 225px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="TableTextProto">Pos 18, Pos 19, Pos 22, <br />
+Pos 23, External Pos 44, <br />
+External Pos 45, <br />
+External Pos 46, <br />
+External Pos 47</p></td>
+<td style="width: 175px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="TableTextProto">24 &#8211; 31 Config.ets <br />
+&quot;ICOM3&quot;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 225px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="TableTextProto">Pos 28, Pos 29, Pos 32, <br />
+Pos 33, Pos 36, Pos 37, <br />
+Application Board Pos 40, <br />
+Application Board Pos 41</p></td>
+<td style="width: 175px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="TableTextProto">48 &#8211; 55 Config.ets <br />
+&quot;ICOM6&quot;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 225px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="225">
+<p class="TableTextProto">Pos 26, Pos 27, Pos 30, <br />
+Pos 31, Pos 34, Pos 35, <br />
+Pos 38, Pos 39</p></td>
+<td style="width: 175px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="175">
+<p class="TableTextProto">56 &#8211; 63 Config.ets <br />
+&quot;ICOM7&quot;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 75%; height: 4px; color: #000080;" />
+
+
+<h2><a name="TCB_MCU"></a>Master Clock</h2>
+
+<p>&#160;</p>
+
+<p>The Master Clock portion of the TCB controls clock timing for its 
+ respective dual test head and all associated ETS instruments.<br />&#160;</p>
+
+<p>The MCU lets you synchronize analog and digital events in the context 
+ of a multisite mixed-signal test system. Mixed-signal 
+ device testing requires a system architecture that supports frequency- 
+ and phase-locked clocking control that is both accurate and reproducible. True parallel 
+ multisite testing often requires a test system where sites can be sequenced 
+ independently based on the performance of each site's device under test 
+ (DUT). The 
+ MCU can achieve this level of performance.<br />&#160;</p>
+
+<p>The MCUs, two DDS-based timing sources, are available to each of the 
+ 16 master clock channels. For 
+ most applications, only one clock source is required. Having 
+ access to a second frequency-locked clock source, allows you to 
+ perform specialized equivalent time sampling operations. This 
+ feature facilitates extremely high effective sample rates for digitizing 
+ applications (&gt;20 GHz range, limited by bandwidth of appropriate instrument).<br />&#160;</p>
+
+<p>The eight master clock channels each include a programmable divide-by-N 
+ clock divider and a clocking sequencer. The 
+ RAM-based clocking sequencers allow you to gate the divided clocks 
+ on and off as needed to accomplish various test applications. These 
+ clocks can be routed to any analog resources in the test system 
+ for driving AWGs and digitizers as needed.<br />&#160;</p>
+
+<p>Timing delays can be programmed for an individual clock channel (they 
+ are skewed from the Master Clock signal) and are programmable from 0 
+ ns to the clock period.<br />&#160;</p>
+
+<h4>Clock Channel 0</h4>
+
+<p>As shown in Figure 1, clock channel 0 must be used in all cases 
+ where a clocking signal is desired from the Master Clock. In 
+ addition, clock channel 0 must also contain the longest time duration 
+ sequence of clock channels 0-7. If 
+ multiple sequences are used, the clock channel with the most sequences 
+ must again be clock channel 0. Basically, 
+ clock channel 0 is used as the primary clock channel to notify the hardware 
+ of end of sequence.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Plots_and_Charts/MCLOCK_Sequence.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Typical TCB Master Clock Sequence</p>
+
+<p class="CenteredFigureLabel">&#160;</p>
+
+<h4>Clock Modes</h4>
+
+<p>The following clock modes are available on each clock channel: MCU_OFF, 
+ MCU_CLK, MCU_GATE, MCU_FREERUN, MCU_CLKCONT, and MCU_GATECONT. See the <span class="CourierSpan"><a href="../Utilities/MCU_Utilities/mcumode.html">mcumode()</a></span> 
+ utility description for more on these modes. The 
+ number of clocks and the way in which the clocks are applied to the instrument, 
+ is programmable. </p>
+
+<p>&#160;</p>
+
+<h4>Clock Sequences</h4>
+
+<p>In MCU_CLK mode, the clock sequence describes how many clock pulses 
+ to generate.</p>
+
+<p>For example:<br />&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcusequence</span>(MCU_CH0, 
+ <span class="CodeBrick">&quot;Seq1&quot;</span>, <span class="CodeBrick">&quot;50, 
+ ON, 10, OFF, 50, ON, 10, OFF, 50, ON&quot;</span>);<br />&#160;</p>
+
+<p>performs the following:</p>
+
+<ul>
+	
+	<li class="basic">50 clock 
+ pulses</li>
+	
+	<li class="basic">Wait 10 pulses 
+ (clock hi)</li>
+	
+	<li class="basic">50 clock 
+ pulses</li>
+	
+	<li class="basic">Wait 10 pulses 
+ (clock hi)</li>
+	
+	<li class="basic">50 clock 
+ pulses.</li>
+</ul>
+
+<p>The MCU_GATE mode yields a completely different type of signal. Using 
+ the same example as above in MCU_GATE mode would do the following:</p>
+
+<ul>
+	
+	<li class="basic">'lo' 50 clock 
+ periods</li>
+	
+	<li class="basic">'hi' 10 periods</li>
+	
+	<li class="basic">'lo' 50 clock 
+ periods</li>
+	
+	<li class="basic">'hi' 10 periods</li>
+	
+	<li class="basic">'lo' 50 clock 
+ periods.</li>
+</ul>
+
+<p>For both clock modes, you can declare a &lt;number&gt; up to 65535 &quot;ON/OFF&quot; 
+ clocks. In 
+ addition, multiple sequences can be loaded into each clock channel up 
+ to a cumulative total of 1024 &quot;ON/OFF&quot; events (where &quot;50, 
+ ON&quot; is 1 event). Multiple 
+ sequences are loaded with additional calls to <span class="CourierSpan"><a href="../Utilities/MCU_Utilities/mcusequence.html">mcusequence()</a></span> 
+ and are selected when calling <span class="CourierSpan"><a href="../Utilities/MCU_Utilities/mcustart.html">mcustart()</a></span>. If necessary, 
+ you can clear a clock channel by using the keyword &quot;CLEAR&quot; in 
+ the <span class="CourierSpan">mcusequence()</span> 
+ utility. Figure 
+ 1 above shows a typical clocking sequence.</p>
+
+<p>&#160;</p>
+
+<h4>User Interface</h4>
+
+<h5>Software</h5>
+
+<p>All functions of the Master Clock on the TCB are programmed using utility 
+ function calls from your C++ test program. These 
+ utilities (<span class="CourierSpan"><a href="../Utilities/MCU_Utilities/MCU_Utilities.html">mcuxxx()</a></span> 
+ and <span class="CourierSpan"><a href="../Utilities/CBit_Utilities/C_Bits_Utilities.html">cbitxxx()</a></span>) 
+ and their syntax and usage are described in their respective utility description 
+ topics.<br />&#160;</p>
+
+<h5>Hardware</h5>
+
+<p>There is no direct user interfacing with the Master Clock section of 
+ the TCB.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 75%; height: 4px; color: #000080;" />
+
+
+<h2><a name="TCB_C_BITS"></a>Programmable Control Bits (C-Bits)</h2>
+
+<p>&#160;</p>
+
+<p>The Programmable Control Bits (C-Bits) portion of the TCB, included 
+ as a separate module, provides 32 read/write control lines, which are 
+ useful for setting and reading the logic state of DUT-board-resident hardware.<br />&#160;</p>
+
+<p>The C-Bits are typically used to operate relays and drive logic inputs 
+ on such DUT board circuitry. They 
+ are designed as low-side switches for direct driving of relay coils of 
+ the popular 5 V and 12 V relay families, but can operate with coil voltages 
+ up to 24 V. These 
+ low-side switches are implemented with CMOS technology to support the 
+ low turn-on voltages required for interfacing with logic devices and relays.<br />&#160;</p>
+
+<p>The C-Bits also provide a DUT board communication mechanism through their 
+ ability to read back hardware logic states. For 
+ such read-back applications, the C-Bits can be tied directly to most logic 
+ families. Each 
+ channel of the C-Bits module includes transient suppression diodes, ESD 
+ protection, and built-in 5 V pull-ups. However, user-supplied ESD protection 
+ is recommended for read-back applications to protect DUT-based 
+ logic devices, since these signals are especially vulnerable during handling.<br />&#160;</p>
+
+<p>From a software standpoint, the C-Bit Utilities manage the logic state 
+ of the control bits, grouping and mapping them by site to simplify multisite 
+ coding. The 
+ C-Bit Utilities support an &quot;OPEN/CLOSE&quot; syntax to make relay 
+ control more intuitive, and they also support a &quot;SET:ON/OFF&quot; 
+ syntax for logic applications. The 
+ C-Bit command set supports C-Bit naming to make user code more readable 
+ and intuitive. The 
+ RAIDE environment offers a custom C-Bit editor tool to enhance debug efficiency.<br />&#160;</p>
+
+<h4>User Interface</h4>
+
+<h5>Software</h5>
+
+<p>Most functions of the C-Bits are programmed using <a href="../Utilities/CBit_Utilities/C_Bits_Utilities.html">C-Bit 
+ Utility</a> calls from your C test program. The 
+ status of the C-Bits can also be checked and changed using <a href="../RAIDE/Programmable_Control_Bits__C-Bits__Status_Button_-_RAIDE.html">RAIDE's 
+ C-Bits button</a> and C-Bits <a href="../RAIDE/Status_Bar.html">Status</a> 
+ dialog box.<br />&#160;</p>
+
+<h5>Hardware</h5>
+
+<p>The C-Bits section of the TCB is installed as a module on the primary 
+ side of the TCB board.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 75%; height: 4px; color: #000080;" />
+
+
+<h2><a name="TCB_THIB"></a>Test Head Interface</h2>
+
+<p>&#160;</p>
+
+<p>The Test Head Interface portion of the TCB provides a link between the 
+ control elements of the resource, the system computer, and the rest of 
+ the test system.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TCB.html">Back 
+ to Test Head Control Board (TCB) Overview</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.1 [2011A]</p>
+
+<p class="SectionRevisionNumber">&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

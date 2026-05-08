@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>OnLogData( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="OnLogData" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="OnLogData"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">OnLogData</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent">BOOL&#160;&#160;&#160;<span class="CodePink">OnLogData</span>();</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">OnLogData</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<p class="Util-Text">none</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent">Returning TRUE or FALSE has no effect on the TestMain 
+ program flow execution.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">// The OnLogData() function is called During a call to the</p>
+  <p class="CodeComment">// LogData(), msLogData(), and msLogDataAll() functions.</p>
+  <p class="CodeComment">//</p>
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">OnLogData</span>(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> PassFail;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span> ((PassFail = <span class="CodePink">GetTestMainVariable</span>(PASSFAIL)) == <span class="CodeRed">2</span>)</p>
+  <p class="Code25pxIndent">{</p>
+  <p class="CodeComment50pxIndent">// An alarm condition is present.</p>
+  <p class="CodeComment50pxIndent">// To determine what alarms are present, </p>
+  <p class="CodeComment50pxIndent">// break on this line of code in the debugger,</p>
+  <p class="CodeComment50pxIndent">// switch to RAIDE and call alarmstat(0);</p>
+  <p class="Code50pxIndent"><span class="CodePink">PostAlarm</span>(<span class="CodeBrick">&quot;ALARM&quot;</span>);</p>
+  <p class="Code25pxIndent">}</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">else</span> <span class="CodeBlue">if</span> (PassFail)</p>
+  <p class="Code50pxIndent"><span class="CodePink">PostAlarm</span>(<span class="CodeBrick">&quot;FAIL&quot;</span>);</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">else</span></p>
+  <p class="Code50pxIndent"><span class="CodePink">PostAlarm</span>(<span class="CodeBrick">&quot;&#160;&quot;</span>);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+  <p class="CodeBlack">}</p>
+  </td>
+</tr>
+</table>
+
+<p class="CodeBlack">&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p><span class="CodePink">OnLogData</span><span class="CourierSpan">()</span> is always called during 
+ execution of the <span class="CodePink">LogData</span><span class="CourierSpan">()</span>, <span class="CodePink">msLogData</span><span class="CourierSpan">()</span>, or <span class="CodePink"><span class="CourierSpan">msLogDataAll</span></span><span class="CourierSpan">()</span> 
+ functions. Put 
+ code here to check the status of DUT faults/trips that may have occurred 
+ during the test.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+		<p></p>
+		<p class="SectionRevisionHead">Function Description Revision:</p>
+
+		<p class="Normal-Indent">1.1</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

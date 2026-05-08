@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>failbin( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="failbin" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="failbin"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">failbin</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">failbin</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">*binumber;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">failbin</span>(binumber);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">binumber:</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A string of characters specifying bins or ranges 
+ of bins to be flagged.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">If the string includes "-1," this is treated 
+ as a NO BIN condition and the remainder of the string is ignored.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">status:&#160;</span>Indicates 
+ that the bin number specified was flagged successfully.</p>
+
+<p>&#160;</p>
+
+<h2>SEQUENCE:</h2>
+
+<ol>
+  <li class="numbered">Maintain fail bin MASK</li>
+	<li class="numbered">Update global variable BinValue</li>
+</ol>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">MLOCAL DEFAULT test1()<br />
+{</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodeGray">status</span>;</p>
+<p class="Code50pxIndent">:</p>
+<p class="Code50pxIndent">:</p>
+<p class="CodeComment25pxIndent">/* Fail bins 4,10,11,12,14 */</p>
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">failbin</span>("<span class="CodeRed">4</span>,<span class="CodeRed">10</span>-<span class="CodeRed">12</span>,<span class="CodeRed">14</span>");</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span>)</p>
+<p class="Code25pxIndent"><span class="CodePink">etsprintf</span>("Invalid failbin call\n");</p>
+<p class="Code50pxIndent">:</p>
+<p class="Code50pxIndent">:</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The <span class="CodePink">failbin</span><span class="CourierSpan">()</span> function flags bins during the test program. The 
+ flagged bins determine the resultant bin into which the part is classified.<br />
+<br />
+The resultant bin number is determined by the following rules:</p>
+
+<ol>
+	<li class="basic">If the alarm bin is flagged (using <span class="CodePink">failbin</span><span class="CourierSpan">()</span>), this is the resultant bin.</li>
+  <li class="basic">If any failing bin is flagged (using <span class="CodePink">failbin</span><span class="CourierSpan">()</span>), then 
+ select the lowest fail bin number flagged. If the FIRST_FAILBIN TestMain variable has been set to true, then the first 
+ fail bin flagged is the resultant bin. See the <span class="CourierSpan"><a href="../Miscellaneous_Functions/SetTestMainVariable.html">SetTestMainVariable()</a></span> 
+ function definition for more information on the FIRST_FAILBIN.</li>
+  <li class="basic">If no failing bin is flagged (using <span class="CodePink">failbin</span><span class="CourierSpan">()</span>), select the lowest pass bin that has not been flagged.</li>
+  <li class="basic">If no failing bin is flagged (using <span class="CodePink">failbin</span><span class="CourierSpan">()</span>) and 
+ all pass bins are flagged, select the lowest fail bin number.</li>
+ 
+  <li class="basic">If no failing or pass bin is flagged (using <span class="CodePink">failbin</span><span class="CourierSpan">()</span>) or if bins are not datalogged, bin to the alarm bin and fail.</li> 
+ 
+</ol>
+
+<p>The <span class="CourierSpan">binumber </span>is a pointer to a string of 
+ characters representing the fail bins. Valid bin numbers range from 1 to 512. If 
+ there is a "-1" in the <span class="CourierSpan">binumber</span> 
+ string, this is treated as a NO BIN condition and the remainder of 
+ the string is ignored. For 
+ example, the following call will not flag any fail bins:<br />&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">failbin</span>("<span class="CodeRed">-1</span>,<span class="CodeRed">4</span>,<span class="CodeRed">10</span>-<span class="CodeRed">12</span>,<span class="CodeRed">14</span>");</p>
+
+<p>&#160;</p>
+
+<p>The return <span class="CourierSpan">status</span> indicates that the 
+ bin number specified was disqualified successfully (<span class="CourierSpan">status</span> 
+ equals 0). The 
+ following information is encoded in the return value:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-top: 5px;
+				width: 300px;"
+		cellspacing="0"
+		width="300">
+<col style="width: 30%;" />
+<col style="width: 70%;" />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 30%;"
+            width="30%"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">Return Value</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 70%;"
+            width="70%"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">Meaning</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">bit 0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Invalid bin number</p></td></tr>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextCenterProto">bit 1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Invalid character encountered</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="binning_functions.html">Back to Binning Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.2 [EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

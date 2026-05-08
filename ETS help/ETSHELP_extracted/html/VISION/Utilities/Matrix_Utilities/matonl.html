@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>matonl( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="matonl" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="matonl"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">matonl</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">matonl</span>(), *connections, UseDelay, status;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">matonl</span>(connections, UseDelay);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">connections</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">An array holding the tester resources and the channels 
+ to connect.<br />
+The array is terminated with MAT_LIST_TERMINATE = -1.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Range for each resource is 0 &#8211; number of pins in tester.<br />
+Range for each channel is 0 &#8211; number of pins in tester.<br />
+If grouping is used, range is 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">UseDelay</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="690">
+<p class="TableTextProto">An optional parameter.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">If TRUE(1), then a settling delay is added at the 
+ end of the utility.<br />
+If FALSE(0), then no delay is done.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 500px;"
+		width="500"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 2px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 2px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="CodeBlack">BOOL Example::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodePink">groupset</span>(<span class="CodeRed">300</span>, <span class="CodeBrick">"Mat Res Group"</span>, <span class="CodeBrick">"MATRES0, MATRES8"</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">groupset</span>(<span class="CodeRed">400</span>, <span class="CodeBrick">"Mat Chan Group"</span>, <span class="CodeBrick">"MATCHAN1, MATCHAN9"</span>);</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+  <p class="CodeComment25pxIndent">/* Returning FALSE aborts loading of test program and</p>
+  <p class="CodeComment25pxIndent">exits Test Executive. */</p>
+  <p class="CodeBlack">}</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">MLOCAL <span class="CodeBlue">int</span> MatConfig1[] =</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeRed">0</span>, <span class="CodeRed">1</span>,</p>
+  <p class="Code25pxIndent"><span class="CodeRed">6</span>, <span class="CodeRed">7</span>,</p>
+  <p class="Code25pxIndent"><span class="CodeRed">23</span>, <span class="CodeRed">23</span>,</p>
+  <p class="Code25pxIndent">MAT_LIST_TERMINATE</p>
+  <p class="CodeBlack">};</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">MLOCAL <span class="CodeBlue">int</span> MatConfig2[] =</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeRed">3</span>, <span class="CodeRed">3</span>,</p>
+  <p class="Code25pxIndent"><span class="CodeRed">300</span>, <span class="CodeRed">400</span>,</p>
+  <p class="Code25pxIndent"><span class="CodeRed">30</span>, <span class="CodeRed">30</span>,</p>
+  <p class="Code25pxIndent">MAT_LIST_TERMINATE</p>
+  <p class="CodeBlack">};</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeBlue">int</span> Test1(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodePink">matonl</span>(MatConfig1, TRUE);</p>
+  <p class="Code25pxIndent"><span class="CodePink">matoffl</span> MatConfig1, TRUE);</p>
+  <p class="Code25pxIndent"><span class="CodePink">matonl</span>(MatConfig2);</p>
+  <p class="Code25pxIndent"><span class="CodePink">matoffl</span>(MatConfig2);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+  <p class="CodeBlack">}</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 2.17</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility connects multiple resources to multiple channels on the 
+ specified 8x8 matrices. The 
+ connections array holds pairs of resource to channel connections. <span class="CourierSpan">Connections[0]</span> 
+ holds the first resource, <span class="CourierSpan">connections[1]</span> 
+ holds the channel to connect to it, <span class="CourierSpan">connections[2]</span> 
+ holds the next resource, <span class="CourierSpan">connections[3]</span> 
+ is a channel, and so on. The 
+ array is terminated with -1 or the define <span class="CourierSpan">MAT_LIST_TERMINATE</span>. This 
+ affects only the specified relays. All other relay connections on the 8x8 
+ matrix board's are unaffected. The 
+ utilities handle mapping the specified channel to the correct 
+ ISO-COMM position of the 8x8 matrix.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">resource</span> and <span class="CourierSpan">channel</span> parameters can be specified as group 
+ numbers. If 
+ only 1 of the parameters is a group and the other parameter is a single 
+ pin, then all pins in the group are connected to the 1 pin. If 
+ both <span class="CourierSpan">resource</span> and <span class="CourierSpan">channel</span> 
+ are groups, then the group sizes must match, and then connections 
+ are made by matching the groups element by element. If 
+ a matrix pin is assigned to a site and the site is off, it is not 
+ connected if it is specified in a group. Examples 
+ are shown below:</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/matonExamples.gif" alt="image" /></p>
+
+<p>If the <span class="CourierSpan">UseDelay</span> parameter is TRUE, 
+ this utility waits a settling delay after setting the relays. If <span class="CourierSpan">UseDelay</span> is FALSE, this utility does 
+ not wait any settling time but returns immediately. You must determine the proper settling time.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="matrix_utilities.html">Back to Matrix Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

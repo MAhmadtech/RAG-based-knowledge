@@ -1,0 +1,353 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>ETS-88 Service - SPU-100</title>
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-2C71-41B5-A6FD-48SPU100SERV" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+<h2>Smart Pin Unit 100 V/2 A (SPU-100) Service</h2>
+
+<ul>
+<li class="basic"><a href="#SPU100_SERVICE_OVERVIEW">Overview</a></li>
+<li class="basic"><a href="#SPU100SAFETY">Safety</a></li>
+<li class="basic"><a href="#SPU100TROUBLE">Troubleshooting</a></li>
+</ul>
+<p>&#160;</p>
+<h3><a name="SPU100_SERVICE_OVERVIEW" id="SPU100_SERVICE_OVERVIEW" />Overview</h3>
+<p>The
+ SPU-100 (Figure 1) is a single slot, dual channel, ±100 V SmartPin&trade; resource with three voltage ranges and seven current ranges. This dual-channel
+ board resides in either of the two floating resource card cages.</p>
+  <p>&#160;</p>
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/SPU-100/SPU100.png" align="middle" alt="spuphot" />
+<p class="CenteredFigureLabel">Figure 1 &#8211; Smart Pin Unit 100 V/2 A (SPU-100) Board</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p>The
+two SPU channels are independent of each other, with each containing its own
+power supply, 18/16-bit Arbitrary Waveform Generator (AWG), and 16-bit
+Digitizer. The SPU-100 functions correctly in any slot of either FR Cage.</p>
+<p>&#160;</p>
+<p>Figure 2 shows a block diagram of a single channel of the
+SPU-100. Each SPU-100 resource has two channels. Control and pattern
+clock signals originate on the ISO-COMM board located in the Digital Card
+Cage. Each of the SPU-100 outputs shown has both force and sense high
+connections and force and sense low connections.</p>
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/SPU100_Block_Diag.png" alt="spu100blk"/>
+<p class="CenteredFigureLabel">Figure 2 &#8211; SPU-100 Block Diagram</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p>Because
+SPU-100s function properly in any slot of either FR Cage, they are often useful
+for diagnosing floating resource slot or position related connection problems.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">The
+19 kHz AC(<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>) rail
+delivers power to the SPU-100 (see <a href="../88/Service/Chp3-IndividualResources.html#19KHZACSUPPLY">19 kHz AC<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>
+Power Supply</a>). The two onboard transformers and independent power supplies provide the
+isolation necessary for fully floating operation at up to ±1000 V<img src="../../../Graphics/Drawings/Symbols/DC_24pt.png" alt="dc" align="top"/> potential. Because
+of this isolation between channels, one channel can
+completely lose power, while the other channel continues to operate normally.</p>
+
+<div class="figure" align="center">
+<a name="SPU100_PINOUT" id="SPU100_PINOUT" />
+<table class="borderless" cellpadding="2" cellspacing="0" style="border: hidden;
+border-style: hidden;
+border-width: 0px;
+border-collapse: collapse;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 0px;
+margin-right: 0px;
+width: 700px;" width="700">
+<col width="35%" />
+<col width="65%" />
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 35%;" width="35%">
+<p class="TableTextProto">The
+SPU-100 is a four-wire resource. A two-wire force circuit supplies the output
+voltage and current, while the two-wire sensing circuit supplies the feedback
+necessary to maintain and measure the desired voltage at the DUT.</p>
+
+<p class="TableTextProto">&#160;</p>
+
+<p class="TableTextProto">Force
+high and sense high must be electrically connected together as must force low
+and sense low. If for any reason sense lines are not connected, any attempt to
+force a voltage results in the SPU-100 output increasing its voltage until
+the maximum is reached. An exception to this is a special mode on the SPU-100
+referred to as driver mode. In this mode, a driver mode relay connects the
+force and sense lines on the SPU-100. Using driver mode, you can
+force a voltage between force high and force low without the external sense
+line connections.</p>
+<p class="TableTextProto">&#160;</p>
+
+<p class="TableTextProto">The
+ISO-COMM in the Digital Card Cage supplies control and clock signals to the
+SPU-100. The isolated communication originates at the ISO-COMM section of the
+TCB (see <a href="../88/Service/Chp3a-DigitalResources.html#TCB">TCB resource service</a>) and travels through the backplane to the SPU-100.</p>
+<p class="TableTextProto">&#160;</p>
+
+<p class="TableTextProto">SPU-100
+force and sense connections can be verified using an ohmmeter and Figure 3. To
+check the SPU-100 connections, measure continuity from the SPU-100 connection
+to its corresponding application board connection. Application board locations
+are defined in <a href="../88/System/Chp4-AppBdSignalDefs.html">Application Board Signal Definitions</a>.</p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 65%;" width="65%"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Resource_Pinouts/SPU-100_pinout.png" alt="spu100pin" width="363" height="419"/></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; SPU-100 Pinout</p>
+</td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<h3><a name="SPU100SAFETY" id="SPU100SAFETY" />Safety Notes</h3>
+
+<p>For safety purposes, the SPU-100's output is inhibited if the DUT board interlock is not satisfied. Make sure that potentially hazardous voltages are not accessible to operators or any other personnel who may come
+in contact with the test apparatus. All electrical surfaces that can be energized to a potential above ±48 V<img src="../../../Graphics/Drawings/Symbols/DC_24pt.png" alt="dc"/> must
+be adequately covered to eliminate possible electrical contact with humans.</p>
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;" width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" alt="ios"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">WARNING: RISK OF SHOCK.</p>
+<p class="TableHeadLeftProto">************************************************************</p>
+<p class="TableHeadLeftProto">Hazardous Voltages Present. Due to the nature of this resource and its use, the user
+must assume the burden of protecting operators and other personnel from possible
+shock hazard. Eagle Test Systems, Inc. accepts no responsibility for any possible
+harm this resource may cause to personnel.</p>
+<p class="TableHeadLeftProto">************************************************************</p></td>
+ </tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<h3><a name="SPU100TROUBLE" id="SPU100TROUBLE" />SPU-100 Troubleshooting</h3>
+
+<p>This resource requires no periodic
+maintenance. Troubleshooting should be performed for diagnosis of test system
+problems only.</p>
+
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+<p class="TableCaption">Table 1 &#8211; SPU-100 Troubleshooting Procedures</p>
+
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 750px;"
+width="750"
+cellpadding="2"
+cellspacing="0">
+  <col width="15%" />
+  <col width="25%" />
+  <col width="60%" />
+  <tr valign="middle">
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:15%;" width="15%"><p class="TableHeadProto">Symptom</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">Possible Cause</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:60%;" width="60%"><p class="TableHeadProto">Solution</p></th>
+  </tr>
+  <tr valign="middle">
+    <td rowspan="4" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Board is not seen by system.</p></td>
+    <td class="basicell"><p class="TableTextProto">AC rail fuse is blown.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check the AC rail fuse, and replace if necessary.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">19 kHz power supply is powered down.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check that the power switch for the 19 kHz power supply is engaged, and that power is being supplied to the AC rail.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Board is faulty.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check the SPU-100 in a known good position. Replace the SPU-100 if it is not seen by the test system using the eRAIDE lconfig utility.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">ISO-COMM board is faulty.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Swap the ISO-COMM motherboard if another is available. If not, swap the<br />
+      SPU-100 to a known good position. Replace the SPU-100 if it is not seen using the eRAIDE lconfig utility.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Measurement<br />
+      errors</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Calibration data is corrupt.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Restore calibration data with known good calibration data.</p></td>
+  </tr>
+     <tr valign="middle">
+    <td rowspan="5" class="basicell"><p class="TableTextProto">Fails diagnostics</p></td>
+    <td class="basicell"><p class="TableTextProto">Calibration data problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Calibration data problem using the CALEDIT program place the SPU-100 in DEFAULT calibration and rerun the diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Needs repair.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace or swap SPU-100 with a known good SPU-100.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Test head connection problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Use <a href="#SPU100_PINOUT">Figure 3</a> to check continuity to the connections listed for failing position.</p>
+      <p class="TableTextProto">&#160;</p>
+      <p class="TableTextProto">Check for open as well as shorted connections. Use an unwired application board if possible when checking connections.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Diagnostic board failure.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace the diagnostic board and rerun the diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">ISO-COMM failure.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace the ISO-COMM motherboard.</p></td>
+  </tr>
+</table>
+</div>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="SPU-100.html">Back to SPU-100 Overview</a></h5>
+<p>&#160;</p>
+<h5><a href="../88/Service/Chp3b-FloatingResources.html">Back to ETS-88 Floating Resources Service</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

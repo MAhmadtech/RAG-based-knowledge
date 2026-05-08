@@ -1,0 +1,589 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplucutcalstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplucutcalstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplucutcalstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qplucutcalstat</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px; border-spacing: 0px;"
+		cellspacing="0">
+<col style="width: 175px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175">
+<p class="CodeBlack">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode"><span class="CodePink">qplucutcalstat</span>() ret, pin, size;&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175">
+<p class="CodeBlack">LPCTSTR</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">name;&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175">
+<p class="CodeBlack">double</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*dithLSB;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 175px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="175">
+<p class="CodeBlack">QPLU_CUT_TABLE</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*table;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qplucutcalstat</span>(pin, name, dithLSB, table, size);</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pin</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="600">
+<p class="TableTextProto">The QPLU pin to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 1023, or 1024 &#8211; 32767 for groups 
+ of pins.<br />
+-1 sets all QPLU pins.</p></td></tr>
+
+<tr valign="middle">
+<td width="150">&#160;</td>
+<td width="25">&#160;</td>
+<td width="575">&#160;</td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode"><span class="CourierSpan">name</span></p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none; border-right-style: none;"
+	width="600">
+<p class="TableTextProto">The name of the CUT table to read.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Generated by <span class="CourierSpan"><span class="CodePink">qplucutloader</span>()</span>.</p></td></tr>
+
+<tr valign="middle">
+<td width="150">&#160;</td>
+<td width="25">&#160;</td>
+<td width="575">&#160;</td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">dithLSB</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none; border-right-style: none;"
+	width="600">
+<p class="TableTextProto">A pointer to a double that is filled with the 
+ latest dither LSB value.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">NULL is accepted.</p></td></tr>
+
+<tr valign="middle">
+<td width="150">&#160;</td>
+<td width="25">&#160;</td>
+<td width="575">&#160;</td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">table</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none; border-right-style: none;"
+	width="600">
+<p class="TableTextProto">A pointer to a QPLU_CUT_TABLE structure array that 
+ is filled with CUT table information.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">NULLPTR is accepted.<br />
+If the <span class="CourierSpan">table</span> parameter is set to NULLPTR, then 
+ the size of the table given in the <span class="CourierSpan">name</span> parameter 
+ is returned.<br />
+The QPLU_CUT_TABLE structure is defined in the ETSQPLU.H file located in 
+ the \ets\inc directory.</p></td></tr>
+
+<tr valign="middle">
+<td width="150">&#160;</td>
+<td width="25">&#160;</td>
+<td width="575">&#160;</td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="border-bottom-style: none; border-right-style: none;"
+	width="600">
+<p class="TableTextProto">The size of the <span class="CourierSpan">table</span> array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 25px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="25">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 4096.<br />
+This parameter is ignored if the <span class="CourierSpan">table</span> parameter 
+ is NULLPTR.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">The number of elements put in the <span class="CourierSpan">table</span> array or<br />
+the size of the CUT table if the <span class="CourierSpan">table</span> parameter 
+ is NULLPTR.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">// Test Function: Test1 </p>
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> 
+ DSIndex, LPCTSTR TestLabel) </p>
+<p class="CodeBlack">{ </p>
+<p class="Code25pxIndent">(<span class="CodeBlue">int</span> iSize = 0;</p>
+<p class="Code25pxIndent">QPLU_CUT_TABLE CutTable[(<span class="CodeRed">1024</span>];<br />&#160;</p>
+<p class="CodeComment25pxIndent">// Return the number of points (size) in 
+ the given table </p>
+<p class="Code25pxIndent">iNumTables = <span class="CodePink">qplucutstat</span>(<span class="CodeRed">0</span>, 
+ <span class="CodeBrick">&quot;Codes&quot;</span>, NULLPTR, <span class="CodeRed">0</span>);<br />&#160;</p>
+<p class="CodeComment25pxIndent">// Read back the information about the loaded 
+ CUT table. </p>
+<p class="Code25pxIndent"><span class="CodePink">qplucutstat</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">&quot;Codes&quot;</span>, CutTable, <span class="CodeRed">1024</span>); 
+ <br />&#160;</p>
+<p class="CodeComment25pxIndent">// Return w/status </p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span 
+ class="CodePink">msSiteStat</span>(MS_ALL));</p>
+<p class="CodeBlack">}&#160;&#160;<span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="Normal-Indent">N/A</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility returns the CUT table CUT values that were loaded into 
+ a QPLU pin by the <span class="CourierSpan"><span class="CodePink">qplucutloader</span>()</span> utility.<br />&#160;</p>
+
+<p>The CUT table parameter, <span class="CourierSpan">table</span>, is an array 
+ of type QPLU_CUT_TABLE, which is a structure defined as follows:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 50px;
+				margin-top: 15px;
+				border-spacing: 0px;"
+		cellspacing="0">
+<col style="width: 50px;" />
+<col style="width: 75px;" />
+<col style="width: 115px;" />
+<col style="width: 500px;" />
+
+<tr>
+<td colspan="4"
+	style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="740">
+<p class="CodeBlue">typedef struct qplu_cut_table</p></td>
+
+
+</tr>
+
+<tr>
+<td style="width: 50px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableCode">{</p></td>
+<td style="width: 75px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="75">&#160;</td>
+<td style="width: 115px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="115">&#160;</td>
+<td style="width: 500px;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="500">&#160;</td></tr>
+
+<tr valign="top">
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">&#160;</td>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="75">
+<p class="TableCode"><span class="CodeBlue">int</span></p></td>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="115">
+<p class="TableCode">DUTCode;</p></td>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="500">
+<p class="TableCode"><span class="CodeGreen">// This represents the integer 
+ value for <br />
+// the desired DUT code</span></p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">&#160;</td>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="75">
+<p class="TableCode"><span class="CodeBlue">double</span></p></td>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="115">
+<p class="TableCode">PedestalVoltage;</p></td>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="500">
+<p class="TableCode"><span class="CodeGreen">// This represents the voltage 
+ value for<br />
+// the Pedestal DAC.</span></p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="50">
+<p class="TableCode">}</p></td>
+<td colspan="3"
+	style="padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;"
+	width="690">
+<p class="TableCode">QPLU_CUT_TABLE;</p></td>
+
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back 
+ to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

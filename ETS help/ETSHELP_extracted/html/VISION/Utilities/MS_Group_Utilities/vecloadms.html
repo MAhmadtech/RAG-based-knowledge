@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>vecloadms( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="vecloadms" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="vecloadms"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">vecloadms</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">vecloadms</span>(), ret, tag, sitecount, width;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">vecloadms</span>(tag, sitecount, width);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">tag</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of a VECTOR data structure in the test program's 
+ *<span class="CourierSpan">.VEC</span> file,<br />
+from 1 to 255, or VEC_CLEAR = -1.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">sitecnt</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of sites for which to replicate the <span class="CourierSpan">width</span> channel long pattern.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p>&#160;</p></td>
+<td>
+<p class="TableTextProto">This is the total number of sites not the number of 
+ valid sites.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1">
+<p class="TableCode">width</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">The width of the pattern to replicate.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid entries are 4, 8, 12, 16, 20 and 24.<br />&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; FAILURE.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack"><span class="CodeBlue">#define</span> ANY_MSTAG <span class="CodeRed">1</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">#define</span> NUM_SITES <span class="CodeRed">2</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">/* Load in a Multi-Site tag with a width of 8 pins */</p>
+  <p class="CodeBlack"><span class="CodePink">vecloadms</span>(ANY_MSTAG, NUM_SITES, <span class="CodeRed">8</span>);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">/* Select the Multi-Site tag */</p>
+  <p class="CodeBlack"><span class="CodePink">vecselect</span>(ANY_MSTAG);</p>
+  <p class="CodeBlack"><span class="CodePink">mclkstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+  <p class="CodeBlack"><span class="CodePink">mclkstop</span>();</p>
+  </td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility loads vector pattern data from the computer memory image 
+ into the tester's local memory. The <span class="CourierSpan">tag 
+</span> parameter identifies a vector created using the ETS Vector Editor. It 
+ loads data from Pin 0 to Pin <span class="CourierSpan">width</span> - 
+ 1 and then loads replicates of that data <span class="CourierSpan">sitecount 
+</span> times in <span class="CourierSpan">width</span> long segments into 
+ the next sequentially available pins. This tag is then recognized 
+ to be a multisite tag whenever it is referenced in the future. A 
+ vector tag must be loaded using <span class="CourierSpan"><span class="CodePink">vecloadms</span>()</span> before 
+ it can be selected by <span class="CourierSpan"><span class="CodePink">vecselect</span>()</span>. Any number 
+ of vector tags can be loaded as long as the cumulative number of steps 
+ is not greater than 64K. If the <span class="CourierSpan">tag 
+</span> parameter is -1, then <strong>al</strong>l currently loaded vectors (using <span class="CourierSpan"><span class="CodePink">vecload</span>() </span>or <span class="CourierSpan"><span class="CodePink">vecloadms</span>()</span>) 
+ are cleared, allowing new vectors to be loaded.</p>
+
+<p class="NOTE--Text">NOTE: This does not erase the computer memory, only 
+ the tester local memory. Also note that tags cannot be cleared 
+ individually, they must all be cleared at once.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Vector_Utilities/Vector_utilities.html">Back to Vector Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_Grouping_Utilities.html">Back to Multisite &amp; Grouping Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

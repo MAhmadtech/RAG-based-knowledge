@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hcmuxonl( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hcmuxonl" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hcmuxonl"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.rh1Normal {
+margin-top:0in;
+margin-right:.1in;
+margin-bottom:2.4pt;
+margin-left:.1in;
+tab-stops:.1in .25in .5in .75in 1.0in 1.25in 1.5in 1.75in 2.0in 2.25in 2.5in 2.75in 3.0in 3.25in 3.5in 3.75in 4.0in 4.25in 4.5in 4.75in 5.0in 5.25in 5.5in;
+font-size:10.0pt;
+font-family:"Arial","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hcmuxonl</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int&#160;&#160;&#160;<span class="CodePink">hcmuxonl</span>(), status;</p>
+<p class="CodeBlack">int&#160;&#160;&#160;*Close;</p>
+<p class="CodeBlack">int&#160;&#160;&#160;CloseArrayPairsNum;</p>
+<p class="CodeBlack">int&#160;&#160;&#160;WaitStateOn;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack">status = <span class="CodePink">hcmuxonl</span>(<span class="CodeGray">Close</span>, <span class="CodeGray">CloseArrayPairsNum</span>, <span class="CodeGray">WaitStateOn</span> = HCMUX_WAIT_ON);</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">Close</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; An array holding the pairs made of multiplexer numbers and their relays to close.<br />
+Closing an output can be for either the combination of force and sense lines, or a single force or sense line. <br />
+Valid values are:</p>
+
+<table style="margin-left: 150px;
+				border: none;"
+		cellspacing="0"
+        cellpadding="2">
+  <tr>
+    <td width="35"	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">0:&#160;&#160;</p></td>
+    <td width="175"	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force &amp; Sense, Output 0&#160;</p></td>
+    <td width="125"	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_FS_0)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">1:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force &amp; Sense, Output 1</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"
+            cellspacing="0"
+            cellpadding="2">
+    <p class="TableTextProto">(HCMUX_FS_1)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">2:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force &amp; Sense, Output 2</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_FS_2)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">3:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force &amp; Sense, Output 3</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_FS_3)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">4:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force, Output 0</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"
+            cellspacing="0"
+            cellpadding="2">
+    <p class="TableTextProto">(HCMUX_F_0)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">5:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force, Output 1</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"
+            cellspacing="0"
+            cellpadding="2">
+    <p class="TableTextProto">(HCMUX_F_1)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">6:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force, Output 2</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_F_2)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">7:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force, Output 3</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_F_3)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">8:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Sense, Output 0</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_S_0)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">9:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Sense, Output 1</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_S_1)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">10:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Sense, Output 2</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_S_2)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">11:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Sense, Output 3</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_S_3)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">-1:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force &amp; Sense, All Outputs</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_FS_ALL)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">-2:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Force, All Outputs</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">(HCMUX_F_ALL)</p></td>
+  </tr>
+  <tr>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">-3:</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"><p class="TableTextProto">Sense, All Outputs</p></td>
+    <td	valign="top" style="border-right-style: none;
+			border-bottom-style: solid;
+			border-bottom-width: 0pt;"
+            cellspacing="0"
+            cellpadding="2">
+    <p class="TableTextProto">(HCMUX_S_ALL)</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p class="Util-Text">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; The value -1 connects all force and the fourth sense lines. Value -2 closes all four force lines, and -3 closes all four sense lines.</p>
+<p>&#160;</p>
+<p class="Util-Text" style="margin-left: 225px; text-indent: -175px;"><span class="CourierSpan">CloseArrayPairsNum</span>&#160;&#160;&#160;The number of pairs held by the Close array. The array pairs are made of the Mux number and the relay to close value (MuxNumber, RelayToClose).</p>
+<p>&#160;</p>
+<h4>Optional Parameters</h4>
+<p class="Util-Text"><span class="CourierSpan">WaitStateOn</span>&#160;&#160;&#160;1 (HCMUX_WAIT_ON) [Default]<br />
+0 (HCMUX_WAIT_OFF)<br />
+<br />
+This parameter defaults to HCMUX_WAIT_ON, resulting in exertion of a fixed length wait period after the change of the output state. The wait state can be canceled in its entirety with the value HCMUX_WAIT_OFF (0).</p>
+
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<table style="background-color: #ffffff;
+				margin-left: .25in;
+				border-collapse: collapse;">
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">0</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Operation successful</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1812</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Specified HCMFB is not in the test system</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1814</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Code execution failure is encountered</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1817</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Incorrect <span class="CourierSpan">MuxNumber</span> parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1818</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Incorrect Relay Switching State parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1830</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">HCMFB cannot be programmed while master clock is running</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1842</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Failure to identify the group members/member</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1847</p></td>
+    <td
+	width="30" class="TableTextCenter" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Incorrect Reset parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"><p class="TableTextRightProto">1848</p></td>
+    <td class="TableTextCenter" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 4.0in;"><p class="TableTextProto">Incorrect <span class="CourierSpan">WaitStateOn </span> parameter is detected</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"><p class="TableTextRightProto">1849</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 4.0in;"><p class="TableTextProto">Failure to set the hardware - make &amp; break patterns</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"><p class="TableTextRightProto">1850</p></td>
+    <td
+	width="30" class="TableTextCenter" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 4.0in;"><p class="TableTextProto">Failure to set the hardware - break patterns</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"><p class="TableTextRightProto">1869</p></td>
+    <td style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 4.0in;"><p class="TableTextProto">Parameter array is not initialized properly</p></td>
+  </tr>
+  <tr>
+    <td style="width: 60px;"
+	width="60"><p class="TableTextRightProto">1870</p></td>
+    <td
+	width="30" style="width: 30px;"><p class="TableTextCenterProto">&#8211;</p></td>
+    <td style="width: 388px;"
+	width="388"><p class="TableTextProto">Improper <span class="CourierSpan">CloseArrayPairsNo</span> parameter</p></td>
+  </tr>
+</table>
+<p class="UtilText">&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLES</h2>
+<h4>Single Resource</h4>
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+ 
+<p class="CodeBlack">BOOL CUserApp<span class="CodePurple">::</span><span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE;</span></p>
+<p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxclr</span><span class="CodePurple">();</span></p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Fill with the user initialization code. Make sure that the Status</p>
+<p class="CodeComment25pxIndent">// is updated to the SUCCESS value. Otherwise, the created error or the initial</p>
+<p class="CodeComment25pxIndent">// FAILURE value of Status must be trapped before exiting the initialization.</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment50pxIndent">// Handle failures.</p>
+<p class="Code25pxIndent">}</p>
+<p>&#160;</p>
+<p class="Code25pxIndent">.</p>
+<p class="Code25pxIndent">.</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodeGray">status</span><span class="CodePurple">;</span></p>
+<p class="CodeBlack">}</p>
+<p>&#160;</p>
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> Close <span class="CodePurple">[]</span> = {<span class="CodeRed">1</span>, HCMUX_FS_1, <span class="CodeRed">2</span>, HCMUX_FS_3};</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Connect force and sense lines on both multiplexers 1 and 2 for</p>
+<p class="CodeComment25pxIndent">// outputs 1 and 3 respectively. The fixed duration wait state is</p>
+<p class="CodeComment25pxIndent">// exerted by the call before return.</p>
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxonl</span>(Close, <span class="CodeRed">2</span>, HCMUX_WAIT_ON);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> NewClose<span class="CodePurple">[]</span>&#160; = {<span class="CodeRed">1</span>, HCMUX_F_0, <span class="CodeRed">2</span>, HCMUX_S_2};</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Connect force line 0 and sense line 2 of multiplexer 1 and 2</p>
+<p class="CodeComment25pxIndent">// respectively. The fixed duration wait state is not exerted by the call</p>
+<p class="CodeComment25pxIndent">// before return.</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (<span class="CodeGray">status</span> <span class="CodePurple">==</span> <span class="CodePurple">SUCCESS</span>)</p>
+<p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxonl</span>(NewClose, <span class="CodeRed">2</span>, HCMUX_WAIT_OFF);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment50pxIndent">// Handle failures.</p>
+<p class="Code25pxIndent">}</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));</p>
+<p>&#160;</p>
+<p class="CodeBlack">}</p>
+</td></tr></table>
+
+<p>&#160;</p><h4>Grouped Resources</h4>
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+  <col style="width: 100%;">
+  <tr valign="top">
+    <td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%"><p class="CodeBlack">BOOL CUserApp<span class="CodePurple">::</span><span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Define a group made of all 15 multiplexers</p>
+       <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">groupset</span>(<span class="CodeRed">2000</span>, <span class="CodeBrick">"Group2000"</span>, <span class="CodeBrick">"HCMUX0-HCMUX15"</span>);</p>
+       <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxclr</span><span class="CodePurple">()</span>;</p>
+      <p>&#160;</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> <span class="CodePurple">!=</span> <span class="CodePurple">SUCCESS</span>)</p>
+       <p class="Code25pxIndent">{</p>
+      <p class="CodeComment50pxIndent">// Handle failures.</p>
+       <p class="Code25pxIndent">}</p>
+      <p>&#160;</p>
+       <p class="Code25pxIndent">.</p>
+       <p class="Code25pxIndent">.</p>
+      <p>&#160;</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">return </span><span class="CodeGray">status</span>;</p>
+      <p class="CodeBlack">}</p>
+      <p>&#160;</p>
+      <p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> <span class="CodeGray">DSIndex</span>, <span class="CodeBlue">LPCTSTR</span> <span class="CodeGray">TestLabel</span>)</p>
+      <p class="CodeBlack">{</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodeGray">status</span> = <span class="CodePurple">FAILURE</span>;</p>
+      <p>&#160;</p>
+     <p class="CodeComment25pxIndent">// Define a Close array</p>
+       <p class="Code25pxIndent"><span class="CodeBlue">int</span> Close [] = {<span class="CodeRed">2000</span>, HCMUX_FS_1, <span class="CodeRed">0</span>, HCMUX_FS_3};</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Connect both the force and sense line 1 of all 15 multiplexers.</p>
+       <p class="CodeComment25pxIndent">// The connection of the F/S on line 3 of multiplexer 0 also takes place next</p>
+      <p>&#160;</p>
+       <p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxonl</span>(Close, <span class="CodeRed">2</span>, HCMUX_WAIT_ON);</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// The second Close array</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">int</span> NewClose[]&#160; = {<span class="CodeRed">2000</span>, HCMUX_F_0, <span class="CodeRed">15</span>, HCMUX_S_2};</p>
+      <p>&#160;</p>
+      <p class="CodeComment25pxIndent">// Connect force line 0 and sense line 2 of multiplexers 1 through 15, and</p>
+      <p class="CodeComment25pxIndent">// 15 respectively. The fixed duration wait state is not exerted by the call.</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if</span> (<span class="CodeGray">status</span> == <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code50pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hcmuxonl</span>(NewClose, <span class="CodeRed">2</span>, HCMUX_WAIT_OFF);</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">if(</span><span class="CodeGray">status</span> != <span class="CodePurple">SUCCESS</span>)</p>
+      <p class="Code25pxIndent">{</p>
+      <p class="CodeComment50pxIndent">// Handle failures.</p>
+      <p class="Code25pxIndent">}</p>
+      <p>&#160;</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));</p>
+      <p>&#160;</p>
+      <p class="CodeBlack">}</p></td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p>&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>This utility uses a user-defined array to determine which connections to make for a set of selected multiplexers. The first <span class="CourierSpan">Close</span> parameter is the multiplexer number, and the second <span class="CourierSpan">Close</span> parameter contains the force/sense relay values. The next <span class="CourierSpan">Close</span> parameter is the next multiplexer number, and the following <span class="CourierSpan">Close</span> parameter is the force/sense relay values for that multiplexer number, etc. The process of connecting the force/sense relays continues for the entire array according to the given number of pairs passed to the utility (the <span class="CourierSpan">CloseArrayPairsNum</span> value divided by two). You can use a group multiplexer number to enable the routine to set an individual group element.</p>
+<p>&#160;</p>
+<p>The second pair of elements in the <span class="CourierSpan">Close</span> parameter provides the possibility to connect a force and a sense line with a single utility call or replace an existing sense line with the last connected force output sense line (parameter values HCMUX_F_0 &#8211; HCMUX_F_3).</p>
+<p>&#160;</p>
+<p>Any single sense or force line can be independently connected. The number of pairs (connections) in an array is specified by the <span class="CourierSpan">CloseArrayPairsNum</span> parameter.</p>
+<p>&#160;</p>
+<p>The utility preserves any existing output connections while the new requested connections are made, except when parameter values of HCMUX_FS_0 or HCMUX_FS_3 are used for the second pair elements in the <span class="CourierSpan">Close</span> array. In this case, the last sense node is connected, or the utility removes the existing multiplexer sense connections to assure that only a single sense line remains active.</p>
+<p>&#160;</p>
+<p>The odd numbered array elements (HCMUX_FS_ALL. HCMUX_F_ALL and HCMUX_S_ALL) close all force and fourth sense outputs for the first, all four force lines for the second, and connect all four of the sense lines if the third indicated value is passed for the parameter.</p>
+<p>&#160;</p>
+<p>The parameter <span class="CourierSpan">WaitStateOn</span> sets the state as On by default, which results in a fixed wait duration for a force or sense line after the closing of all relays. The delay is only implemented once and after closing the last relay. This allows you to remove the delay when using HCMUX_WAIT_OFF and to have the delay applied at a later time if required. The "cdef500d.h" header file contains the four fixed default delay values, which are used when the wait on state is active.</p>
+<p>&#160;</p><p>&#160;</p>
+<p class="SectionRevisionHead"><a href="hcmfb_utilities.html">Back to High Current Multiplexer Family Board (HCMFB aka HCMUX) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber" >1.0 [2008B]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

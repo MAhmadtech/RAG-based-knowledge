@@ -1,0 +1,12 @@
+The following test method can be used to test the peak detector of the Contactor B Opening Detector:
+1.	Power up applying VDD supply (voltage range 3V-5.5V).
+2.	Access test mode.
+3.	Set tm_contactor_opening_det_en_b in test register 24 to 1’b1 to enable the contactor opening detector.
+4.	Configure NC_ATB as analog test bus.
+5.	Set tm_cod_b_atb1_sel<2:0> bits in test register 9 to 3’b001 to connect the peak detector input to NC_ATB pin.
+6.	Set tm_cod_peak_det_force_b bit in test register 27 to 1’b1 to disconnect the output of the first stage from the peak detector, so that we can force the input of the latter.
+7.	Configure MISO as analog test bus.
+8.	Set tm_cod_b_atb2_sel<2:0> bits in test register 9 to 3’b010 to connect the peak detector output to MISO pin.
+9.	Configure DISB as dmux.
+10.	Set tmux0_sel<6:0> =7’b1010000 in test register 7 to put the signal indicating that the valley has been detected(cod_valley_det_b) on on DISB pin. (Not possible since cod_valley_det_a is not on the DISB DMUX). 
+11.	Ramp up and down slowly (~500us rise/fall time) the peak detector input from 0.32V to 1.2V and then down to 0.32V, observing the output of the peak detector on MISO pin and the valley det signal on the dmux (DISB pin). 

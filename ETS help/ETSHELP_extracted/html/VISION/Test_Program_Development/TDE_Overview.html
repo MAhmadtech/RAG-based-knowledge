@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>TDE Overview</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>TDE Introduction</h2>
+
+<p>&#160;</p>
+
+<p>Test Data Exchange (TDE) is a feature of ETS software that allows you to run test programs offline using measurement data input from files 
+ rather than acquired from physical resources. TDE can generate these 
+ input files using data captured from actual online measurements. 
+ It can also create output files using a resource's forcing utilities. 
+ Once created, these output files can be used for offline analysis or 
+ as the input to simulation programs.</p>
+
+<p>&#160;</p>
+
+<p>Often, testers are only available to engineers 
+ for a short amount of time. TDE helps optimize development time 
+ on the tester. Using TDE with saved measurement data lets you run 
+ a program and work on interpreting DUT responses to applied voltages 
+ and currents offline. This offline capability not only decreases 
+ required tester time, but also helps increase the reliability of the 
+ program. Instead of watching the clock, you can concentrate on developing 
+ fast, robust, and accurate test programs.</p>
+
+<p>&#160;</p>
+
+<p>Once you acquire test measurement data online 
+ and save it, you can use TDE to work with that data offline just as you 
+ would on a tester. For example, you could program MV/MI measurements 
+ to acquire 1000 samples and capture the data on a tester. Then you could move to an 
+ offline station and use TDE to debug the code, determining any required 
+ delays using RAIDE and viewing the plots for each of the measurements. 
+ Similarly, time data from time measurement resources or digital data from 
+ digital resources can be acquired online and used later to run and debug 
+ tests offline.</p>
+
+<p>&#160;</p>
+
+<p>Data communication into and out of a TDE-enabled 
+ test program is accomplished using files. Each type of measurement (voltage, current, time, 
+ or digital) for each tester pin for each test function has separate input and output files. Therefore, 
+ if a tester pin forces both voltage and current in a test function, 
+ two output files are created, one for each mode. Or if a tester 
+ pin measures analog voltage at one point in a test and then acquires 
+ a digital state later in the same test, separate input files are 
+ required, one for each measurement type.</p>
+
+<p>&#160;</p>
+
+<p>TDE file names are automatically constructed 
+ by combining the test name, pin name, and measurement mode. For 
+ example, the output file from FSS1, named VCC, forcing voltage during 
+ the test function ICC_TEST would be named ICC_TEST_VCC_VOUT.OUT.</p>
+ 
+ <p>&#160;</p>
+
+<p>For output data from resources, data is logged in 
+ piecewise-linear (PWL) format with time and value pairs, each time the 
+ tester changes forcing values. Arbitrary waveform generation logs 
+ time and value pairs for each point in a pattern. If a test function makes multiple 
+ calls to a resource's 'set' utilities or combinations of 'set' calls 
+ and AWG patterns, all output data is contained in the data file (or files if there was a change in measurement 
+ mode).</p>
+
+<p>&#160;</p>
+
+<p>For input data to resources, a value must exist for 
+ each measurement sample point. For example, if performing a <span 
+ style="font-family: 'Courier New';">fssmv(0, 15, 10);</span> call, the 
+ input file must contain at least 15 values. If any input files are 
+ missing, they are created automatically with zero-valued data and 
+ appropriate comments so that they can be modified and used for input. 
+ Also, a message indicating the name of the missing file is sent to 
+ the Message Handler. If a test function makes multiple calls to resource measurements 
+ or pattern digitization, all input 
+ data must be contained in the various data files.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TDE_Support.html">TDE Support</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_Data_Exchange_TDE.html">Back to Test Data Exchange (TDE) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="TDE_Control_Panel.html">TDE Control Panel</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

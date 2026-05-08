@@ -1,0 +1,2039 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:MSHelp="http://msdn.microsoft.com/mshelp" xmlns:mshelp="http://msdn.microsoft.com/mshelp">
+
+<head>
+
+<title>sp112mv( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sp112mv" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sp112mv"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sp112mv</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">double</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">sp112mv</span>(), voltage, sample_delay;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">pos, measgain, numsamples;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">voltage = <span class="CodePink">sp112mv</span>(pos, 
+ vmeasgain, imeasgain, numsamples, sampledelay );</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="3" style="width: 20%;" width="20%">
+<p class="TableCode">pos:</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">The SPU-112 channel to measure.&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td rowspan="2" style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 63 for all testers except the ETS-600 
+ where the valid range is 0 &#8211; 95.</p></td></tr>
+
+<tr valign="top">
+
+
+<td>
+<p class="TableTextProto">If grouping is used, <span class="CourierSpan">'pos'</span> 
+ (which becomes a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2">
+<p class="TableCode">vmeasgain:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The gain to add in the voltage measure circuit, effectively, 
+ lowering the voltage measure range.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows: </p>
+<p class="TableText25pxIndentProto">SP_MV_1X = 0,<br />
+SP_MV_10X = 1,<br />
+SP_MV_100X = 2,<br />
+SP_PEDESTAL_0V = 7,<br />
+SP_PEDESTAL_1V = 8,<br />
+SP_PEDESTAL_3V = 9,<br />
+SP_PEDESTAL_5V = 10,<br />
+or<br />
+SP_SIMULTAN_MEAS = -1. </p>
+<p class="TableHeadLeftProto">NOTE: SP_SIMULTAN_MEAS = -1 returns the simultaneous voltage measurement done during the last 
+ <span class="CourierSpan">sp112mi()</span>.<br />
+<br />
+Also NOTE: The SP_PEDESTAL_xV puts the device into SPU-112 pedestal mode 
+ for the duration of the measurement.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">When the device is put in SPU-100 pedestal mode by 
+ using SP_PEDESTAL in the <span class="CourierSpan">sp112set()</span> command, 
+ the following values set the gain: </p>
+<p>SP_MV_1X = 0, <br />
+SP_MV_10X = 1 <br />
+or <br />
+SP_MV_100X = 2.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2">
+<p class="TableCode">imeasgain:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The gain to add in the current measure circuit, effectively, 
+ lowering the current measure range.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows:</p>
+<p class="TableText25pxIndentProto">
+SP_MI_1X = 3,<br />
+SP_MI_10X = 4,<br />
+or<br />
+SP_MI_100X = 5.</p>
+<p class="TableTextProto">This parameter is not needed for a simultaneous voltage measurement.</p>
+<p class="TableHeadLeftProto">NOTE: While the primary objective of this utility is to measure voltage, a simultaneous current 
+ measure is performed without any time penalty. &#160;<span class="CourierSpan">'imeasgain'</span> is the gain for that current measurement.</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 250px;
+				float: alignleft;"
+		cellspacing="0"
+		width="250">
+<col width="55%" />
+<col width="45%" />
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableHeadProto">NOTE: The following gain settings are not allowed 
+ under these conditions:</p></td>
+</tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 55%;"
+	bgcolor="#C0C0C0"
+	width="55%">
+<p class="TableHeadProto">Condition</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 45%;"
+	bgcolor="#C0C0C0"
+	width="45%">
+<p class="TableHeadProto">Not Allowed</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 V &#8211; 10&#160;&#181;A Range</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100X</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 V &#8211; 1&#160;&#181;A Range</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10X, 100X</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">30 V &#8211; 1&#160;&#181;A Range</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100X</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2">
+<p class="TableCode">numsamples:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The number of samples to average before returning a 
+ result.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid range is 1 &#8211; 4096.&#160; Default value (ACE and GrACE) is 4000.<br />
+  This parameter is not needed 
+ for a simultaneous voltage measurement.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2">
+<p class="TableCode">sampledelay:</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The time in&#160;&#181;sec to delay between each sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid range is 2 &#8211; 10,000 (Turbo testers).</p>
+<p class="TableTextProto">Valid range is 5 &#8211; 10,000 (non-Turbo testers).</p>
+<p class="TableHeadLeftProto">NOTE: Sample delays of 2, 3, or 4&#160;&#181;sec CAN be requested on non-Turbo testers; however, they will actually sample at approximately 5, 6 and 7&#160;&#181;sec (repsectively).</p>
+<p class="TableTextProto">Default value (ACE and GrACE) is 13.0.</p>
+<p class="TableTextProto">This parameter is not needed for a simultaneous voltage measurement.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent">The value measured in volts.&#160;&#160;Scaling 
+ due to <span class="CourierSpan">'vmeasgain'</span> is done internal 
+ to this utility so the value returned is the absolute voltage.&#160;&#160;If 
+ in Pedestal mode, the Pedestal voltage is added back in before returning 
+ the measurement.&#160;&#160;If 
+ a group measurement is made, the value is from the first SPU-112 in the 
+ group.&#160;&#160;Group 
+ results are obtained with <span class="CourierSpan"><a href="../MS_Group_Utilities/groupgetresults.html">groupgetresults()</a></span>.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE <span style="font-size: 10pt; font-weight: normal;">(Comments 
+ precede the lines they describe)</span>:</h2>
+
+<h4>Single Resource</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">double</span> current, voltage;</p>
+<p class="CodeComment">// Set the SPU-112 at ISO-COMM position 24 to force</p>
+<p class="CodeComment">// 20mA in the 30&#160;V, 100mA range and measure the</p>
+<p class="CodeComment">// voltage with 1X gain.</p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;">( <span class="CodeRed">24</span>, 
+ SP_FI, <span class="CodeRed">20.0</span>, SP_30V, SP_100MA );</span></p>
+<p class="CodeBlack"><span style="font-family: 'Courier New'; font-size: 9.0pt;">voltage 
+ = <span class="CodePink">sp112mv</span>( <span class="CodeRed">24</span>, 
+ SP_MV_1X, SP_MI_1X, <span class="CodeRed">100</span>, <span class="CodeRed">20</span> 
+ );</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the simultaneous current measurement that was </p>
+<p class="CodeComment">// done during the mv</p>
+<p class="CodeBlack">current = <span class="CodePink">sp112mi</span>( <span class="CodeRed">24</span>, SP_SIMULTAN_MEAS );</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Single Resource, SPU-112 Pedestal Mode</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">double</span> current, voltage;</p>
+<p class="CodeComment">// Set the SPU-112 at ISO-COMM position 24 to force</p>
+<p class="CodeComment">// 20mA in the 30&#160;V, 100mA range and measure the</p>
+<p class="CodeComment">// voltage with 1X gain.</p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( <span class="CodeRed">24</span>, 
+ SP_FI, <span class="CodeRed">20.0</span>, SP_30V, SP_100MA );</p>
+<p class="CodeBlack">voltage = <span class="CodePink">sp112mv</span>( 
+ <span class="CodeRed">24</span>, SP_PEDESTAL_3V, SP_MI_1X, <span class="CodeRed">100</span>, 
+ <span class="CodeRed">20</span> ); </p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Single Resource, SPU-100 Pedestal Mode</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">double</span> current, voltage;</p>
+<p class="CodeComment">// Set the SPU-112 at ISO-COMM position 24 to SPU-100 pedestal mode</p>
+<p class="CodeComment">// with a 7.5V pedestal in the 30 V, 100mA range and measure the </p>
+<p class="CodeComment">// voltage with 1X gain.</p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( <span class="CodeRed">24</span>, SP_PEDESTAL, <span class="CodeRed">7.5</span>, SP_30V, SP_100MA );</p>
+<p class="CodeBlack">voltage = <span class="CodePink">sp112mv</span>( <span class="CodeRed">24</span>, SP_MV_1X, SP_MI_1X, <span class="CodeRed">100</span>, 
+ <span class="CodeRed">20</span> ); </p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Resources were grouped in UserInit using the define GPR_PIN0 =500</p>
+<p class="CodeComment">// and the groupset() utility</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> current, voltage;</p>
+<p class="CodeBlack">RESULTS_STR results[NUM_SITES];</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set the SPU-112s in group GPR_PIN0 to force 25 mA in the 30&#160;V,</p>
+<p class="CodeComment">// 100 mA range and measure the voltage at 10X for an effective</p>
+<p class="CodeComment">// 3 V range.</p>
+<p class="CodeBlack"><span class="CodePink">sp112set</span>( GPR_PIN0 , SP_FI, <span class="CodeRed">25.0</span>, SP_30V, SP_100MA );</p>
+<p class="CodeBlack">voltage = <span class="CodePink">sp112mv</span>( GPR_PIN0 , SP_MV_10X, SP_MI_1X, <span class="CodeRed">100</span>, <span class="CodeRed">20</span> );</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>( results, NUM_SITES );</p>
+<p class="CodeBlack"><span class="CodePink">msLogResultAll</span>( DSIndex, results, NUM_SITES, <span class="CodeRed">0</span>, <span class="CodeRed">1</span> );</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the simultaneous current measurement that was done during</p>
+<p class="CodeComment">// the mv</p>
+<p class="CodeBlack"><span class="CodePink">sp112mi</span>( GPR_PIN0 , SP_SIMULTAN_MEAS );</p>
+<p class="CodeBlack"><span class="CodePink">groupgetresults</span>( results, NUM_SITES );</p>
+<p class="CodeBlack"><span class="CodePink">msLogResultAll</span>( DSIndex, results, NUM_SITES, <span class="CodeRed">0</span>, <span class="CodeRed">1</span> );</p>
+<p>&#160;</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility measures a voltage value on a SPU-112 channel(s) <span class="CourierSpan">'numsamples'</span> times in <span class="CourierSpan">'sampledelay'</span> 
+ increments and returns the average of the readings taken in volts.&#160;&#160;The 
+ SPU-112 channel must be prepared with <a href="sp112set.html"><span class="CourierSpan">sp112set()</span></a> 
+ before a measurement can be taken.&#160;&#160;Otherwise, 
+ the <span class="CourierSpan">'vmeasgain'</span> can be set to 1X, 10X 
+ or 100X to effectively lower the voltage measure range.&#160;&#160;Therefore, 
+ the user can force a current in a given range and then measure a voltage 
+ in a lower range.&#160;&#160;All 
+ scaling due to <span class="CourierSpan">'vmeasgain'</span> is taken 
+ into account by <span class="CodePink">sp112mv</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<h4>Measure Gain</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 375px;
+				margin-left: 10px;"
+		cellspacing="0"
+		width="375">
+<col width="21%" />
+<col width="19%" />
+<col width="19%" />
+<col width="19%" />
+<col width="22%" />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 21%;"
+	bgcolor="#C0C0C0"
+	width="21%">
+<p class="TableHeadProto">Set Range</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">1X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">10X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">100X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+            width: 22%;"
+	width="22%">
+<p class="TableHeadProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 kV</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 kV</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">(Vmeter mode only)</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 V</p></td>
+<td rowspan="3"
+	style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">Effective Range</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">30 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">30 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">3 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">300 mV</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 V</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 mV</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>When <span class="CourierSpan">'vmeasgain'</span> is equal to SP_SIMULTAN_MEAS, 
+ the voltage measurement done during the last <a href="sp112mi.html"><span class="CourierSpan">sp112mi()</span></a> 
+ is returned.&#160;&#160;The 
+ <span class="CourierSpan">'imeasgain'</span>, <span class="CourierSpan">'numsamples'</span> 
+ and <span class="CourierSpan">'sampledelay'</span> parameters are not 
+ required in this case.&#160;&#160;The 
+ utility call looks as follows:<br />&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">sp112mv</span> ( pos, SP_SIMULTANEOUS_MEAS );</p>
+
+<p>&#160;</p>
+
+<p>When a <span class="CodePink">sp112mv</span><span class="CourierSpan">()</span> is performed and <span class="CourierSpan">'vmeasgain'</span> is not equal to SP_SIMULTAN_MEAS, 
+ a simultaneous current measurement is also done without any time penalty.&#160;&#160;The <span class="CourierSpan">'imeasgain'</span> can be set to 1X, 10X or 100X, 
+ effectively lowering the current measure range.&#160;&#160;A 
+ <a href="sp112mi.html"><span class="CourierSpan">sp112mi()</span></a> with <span class="CourierSpan">'vmeasgain'</span> 
+ equal to SP_SIMULTAN_MEAS returns the results of this simultaneous current 
+ measurement.&#160;&#160;See 
+ <span class="CourierSpan"><a href="sp112mi.html">sp112mi()</a></span> for more information.</p>
+
+<p>&#160;</p>
+
+<h4>Measure Gain 100&#160;V Range</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 375px;
+				margin-left: 10px;"
+		cellspacing="0"
+		width="375">
+<col width="21%" />
+<col width="19%" />
+<col width="19%" />
+<col width="19%" />
+<col width="22%" />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 21%;"
+	bgcolor="#C0C0C0"
+	width="21%">
+<p class="TableHeadProto">Current Range</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">1X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">10X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">100X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+            width: 22%;"
+	width="22%">
+<p class="TableHeadProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">500 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">500 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">50 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">5 mA</p></td>
+<td rowspan="7"
+	style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">Effective Range</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">N/A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">N/A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">N/A</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<h4>Measure Gain 30&#160;V Range</h4>
+
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 375px;
+				margin-left: 10px;"
+		cellspacing="0"
+		width="375">
+<col width="21%" />
+<col width="19%" />
+<col width="19%" />
+<col width="19%" />
+<col width="22%" />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 21%;"
+	bgcolor="#C0C0C0"
+	width="21%">
+<p class="TableHeadProto">Current Range</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">1X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">10X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">100X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+            width: 22%;"
+	width="22%">
+<p class="TableHeadProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12&#160;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12&#160;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1200&#160;mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">120&#160;mA</p></td>
+<td rowspan="8"
+	style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0">
+<p class="TableHeadProto">Effective Range</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1 A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1 A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100 nA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">100 nA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">N/A</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<h4>Measure Gain 10&#160;V Range</h4>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 375px;
+				margin-left: 10px;"
+		cellspacing="0"
+		width="375">
+<col width="21%" />
+<col width="19%" />
+<col width="19%" />
+<col width="19%" />
+<col width="22%" />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 21%;"
+	bgcolor="#C0C0C0"
+	width="21%">
+<p class="TableHeadProto">Current Range</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">1X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">10X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			background-color: #c0c0c0;
+            width: 19%;"
+	bgcolor="#C0C0C0"
+	width="19%">
+<p class="TableHeadProto">100X</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+            width: 22%;"
+	width="22%">
+<p class="TableHeadProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12&#160;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">12&#160;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">1200&#160;mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">120&#160;mA</p></td>
+<td rowspan="8"
+	style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0"
+	width="80">
+<p class="TableHeadProto">Effective Range</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2 A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2 A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20 mA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2 mA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2 mA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2&#160;&#181;A</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200 nA</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">2&#160;&#181;A</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">200 nA</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextCenterProto">20 nA</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredText">&#160;</p>
+
+<p>When '<span class="CourierSpan">vmeasgain</span>' is equal 
+ to any pedestal mode, this utility sets up the pedestal voltage before 
+ making voltage measurements.&#160; This pedestal voltage value is inverted 
+ and summed into the input of the SPU-112.&#160; Then, the residual voltage 
+ is amplified and applied to the ADC's input.&#160; Finally, pedestal value 
+ is added back, so absolute measurements are available to the user.<br />
+&#160;</p>
+
+<p>The effective ranges for the SPU-112 pedestal mode settings are as follows:</p>
+
+<p class="Normal-Indent">SPU_PEDESTAL_0V &#160;&#160;&#160; -1.1V to +1.1V<br />
+SPU_PEDESTAL_1V&#160;&#160;&#160;&#160; -0.1V to +2.1V<br />
+SPU_PEDESTAL_3V&#160;&#160;&#160;&#160; +1.9V to +4.1V<br />
+SPU_PEDESTAL_5V&#160;&#160;&#160;&#160; +3.9V to +6.1V </p>
+
+<p>&#160;</p>
+
+<p>A <span class="CodePink">namearray</span><span class="CourierSpan">( pos, NAMEARRAY_sp112_VADC, 1 
+ )</span> can be called after <span class="CodePink">sp112mv</span><span class="CourierSpan">()</span> 
+ to perform data analysis on all the data in the measurement. </p>
+
+<p style="margin-bottom: 0;">-OR-</p>
+
+<p style="margin-bottom: 0;">A <span class="CodePink">namearray</span><span class="CourierSpan">( 
+ pos, NAMEARRAY_sp112_VADC_DSP, 1 )</span> can be called after <span class="CodePink">sp112mv</span><span class="CourierSpan">()</span> 
+ to use the DSP to perform data analysis on all the data in the measurement.&#160;&#160;The DSP 
+ must be enabled before the measurement with <a href="../Data_Analysis_Utilities/dspmode.html"><span class="CourierSpan">dspmode()</span></a>.<br />
+&#160;</p>
+
+<p class="NOTE--Text">NOTES: </p>
+
+<p class="NOTE--Text">All SPU-112s in a group must be in the same output 
+ mode or a fatal error will occur.&#160;&#160;Individual SPUs in the group 
+ may be in different voltage or current ranges <em>unless</em> any pin 
+ is in SP_VMETER mode and the 1&#160;kV range.</p>
+
+<p class="NOTE--Text">Caution: A <a href="../Data_Analysis_Utilities/blockread.html"><span class="CourierSpan">blockread()</span></a>, 
+  <span class="CodePink">sp112mv</span><span class="CourierSpan">()</span>, 
+ or <a href="sp112mv.html"><span class="CourierSpan">sp112mi()</span></a> 
+ will destroy the data available after running the Master Clock with a 
+ SPU-112 &quot;VI Control Based Pattern&quot; selected; therefore, any 
+ analysis that you want to do on the &quot;VI Control Based Pattern&quot; 
+ slices should be done prior to calling any of these utilities.</p>
+
+<p>&#160;</p>
+<p>For additional SPU-112 programming rules and recommendations, see the <a href="../../Resources/SPU_Best_Practices.html">SPU Best Practices</a>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Smart_Pin_Unit_100V_12A_SPU-112_Utilities.html">Back 
+ to the Smart Pin Unit 100V / 12A (SPU-112) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">2.1 [EV 2015A-IR1]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

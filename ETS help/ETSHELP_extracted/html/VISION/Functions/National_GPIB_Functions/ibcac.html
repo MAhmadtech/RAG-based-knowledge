@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBCAC</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBCAC" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBCAC"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBCAC</span></h1>
+
+<p class="Util-Descript">Board-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Become Active Controller.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int ibcac (int ud, int v)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL ibcac (ud%, v%)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = ilcac (ud%, v%)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;An interface 
+ unit descriptor</p>
+
+<p class="Util-Text"><span class="CourierSpan">v</span>&#160;Determines if 
+ control is to be taken asynchronously or synchronously</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text">Function Return&#160;&#160;The value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>Using <span class="CourierSpan">ibcac</span>, the designated GPIB interface 
+ attempts to become the Active Controller by asserting ATN.&#160;&#160;If <span class="CourierSpan">v</span> is zero, the GPIB interface takes control 
+ asynchronously; if <span class="CourierSpan">v</span> is non-zero, the 
+ GPIB interface takes control synchronously.&#160;&#160;Before you call ibcac, the 
+ GPIB interface must already be CIC.&#160;&#160;To make the interface CIC, use the 
+ <span class="CourierSpan">ibsic</span> function.<br />
+<br />
+To take control synchronously, the GPIB interface attempts to assert the 
+ ATN signal without corrupting transferred data.&#160;&#160;If this is not possible, 
+ the interface takes control asynchronously. <br />
+<br />
+To take control asynchronously, the GPIB interface asserts ATN immediately 
+ without regard for any data transfer currently in progress.<br />
+<br />
+Most applications do not need to use <span class="CourierSpan">ibcac</span>. 
+ Functions that require ATN to be asserted, such as <span class="CourierSpan">ibcmd</span>, 
+ do so automatically.</p>
+
+<h2>Possible Errors</h2>
+
+<p class="Util-Text">EARG&#160;<span class="CourierSpan">ud</span> is valid 
+ but does not refer to an interface.</p>
+
+<p class="Util-Text">ECIC&#160;The interface is not Controller-In-Charge. 
+ For more information, refer to the NI-488.2 online help.&#160;&#160;For instructions 
+ on accessing the online help, refer to the Using the NI-488.2 Documentation 
+ section in About This Manual.</p>
+
+<p class="Util-Text">EDVR&#160;Either <span class="CourierSpan">ud</span> 
+ is invalid or the NI-488.2 driver is not installed.</p>
+
+<p class="Util-Text">ENEB&#160;The interface is not installed or is not properly 
+ configured.</p>
+
+<p class="Util-Text">EOIP&#160;Asynchronous I/O is in progress.</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

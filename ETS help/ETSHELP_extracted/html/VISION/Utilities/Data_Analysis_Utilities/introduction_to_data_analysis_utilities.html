@@ -1,0 +1,973 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>An Introduction to Data Analysis Utilities</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h1>An Introduction to Data Analysis Utilities</h1>
+
+<p>&#160;</p>
+
+<h4><a href="Introduction_to_Data_Analysis_Utilities.html#General_Information">General 
+ Information</a></h4>
+
+<h5><a href="Introduction_to_Data_Analysis_Utilities.html#Standard_DA_Utils">Standard 
+ Data Analysis Utilities</a></h5>
+
+<h5><a href="Introduction_to_Data_Analysis_Utilities.html#DSP_DA_Utils">DSP 
+ Data Analysis Utilities</a><br />
+&#160;</h5>
+
+<h4><a href="Introduction_to_Data_Analysis_Utilities.html#Single_vs_Multisite">Single 
+ vs Multisite</a><br />
+&#160;</h4>
+
+<h4><a href="Introduction_to_Data_Analysis_Utilities.html#groupsetaccumulator">groupsetaccumulator() Utility</a></h4>
+
+<h5><a href="Introduction_to_Data_Analysis_Utilities.html#groupsetaccumulator_Overview">Overview</a></h5>
+
+<h5><a href="Introduction_to_Data_Analysis_Utilities.html#groupsetaccumulator_Examples">Examples</a><br />
+&#160;</h5>
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter; color: #000080;"
+	align="center" />
+
+
+<h2><a name="General_Information"></a>General Information</h2>
+
+<p>You use data analysis utilities interpret measurements returned from ETS resources. Data analysis 
+ utilities can be either of the following:</p>
+ 
+<ul>
+<li class="basic"><a href="Introduction_to_Data_Analysis_Utilities.html#Standard_DA_Utils">Standard Data Analysis Utilities</a></li>
+
+<li class="basic"><a href="Introduction_to_Data_Analysis_Utilities.html#DSP_DA_Utils">DSP Data Analysis Utilities</a></li>
+</ul>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%; float: alignleft;"
+	width="70%
+	align=left" />
+
+
+<h4><a name="Standard_DA_Utils"></a>Standard Data Analysis Utilities</h4>
+
+<p>Standard data analysis utilities <span class="basic">manipulate data stored in the work area of the test system computer.</span> The following code shows the general method of getting 
+data into the work area using these utilities:</p>
+
+<p>&#160;</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Setup includes turning on APUs and connecting to clocks</p>
+
+<p class="CodeComment">&#160;</p>
+
+<p class="CodeBlack">&#160;&#160; ~</p>
+
+<p class="CodeComment">&#160;</p>
+
+<p class="CodeBlack">&#160;&#160; ~</p>
+
+<p class="CodeComment">&#160;</p>
+
+<p class="CodeBlack">&#160;&#160; ~</p>
+
+<p class="CodeComment">//</p>
+
+<p class="CodeComment">// Set up to digitize data</p>
+
+<p class="CodeBlack"><span class="CodePink">apuadcmode</span>(GP_APU, APU_MV, 
+<span class="CodeRed">1</span>); <br />&#160;</p>
+
+<p class="CodeComment">// Digitize data</p>
+
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(<span class="CodeBrick">"example"</span>, MCU_NODIGITAL, <span class="CodeRed">1</span>); <br />&#160;</p>
+
+<p class="CodeComment">// Extract 200 points of measured data from APUs, 
+ <br />
+// and move it to work are'</p>
+
+<p class="CodeBlack"><span class="CodePink">blockread</span>(GP_APU, <span class="CodeRed">200</span>);<br />&#160;</p>
+
+<p class="CodeComment">// Name the work area</p>
+
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"vcc_data"</span>, 
+ NAMEARRAY_APUADC, 
+GP_APU, <span class="CodeRed">1</span>); </p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>Once data is in a work area with an associated 
+ name, data analysis utilities are available for use in the 
+following forms:</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">Form 1: <span class="CodePink">DAcommand</span><span class="CourierSpan">(<span class="CodeBrick">&quot;input&quot;</span>, start, stop);</span></p>
+
+<p class="Normal-Indent">Form 2: <span class="CodePink">DAcommand</span><span class="CourierSpan">(<span class="CodeBrick">&quot;input&quot;</span>, start, stop, value);</span></p>
+
+<p class="Normal-Indent">Form 3: <span class="CodePink">DAcommand</span><span class="CourierSpan">(<span class="CodeBrick">&quot;input&quot;</span>, start, stop, value1, value2);</span></p>
+
+<p class="Normal-Indent">Form 4: <span class="CodePink">DAcommand</span><span class="CourierSpan">(<span class="CodeBrick">&quot;input&quot;</span>, <span class="CodeBrick">&quot;output&quot;</span>, start, stop);</span></p>
+
+<p class="Normal-Indent">Form 5: <span class="CodePink">DAcommand</span><span class="CourierSpan">(<span class="CodeBrick">&quot;input1&quot;</span>, <span class="CodeBrick">&quot;input2&quot;</span>, <span class="CodeBrick">&quot;output&quot;</span>, start, stop);</span></p>
+
+<p class="Normal-Indent">Form 6: <span class="CodePink">DAcommand</span><span class="CourierSpan">(<span class="CodeBrick">&quot;input&quot;</span>, <span class="CodeBrick">&quot;output1&quot;</span>, <span class="CodeBrick">&quot;output2&quot;</span>, start, 
+stop);</span></p>
+
+<p>&#160;</p>
+
+<p>There are a few other data analysis utility 
+ forms, but those listed above represent the majority of the commands.</p>
+ 
+<ul>
+<li class="basic">There are a few other data analysis utility 
+ forms, but those listed above represent the majority of the commands</li>
+ <li class="basic">There are a few other data analysis utility 
+ forms, but those listed above represent the majority of the commands</li>
+ </ul> 
+ 
+ 
+ 
+ 
+ 
+ 
+
+<p>&#160;</p>
+
+<p>When using these utilities, remember the following:</p>
+
+<ul>
+<li class="basic">C programming is zero-based, whereas data being placed into a work 
+ area is 1-based. Therefore, calculations 
+ comparing data to the input AWG pattern (such as threshold measurements) require a subtraction of 1. In addition, Fourier analysis must take into account that the DC bin will 
+be Bin 1:</li>
+<li class="basic" style="list-style-type:none"><span class="CourierSpan">Answer = input_awg_array[[(<span class="CodeBlue">int</span>)output_transition 
+ &#8211; 1];</span></li>
+ 
+<li class="basic">Utilities 
+can process data as follows:
+
+<ul>
+<li class="level2">From the left&#160; (1 to 200):</li>
+<li class="CodeGreen" style="list-style-type:none"><span class="CourierSpan">// 'start' = 1 and 'stop' = 200</span></li>
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CodePink" style="font-size:12px">whereat</span>(<span class="CodeBrick" style="font-size:12px">&quot;vcc_data&quot;</span>, <span class="CodeRed">1</span>, <span class="CodeRed">200</span>, <span class="CodeRed">0.5</span>);</li>
+
+<li class="level2">From the right (200 to 1):</li>
+
+<li class="CodeGreen" style="list-style-type:none"><span class="CourierSpan">// 'start' = 200 and 'stop' = 1</span></li>
+
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CodePink" style="font-size:12px">whereat</span>(<span class="CodeBrick">&quot;vcc_data&quot;</span>, <span class="CodeRed">200</span>, <span class="CodeRed">1</span>, <span class="CodeRed">0.5</span>);</li>
+
+<li class="level2">As a subset of the data:</li>
+
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CodePink" style="font-size:12px">whereat</span>(<span class="CodeBrick">&quot;vcc_data&quot;</span>, <span class="CodeRed">50</span>, <span class="CodeRed">100</span>, <span class="CodeRed">0.5</span>);</li>
+</ul></li>
+
+<li class="basic">If 
+ a utility cannot find data or transitions, 
+ it returns <span class="CourierSpan">FLT_MAX</span>. This alerts you that the requested data or transition 
+ did not occur. You must prepare for this inside the test code:
+<ul>
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CodePink">whereat</span>(<span class="CodeBrick">"vcc_data"</span>, 
+<span class="CodeRed">1</span>, <span class="CodeRed">200</span>, <span class="CodeRed">0.5</span>);</li>
+
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CodePink">groupgetresults</span><span class="CourierSpan">(results, NUM_SITES);</span></li>
+
+
+<li class="CodeGreen" style="list-style-type:none"><span class="CourierSpan">//calculate</span></li>
+
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CourierSpan">FOR_EACH_SITE(site, NUM_SITES)</span></li>
+
+<li class="CodeBlack" style="list-style-type:none; font-size:12px"><span class="CourierSpan">{</span></li>
+
+<li class="CodeGreen" style="list-style-type:none"><span class="CourierSpan">//force fail if no answer found</span></li>
+
+<li class="CodeBlack" style="list-style-type:none; font-size:12px"><span class="CourierSpan">if(results[site].value == FLT_MAX)</span></li>
+
+<li class="CodeBlack" style="list-style-type:none; font-size:12px"><span class="CourierSpan">results[site].value 
+= <span class="CodeRed">1.0</span>;</span></li>
+
+<li class="CodeGreen" style="list-style-type:none"><span class="CourierSpan">//convert from data point to input voltage</span></li>
+
+<li class="CodeBlack" style="list-style-type:none; font-size:12px"><span class="CourierSpan">Answer[site] = input_awg_array 
+[(<span class="CodeBlue">int</span>)results[site].value-<span class="CodeRed">1</span>];</span></li>
+
+<li class="CodeBlack" style="list-style-type:none;font-size:12px"><span class="CourierSpan">}</span></li>
+</ul></li></ul>
+
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%; float: alignleft;"
+	width="70%
+	align=left" />
+
+
+<h4><a name="DSP_DA_Utils"></a>DSP Data Analysis Utilities</h4>
+
+<p>DSP data analysis utilities use the DSP processor on ETS resources to perform the relevant analysis. DSP utilities are similar in style and usage to standard data analysis utilities, but they are run in parallel when executing a multisite program. 
+ Accessing data from resources using the DSP (which is typically viewed 
+ for debug or documentation purposes) requires a call to <a href="dsp_dsptohost.html"><span class="CourierSpan">dsp_dsptohost()</span></a> to bring the 
+ selected DSP data into the computer work area. Once DSP 
+ data is in the work area, you can overplot this data with other work area data or work area measurements.</p>
+ 
+ <p>The following ETS resources use DSP data analysis utilities: HPU-25/100, QMS, SPU-100, QHSU, and DPU-16.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: You must enable the DSP for SPU-100 and HPU 
+ before it can be used. Use the 
+ utility <a href="dspmode.html"><span class="CourierSpan">dspmode()</span></a> to enable and disable 
+the DSP.</p>
+
+<p>The <span class="CodePink">dspmode</span><span class="CourierSpan">()</span> 
+ utility maximizes the efficiency of a DSP resource in terms of execution 
+ time and memory management by eliminating setup overhead for the DSP. Because 
+ the DSP mode must be set before making a measurement, <span class="CourierSpan">dspmode()</span>'s ability 
+ to set different DSP modes quickly helps you obtain the efficiency of 
+ the DSP processor and lets you use DSP-based utilities in post-processing. For maximum 
+ efficiency, you can switch back and forth between the DSP Enabled and 
+ DSP Disabled (when not in use) modes while a test program is running. See the 
+ <span class="CourierSpan"><a href="dspmode.html">dspmode()</a></span> 
+ utility description for more information.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">See <a href="Data_Analysis_Utilities.html">Available 
+ Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Continue to<a href="introduction_to_data_analysis_utilities.html#Single_vs_Multisite"> 
+ Programming Single Site vs. Multisite</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="introduction_to_data_analysis_utilities.html">Back 
+ to Introduction to Data Analysis Utilities </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter; color: #000080;"
+	align="center" />
+
+
+<h2><a name="Single_vs_Multisite"></a>Single Site and Multisite</h2>
+
+<p>When programming, you must consider differences between single site and 
+ multisite testing. The following examples show 
+ these differences.<br />&#160;</p>
+
+<h4>Single Site</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Extract 200 pts of measured data from APU0 and move to </p>
+<p class="CodeComment">// work area</p>
+
+<p class="CodeBlack"><span class="CodePink">blockread</span>(APU_0, <span class="CodeRed">200</span>);<br />
+&#160;</p>
+
+<p class="CodeComment">// Name the work area</p>
+
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"vcc_data"</span>, NAMEARRAY_APUADC, 
+ APU_0, <span class="CodeRed">1</span>); </p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Multisite</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Extract 200 pts of measured data from APUs and move to </p>
+<p class="CodeComment">// work area</p>
+
+<p class="CodeBlack"><span class="CodePink">blockread</span>(GP_APU, <span class="CodeRed">200</span>);<br />
+&#160;</p>
+
+<p class="CodeComment">// Name the work area</p>
+
+<p class="CodeBlack"><span class="CodePink">namearray</span>(<span class="CodeBrick">"vcc_data"</span>, NAMEARRAY_APUADC, 
+ GP_APU, <span class="CodeRed">1</span>);</p>
+ </td>
+ </tr>
+</table>
+
+<p>&#160;</p>
+
+<p>Once a work area is set up using a <a href="namearray.html"><span class="CourierSpan">namearray()</span></a> call, you can manipulate data using other utilities without worrying about single 
+ and multisite differences.</p>
+
+<p>&#160;</p>
+
+<p>Programmers sometimes develop the mindset of "once 
+ multisite, always multisite" regarding data. In some situations 
+ this notion does not apply. An example of data being converted 
+ between multisite and single site is shown below.</p>
+
+<p>&#160;</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// A pattern is executed as a group in a multisite program, but the data <br />
+// is extracted as single site...</p>
+
+<p class="CodeBlack"><span class="CodePink">mcurun</span> (<span class="CodeBrick">&quot;PATTERN SEQ&quot;</span>, 
+ MCU_NODIGITAL, <span class="CodeRed">1</span>); </p>
+
+<p class="CodeBlack"><span class="CodeBlue">int</span>&#160;&#160;&#160; inst_to_read[ ] = { VIN_S1, VIN_S2, VIN_S3, VIN_S4 };</p>
+<p class="CodeBlack"><span class="CodeBlue">char</span>&#160;&#160; buf[<span class="CodeRed">50</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> meas;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span>&#160;&#160;&#160; site = MS_SITE1;</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> start;</p>
+<p class="CodeBlack">&#160;</p>
+
+<p class="CodeBlack">FOR_EACH_SITE (site, NUM_SITES)</p>
+<p class="CodeBlack">{</p>
+
+<p class="CodeBlack">&#160;&#160;&#160;<span class="CodePink">blockread</span> (inst_to_read[ site ], <span class="CodeRed">400</span>);</p>
+<p class="CodeBlack">&#160;&#160;&#160; <span class="CodePink">sprintf</span> (buf, <span class="CodeBrick">&quot;VIN_meas%d&quot;</span>, 
+ inst_to_read[ site ]);</p>
+
+<p class="CodeBlack">&#160;&#160;&#160; <span class="CodePink">namearray</span>(buf, NAMEARRAY_APUADC, inst_to_read[ site ], <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;&#160;&#160; start = <span class="CodePink">peakat</span>(buf, <span class="CodeRed">1</span>, <span class="CodeRed">400</span>, 
+ PEAK_HI);</p>
+
+<p class="CodeBlack">&#160;&#160;&#160; meas = <span class="CodePink">average</span>(buf, (<span class="CodeBlue">int</span>)start, (<span class="CodeBlue">int</span>)start+<span class="CodeRed">100</span>);</p>
+<p class="CodeBlack">&#160;&#160;&#160;<span class="CodePink">msLogResult</span>(site, DSIndex, meas);</p>
+<p class="CodeBlack">}</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Continue to <a href="introduction_to_data_analysis_utilities.html#groupsetaccumulator">groupsetaccumulator()</a> 
+ Overview</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="introduction_to_data_analysis_utilities.html">Back 
+ to Introduction to Data Analysis Utilities </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter; color: #000080;"
+	align="center" />
+
+
+<h2><a name="groupsetaccumulator" /><a href="../MS_Group_Utilities/groupsetaccumulator.html">groupsetaccumulator() Utility</a></h2>
+
+<p>The methods described above are helpful when you are looking for 
+ the same sort of information on each site. However, some devices 
+ require a different limit or threshold for each DUT. In a multisite 
+ program, you must provide a different threshold for each 
+ site tested. The following are examples of tests that typically 
+ involve varying thresholds:</p>
+
+<ul style="list-style: disc;"
+	type="disc">
+	
+	<li class="basic">Dropout</li>
+	
+	<li class="basic">Regulators where the voltage 
+ variation is given in percent</li>
+	
+	<li class="basic">Risetime </li>
+	
+	<li class="basic">Falltime</li>
+	
+	<li class="basic">Asynchronous DUT behavior</li>
+</ul>
+
+<p>This section provides information on using <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> to analyze data 
+ for tests that require different limits for each DUT.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%; float: alignleft;"
+	width="70%
+	align=left" />
+
+
+<h4><a name="groupsetaccumulator_Overview"></a>Overview</h4>
+
+<p>The <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> utility stores unique site values 
+ that are used by some data analysis utilities. Utilities such 
+ as <a href="peak.html"><span class="CourierSpan">peak()</span></a>, 
+ <a href="whereat.html"><span class="CourierSpan">whereat()</span></a>, 
+ <a href="falltime.html"><span class="CourierSpan">falltime()</span></a>, 
+ and <a href="dspramp.html"><span class="CourierSpan">ramp()</span></a> 
+ get values for their parameters from common values in a datasheet 
+ or test program. Sometimes, however, you need 
+ to pass varying, site-specific values to these utilities. The varying 
+ values for these utilities are the <span class="CourierSpan">start</span>, 
+ <span class="CourierSpan">stop</span>, <span class="CourierSpan">value1</span>, 
+ <span class="CourierSpan">value2</span>, <span class="CourierSpan">value3</span>, 
+ and <span class="CourierSpan">value4</span> parameters.</p>
+ 
+ <p>Figures 1 and 2 below show two examples of parameters being passed to 
+ the <a href="risetime.html"><span class="CourierSpan">risetime()</span></a> data utility. 
+ For most test applications, <span class="CodePink">risetime</span><span class="CourierSpan">()</span> 
+ would use fixed values, as shown in Figure 1. In some cases, however, some or all of the values might be variables as shown in Figure 
+ 2. These are the cases for which Eagle created the <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ utility.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Plots_and_Charts/Intro_to_Data_Analysis_Charts/Fixed_Values_for_risetime.png" alt="fixed values for risetime" width="282" height="290" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Fixed Values to Pass to <span class="CourierSpan">risetime()</span></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Plots_and_Charts/Intro_to_Data_Analysis_Charts/Unique_Values_for_risetime.png" alt="unique values for risetime" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Unique Values to Pass to <span class="CourierSpan">risetime()</span></p>
+
+<p>&#160;</p>
+
+<p>The <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ command handles varying parameters using the following structure:</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">ACCUMULATOR_STR; </p>
+<p class="CodeBlack">{ </p>
+<p class="CodeBlack"> &#160;&#160; <span class="CodeBlue">int</span> start; </p>
+<p class="CodeBlack"> &#160;&#160; <span class="CodeBlue">int</span> stop; </p>
+<p class="CodeBlack"> &#160;&#160; <span class="CodeBlue">double</span> value1; </p>
+<p class="CodeBlack"> &#160;&#160; <span class="CodeBlue">double</span> value2; </p>
+<p class="CodeBlack"> &#160;&#160; <span class="CodeBlue">double</span> value3; </p>
+<p class="CodeBlack"> &#160;&#160; <span class="CodeBlue">double</span> value4; </p>
+<p class="CodeBlack">}</p>
+</td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%; float: alignleft;"
+	width="70%
+	align=left" />
+
+
+<h4><a name="groupsetaccumulator_Examples"></a>Examples</h4>
+
+<p>The following examples show the use of <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span>.</p>
+<p>&#160;</p>
+<p><a href="introduction_to_data_analysis_utilities.html#groupsetaccumulator_Example01">Example 1</a> is a basic implementation showing the core 
+ mechanics. <a href="introduction_to_data_analysis_utilities.html#groupsetaccumulator_Example02">Example 2</a> demonstrates the capability of the function and how it can 
+ simplify handling multiple sites of unique data while maintaining site 
+ identity.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="groupsetaccumulator_Example01"></a>EXAMPLE 1: Dropout Voltage, 
+ Single Value</h5>
+
+<p class="Normal-Indent">This is a basic implementation of <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ and <span class="CourierSpan">USE_ACCUM</span>. USE_ACCUM is a dual site application that finds the dropout input voltage 
+ (that is, the supply voltage level that causes the output voltage 
+ to drop by 100 mV). The test setup for this example is shown 
+ in Figure 3.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Test_Setups/Intro_to_Data_Analysis/Dropout_Test_Setup_for_Site1.png" alt="dropout test setup for site 1" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; Dropout Test Setup for Site 1</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">Table 
+ 1 below shows example results for the two sites in this test. Note 
+ that each site has a unique input and output voltage.</p>
+<p>&#160;</p>
+<p class="CenteredFigureLabel">Table 1 &#8211; A Single Unique Value Per Site.</p>
+
+<div style="text-align: center;"
+	align="center">
+<!--(Table)=========================================================-->
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0">
+
+<tr>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: solid;
+			border-right-color: windowtext;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-width: 1px;"
+	bgcolor="#C0C0C0" width="45pt">
+<p class="TableTextCenterProto"><b style="font-weight: bold;">Site</b></p></td>
+<td style="width: 1.25in;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;"
+	bgcolor="#C0C0C0" width="1.25in">
+<p class="TableTextCenterProto"><b style="font-weight: bold;">Applied Dropout 
+ Input (V</b><b><sub><span style="font-size: 8.0pt;">IN</span></sub>)</b></p></td>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;"
+	bgcolor="#C0C0C0" width="45pt">
+<p class="TableTextCenterProto"><b style="font-weight: bold;">Start Value</b></p></td>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-top-width: 1px;"
+	bgcolor="#C0C0C0" width="45pt">
+<p class="TableTextCenterProto"><b style="font-weight: bold;">Stop Value</b></p></td>
+<td style="width: 99.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="99pt">
+<p class="TableTextCenterProto"><b style="font-weight: bold;">Measured <br />
+Dropout Output (V</b><b><sub><span style="font-size: 8.0pt;">OUT</span></sub>)<br />
+Value 1 </b></p></td></tr>
+
+<tr>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-left-color: #000000;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="45pt">
+<p class="TableTextCenterProto">Site 1</p></td>
+<td style="width: 1.25in;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;"
+	width="1.25in">
+<p class="TableTextCenterProto">5.823<span style="font-size: 12.0pt;">*</span></p></td>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;"
+	width="45pt">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;"
+	width="45pt">
+<p class="TableTextCenterProto">1000</p></td>
+<td style="width: 99.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;"
+	width="99pt">
+<p class="TableTextCenterProto">5.0876</p></td></tr>
+
+<tr>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-left-color: #000000;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-width: 1px;"
+	width="45pt">
+<p class="TableTextCenterProto">Site 2</p></td>
+<td style="width: 1.25in;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="1.25in">
+<p class="TableTextCenterProto">5.736<span style="font-size: 12.0pt;">*</span></p></td>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="45pt">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 45.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-style: solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="45pt">
+<p class="TableTextCenterProto">1000</p></td>
+<td style="width: 99.0pt;
+			padding: 0in 5.4pt 0in 5.4pt;
+			padding-left: 0px;
+			padding-top: 0px;
+			padding-right: 0px;
+			padding-bottom: 0px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="99pt">
+<p class="TableTextCenterProto">4.9732</p></td></tr>
+</table>
+</div>
+
+<p class="CenteredText">* Values being sought using <a href="whereat.html"><span class="CourierSpan">dspwhereat()</span></a> 
+on a per-site basis.</p>
+
+<p class="CenteredText"><b style="font-weight: bold;">NOTE: </b><b><span class="CourierSpan">start</span> and </b><b><span class="CourierSpan">stop</span> 
+ values are the same for both sites.<br />
+&#160;</b></p>
+
+<p class="Normal-Indent">In this example, the 
+ supply voltage is ramped from 7 V to 4 V, and <span class="CodePink">dspwhereat</span><span class="CourierSpan">()</span> 
+ is used to determine the input voltage that caused the output voltage 
+ to drop by 100&#160;mV. Note that this test results in unique input 
+ voltages when the dropout occurs for each DUT on each site. For 
+ Site 1, the output voltage at the voltage drop is 5.0876 V, and <span class="CodePink">dspwhereat</span><span class="CourierSpan">()</span> determined that the 
+ input voltage that caused the 100&#160;mV drop was 5.823 V.&#160; For 
+ Site 2, the output voltage at the voltage drop is 4.9732 V, and <span class="CodePink">dspwhereat</span><span class="CourierSpan">()</span> determined that the 
+ input voltage that caused the 100 mV drop was 5.736 V. The code 
+ below shows how <span class="CodePink">dspwhereat</span><span class="CourierSpan">()</span> 
+ was implemented using <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ to determine these values.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/groupsetaccumulator_tutorial_example1.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; Code for Using <span class="CourierSpan">groupsetaccumulator()</span> to Put 
+ <br />
+Site-Specific Values into Memory Location <span class="CourierSpan">USE_ACCUM</span></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="groupsetaccumulator_Example02"></a>Example 2: Dropout Voltage, 
+ Multisite</h5>
+
+<p class="Normal-Indent">Suppose you have device that needs 
+ a dropout voltage measurement using <span class="CodePink">dspwhereat</span><span class="CourierSpan">()</span>. However, this device is complex and requires the use of unique start and stop values in addition to unique dropout values per site. 
+ The table of values for a typical test run would appear as follows:</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Software/Utility_Description_Figures/Unique_Start-Stop-Dropout_Vals_32Sites.gif" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Table 2 &#8211; Unique Start, Stop, and Dropout 
+ (value1), Values Across 32 Sites</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">Consider what is involved 
+ when you have three unique values across 32 sites, and you will 
+ understand why <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ is the best method for passing data to <span class="CodePink">dspwhereat</span><span class="CourierSpan">()</span>. In this example, 
+ <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ provides the following:</p>
+ 
+<ul>
+<li class="basic">Correct site identity associated with <span class="CourierSpan">start</span>, 
+ <span class="CourierSpan">stop</span>, and <span class="CourierSpan">value1</span> 
+ through <span class="CourierSpan">value4</span></li>
+ <li class="basic">Convenient 
+ data storage at memory location <span class="CourierSpan">USE_ACCUM</span></li>
+ <li class="basic">Structured, site-specific arrays</li>
+ <li class="basic"><span class="CourierSpan">ACCUMULATOR_STR</span>, 
+ which organizes the data on a site-by-site basis</li>
+ </ul>
+
+<p class="Normal-Indent">The code below shows 
+ the application of <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">() </span>over two sites using three values for <span class="CourierSpan">start</span>, 
+ <span class="CourierSpan">stop</span>, and <span class="CourierSpan">value1</span>.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/groupsetaccumulator_tutorial_example2.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 5 &#8211; Example of <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">( 
+ )</span> Used for Multiple Sites <br />
+with Unique Start, Stop, and Dropout (value1), Values<br />&#160;</p>
+
+<p>In this example, <span class="CodePink">groupsetaccumulator</span><span class="CourierSpan">()</span> 
+ places <span class="CourierSpan">startValue</span>, 
+ <span class="CourierSpan">stopValue</span>, 
+ and <span class="CourierSpan">inputs[site].value1</span> 
+ into the <span class="CourierSpan">USE_ACCUM</span> 
+ structure for evaluation by <span class="CodePink">whereat</span><span class="CourierSpan">()</span>. 
+ Then the data is transferred into <a href="../MS_Group_Utilities/groupgetresults.html"><span class="CourierSpan">groupgetresults()</span></a> 
+ for evaluation by <a href="../../Functions/Multisite_Functions/mslogresultall.html"><span class="CourierSpan">msLogResultAll()</span></a>.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.3 [EV 2012A]</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

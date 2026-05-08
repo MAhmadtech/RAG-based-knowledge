@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:mshelp="http://msdn.microsoft.com/mshelp">
+
+<head>
+
+<title>groupsetstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+<meta name="layout-height" content="2039" />
+<meta name="layout-width" content="991" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="groupset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="groupset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">groupsetstat</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"	width="70%">
+<p class="TableCode"><span class="CodePink">groupsetstat</span>(), numgroups, pos, revision;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">unsigned int</p></td>
+<td>
+<p class="TableCode">size;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">*name;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">GROUPSETSTAT_STR</p></td>
+<td>
+<p class="TableCode">groups[];</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">numgroups = <span class="CodePink">groupsetstat</span>(pos, name, groups, size, revision);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">The logical position identifying the new group.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p>&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid range is -1 (all positions), 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2" colspan="1">
+<p class="TableCode">name</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of a group of digital pins.</p></td>
+</tr>
+
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">A NULLPTR is accepted. Used when <span class="CourierSpan">pos</span> = -1.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">groups</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">An array of format <span class="CourierSpan">GROUPSETSTAT_STR</span> to hold data returned to the user.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">&#160;</p></td>
+<td style="border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">size</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of elements in the defined group array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">&#160;</p></td>
+<td style="border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">revision</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">An optional parameter with a default value of <span class="CourierSpan">GROUPSETSTAT_STR_REV</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;">
+<p class="TableTextProto">&#160;</p></td>
+<td style="border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;">
+<p class="TableTextProto">Normally unused.<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<p style="margin-bottom: 1px;"><span class="CourierSpan">numgroups:</span></p>
+<p class="Normal-Indent">The number of defined groups if the operation is successful; otherwise, -1 on failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">int</span> getNumGroups = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> numGroups = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">char</span> groupName[<span class="CodeRed">100</span>] = {<span class="CodeRed">0</span>};</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> boardType = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> numCharsInName = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack">GROUPSETSTAT_STR* pGroups[];</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> groupNum = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> groupBoardType = <span class="CodeRed">0</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> groupPins[<span class="CodeRed">1024</span>] = {<span class="CodeRed">-1</span>};</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the number of groups previously defined</p>
+<p class="CodeBlack">getNumGroups = <span class="CodePink">groupsetstat</span>(-<span class="CodeRed">1</span>, NULL, NULL, <span class="CodeRed">0</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Allocate memory for the data</p>
+<p class="CodeBlack">pGroups = (GROUPSETSTAT_STR*)malloc(<span class="CodeBlue">sizeof</span>(GROUPSETSTAT_STR) * getNumGroups);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Get the group data</p>
+<p class="CodeBlack">numGroups = <span class="CodePink">groupsetstat</span>(-<span class="CodeRed">1</span>, NULL, pGroups, getNumGroups);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Sanity check on returned counts</p>
+<p class="CodeBlack">assert(numGroups == getNumGroups);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Extract the data obtained</p>
+<p class="CodeBlack"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> groupIndex = <span class="CodeRed">0</span>; groupIndex &lt; numGroups; groupIndex++)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">groupNum = pGroups[groupIndex].pos;</p>
+<p class="Code25pxIndent">numCharsInName = strlen(pGroups[groupIndex].name );</p>
+<p class="Code25pxIndent">memcpy(groupName, pGroups[groupIndex].name, numCharsInName);</p>
+<p class="Code25pxIndent">groupBoardType = pGroups[groupIndex].brdtype;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span> (<span class="CodeBlue">int</span> i = <span class="CodeRed">0</span>; pGroups[groupIndex].ipos[i] != <span class="CodeRed">0xFFFFFFFF</span>; i++)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent">groupPins[i] = pGroups[groupIndex].ipos[i];</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">.</p>
+<p class="Code25pxIndent">.</p>
+<p class="Code25pxIndent">.</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">groupsetstat</span><span class="CourierSpan">()</span> utility fills the <span class="CourierSpan">groups</span> array with information on the pins allocated to each group or displays a status screen if called from RAIDE. If called from RAIDE, the syntax is:<br />&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">groupsetstat</span><span class="CourierSpan">(pos)</span><br />&#160;</p>
+<p>Each element of the array is a <span class="CourierSpan">GROUPSETSTAT_STR</span> that specifies the group number (in numerical order), the group name, the resource board type, and a list of the pins assigned to that group. If <span class="CourierSpan">pos</span> is a group number, then only a single element of the <span class="CourierSpan">GROUPSETSTAT_STR</span> will be used. The <span class="CourierSpan">GROUPSETSTAT_STR</span> is defined in the <span class="CourierSpan">cdef500d.h</span> header file as follows:<br />
+  &#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">typedef struct</span></p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> pos;</p>
+<p class="Code50pxIndent"><span class="CodeBlue">char</span> name[100];</p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> brdtype;</p>
+<p class="Code50pxIndent"><span class="CodeBlue">unsigned int</span> ipos[1025];</p>
+<p class="Code25pxIndent">} GROUPSETSTAT_STR;</p>
+<p>&#160;</p>
+<p>As shown in the Example section above, <span class="CourierSpan">GROUPSETSTAT_STR</span> struct's <span class="CourierSpan">ipos</span> array uses the value <span class="CodeRed">0xFFFFFFFF</span> as a terminator.<br />
+  <br />
+ The <span class="CourierSpan">name</span> parameter is the alphanumeric name of the group that shows up in status screens.<br />
+  <br />
+You can also use this utility to determine the number of groups. If <span class="CourierSpan">pos</span> is -1 and <span class="CourierSpan">groups</span> is NULL, the returned value is the number of groups used for both floating and digital resources. The <span class="CourierSpan">groups</span> array of the necessary size can then be allocated and used for a subsequent call to <span class="CodeBlue">groupsetstat</span><span class="CourierSpan">()</span>. </p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_Grouping_Utilities.html">Back to Multisite &amp; Grouping Utilities</a><br />&#160;</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">1.0 [EV 2015A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

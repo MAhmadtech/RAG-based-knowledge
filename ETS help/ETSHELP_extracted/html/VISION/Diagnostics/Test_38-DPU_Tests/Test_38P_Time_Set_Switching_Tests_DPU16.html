@@ -1,0 +1,420 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38P: Time Set Switching Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38P: Time Set Switching Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">PSQ 
+ Module</li>
+ 
+<li class="basic">PEM 
+ Modules</li>
+ 
+<li class="basic">Diagnostic 
+ DUT Board &#8211; DPIN_IN, DPIN_OUT, DPIN_INOUT Tests</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test verifies the timeset switching capability of DPU-16 boards.&#160; 
+ It consists of four subtests &#8211; DPIN_IN, DPIN_OUT, DPIN_INOUT, and DPIN_INandOUT 
+ tests.&#160; Periods are split into three sections, early, middle, and 
+ end.&#160; Drive edges and Receive strobes are then placed in each section 
+ via time set information embedded into the vector to verify the Driver 
+ data in that portion of the period.&#160; Data failures as well as passes 
+ are expected during the pattern run.&#160; Drive and Receive levels are 
+ 5.0, 0,0 (Drive), 4.0, 1.0 (Receive), and 3.0 (VTT).<br />
+<br />
+This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; <br />
+<br />
+When the test runs, it sets the Master Clock to 50&#160;MHz, and the divide 
+ ratio to 10, for a vector rate of 5&#160;MHz for both calibrated and un-calibrated 
+ boards.&#160; For calibrated boards, it uses a Receive strobe adjustment 
+ "fudge factor" of -25&#160;nS.<br />&#160;</p>
+
+<p>A pattern run containing the incorrect number of failures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "TIMESET &lt;<span style="color: #000000;">test label&gt; &lt;pattern 
+ frequency&gt; Failure Count</span>"</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing unexpected failures or an incorrect failure 
+ generates the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "TIMESET &lt;<span style="color: #000000;">test label&gt; &lt;pattern 
+ frequency&gt; Fail Data @STEP&lt;step&gt;</span>"</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing the incorrect number of captures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "TIMESET &lt;<span style="color: #000000;">test label&gt; &lt;pattern 
+ frequency&gt; Capture Count</span>"</p>
+
+<p>&#160;</p>
+
+<p>A pattern run containing incorrect or unexpected capture data generates 
+ the following errors:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "TIMESET &lt;<span style="color: #000000;">test label&gt; &lt;pattern 
+ frequency&gt; Capt Data @STEP&lt;step&gt;</span>"</p>
+
+<p>&#160;</p>
+
+<p>The test includes the following subtests:<br />&#160;</p>
+
+<h4>SDR DPIN_INandOUT &#8211; Drive and Receive on Same Step</h4>
+
+<p class="Normal-Indent">This test places all pins in the IN and OUT mode 
+ &#8211; Drive and Receive in the same step.&#160; Next it opens the output relays 
+ to disconnect the pins from the outside world.&#160; <br />&#160;</p>
+
+<h4>SDR DPIN_IN to DPIN_OUT &#8211; Drive to Receive (Lower Eight 
+ Drive, Upper Eight Receive)</h4>
+
+<p class="Normal-Indent"><i style="font-style: italic;"><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i><u>.&#160; 
+ </u>This test utilizes the connections on the Diagnostic DUT Board to 
+ check the operation of the DPIN_IN (Drive only) and DPIN_OUT (Receive 
+ only) modes.&#160; It uses the Diagnostic DUT Board paths through the 
+ backplane to adjacent pins according to the following table:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				width: 200px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+        cellpadding="2"
+		cellspacing="0"
+		width="200">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="top">
+<td width="100"
+	bgcolor="#C0C0C0" style="background-color: #c0c0c0;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"><p class="TableHeadProto">Channel</p></td>
+<td width="100"
+	bgcolor="#C0C0C0" style="background-color: #c0c0c0;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 2px;
+			border-right-width: 1px;">
+<p class="TableHeadProto">Connection</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-width: 1px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">IO 0</p></td>
+<td style="border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">IO 9</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 1</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 8</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 2</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 11</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 3</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 10</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 4</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 13</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 5</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 12</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextCenterProto">IO 6</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 15</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">IO 7</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextCenterProto">IO 14</p></td></tr>
+</table>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p class="Normal-Indent">This test first assigns the lower eight pins on the 
+ DPU-16 board to the DPIN_IN (Drive only) mode, and the upper eight pins 
+ to the DPIN_OUT (Receive only) mode.&#160; <br />&#160;</p>
+
+<h4>SDR DPIN_IN to DPIN_OUT &#8211; Drive to Receive (Upper Eight 
+ Drive, Lower Eight Receive)</h4>
+
+<p class="Normal-Indent"><i style="font-style: italic;"><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i><u>.&#160; 
+ </u>This test utilizes the connections on the Diagnostic DUT Board to 
+ check the operation of the DPIN_IN (Drive only) and DPIN_OUT (Receive 
+ only) modes.&#160; It uses the Diagnostic DUT Board paths through the 
+ backplane to adjacent pins according to the table above.<br />
+<br />
+This test first assigns the lower eight pins on the DPU-16 board to the 
+ DPIN_OUT (Receive only) mode, and the upper eight pins to the DPIN_IN 
+ (Drive only) mode.&#160; <br />&#160;</p>
+
+<h4>SDR DPIN_INOUT &#8211; Drive on One Step, Receive on Next</h4>
+
+<p class="Normal-Indent"><i><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i><u>.&#160; 
+ </u>This test places all the pins on the board in the DPIN_INOUT mode 
+ &#8211; Drive on one step, Receive on the next.&#160; It utilizes the Diagnostic 
+ DUT Board pin connections described above to test this mode.&#160; <br />
+<br />
+This test combines the two previous tests into one test.&#160; In the first 
+ half of a pattern run, the lower eight pins are driving while the upper 
+ eight pins are receiving.&#160; Half way through running a pattern, the 
+ modes of the pins change &#8211; the upper eight pins become the Drivers and 
+ lower eight pins become the Receivers.<br />&#160;</p>
+
+<h4>DDR DPIN_IN to DPIN_OUT &#8211; Drive to Receive (Lower Eight 
+ Drive, Upper Eight Receive)</h4>
+
+<p class="Normal-Indent"><i><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i>.&#160; 
+ This test utilizes the connections on the Diagnostic DUT Board to 
+ check the operation of the DPIN_IN (Drive only) and DPIN_OUT (Receive 
+ only) modes.&#160; <br />
+<br />
+This test first assigns the lower eight pins on the DPU-16 board to the 
+ DPIN_IN (Drive only) mode, and the upper eight pins to the DPIN_OUT (Receive 
+ only) mode.&#160; <br />&#160;</p>
+
+<h4>DDR DPIN_IN to DPIN_OUT &#8211; Drive to Receive (Upper Eight 
+ Drive, Lower Eight Receive)</h4>
+
+<p class="Normal-Indent"><i style="font-style: italic;"><u>This 
+ test only runs if a Diagnostic DUT Board is detected</u></i><u>.&#160; 
+ </u>This test utilizes the connections on the Diagnostic DUT Board to 
+ check the operation of the DPIN_IN (Drive only) and DPIN_OUT (Receive 
+ only) modes.&#160; It uses the Diagnostic DUT Board paths through the 
+ backplane to adjacent pins according to the table above.<br />
+<br />
+This test first assigns the lower eight pins on the DPU-16 board to the 
+ DPIN_OUT (Receive only) mode, and the upper eight pins to the DPIN_IN 
+ (Drive only) mode.&#160; </p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AC_Tests_DPU_16.html">Back to DPU-16 
+ AC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38Q_Differential_Mode_Tests_DPU16.html">Test 
+ 38Q: Differential Mode Tests</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>gpibly( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="gpibdly" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="gpibdly"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1 class="utility"><span class="CodePink">gpibdly</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">unsigned long</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">gpibdly</span>(), newtimout;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">oldtimout = <span class="CodePink">gpibdly</span>(newtimout);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="25%" />
+<col width="75%" />
+
+<tr valign="top">
+<td style="width: 25%;" width="25%">
+<p class="TableCode">newtimout</p></td>
+<td style="width: 75%;" width="75%">
+<p class="TableTextProto">Value (in microseconds) to be used in setting the watchdog 
+ timer that oversees GPIB transactions.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">oldtimout</span>: Value that was being used for the 
+ watchdog timer overseeing GPIB transactions.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#define</span> GPIB_ADRS <span class="CodeRed">2</span></p>
+  <p>&#160;</p>
+  <p class="CodeComment">/* Global/static variables: */</p>
+  <p class="CodeComment">&#160;</p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span> near data[<span class="CodeRed">128</span>];</p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span> near  listeners[] = {GPIB_ADRS + LAD, <span class="CodeBrick">'\xFF'</span>};</p>
+  <p class="CodeBlack">CSEND_STR txPkt =</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent">listeners, <span class="CodeRed">0</span>, <span class="CodeBrick">'\0'</span>, <span class="CodeBlue">sizeof</span>(data), data</p>
+  <p class="CodeBlack">};</p>
+  <p class="CodeBlack">main()</p>
+  <p>&#160;</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">long</span> old_dly;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> far *old_err;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">int</span> status, error = <span class="CodeRed">0</span>;</p>
+  <p class="Code25pxIndent">&#160;</p>
+  <p class="CodeComment25pxIndent">// Change timeout to 0.5 s</p>
+  <p class="Code25pxIndent">old_dly = <span class="CodePink">gpibdly</span>(<span class="CodeRed">500000L</span>);</p>
+  <p class="Code25pxIndent">strcpy(data, <span class="CodeBrick">&quot;ID?\r&quot;</span>);</p>
+  <p class="Code25pxIndent">txPkt.count = strlen(data);</p>
+  <p class="Code25pxIndent">&#160;</p>
+  <p class="CodeComment25pxIndent">// Trap Utility errors</p>
+  <p class="Code25pxIndent">old_err = <span class="CodePink">onerr</span>(&amp;error); </p>
+  <p class="Code25pxIndent">status = <span class="CodePink">gpib</span>(SEND,  &amp;txPkt);</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span>(status <span class="CodeRed">0</span> || error != <span class="CodeRed">0</span>) printf(<span class="CodeBrick">&quot;GPIB </span>communication error.\n<span class="CodeBrick">&quot;);</span></p>
+  <p class="Code25pxIndent">&#160;</p>
+  <p class="CodeComment25pxIndent">// Reset error-trapping</p>
+  <p class="Code25pxIndent"><span class="CodePink">onerr</span>(old_err);</p>
+  <p class="Code25pxIndent">&#160;</p>
+  <p class="CodeComment25pxIndent">// Reset GPIB timeouts</p>
+  <p class="Code25pxIndent"><span class="CodePink">gpibdly</span>(old_dly);</p>
+  <p class="CodeComment">&#160;</p>
+  <p class="CodeBlack">}</p>
+  <p>&#160;</p>
+</td></tr>
+</table>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility controls the watchdog 
+ timer that keeps the <span class="CodePink">gpib</span><span class="CourierSpan">()</span> utility from 
+ locking up or hanging indefinitely when GPIB communications 
+ break down. Hang-ups 
+ can occur simply, for example, by addressing a piece of equipment that 
+ is not connected.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CodePink">gpibdly</span><span class="CourierSpan">()</span> utility retrieves and returns 
+ the current value before changing it to. The 
+ default timeout value, as set by the <span class="CodePink">thinit</span><span class="CourierSpan">()</span> 
+ utility, is 10 s (10000000L).</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="gpib_utilities.html">Back to GPIB Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38J: Common Mode Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38J: Common Mode Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">None.</li>
+</ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, with each board 
+ treated as its own site.&#160; It loads the vector file DPU16DIAG.EVD 
+ to assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>This test checks the offset error of the per-pin FVMI mode as follows:</p>
+
+<ol>
+<li class="numbered">Forces 0 volts using <span style="font-family: 'Courier New';">dpinviset()</span> in the 8V range</li>
+
+<li class="numbered">Opens output relays</li>
+
+<li class="numbered">Measures both current and voltage: MI_A, MV_A</li>
+
+<li class="numbered">Opens output relays</li>
+
+<li class="numbered">Forces 5 volts using <span style="font-family: 'Courier New';">dpinviset()</span> 
+ in the 8V range</li>
+
+<li class="numbered">Measures both current and voltage: MI_B, MV_B.</li>
+
+<li class="numbered">Calculates the common mode error in mA/V as follows:</li>
+</ol>
+<p style="margin-top: 6.0pt; margin-left: 50px;"><img src="../../../../Graphics/Drawings/Equations/Diag_Test_38J-Error_Formula.png" alt="image" /><br />
+&#160;</p>
+
+<p style="margin-left: .5in;"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> &quot;COMMON MODE:&#160; &lt;IRANGE&gt; &lt;PIN&gt;&quot;<br />&#160;</p>
+
+<ol start="8">
+<li class="numbered">Repeats over all current ranges</li>
+</ol>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 
+ DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38K_Driver_Receiver_Functionality_Tests_DPU16.html">Test 
+ 38K: Driver / Receiver Functionality Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.2 [2010A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>QPLU Description</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>QPLU Description</h2>
+
+<p>&#160;</p>
+
+<p style="margin-right: 50px; margin-bottom: 4pt;">The QPLU is a low noise, 
+ high stability, high precision, analog source and measure resource with 
+ short-term accuracy and stability to 1 ppm (20 bits) and resolution of 
+ 381&#160;nV. A 
+ specialized composite Pedestal DAC and Dither DAC architecture is used 
+ to create the analog input signal to the DUT. In 
+ this design, the Dither DAC is used for filling in the gaps between pedestal 
+ DAC settings. This 
+ architecture provides high resolution and high speed settling, which are 
+ both critical for data converter testing. The 
+ Pedestal DAC is configured to support &#177;11.5 V full scale. The 
+ Dither DAC is summed together with the Pedestal DAC and ranged for 
+ &#177;1.2 V, &#177;120 mV, and &#177;12 mV with 16-bit resolution.<br />&#160;</p>
+
+<p style="margin-right: 50px; margin-bottom: 4pt;">A common mode DAC is 
+ also provided for additional output flexibility, supporting level shifting 
+ for differential and single-ended operation. The 
+ onboard DACs and ADC use a common voltage reference. Referencing 
+ the DUT to the same reference as the pedestal DAC reduces errors caused 
+ by reference drift.<br />&#160;</p>
+
+<p style="margin-right: 50px; margin-bottom: 4pt;">Each QPLU channel includes 
+ a voltage measure mode that can be used to test high precision devices. The QPLU 
+ can make accurate measurements of the analog output voltage of precision 
+ devices, such as DACs or voltage references. In 
+ this mode, an onboard PGA is used to make up the difference between the 
+ DUT output voltage and the onboard precision source. Selectable 
+ gains of 1X, 10X, and 100X are available with resolution as low as 3 &#956;V 
+ on a &#177;11.5&#160;V full-scale range.<br />&#160;</p>
+
+<p style="margin-right: 50px; margin-bottom: 4pt;">The QPLU can be used 
+ to test DC linearity errors of ADCs using either ramp or servo techniques. Its servo 
+ loops facilitate fast code transition voltage measurements for A/D converters 
+ using a DSP based Rapid Dither&#8211; servo algorithm. In this mode, there is a closed loop including the DPU-16, which captures 
+ the resulting DUT code, and the QPLU that provides the analog input voltage. This mode 
+ involves a fast-acting, two-way communication path between the digital and 
+ analog sections of the test system. The 
+ Rapid Dither&#8211; servo algorithm, described below, has several configurations 
+ and test modes to address the requirements of different types of data 
+ converters.<br />&#160;</p>
+
+<p style="margin-right: 50px; margin-bottom: 4pt;">For high precision testing 
+ (20-bit accuracy), the onboard error amplifier and 16-bit digitizer are 
+ used to measure the difference between the pedestal DAC and the servo 
+ output. Each 
+ QPLU channel is thermally stabilized to reduce errors associated with 
+ temperature drift. This 
+ method is used to achieve the utmost thermal stability. At 
+ the final stage of the transition search algorithm, an onboard ADC measures 
+ the error amplifier output to reduce even this small error.<br />&#160;</p>
+
+<p style="margin-right: 50px; margin-bottom: 4pt;">Because the Rapid Dither&#8211; 
+ algorithm is DSP-based and runs in the DPU-16's DSP processor, up to 16-site 
+ parallel testing can be supported on the ETS-600<span style="vertical-align: Super; font-size: 6pt;">TM</span> 
+ platform. DSP coding supports many different modes of operation. The 
+ DSP-based servo algorithm is used to rapidly process DUT results, avoiding 
+ the time penalties associated with data transfer and processing on the 
+ host computer. If 
+ required, all the DUT response data is available in the DPU-16 for 
+ further processing or debug. In 
+ addition, the DSP provides megabytes of code under test (CUT) table memory 
+ as well as results memory. This 
+ feature is available only with ETS-364<span style="vertical-align: Super; font-size: 6pt;">TM</span> 
+ and ETS-600<span style="vertical-align: Super; font-size: 6pt;">TM</span> 
+ test systems.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="QPLU.html">Back 
+ to Quad Precision Linearity Unit (QPLU) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="QPLU_Features.html">QPLU Features</a></p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionNumber">&#160;</p>
+
+<p class="SectionRevisionNumber">&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

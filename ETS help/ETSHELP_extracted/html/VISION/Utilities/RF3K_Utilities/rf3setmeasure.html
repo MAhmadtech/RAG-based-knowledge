@@ -1,0 +1,1175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf3setmeasure( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf3setmeasure" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf3setmeasure"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf3setmeasure</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">rf3setmeasure</span>(), status;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">pin, range, iffilter, injection, points;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">freq, sfreq;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">rf3setmeasure</span>(pin, freq, range, iffilter, injection, 
+sfreq, points);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">pin</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The RF-MUX pin to connect the downconverter.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid ranges:</p>
+<p class="TableText25pxIndentProto">0 &#8211; 7 for a single RF-3000 system</p>
+<p class="TableTextProto"
+	style="text-indent: -25px; margin-left: 50px;">0 &#8211; 15 for a dual RF-3000 
+ system<br />
+where 0 &#8211; 7 selects pins 0 &#8211; 7 on the primary side RF-3000<br />
+and 8 &#8211; 15 selects pins 0 &#8211; 7 on the secondary side RF-3000<br />&#160;</p>
+<p class="TableTextProto"
+	style="text-indent: -25px; margin-left: 30px;">If RF-3000 grouping 
+ is used, pin (which becomes a group number) can range from 256 to 32767. Pins 
+ specified in the group must belong to different downconverters.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">freq</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The expected incoming frequency in MHz.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid LO SME02 range is 10 MHz to 1.5 GHz (1500.0).<br />
+Valid LO SME03E range is 10 MHz to 2.2 GHz (2200.0).<br />
+Valid LO SME03 range is 10 MHz to 3.0 GHz (3000.0).<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The maximum power range in dBm, expected at the input 
+ of the downconverter.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid <span class="CourierSpan">range</span>s:</p>
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				width: 350px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="350">
+<col style="width: 40%;">
+<col style="width: 15%;">
+<col style="width: 45%;">
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1"
+	style="width: 55%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-width: 1px;"
+	width="55%">
+<p class="TableHeadProto">Valid Values</p></td>
+
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableHeadProto">Input Range</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_M80DBM</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;"
+	width="15%">
+<p class="TableTextCenterProto">= 0</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">-80 dBm to -90 dBm</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_M60DBM</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="15%">
+<p class="TableTextCenterProto">= 1</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">-60 dBm to -80 dBm</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_M40DBM</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="15%">
+<p class="TableTextCenterProto">= 2</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">-40 dBm to -60 dBm</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_M20DBM</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="15%">
+<p class="TableTextCenterProto">= 3</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">-20 dBm to -40 dBm</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_0DBM</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="15%">
+<p class="TableTextCenterProto">= 4</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">0 dBm to -20 dBm</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_10DBM</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="15%">
+<p class="TableTextCenterProto">= 5</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">+10 dBm to 0 dBm</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 40%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"
+	width="40%">
+<p class="TableTextProto">RF3_QMS_OFF</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;"
+	width="15%">
+<p class="TableTextCenterProto">= 6</p></td>
+<td style="width: 45%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="45%">
+<p class="TableTextCenterProto">Opens the QMS relay</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">iffilter</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Selects the filter at the mixer output.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values:</p>
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				width: 400px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="400">
+<col style="width: 35%;">
+<col style="width: 15%;">
+<col style="width: 50%;">
+
+<tr valign="middle">
+<td style="width: 35%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;"
+	width="35%">
+<p class="TableTextProto">RF3_30KHZ_BP</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-top-width: 1px;"
+	width="15%">
+<p class="TableTextCenterProto">= 0</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+	width="50%">
+<p class="TableTextProto">(at 455 kHz center frequency)</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 35%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="35%">
+<p class="TableTextProto">RF3_4MHZ_LP</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;"
+	width="15%">
+<p class="TableTextCenterProto">= 1</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 35%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="35%">
+<p class="TableTextProto">RF3_USER_FILT1</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;"
+	width="15%">
+<p class="TableTextCenterProto">= 2</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 35%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-style: none;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="35%">
+<p class="TableTextProto">RF3_USER_FILT2</p></td>
+<td style="width: 15%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-style: none;
+			border-bottom-width: 1px;"
+	width="15%">
+<p class="TableTextCenterProto">= 3</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">injection</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Selects the injection mode of the local oscillator.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values:</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				float: alignleft;
+				width: 150px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="150">
+<col style="width: 100px;" />
+<col style="width: 50px;" />
+
+<tr valign="middle">
+<td style="width: 100px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;"
+	width="100">
+<p class="TableTextProto">RF3_HI_INJ</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-top-width: 1px;"
+	width="50">
+<p class="TableTextCenterProto">= 0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 100px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="100">
+<p class="TableTextProto">RF3_LO_INJ</p></td>
+<td style="width: 50px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-style: none;"
+	width="50">
+<p class="TableTextCenterProto">= 1</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">sfreq</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The sampling frequency (sample rate) of the digitizer, 
+ in MHz.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">points</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Number of points to be used by the digitizer, must 
+ be a power of 2 (256, 512, 1024, 2048, and 4096).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 450px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="450">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan"> UserTest1(<span class="CodeBlue">void</span>)</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">{</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">rf3setsource</span>(<span class="CodeRed">0</span>, RF3_ON ,<span class="CodeRed">0</span>, <span class="CodeRed">1200.0</span>, -<span class="CodeRed">20.0</span>);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// put out -20 dBm of 1.2 GHz signal  on</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// RFPIN 0 using SME # 0</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">rf3setmeasure</span>(<span class="CodeRed">4</span>, <span class="CodeRed">2400.0</span>, RF3_M60DBM,</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; RF3_400KHZ_BP, RF3_LO_INJ, <span class="CodeRed">10.0</span>, <span class="CodeRed">4096</span>);</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Set up to measure the second  harmonic</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// of a 1.2 GHz amplifier</span></span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; .</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; .</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">return</span> SUCCESS;</span></p>
+  <p class="CodeBlack"><span class="CourierSpan">}</span></p>
+  <p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 3.0a</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility connects the <span class="CourierSpan">pin</span>-specified 
+ RF-MUX pin to the downconverter and programs and turns ON the SME02/03/03E/06 
+ signal-generator that is designated as the local oscillator (LO). It 
+ also selects the input range, <span class="CourierSpan">iffilter</span> 
+ and the injection of the downconverter. The 
+ downconverter, together with a QMS channel, can then be used as a frequency-selective 
+ voltmeter or spectrum analyzer.</p>
+
+<p>&#160;</p>
+
+<p>This utility checks if the QMS relay is OFF, and turns it ON if necessary. The QMS 
+ relay is turned OFF by <span class="CourierSpan"><span class="CodePink">rf3ini</span>t()</span>, which 
+ is called by <span class="CourierSpan"><span class="CodePink">thinit</span>()</span> or by calling this 
+ function with <span class="CourierSpan">range = RF3_QMS_OFF</span>.</p>
+
+<p>&#160;</p>
+
+<p>The LO frequency is computed such that the digitizer produces a 
+ coherent FFT for the specified freq. The LO frequency is first computed from the input parameters as follows:</p>
+
+<p class="Util-Text">for band pass <span class="CourierSpan">iffilter</span><br />
+&#160;LO = freq &#177; Center Frequency</p>
+
+<p class="Util-Text">for low pass <span class="CourierSpan">iffilter</span><br />
+&#160;LO = freq &#177; Bandwidth / 2<br />
+<br />
+where the &#177; sign is + for Hi injection and - for Low injection.</p>
+
+<p>The LO frequency is corrected by a small amount to produce a coherent 
+ FFT.</p>
+
+<p>&#160;</p>
+
+<p>This utility also computes</p>
+
+<p class="CodeBlack">plot_xmin = LO</p>
+
+<p class="Normal-Indent">and</p>
+
+<p class="CodeBlack">plot_xmax = LO + sfreq/2</p>
+
+<p>&#160;</p>
+
+<p>These values are available from the status structure and can be used 
+ by the <span class="CourierSpan"><span class="CodePink">plotsetxaxis</span>()</span> utility to plot 
+ the frequency scale correctly.</p>
+
+<p>&#160;</p>
+
+<p>The amplitude of the LO is set to a fixed 
+ +4 dBm. </p>
+
+<p>&#160;</p>
+
+<p>For a dual RF-3000 system, the amplitude of 
+ the LO is set to +9 dBm. The 
+ LO signal is split between the two downconverters.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-3000_utilities.html">Back to RF-3000 Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

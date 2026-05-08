@@ -1,0 +1,771 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>HDLCtrl( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="HDLCtrl" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="HDLCtrl"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">HDLCtrl</span>( )</h1>
+
+<h2>DECLARATIONS:&#160;</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="CodeBlack">HDLCtrl(), opCode;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">optionalVal = <span class="CodePink">HDLCtrl</span>(opCode, ...);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">opCode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">An integer value that defines the operation 
+ that a call to <span class="CourierSpan">HDLCtrl()</span> 
+ should perform. A 
+ call to <span class="CourierSpan">HDLCtrl()</span> 
+ may need additional parameters as well, depending on the <span class="CourierSpan">opCode</span> 
+ specified and the operation of the handler/prober driver.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">See the Description section for a list of available 
+ <span class="CourierSpan">HDLCtrl() opCode</span> 
+ options.<br />&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">Dependent on the <span class="CourierSpan">opCode</span> 
+ selected.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Example 1</p>
+<p class="CodeBlack"><span class="CodePink">HDLCtrl</span>(HNDLR_ON); <span class="CodeGreen">// Turn the handler on.</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Example 2 &#8211; Using the HNDLR_MAPSITES command</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Indicate which handler sites are which tester sites for ping-pong:</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> hsiteMap[NUM_HNDSITES];</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;hsiteMap[<span class="CodeRed">0</span>] = hsiteMap[<span class="CodeRed">2</span>] = MS_SITE1; <span class="CodeGreen">// Handler sites 1&amp;3 are tester site 1</span></p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;hsiteMap[<span class="CodeRed">1</span>] = hsiteMap[<span class="CodeRed">3</span>] = MS_SITE2; <span class="CodeGreen">// Handler sites 2&amp;4 are tester site 2</span></p>
+<p class="CodeBlack"><span class="CodePink">HDLCtrl</span>(HNDLR_MAPSITES, hsiteMap, NUM_HNDSITES);</p>
+<p class="CodeComment">&#160;</p>
+
+<p class="CodeBlack">&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.06</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p class="NOTE--Text">NOTE: The <span class="CourierSpan">HDLCtrl()</span> 
+ function is not called internally by the ETS System software, so you must add it to your application program to run it.</p>
+
+<p>The <span class="CourierSpan">HDLCtrl()</span> 
+ function serves as a general driver access function that can augment control 
+ of a handler/prober or provide additional information about the state 
+ of handler/prober/DUTs. It 
+ requires at least one input parameter, opCode, which defines 
+ the operation for <span class="CourierSpan">HDLCtrl()</span> 
+ to perform. A 
+ call to <span class="CourierSpan">HDLCtrl()</span> 
+ may need additional parameters as well, depending on the <span class="CourierSpan">opCode</span> 
+ specified and the operation of the handler/prober driver. The 
+ <span class="CourierSpan">HDLCtrl()</span> 
+ function may optionally return a value, again depending on the handler/prober 
+ driver module and <span class="CourierSpan">opCode</span>.<br />
+<br />
+The table below lists common <span class="CourierSpan">opCode</span>s 
+ (those that work for any driver) along with any required parameters, 
+ and provides some details on the <span class="CourierSpan">opCode</span>s' 
+ operation.</p>
+
+<p class="NOTE--Text">NOTE: Not all drivers support all <span class="CourierSpan">HDLCtrl()</span> 
+ operations.<br />&#160;</p>
+
+<h3>Common opCodes</h3>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				width: 525px;
+				border-left-style: Solid;
+				border-left-width: 1px;
+				border-right-style: Solid;
+				border-right-width: 1px;
+				border-top-style: Solid;
+				border-top-width: 1px;
+				border-bottom-style: Solid;
+				border-bottom-width: 1px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				x-cell-content-align: Center;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="525">
+<col style="width: 24%;" />
+<col style="width: 12%;" />
+<col style="width: 32%;" />
+<col style="width: 32%;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+            width: 24%;"
+	bgcolor="#C0C0C0" width="24%">
+<p class="TableHeadProto">opCode Name</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+            width: 12%;"
+	bgcolor="#C0C0C0" width="12%">
+<p class="TableHeadProto">Value</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+            width: 32%;"
+	bgcolor="#C0C0C0" width="32%">
+<p class="TableHeadProto">Required Parameters</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+            width: 32%;"
+	bgcolor="#C0C0C0" width="32%">
+<p class="TableHeadProto">Comments</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;">
+<p class="TableTextProto">HNDLR_MAPSITES</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;">
+<p class="TableTextCenterProto">300</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;">
+<p class="TableTextProto"><span class="CourierSpan">crossmap</span>: 
+ An array of integers containing the zero-based tester site number responsible 
+ for testing each (zero-based) handler site. Handler sites are the index into the array. The 
+ array is <span class="CourierSpan">hsites</span> 
+ long.<br />
+<br />
+<span class="CourierSpan">hsites</span>: An 
+ integer corresponding to the number of sites at the handler.</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;">
+<p class="TableTextProto">Used to tell the software that special handling 
+ for mapping handler/prober physical sites (SOTs and BINs) to tester sites 
+ is required. The 
+ default mapping when unspecified is direct (handler sites correspond 1:1 
+ with tester sites).</p></td></tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="4"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="100%">
+<p class="TableTextProto">Given the crossmap and number of <span class="CourierSpan">hsites</span>, 
+ the <span class="CourierSpan">hsot()</span> 
+ and <span class="CourierSpan">hbin()</span> 
+ functions connect to the <span class="CourierSpan">ravel()</span> 
+ and <span class="CourierSpan">unravel()</span> 
+ functions to perform crossmapping automatically. Additionally, 
+ handlers that have internal MUX capability to implement ping-pong mode, 
+ but fail to properly code and decode the sites, can use mapping to perform 
+ coding and decoding.</p></td>
+
+
+</tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">HNDLR_PRINTF</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">304</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Allows formatted prints to handler/probers through serial 
+ or GPIB.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">HNDLR_SCANF</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">305</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Allows formatted scans from handler/probers through serial 
+ or GPIB.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">HNDLR_MASKSITES</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextCenterProto">311</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextProto"><span class="CourierSpan">maskmap</span>: 
+ An array of integers containing 0 or 1. Handler sites are the index into the array. If 
+ the array element contains a 0, then the handler site is disabled and 
+ does not show in the <span class="CourierSpan">hsot()</span> 
+ call. If 
+ the array element contains a 1, then the handler site shows in the 
+ <span class="CourierSpan">hsot()</span> call.<br />
+<br />
+<span class="CourierSpan">hsites</span>: An 
+ integer corresponding to the number of sites at the handler.</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">Allows handler site masking for driver-enabled ping-ponging.</p></td></tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="4"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="100%">
+<p class="TableTextProto">Given the <span class="CourierSpan">maskmap</span> 
+ and number of <span class="CourierSpan">hsites</span>, 
+ the <span class="CourierSpan">hsot()</span> 
+ and <span class="CourierSpan">hbin()</span> 
+ functions connect to the <span class="CourierSpan">DoHSiteMask()</span> 
+ and <span class="CourierSpan">DoHSiteUnmask()</span> 
+ functions to perform the masking automatically.</p></td>
+
+
+</tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">HNDLR_ON</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">1</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">None</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Sends a command to turn the handler 
+ ON.</p>
+<p class="TableHeadLeftProto">NOTE: The exact functionality of this command 
+ is driver specific and not all drivers support this command.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-left-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">HNDLR_OFF</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextCenterProto">0</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">None</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">Sends a command to turn the handler 
+ OFF.</p>
+<p class="TableHeadLeftProto">NOTE: The exact functionality of this command 
+ is driver specific and not all drivers support this command.</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">HNDLR_STAT</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextCenterProto">-1</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">None</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;">
+<p class="TableTextProto">Sends a command to print the status of the handler.</p>
+<p class="TableHeadLeftProto">NOTE: The exact functionality of this command 
+ is driver specific and not all drivers will support this command.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>The specific set of <span class="CourierSpan">HDLCtrl()</span> 
+ routines supported is predominantly related to the handler/prober driver 
+ linked at the time of the call. It 
+ makes little sense, for example, to query a handler as to the X- and Y-coordinates 
+ of its primary die (a typical prober operation).</p>
+
+<p>&#160;</p>
+
+<p>A few operations are appropriate regardless of the type of device being 
+ interfaced. Controlling 
+ whether a handler/prober is to be on (processing SOT/DevRdy) or off 
+ for example, is conceivable despite the particulars of the handler or 
+ prober itself. Likewise, 
+ acquiring information on the state of a peripheral and its interface 
+ is not a device-specific operation. Therefore, 
+ because of their generic nature, the <span class="CourierSpan">opCode</span>s 
+ HNDLR_ON, HNDLR_OFF and HNDLR_STAT should be accepted by any handler/prober 
+ driver (even if they perform no action in the driver).</p>
+
+<p>&#160;</p>
+
+<p>As for placement of <span class="CourierSpan">HDLCtrl()</span> 
+ calls in a test application, the only system-level requirement is 
+ that the driver has been previously mounted through a reference to the 
+ appropriate <span class="CourierSpan">HDLMount()</span> 
+ function. The 
+ driver itself, however, will likely impose its own restrictions on use 
+ of particular <span class="CourierSpan">HDLCtrl()</span> 
+ calls. For 
+ example, a driver may allow an application to choose a baud-rate other 
+ than the default used when referencing <span class="CourierSpan">HDLOpen()</span>. The <span class="CourierSpan">HDLCtrl()</span> call in 
+ this case would obviously have to occur before the call to open the 
+ channel to the peripheral. Refer 
+ to individual driver descriptions for more details on <span class="CourierSpan">HDLCtrl()</span> 
+ use.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="internal_driver_interface_functions.html">Back to Internal Driver Interface Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

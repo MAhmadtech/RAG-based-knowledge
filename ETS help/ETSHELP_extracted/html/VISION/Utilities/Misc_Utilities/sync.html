@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>sync( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sync" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sync"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sync</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">Void[&#160;]<span class="CodePink">sync</span>();</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">sync</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<p class="Util-Text">none</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">none</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				width: 350px;
+				margin-top: 5px;"
+		width="350"
+		cellspacing="0">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeComment">/* Execute MEASURE CURRENT tag 1 repeatedly 
+ until a key is typed. Trigger 
+ the oscilloscope at the SYNC pin. */</p>
+<p class="CodeBlack"><span class="CodeBlue">while</span>(!keyhit())</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">&#160;<span class="CodePink">sync</span>();</p>
+<p class="CodeBlack">&#160;fssm;(<span class="CodeRed">2</span>, 100, <span class="CodeRed">10</span>);</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility writes to a Master Clock Board register. This 
+ signal is labeled "SYNC" at a test point on the DUT board. A 
+ call to <span class="CourierSpan"><span class="CodePink">sync</span>()</span> in your source program 
+ furnishes a pulse suitable for triggering an oscilloscope.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back to Miscellaneous Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

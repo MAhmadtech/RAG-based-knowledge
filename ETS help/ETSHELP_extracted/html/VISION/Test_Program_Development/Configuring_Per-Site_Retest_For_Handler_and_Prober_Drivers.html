@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Configuring Per-Site Retest For Handler and Prober Drivers</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Configuring Per-Site Retest For Handler and Prober Drivers</h2>
+
+<p>&#160;</p>
+
+<p>Many device handlers and probers allow retesting of devices that were previously tested. The per-site retest option provides the ability to control how retests are performed. As is the case for most handling equipment, each handler and prober has its own method for signaling a retest event to the tester computer.</p>
+<p>&#160;</p>
+<h3>Per-Site Retest for Handler Drivers</h3>
+<p>For final test handling equipment, you can use per-site retest to retest devices that were tested from the immediate last run. Typically, handlers leave devices that need to be retested in the test socket and do not physically bin the part.</p>
+<p>&#160;</p>
+<p>Drivers written using the ETS Internal Handler Driver Software Development Kit (IHD SDK) must be modified to support detection of retest events from handling equipment. When a retest event is detected, the driver must signal the Test Executive software of the event by calling the <span class="CourierSpan">msRetest()</span> function and returning a -3 SOT code from the <span class="CourierSpan"><a href="../Functions/IHD_Functions/hdlsot.html">HDLSot()</a></span> function. This signals the Test Executive to retest the specified sites and to modify the summary information appropriately to ensure that statistical, binning, and part counters are updated accordingly. See the <a href="../Functions/Multisite_Functions/msRetest.html"><span class="CourierSpan">msRetest()</span></a> function for more information.</p>
+<p>&#160;</p>
+<h3>Per-Site Retest for Prober Drivers</h3>
+<p> For probers, you can use per-site retest to retest die on a wafer that were previously tested. Typically, probers test the entire wafer. Then they do a second pass, retesting die based on binning characteristics of the previous test.</p>
+<p>&#160;</p>
+<p>Drivers written using the ETS Internal Handler Driver Software Development Kit (IHD SDK) must be modified to support detection of retest events from handling equipment. For prober drivers, a retest event may come only once at the end of a wafer and should signal the retest mode. Take care with the driver code to ensure that the retest mode can be toggled based on the End of Wafer event.</p>
+<p>&#160;</p>
+<p>When a retest event is detected, the prober driver must signal the Test Executive of the event by calling the <span class="CourierSpan">msRetest()</span> function and returning a -3 SOT code from the <span class="CourierSpan"><a href="../Functions/IHD_Functions/hdlsot.html">HDLSot()</a></span> function. This signals the Test Executive to retest the specified sites and to modify summary information appropriately to ensure that statistical, binning and part counters are updated accordingly. See the <a href="../Functions/Multisite_Functions/msRetest.html"><span class="CourierSpan">msRetest()</span></a> function for more information.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h5 style="margin-top: 2.0pt;
+			margin-right: .1in;
+			margin-bottom: 2.0pt;
+			margin-left: .25in;">&#160;</h5>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Retest.html">Back to Retest Overview</a></p>
+
+
+<p>&#160;</p>
+
+
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2009A]<br />
+</p>
+<p class="SectionRevisionHead"><br />
+&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

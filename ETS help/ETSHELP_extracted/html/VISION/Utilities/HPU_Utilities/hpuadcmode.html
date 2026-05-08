@@ -1,0 +1,707 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hpuadcmode( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hpuadcmode" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hpuadcmode"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hpuadcmode</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hpuadcmode</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pos, mvmode, mimode, clkratio;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hpuadcmode</span>(<span class="CodeGray">pos</span>, mvmode, mimode, <span class="CodeGray">clkratio</span>);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of the pin or group of pins to be programmed.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">The name is a string defined in the Pin Map Editor (PME). If you are not using the PME to map your pins, then the default value format is HPU_#, where # is the pin number defined in config.ets. No default value. -1 sets all HPUs.<br />
+ &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">mvmode</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The mode/gain to set in the voltage measure circuit, 
+ effectively, lowering the measure vrange.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">HPU_MV_OFF = -1<br />
+HPU_MV_1X = 0<br />
+HPU_MV_10X = 1<br />
+HPU_MV_100X = 2<br />
+HPU_AUDIO = 6<br />
+HPU_PEDESTAL_0V = 7<span style="margin-left: 25px;"><br />
+HPU_PEDESTAL_1V = 8<br />
+HPU_PEDESTAL_3V = 9<br />
+HPU_PEDESTAL_5V = 10<br />
+&#160;</span></p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">mimode</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The mode/gain to set in the current measure circuit, 
+ effectively lowering the measure irange.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">HPU_MI_OFF= -1<br />
+HPU_MI_1X = 3<br />
+HPU_MI_10X = 4<br />
+HPU_MI_100X = 5</p>
+<p class="NOTE--Text">NOTE: The 
+ following gain settings are not allowed under these conditions:</p>
+<!--(Table)=========================================================-->
+<table style="width: 250px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				margin-left: 25px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="250">
+<col style="width: 60%;" />
+<col style="width: 40%;" />
+
+<tr style="x-cell-content-align: middle;"
+	valign="middle">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="60%">
+<p class="SmallTableTextCenterProto"
+	style="font-weight: bold;">Condition</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="40%">
+<p class="SmallTableTextCenterProto"
+	style="font-weight: bold;">Not Allowed</p></td></tr>
+
+<tr style="x-cell-content-align: middle;"
+	valign="middle">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="60%">
+<p class="SmallTableTextProto">100 V &#8211; 10&#160;&#181;A range</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="40%">
+<p class="SmallTableTextProto">100X</p></td></tr>
+
+<tr valign="top">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="60%">
+<p class="SmallTableTextProto">100 V &#8211; 1&#160;&#181;A range</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="40%">
+<p class="SmallTableTextProto">10X, 100X</p></td></tr>
+
+<tr valign="top">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="60%">
+<p class="SmallTableTextProto">30 V &#8211; 1&#160;&#181;A range</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="40%">
+<p class="SmallTableTextProto">100X</p></td></tr>
+</table>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">clkratio</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A divider count to create the ADC clock from the master 
+ clock.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid range is 1 to 255.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">status: SUCCESS (0) if OK; nonzero (fatal error number) 
+ on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">// Use the HPU at ISO-COMM position 26 to digitize 
+ 100 points at 100 kHz<br />
+// Get both the digitized voltage and current data into ETS workspaces</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> VIN 26</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkset</span>(<span class="CodeRed">10.0</span>);<br />
+						<span class="CodePink">mclkmode</span>(<font color="purple">MCLK_CH0</font>, <font color="purple">MCLK_CLOCK</font>, <span class="CodeRed">100</span>, <span class="CodeRed">0</span>);<br />
+						<span class="CodePink">mclkchannel</span>(<font color="purple">MCLK_CH0</font>, "HPU26");<br />
+						<span class="CodePink">mclksequence</span>(<font color="purple">MCLK_CH0</font>, "CLEAR, 100 ON");<br />
+						<span class="CodePink">hpuset</span>(VIN, <font color="purple">HPU_HI_FV</font>, 0.0, <font color="purple">HPU_10V</font>, <font color="purple">HPU_4A</font>);<br />
+						<span class="CodePink">hpuadcmode</span>(VIN, <font color="purple">HPU_MV_1X</font>, <font color="purple">HPU_MI_1X</font>, <span class="CodeRed">1</span>);<br />
+						<span class="CodePink">mclkstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);<br />
+						<span class="CodePink">mclkstop</span>( );<br />
+						<span class="CodePink">blockread</span>(VIN, <span class="CodeRed">100</span>);<br />
+						<span class="CodePink">namearray</span>("Vadc", <font color="purple">NAMEARRAY_HPU_VADC</font>, VIN, <span class="CodeRed">1</span>);<br />
+						<span class="CodePink">namearray</span>("Iadc", <font color="purple">NAMEARRAY_HPU_IADC</font>, VIN, <span class="CodeRed">1</span>);<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;"
+	width="100%">
+<p class="CodeComment">// Resources were grouped in UserInit using the define 
+ GP_VIN=256 and<br />
+// the groupset() utility </p>
+<p class="Code25pxIndent"><span class="CodePink">mclkset</span> (<span class="CodeRed">10.0</span>);<br />
+						<span class="CodePink">mclkmode</span>(<font color="purple">MCLK_CH0</font>, <font color="purple">MCLK_CLOCK</font>, <span class="CodeRed">100</span>, <span class="CodeRed">0</span>);<br />
+						<span class="CodePink">mclkchannel</span>(<font color="purple">MCLK_CH0</font>, "GROUP256");<br />
+						<span class="CodePink">mclksequence</span>(<font color="purple">MCLK_CH0</font>, "CLEAR, 100 ON");<br />
+						<span class="CodePink">hpuset</span>(GP_VIN, <font color="purple">HPU_HI_FV</font>, 0.0, <font color="purple">HPU_10V</font>, <font color="purple">HPU_4A</font>);<br />
+						<span class="CodePink">hpuadcmode</span>(GP_VIN, <font color="purple">HPU_MV_1X</font>, <font color="purple">HPU_MI_1X</font>, <span class="CodeRed">1</span>);<br />
+						<span class="CodePink">mclkstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);<br />
+						<span class="CodePink">mclkstop</span>( );<br />
+						<span class="CodePink">blockread</span>(GP_VIN, <span class="CodeRed">100</span>);<br />
+						<span class="CodePink">namearray</span>("Vadc", <font color="purple">NAMEARRAY_HPU_VADC</font>, GP_VIN, <span class="CodeRed">1</span>);<br />
+						<span class="CodePink">namearray</span>("Iadc", <font color="purple">NAMEARRAY_HPU_IADC</font>, GP_VIN, <span class="CodeRed">1</span>);<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets up the digitizing mode for an HPU channel. The 
+ HPU must be set using <span class="CourierSpan">hpuset()</span> 
+ before calling <span class="CourierSpan">hpuadcmode()</span>. Both voltage 
+ and current can be digitized individually or simultaneously during the 
+ same <span class="CourierSpan">mclkstart()-mclkstop()</span>. You can 
+ digitize up to 4096 points of voltage and 4096 points of current. The 
+ current and voltage measure gains can also be set separately to 1X, 10X, 
+ or 100X, effectively lowering the respective digitizing range. Therefore, 
+ you can force a voltage or current in a given range and digitize 
+ in a lower range. The 
+ <span class="CourierSpan">clkratio</span> 
+ specifies a ratio to divide the master clock by to get a specific 
+ clock frequency to drive the digitizer. The 
+ digitizer can run from 1 Hz to 500 kHz. Digitizing is invalid when the 
+ HPU is in the HPU_AUDIO forcing mode.</p>
+
+<p>&#160;</p>
+
+<p>When <span class="CourierSpan">mvmode</span> 
+ is equal to any pedestal mode, this utility sets up the pedestal voltage 
+ before the Master Clock runs. This 
+ pedestal voltage value is inverted and summed into the input of the HPU. Then, the 
+ residual voltage is amplified and applied to the ADC's input. Finally, 
+ the pedestal value is added back, so absolute measurements are available.<br />&#160;</p>
+
+<p>The effective ranges for the pedestal settings are as follows:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				border-spacing: 0px;
+				width: 50%;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="50%">
+<col style="width: 60%;" />
+<col style="width: 40%;" />
+
+<tr valign="top">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: None;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="60%">
+<p class="TableTextProto">HPU_PEDESTAL_0V</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: None;
+			border-right-style: None;
+			border-bottom-style: none;"
+	width="40%">
+<p class="TableTextProto">-1.1 V to +1.1 V</p></td></tr>
+
+<tr valign="top">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="60%">
+<p class="TableTextProto">HPU_PEDESTAL_1V</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: none;"
+	width="40%">
+<p class="TableTextProto">-0.1 V to +2.1 V</p></td></tr>
+
+<tr valign="top">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="60%">
+<p class="TableTextProto">HPU_PEDESTAL_3V</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: none;"
+	width="40%">
+<p class="TableTextProto">+1.9 V to +4.1 V</p></td></tr>
+
+<tr valign="top">
+<td style="width: 60%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: none;
+			border-left-style: none;"
+	width="60%">
+<p class="TableTextProto">HPU_PEDESTAL_5V</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="40%">
+<p class="TableTextProto">+3.9 V to +6.1 V</p></td></tr>
+</table>
+
+<p>Digitization is disabled if <span class="CourierSpan">hpuadcmode()</span> 
+ is called using a <span class="CourierSpan">mimode</span> 
+ of HPU_MI_OFF and a <span class="CourierSpan">mvmode</span> 
+ of HPU_MV_OFF. A 
+ <span class="CourierSpan">blockread()</span> 
+ and <span class="CourierSpan">namearray()</span> 
+ are required to obtain the results from a digitization. The 
+ <span class="CourierSpan">namearray()</span> 
+ utility's <span class="CourierSpan">ResourceType</span> 
+ parameter decides whether voltage data or current data is placed in the 
+ work area as shown in the following table:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0">
+<col />
+<col />
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;"><p class="TableHeadProto"><span class="CourierSpan">namearray()</span>'s 
+ '<span class="CourierSpan">ResourceType</span>'</p></td>
+<td style="border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableHeadProto">work area</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">NAMEARRAY_HPU_VADC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">Contains voltage data</p></td></tr>
+
+<tr valign="middle">
+<td style="border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">NAMEARRAY_HPU_IADC</p></td>
+<td style="border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-right: 2px;
+			padding-left: 2px;">
+<p class="TableTextProto">Contains current data</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+		<p class="NOTE--Text">NOTES:</p>
+		<ol>
+			<li class="numbered">You cannot set the HPU to force when digitizing in AUDIO mode.</li>
+			<li class="numbered">Be careful when setting filters using <span class="CourierSpan">hpufilter()</span> when digitizing. Using filters may affect the bandwidth of your signal.</li>
+			<li class="numbered">The maximum sampling rate of the HPU is 500 kHz.</li>
+			<li class="numbered">A <span class="CourierSpan">blockread()</span> is not required after digitizing when DSP functionality is enabled using <span class="CourierSpan">dspmode()</span>. The measurement data is DMA'd directly to the DSP and is immediately available for <span class="CourierSpan">namearray()</span> once the measurement is complete.<br />
+							In this case, use either NAMEARRAY_HPU_VADC_DSP or NAMEARRAY_HPU_IADC_DSP as the <span class="CourierSpan">ResourceType</span> when calling <span class="CourierSpan">namearray()</span>. &#160;<br />
+							A <span class="CourierSpan">blockread()</span> is required when DSP functionality is not available or is disabled using <span class="CourierSpan">dspmode()</span>.<br />
+							In these cases, use either NAMEARRAY_HPU_VADC or NAMEARRAY_HPU_IADC as the <span class="CourierSpan">ResourceType</span> when calling <span class="CourierSpan">namearray()</span>.</li>
+			<li class="numbered">Digitizing is invalid when the HPU is in the HPU_AUDIO forcing mode.</li>
+			<li class="numbered">When the HPU resides in a remote card cage, the following conditions apply:</li>
+		</ol>
+		<ul>
+			<ul>
+				<li class="basic">Audio mode is not allowed.</li>
+				<li class="basic">The lowest available current is the 1 mA range.</li>
+				<li class="basic">The 1 kV range is not available in Vmeter mode.</li>
+		  </ul>
+		</ul>
+		<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hpu_utilities.html">Back to High Power Unit (HPU-25/100) Utilities</a></p>
+
+<p>&#160;</p>
+
+		<p>&#160;</p>
+		<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.0 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

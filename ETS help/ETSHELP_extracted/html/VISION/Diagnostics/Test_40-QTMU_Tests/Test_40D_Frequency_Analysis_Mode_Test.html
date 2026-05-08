@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40D: Frequency Analysis Mode Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 VALUE="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Test 40D: Frequency 
+ Analysis Mode Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the frequency analysis mode of the QTMU.<br />
+<br />
+Each TMU module is put in frequency analysis mode with the 'start' and 
+ 'stop' hooked to the QTMU's on-board diagnostic circuit, which includes a pulse generator and two outputs: A and B.&#160;&#160;The diagnostic circuit is turned 
+ on at 1&#160;MHz, and the TMU is auto-armed to take 4096 samples.&#160;&#160;The 
+ TMU is then read, and each point is checked to make sure it is 1000&#160;&#181;sec 
+ away from the previous point.&#160;&#160;This is done with 'start' hooked 
+ to output A, and 'stop' hooked to output B at both positive and negative 
+ slopes.&#160;&#160;Then, 
+ 'start' is connected to output B, and 'stop' to output A, and the test is 
+ run with both positive and negative slopes.&#160;&#160;The test runs the 
+ diagnostic circuit in the burst mode at 1&#160;MHz.&#160;&#160;This outputs 
+ a signal that has 512 pulses at 5&#160;MHz and skips a half pulse every 
+ two pulses.&#160;&#160;The QTMU should see a signal that looks like this:<br />
+ &#160;</p>
+
+<p class="CenteredText"><img src="../../../../Graphics/Drawings/Plots_and_Charts/Diag_Test_Signals/Test_40D_Signal.jpg" alt="image" /><br />
+&#160;</p>
+
+<p style="margin-top: 0.0; margin-bottom: 0;">Each TMU is auto-armed 
+ to take 512 samples, then it is read and each point is checked to make 
+ sure it follows the above pattern.&#160;&#160;The last test runs the diagnostic 
+ circuit in burst mode at 1&#160;MHz.&#160;&#160;Each TMU is auto-armed 
+ to take only nine samples to check that the frequency analysis mode will correctly 
+ handle an odd number of points.&#160;&#160;Since frequency analysis mode ping-pongs 
+ from 'start' to 'stop', an odd number leaves it expecting a 'stop'.&#160;&#160;The 
+ TMU is read and the nine points are checked to make sure they follow the 
+ above pattern. </p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_40E_Timer_Mode_Test.html">Test 40E: Timer Mode Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.1 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

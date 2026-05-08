@@ -1,0 +1,922 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qhsuawgstructloader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qhsuawgstructloader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qhsuawgstructloader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qhsuawgstructloader</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">qhsuawgstructloader</span>(), status;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">pinGroup, mode, range, filter, dsize, csize;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">*nameStart;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">QHSU_DATA_CNTRL_STR</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">*psqData;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">QHSU_PSQ_CODE_STR</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">*psqCode;</p></td></tr>
+</table>
+
+
+<p style="margin-left: .5in; text-autospace: none;">&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">qhsuawgstructloader</span>(pinGroup, nameStart, 
+ <span class="CodeGray">mode, range, filter,</span> psqData, psize, 
+ psqCode, csize, <span class="CodeBlue">AWGINFO_STR</span> *<span class="CodeGray">regions</span>=NULL);<br />&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">pinGroup</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The QHSU pin or group number.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are 0 to 255 for individual pins,<br />-1 for all pins or 256 to 32767 for groups of pins.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">nameStart</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The name and optional start label for the pattern to be loaded. The start label is the label to start from during the next <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> or<span class="CourierSpan"><span class="CodePink"> mcurun</span>(</span>). If there is no start label, the pattern starts from the beginning. Separate the start label from the pattern name with a colon (":"). This is the name (and start label) that must be supplied 
+ to <span class="CourierSpan"><span class="CodePink">qhsuawgselect</span>()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The mode in which to load the pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:<br />
+QHSU_CLEAR = -1<br />
+QHSU_HISPEED_14BIT = 0<br />
+QHSU_HISPEED_14BIT_RF6 = 3<br />
+QHSU_PREC_16BIT = 1<br />
+QHSU_PREC_16BIT_RF6 = 4<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The output range setting.</p>
+</td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">See the <span class="CourierSpan"><a href="qhsusourceset.html">qhsusourceset()</a></span> 
+ Description section for valid range definitions depending on the input 
+ <span class="CourierSpan">mode</span>.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">filter</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The output low-pass filter cutoff frequency.</p>
+</td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">All source filters are valid with any mode.<br />
+Valid values are as follows:<br />
+QHSU_NOFILTER = -1<br />
+QHSU_SRC_500KHZ = 0<br />
+QHSU_SRC_2MHZ = 1<br />
+QHSU_SRC_5MHZ = 2<br />
+QHSU_SRC_15MHZ = 3<br />
+QHSU_SRC_60MHZ = 4<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">psqData</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">A pointer to an array of structures of the type QHSU_DATA_CNTRL_STR. This structure is defined in \ets\bin\cdef500d.h and contains both pattern and control data.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">psize</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The number of elements in the pattern array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid size is greater 
+ than or equal to 2 and less than or equal to 1M (1024 * 1024). <span class="CourierSpan">psize</span> must be an even 
+ number when in 14-bit mode.<br />
+ &#160;</p></td></tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">psqCode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">A pointer to an array of structures of the type QHSU_PSQ_CODE_STR.<br />
+This structure is defined in \ets\bin\cdef500d.h, and it contains opcode, operand, and jump label information.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+ <tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">csize</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The number of elements in the <span class="CourierSpan">psqCode</span> array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+ 
+ <tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">regions</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">This pointer is used by the AWG Editor and should be set to NULL for normal application usage.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">This is an optional parameter that defaults to NULL.<br />
+ &#160;</p></td></tr>
+ </table> 
+ 
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: SUCCESS (0) if OK; nonzero (fatal error number) on error.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeComment">// Load "Pattern1" with start label "Start1", 
+ created in ETS AWGEDITOR.</p>
+<p class="CodeComment">// Supporting structures are created by the AWGEDITOR 
+ in the ".._awg.h" file.</p>
+<p class="CodeBlack"><span class="CodePink">qhsuawgstructloader</span>(pin0, <span class="CodeBrick">"Pattern1:Start1"</span>, <span class="CodePurple">QHSU_HISPEED_14BIT</span>, <span class="CodePurple">QHSU_2V</span>, QHSU_SRC_60MHZ,<br />
+Pattern1_Data, <span class="CodeBlue">sizeof</span>(Pattern1_Data)/<span class="CodeBlue">sizeof</span>(QHSU_DATA_CNTRL_STR)), 
+ <span class="CodePurple">NULL</span>, 
+ <span class="CodeRed">0</span>, &amp;Pattern1_Regions);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Select the pattern and set up the forcing side.</p>
+<p class="CodeBlack"><span class="CodePink">qhsuawgselect</span>(pin0, <span class="CodeBrick">"Pattern1:Start1"</span>, <span class="CodePurple">QHSU_AWGSTART_NORMAL</span>, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qhsusourceset</span>(pin0, <span class="CodePurple">QHSU_HISPEED_14BIT</span>, <span class="CodePurple">QHSU_2V</span>, <span class="CodePurple">QHSU_NOFILTER</span>, <span class="CodeRed">0.0</span>, <span class="CodeRed">0.0</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Set up MCU</p>
+<p class="CodeBlack"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, 25);</p>
+<p class="CodeBlack"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodePurple">MCU_GATE</span>, <span class="CodeRed">100</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"Awg"</span>, <span class="CodeBrick">"CLEAR, 
+ 1 ON"</span>);</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH0</span>, <span class="CodeBrick">"QHSU0"</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePink">qhsuclocksource</span>(pin0, <span class="CodePurple">QHSU_PLL</span>, <span class="CodeRed">160</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Run</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span> (<span class="CodeBrick">"DualAwg"</span>, <span class="CodePurple">NULL</span>); <span class="CodeGreen">// NULL 
+ = No digital</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Disconnect from the master clock</p>
+<p class="CodeBlack"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CHLOFF</span>, mbuf);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">/////////////////////////</p>
+<p class="CodeComment">// Clean up the forcing side</p>
+<p class="CodeBlack"><span class="CodePink">qhsuawgloader</span>(pin0, <span class="CodePurple">NULLPTR</span>, <span class="CodePurple">QHSU_CLEAR</span>, <span class="CodeRed">0</span>, <span class="CodePurple">QHSU_NOFILTER</span>, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+<p class="CodeBlack"><span class="CodePink">qhsusourceset</span> 
+ (pin0, <span class="CodePurple">QHSU_OFF</span>, <span class="CodePurple">QHSU_4V</span>, 
+ <span class="CodePurple">QHSU_NOFILTER</span>);<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 750px;"
+		cellspacing="0"
+		width="750">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-width: 0px;
+			border-left-style: Solid;
+			border-top-width: 0px;
+			border-top-style: Solid;
+			border-right-width: 0px;
+			border-right-style: Solid;
+			border-bottom-width: 0px;
+			border-bottom-style: Solid;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeBlack"><span class="CodePink">groupset</span>(pinGrp = <span class="CodeRed">1001</span>, <span class="CodeBrick">"QHSU Grp"</span>, 
+ <span class="CodeBrick">"QHSU0, QHSU1"</span>);</p>
+<p class="CodeComment">// Load "Pattern1" with start label "Start1", 
+ created in ETS AWGEDITOR <br />
+// into pins 0 and 1.</p>
+<p class="CodeComment">// Supporting structures are created by the AWGEDITOR 
+ in the ".._awg.h" file.</p>
+<p class="CodeBlack"
+	style="margin-left: 1.0in; text-indent: -.5in;"><span class="CodePink">qhsuawgstructloader</span>(pinGrp, <span class="CodeBrick">"Pattern1:Start1"</span>, 
+ <span class="CodePurple">QHSU_HISPEED_14BIT</span>, <span class="CodePurple">QHSU_2V</span>, 
+ QHSU_SRC_60MHZ,&#160; Pattern1_Data, <span class="CodeBlue">sizeof</span>(Pattern1_Data)/<span class="CodeBlue">sizeof</span>(QHSU_DATA_CNTRL_STR)), <span class="CodePurple">NULL</span>, 
+ <span class="CodeRed">0</span>, &amp;Pattern1_Regions);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript"><u>Description</u></p>
+
+<p class="NOTE--Text">NOTE: Use this utility with the ETS AWG 
+ Editor tool. Invoke the AWG Editor from the ACE dialog window 
+ for this utility.</p>
+
+<p>This utility loads multiple patterns into 
+ the AWG. Data is divided into pattern/control, labels, and microcode. Use the ETS AWG Editor to create pattern information. The Editor puts the required information into various structures and 
+ stores it in a header (.h) file that becomes part of, and is compiled 
+ in, your application.</p>
+
+<p>&#160;</p>
+
+<p>The number of data/control steps loaded cannot exceed 1M (1024&#160;*&#160;1024). The number of labels/instructions cannot exceed 2K (2048). When the amount of pattern data with opcodes exceeds the maximum AWG size, which can happen when using PSQ loop commands, EV returns a message indicating the AWG size limit and disables the AWG preview window. This alert allows you to change your pattern so that the loops do not exceed 1M (1048576) and avoid out of memory errors during pattern execution.</p>
+<p>&nbsp;</p>
+<p>Using -1 for the <span class="CourierSpan">pinGroup</span> 
+ parameter programs all the QHSU pins in the test system. Using 
+ a group <span class="CourierSpan">pinGroup</span> 
+ programs all valid pins in the specified group. Voltage values 
+ in the pattern data array are range-checked, and any value in the pattern 
+ that is outside the allowed range returns a utility error.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">nameStart</span> 
+ parameter is a character string that identifies each pattern and (optional) 
+ start label that is loaded. Use <span class="CodePink">qhsuawgselect</span><span class="CourierSpan">()</span> 
+ to select which pattern runs during the next <span class="CodePink">mslkstart</span><span class="CourierSpan">()</span> 
+or <span class="CodePink">mcurun</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<p>A call to <span class="CodePink">qhsuawgsourceset</span><span class="CourierSpan">()</span> 
+ is still needed to program the QHSU pin's initial forcing condition 
+ since <span class="CodePink">qhsuawgstructloader</span><span class="CourierSpan">()</span> 
+ and <span class="CodePink">qhsuawgselect</span><span class="CourierSpan">()</span> only 
+ load the AWG and select which pattern to run. If using either of 
+ the "_RF6" mode options, an RF-6000 cable should be attached to 
+ the QHSU just in front of the output relays, and the utility keeps 
+ the output relays to the load board OPEN to avoid a long reflection-causing 
+ stub.&#160; </p>
+
+<p>&#160;</p>
+
+<p>To clear all patterns loaded into a QHSU 
+ pin's AWG, call <span class="CodePink">qhsuawgstructloader</span><span class="CourierSpan">()</span> 
+ with QHSU_CLEAR specified for the <span class="CourierSpan">mode</span> 
+ parameter. All 
+ other parameters are ignored, and other pointers can be specified 
+ as NULLPTR. The 
+ QHSU_CLEAR parameter also deletes all data associated with that 
+ pattern. So don't clear patterns until all results are processed. Clearing 
+ an individual AWG pattern is not supported.</p>
+
+<p>&#160;</p>
+
+<p>To change the starting point 
+ of the PSQ code by changing the start label, you must load the pattern 
+ uinng the "patternName:startLabel" before you can select the pattern 
+ using <span class="CodePink">qhsuawgselect</span><span class="CourierSpan">()</span>.</p>
+
+<p>&#160;</p>
+
+<p>The structures filled in by the AWG Editor 
+ are QHSU_DATA_CNTRL_STR and QHSU_PSQ_CODE_STR, which are defined in \ets\inc\cdef500d.h.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<ul>
+<li class="basic">Make sure that the <span class="CourierSpan">pattern</span> 
+ array is <span class="CourierSpan">psize</span>
+ elements long.</li>
+
+<li class="basic">The AWG can run from 0 to 1 Msps in QHSU_PREC_16BIT 
+ mode.</li>
+
+<li class="basic">The AWG can run from 1 Msps to 80 Msps in QHSU_HISPEED_14BIT 
+ mode.</li>
+
+<li class="basic">The AWG cannot 
+ be loaded if the QHSU is in the QHSU_DDS_FREERUN or QHSU_PLL_FREERUN mode.</li>
+
+<li class="basic">When using the 14-bit AWG in mixed 
+ mode (force and measure), the measure side's sample rate is half 
+ the sample rate set in <span class="CodePink">qhsuclocksource</span><span class="CourierSpan">()</span>.</li>
+ </ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="quad_high_speed_signal_unit_qhsu_utilities.html">Back to Quad High Speed Signal Unit (QHSU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.2 [EV 2016A]</p>
+
+&#160; 
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

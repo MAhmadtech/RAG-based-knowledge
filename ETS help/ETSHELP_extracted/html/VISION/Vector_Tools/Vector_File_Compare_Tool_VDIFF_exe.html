@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Vector File Compare Tool (VDIFF.exe)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Vector 
+ File Compare Tool (VDIFF.exe)</h1>
+
+<p>&#160;</p>
+
+<h4><a href="vector_file_compare_tool_vdiff_exe.html#GUI_Mode_Operation">GUI 
+ Mode Operation</a></h4>
+
+<h4><a href="vector_file_compare_tool_vdiff_exe.html#Console_Mode_Operation">Console 
+ Mode Operation</a></h4>
+
+<p>&#160;</p>
+
+
+
+<p>The Eagle Test Systems Vector File Compare Tool (vdiff.exe &#8211; "The 
+ Tool") compares data in two ETS Vector files (*.vec or *.evd).<br />
+<br />
+If both files have the same number of sheets and the same sheet names, 
+ the Tool compares sheet details. If 
+ it finds a mismatch involving pin map data, group map data, PSQ data, 
+ timeset name data, or general channel data, it reports the name of the 
+ sheet on which the mismatch occurs. If 
+ the Tool finds a mismatch involving vector or timeset data, it reports 
+ both the sheet name and vector number. The 
+ Tool can detect several mismatches. For example, if five vectors mismatch, the 
+tool reports all five.</p>
+
+<p>&#160;</p>
+
+<p>You can run the Vector File Compare tool in either <a href="vector_file_compare_tool_vdiff_exe.html#GUI_Mode_Operation">GUI</a> 
+ or <a href="vector_file_compare_tool_vdiff_exe.html#Console_Mode_Operation">Console</a> 
+ Mode.<br />&#160;</p>
+
+
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+
+
+<h2><a name="GUI_Mode_Operation"></a>GUI Mode Operation</h2>
+
+<p>&#160;</p>
+
+<p>You can run the Vector File Compare Tool in GUI Mode using any of the 
+ following methods:<br />&#160;</p>
+
+<p class="Normal-Indent">1.) From the Vector Editor, select <span 
+ style="font-style: italic;">File &#8211; vdiff</span>.</p>
+
+<p class="Normal-Indent">2.) Invoke the command prompt, change the directory 
+ to ets\bin, and enter <span class="CourierSpan">vdiff</span>.</p>
+
+<p class="Normal-Indent">3.) Select <span style="font-style: italic; font-weight: bold;">Start</span><span 
+ style="font-style: italic;"> &#8211; Run</span> and enter <span class="CourierSpan">&lt;drive&gt;:\ets\bin\vdiff.exe</span> 
+ (with <span class="CourierSpan">&lt;drive&gt;</span> 
+ being the drive on which the ETS software is installed).</p>
+
+<p class="Normal-Indent">4.) Set up a shortcut icon that points to the vdiff.exe 
+ file.</p>
+
+
+<p class="Normal-Indent">5.) Use a batch file as follows:</p>
+
+<p class="CodeBlack">echo off<br />
+rem Call the ETS vector file compare tool and check its exit code.<br />
+<br />
+vdiff.exe<br />
+<br />
+IF ERRORLEVEL 1 IF NOT ERRORLEVEL 2 echo Exit code of 1. It 
+ bombed.</p>
+
+<p class="CodeBlack">IF ERRORLEVEL 0 IF NOT ERRORLEVEL 1 echo Exit code of 0. It ran.<br />&#160;</p>
+
+<p class="Normal-Indent">With this batch file, the tool returns 0 if it succeeds 
+ and 1 if it fails. The 
+ exit code does not tell you anything about how files compare. The 
+ exit code simply tells you why the program stopped running. An 
+ exit code of 0 means the program stopped because its user told it to stop. An exit 
+ code of 1 means the program stopped running because it crashed.</p>
+
+<p class=NOTE--Text
+	style="margin-left: 50px; margin-right: 50px;">NOTE: The Vector File 
+ Compare Tool depends on ETS code libraries. On 
+ a test system with the latest ETS software installed, the tool should always 
+ exit with a 0.</p>
+
+<p>If you run VDIFF with a vector tool loaded in the Vector Editor, VDIFF 
+ selects the loaded file as the first of the two files to be compared. If you 
+ run VDIFF with no files loaded, you must select the files for 
+ comparison manually.</p>
+
+<p>&#160;</p>
+
+<p>Figure 1 shows the vdiff.exe main screen. To 
+ select the files you wish to compare, use the Select File 1 and Select 
+ File 2 buttons and the resulting standard Open File dialogs. The 
+ tool starts the comparison automatically as soon as the second file finishes 
+ loading. In 
+ GUI mode you can do any number of file comparisons. To 
+ compare multiple files using the Select File 1 and Select File 2 buttons, 
+ use the following procedure.</p>
+
+<p class="Normal-Indent"><u>To compare &quot;A.evd&quot; and &quot;B.evd&quot;, then compare &quot;A.evd&quot; and &quot;C.evd&quot;, and then &quot;B.evd&quot; and &quot;C.evd&quot;:</u></p>
+
+<ol>
+<li class="numbered">Select "A.evd" as file 1 (No output will appear).</li>
+
+<li class="numbered">Select "B.evd" as file 2 (Results of comparing 
+ "A.evd" and "B.evd" will appear).</li>
+<li class="numbered">Select "C.evd" as file 2 (Results of comparing 
+ "A.evd" and "C.evd" will appear).</li>
+<li class="numbered">Select "B.evd" as file 1 (Results of comparing "B.evd" and "C.evd" will appear).</li>
+  </ol>
+<p>When the program is run in GUI mode, error pop-ups report file problems 
+ (like error codes 11,12 and 15), but don't stop the program.</p>
+ 
+ <p>&#160;</p>
+
+<p>The <span style="font-weight: bold;">Save</span> button allows you to 
+ save comparison results as a text file in a specified directory. The 
+ <span style="font-weight: bold;">Clear</span> button clears the comparison 
+ information. The 
+ <span style="font-weight: bold;">Cancel</span> button closes the Vector 
+ File Compare Tool program. If 
+ you have compared any files, the tool asks you if you'd like to save 
+ the comparison date before exiting.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Vector_Tools/PPD_Vector_Editor/VectorFileCompareTool.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; ETS Vector File Compare Tool</p>
+
+<p class="CenteredFigureLabel">&#160;</p>
+
+<p>&#160;</p>
+
+
+<hr align="left" width="75%" size="3px" />
+
+
+<h2><a name="Console_Mode_Operation"></a>Console Mode Operation</h2>
+
+<p>&#160;</p>
+
+<p>To run VDIFF as a Console Application &#8211;</p>
+
+<p class="Normal-Indent">At the command prompt, enter <span class="CourierSpan">vdiff 
+ &lt;name of vector file 1&gt; &lt;name of vector file2&gt; &lt; name of 
+ report file&gt;</span></p>
+
+<p class=NOTE--Text
+	style="margin-left: 50px; margin-right: 50px;">NOTE: You can enter 
+ three parameters or none. Entering 
+ one or two parameters returns an error.</p>
+
+<p>The comparisons are output to the &lt;name of report file&gt; text 
+ file.</p>
+
+<p>When run as a console application, vdiff has the following meaningful exit codes:</p>
+
+<p class="Normal-Indent"
+	style="text-indent: -25px; margin-left: 75px;">0 &#8211; The program worked 
+ and found no data mismatch between the last two files.* </p>
+
+<p class="Normal-Indent"
+	style="text-indent: -25px; margin-left: 75px;">1 &#8211; The program worked 
+ and <b>did</b> find at least one data mismatch between the last two files.* </p>
+
+<p class="Normal-Indent"
+	style="text-indent: -25px; margin-left: 75px;">10 &#8211; Internal error.</p>
+
+<p class="Normal-Indent"
+	style="text-indent: -25px; margin-left: 75px;">11 &#8211; An error with file 
+ 1. Either 
+ the program couldn't open the file or the program couldn't read the file. 
+ (This is either a conventional file access problem or an unsupported file type.)</p>
+
+<p class="Normal-Indent"
+	style="text-indent: -25px; margin-left: 75px;">12 &#8211; An error with file 
+ 2. Either 
+ the program couldn't open the file or the program couldn't read the file. 
+ (This is either a conventional file access problem or an unsupported file type.)</p>
+
+<p class="Normal-Indent"
+	style="text-indent: -25px; margin-left: 75px;">15 &#8211; An error involving 
+ the results file. Either 
+ the program couldn't open the file or the program couldn't create the 
+ file or the program couldn't replace the file or the program couldn't 
+ write to the file.</p>
+
+<p class="Normal-Indent-More">* When you run in console mode the "last 
+ two files" are the only comparison because you can only compare two 
+ files per run (and each run generates its own exit codes and report 
+ file).</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Vector_Tools_PPD.html">Back to Per-Pin Digital Vector Tools</a></p>
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DAWG/Digital_Arbitrary_Waveform_Generator_DAWG_Tool.html">Digital Arbitrary Waveform Generator (DAWG) Tool</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

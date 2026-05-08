@@ -1,0 +1,3850 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>nameset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="nameset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="nameset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">nameset</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">nameset</span>(), status;</p></td></tr>
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode">num, resource;</p></td></tr>
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">char</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode">*name;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">nameset</span>(resource, num, name);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">resource</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">The type of resource to name.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;"	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid values are described below.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">num</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The position, pin, or channel of the resource to be 
+ named.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid range depends on the resource type as described below.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">name</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name to assign to the resource.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">A NULLPTR removes any name already assigned to 
+ the resource.<br />
+40 character maximum.<br />&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Normal-Indent">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<p class="Normal-Indent">N/A</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility, which is placed in the <a href="../../Functions/Test_Control_Functions/UserInit.html"><span class="CourierSpan">UserInit()</span></a> function of a test program, assigns an alphanumeric name to individual resources, C-Bits, 
+ Matrix inputs or outputs, or digital pins. The 
+ names are used only for status screen information. The 
+ <span class="CourierSpan">resource</span> parameter can have the following 
+ values:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-top: 5px;
+				width: 425px;"
+		cellspacing="0"
+		width="425">
+<col style="width: 115px;" />
+<col style="width: 40px;" />
+<col>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_FSS</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">FSS resource</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_WCU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">WCU resource</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MPU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 2</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">MPU resource</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_VI2K</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 3</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">VI2K resource</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_APU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 4</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">APU pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_CBIT</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 5</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">C-Bit</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MAT_CHAN</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 6</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Matrix output channel</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MAT_RESL</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Left Matrix resource input</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MAT_RESR</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 8</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Right Matrix resource input</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DSS</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 9</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Digital pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_GROUP</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 10</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Group</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_QMS</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 11</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">QMS pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 12</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK0_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 13</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 0 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK1_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 14</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 1 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK2_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 15</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 2 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK3_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 16</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 3 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK4_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 17</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 4 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK5_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 18</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 5 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK6_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 19</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 6 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCLK7_SEQ</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 20</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock channel 7 sequence</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_PMCU_LO</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 21</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">PMCU low input</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_PMCU_HI</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 22</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">PMCU high input</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_HOAL</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 23</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HOAL</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DHVR</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 24</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">DHVR</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DDM</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 25</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">DDM</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MAT_RES</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 26</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">8x8 Matrix resource input</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_GPRK</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 27</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">GP K relay</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_GPRM</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 28</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">GP M relay</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_RTP</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 29</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">RTP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_SP500</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 30</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">SPU-500</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_SP100</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 31</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">SPU-100</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MCU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 32</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Master Clock Unit channel</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DPIN_DP</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 33</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">DPU Driver pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DPIN_RP</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 34</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">DPU Receiver (split) pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_QTMU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 35</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">QTMU pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_ICBIT</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 36</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Internal C-Bit</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_QHSU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 37</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">QHSU pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_RF3PIN</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 38</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">RF-3000 pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_RF3SRC</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 39</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">RF-3000 source</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DPS</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 40</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">DPS power supply</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_TMU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 41</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">TMU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_DPU16</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 42</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">DPU-16 pin</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_MAT8x8_CHAN</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 43</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">8x8 Matrix output channel</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_HSDU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 44</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HSDU channel</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_SP250</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 45</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">SPU-250</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_RF6PORT</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 46</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">RF Port</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_HPU</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 47</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HPU</p></td></tr>
+
+<tr valign="middle">
+  <td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="TableCode"
+	style="color: #000000;">NAME_APU12</p></td>
+  <td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="TableTextCenterProto">= 48</p></td>
+  <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">APU-12</p></td>
+</tr>
+<tr valign="middle">
+<td style="width: 115px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="115">
+<p class="TableCode"
+	style="color: #000000;">NAME_HCMFB</p></td>
+<td style="width: 40px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="40">
+<p class="TableTextCenterProto">= 54</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">HCMFB Multiplexer</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p class="CenteredText">The <span class="CourierSpan">num</span> parameter 
+ can have the following values based on the <span class="CourierSpan">resource</span> 
+ parameter:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 310px;"
+		cellspacing="0"
+		width="310">
+<col style="width: 85px;" />
+<col />
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_FSS</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_WCU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MPU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_VI2K</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 95</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_APU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_CBIT,<br />
+0 &#8211; 15 is bank A,<br />
+16 &#8211; 31 is bank B,<br />
+32 &#8211; 47 is bank C,<br />
+48 &#8211; 63 is bank D.</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MAT_CHAN</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 10</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MAT_RESL</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 10</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MAT_RESR</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 47</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DSS</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">256 &#8211; 32767</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_GROUP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_QMS</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK0_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK1_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK2_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK3_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK4_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK5_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK6_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 1023</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCLK7_SEQ</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_PMCU_LO</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_PMCU_HI</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 5</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_HOAL</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DHVR</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 4</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DDM</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MAT_RES</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">1 &#8211; 32</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_GPRK</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">1 &#8211; 32</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_GPRM</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_RTP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_SP500</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_SP100</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 15</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MCU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 127</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DPIN_DP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 127</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DPIN_RP</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_QTMU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 127</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_ICBIT</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 255</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_QHSU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 15</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_RF3PIN</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 2</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_RF3SRC</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 10</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DPS</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_TMU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 256</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_DPU16</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 256</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_MAT8x8_CHAN</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_HSDU</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_SP250</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 31</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_RF6PORT</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 63</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_HPU</p></td></tr>
+
+<tr valign="middle">
+  <td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="TableTextCenterProto">0 &#8211; 479</p></td>
+  <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"><p class="TableTextProto">NAME_APU12</p></td>
+</tr>
+<tr valign="middle">
+<td style="width: 85px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="85">
+<p class="TableTextCenterProto">0 &#8211; 15</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">NAME_HCMFB</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">A call to <a href="../Init_Utilities/etsinit.html"><span class="CourierSpan">etsinit()</span></a> 
+ clears all assigned names.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back to Miscellaneous Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.1 [2013A GR]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

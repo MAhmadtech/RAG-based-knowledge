@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Scheduled Self-Calibration</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Scheduled Self-Calibration</h2>
+<p>&#160;</p>
+
+<h3>Introduction</h3>
+<p>Scheduled self-calibration is a technique for recalibrating ETS resources 
+ without using calibration equipment or a DUT board. This 
+ operation is performed during the tester initialization process each time 
+ you click the <span style="font-weight: bold;">Run</span> button 
+ on the Shell main screen, and the calibration software determines that 
+ one or more resources listed in the 'Scheduled Self-Calibration Time Interval' 
+ section of the "\ets\bin\config.ets" file are due to be self-calibrated. (This is 
+ referred to as an "event" later on in this section.)<br />
+<br />
+The calibration procedure uses nondrifting, previously calibrated factors 
+ as NIST transfer standards to calculate and store new correction factors. These correction 
+ factors are then used by ETS system utilities to maintain the accuracy 
+ of measurements. The 
+ self-calibration procedure improves the short-term accuracy of a test system, 
+but do not substitute it for periodic calibration with instruments.</p>
+
+<p class="NOTEnew">&gt;&gt; NOTE: For scheduled self-calibration to be 
+ effective, the test system must have been calibrated using the Autocalibration 
+ program and instruments (multimeter and counter) within the last six months, 
+ and the tester should be allowed to warm up in the operating environment 
+for two hours before starting the self-calibration procedure.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	align="left" />
+
+
+
+<h3>Recommended Calibration Intervals</h3>
+<p>To ensure optimum accuracy, ETS recommends that customers determine 
+ their own calibration requirements by monitoring test system performance and 
+ deviations from calibrated settings over time. Users 
+ must schedule the self-calibration interval for each resource, as well 
+ as set the maximum amount of time that ETS software is allowed to 
+ consume per self-calibration event. These 
+ settings are controlled using entries in the config.ets file located in 
+ the ets\bin directory. ETS 
+ software manages which resources are to be self-calibrated per event based 
+ on elapsed time intervals, the overall time allowed for self-calibration, 
+and servicing of the most outdated resources first.&#160;&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	align="left" />
+
+
+<h3>Scheduled Self-Calibration Setup</h3>
+<p>Running scheduled self-calibrations involves making the following modifications to 
+ the &quot;\ets\bin\config.ets&quot; file.&#160; </p>
+
+
+  <p class="Code50pxIndent">
+ &#160;&#160; Resource Self-Cal Time Interval &#160; &#160;\selfcalqms &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;\</p>
+<p class="Code50pxIndent"> &#160;&#160; Max Self-Cal Time Allowed &#160; &#160; &#160; &#160; &#160;\maxselfcaltime &#160; &#160; &#160; &#160; &#160; &#160;\<br /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p>The first modification &#8211; adding the resources' 'Self Calibration Time Interval' &#8211; is required, while setting the 'Maximum Time Allowed' is optional, and 
+  only necessary if you want to limit the amount of time that may be consumed 
+  by any single self-calibration event. The 
+  'Self Calibration Time Interval' is the time interval (measured in days) 
+  at which you would like to self-calibrate a given resource. The 
+  'Maximum Time Allowed' is the amount of time (measured in minutes) the 
+software is allotted to spend on self-calibration per event.</p>
+
+<p class="NOTEnew">&gt;&gt; NOTE: QMS pins take approximately one minute per pin 
+ to calibrate. So if you have 16 QMS pins in your tester, and you allow 
+ 10 minutes of time, the 10 most outdated pins are calibrated 
+ during the first event. The 
+next six most outdated pins will be calibrated during the next event.</p>
+
+<p>See the ETS Field Service Note FSN0125 &#8211; Editing the Config.ets 
+ File &#8211; for instructions on adding the 'Scheduled Self-Calibration Time 
+Interval' section to the config.ets file.<br />&#160;</p>
+
+<p>The Shell automatically runs self-calibration as needed &#8211; based 
+ on settings in the &quot;\ets\bin\config.ets&quot; file &#8211; when you click the <span style="font-weight: bold;">Run</span> 
+ button on the Shell main screen.</p>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	align="left" />
+
+<h3>Scheduled Self-Calibration Logging</h3>
+<p>
+You have the option to log the &quot;Scheduled Self-Calibration&quot; event and technical data. Running the &quot;Scheduled Self-Calibration&quot; logging involves making modifications to the &quot;\ets\bin\config.ets&quot; file in the same area where the &quot;Scheduled Self-Calibration&quot; feature is activated.</p>
+<p>&#160;</p>
+<p>The config.ets template has been updated for this purpose. (The default value is &quot;false&quot;.) However, users running software before ETS Software Release 2013B may  have to manually add a line to the config.ets file.</p>
+<p>&#160;</p>
+<p>To activate Scheduled Self-Calibration logging, modify the self-calibration section of config.ets to match the following code example. (The default value is &quot;\false&quot; and must be  &quot;\true&quot;.)</p>
+<p class="Code75pxIndent">Log scheduled self cal to a file &#160; \scheduledselfcallogging &#160; \true </p>
+<p>&#160;</p>
+<p>The target location/file name of the self-calibration logged data  output is:</p>
+<p class="Code75pxIndent">ets/bin/log/ ScheduledSelf_&lt;machine name&gt;_&lt;mmddyyyy&gt;.log </p>
+
+<p>&#160;</p>
+<p>This is the same ets/bin directory that contains the active config.ets file.</p>
+<p>&#160;</p>
+<!--<p><strong>NOTE:</strong> To get logging data, one still needs &quot;Scheduled Self-Calibration&quot; to run, which is controlled by the other config.ets entries and the system clock.&#160; This is because &quot;Scheduled Self-Calibration Logging&quot; occurs in real time, while the &quot;Scheduled Self-Calibration&quot; is running.</p>
+ -->  
+ 
+ <!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	align="left" />
+    
+<h3>ETS config.ets Scheduled Self-Calibration Setup Example</h3>
+<p>Below is an excerpt from a typical config.ets template without &quot;Scheduled Self-Calibration Logging&quot; enabled.</p>
+<p>&#160;</p>
+<table align="center">
+<tr><td>
+<p class="CodeGreen"> //////////////////////////////////////////////////////////////////////////////<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160; Scheduled Self-Calibration Time Intervals &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  //&#160; Place the resource's self-calibration keyword and the number of days &#160; &#160;//<br />
+  //&#160; that you would like to set its self-calibration time interval to. &#160; &#160; &#160; //<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  //&#160; A Scheduled Self-Calibration will not run, if these lines are missing &#160; //<br />
+  //&#160; or left blank.&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; //<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; Valid scheduled self-calibration keywords are: &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; //<br />
+  // &#160; &#160; &#160; &#160; &#160; \selfcalqms &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  //&#160; Also, enter the max time in minutes that you will allow ETS software to //<br />
+  //&#160; consume on any given self-calibration event. This allows you to &#160; &#160; &#160; &#160; //<br />
+  //&#160; minimize the time consumed by self-calibrating various resources. ETS &#160; //<br />
+  //&#160; software will manage each resource's interval and the time it consumes &#160;//<br />
+  //&#160; self-calibrating all resources.&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  //&#160; If no time is entered, a scheduled self-cal will consume all the time &#160; //<br />
+  //&#160; it needs to calibrate any and all resources that have reached their &#160; &#160; //<br />
+  //&#160; elapsed time interval. &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  //&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; //<br />
+
+  //&#160; Valid time allowed keyword is: &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; \maxselfcaltime &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  //&#160; The scheduled self-calibrating event may be automatically logged to a &#160; //<br />
+  //&#160; file.&#160; Automatic logging is controlled by the keyword and value &#160; &#160;//<br />
+  // &#160;\scheduledselfcallogging &#160; \&lt;value&gt;. &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; Enable logging: &#160;\scheduledselfcallogging &#160; &#160; \true &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; Disable logging: \scheduledselfcallogging &#160; &#160; \false &#160; &#160; &#160; &#160; &#160; //<br />
+  // &#160; &#160; &#160; &#160; &#160; The default &lt;value&gt; is false. &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  // &#160;Example: &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  // &#160;Resource Self Cal Time Interval \selfcalqms &#160; &#160; &#160; \days-&lt;numdays&gt; &#160; &#160; &#160; //<br />
+  //&#160; Max Self-Cal Time Allowed &#160; &#160; &#160; &#160; \maxselfcaltime \mins-&lt;nummins&gt; &#160; &#160; &#160; //<br />
+  //&#160; Log scheduled self cal to a file \scheduledselfcallogging &#160; &#160;\false &#160; &#160; //<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  //&#160; where &lt;numdays&gt; is the number of days in between running QMS &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+  //&#160; self-calibrations.&#160; Valid values are 1 to 180 days. &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; //<br />
+  //&#160; and &lt;nummins&gt; is the number of minutes that the ETS software is allowed&#160;//<br />
+  //&#160; to consume per a self-cal event. Valid values are 5 to 1200 minutes. &#160; &#160;//<br />
+  // &#160; &#160; &#160; &#160; &#160; &#160; &#160;  &#160; &#160;  &#160;  &#160;  &#160;  &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;//<br />
+
+  //////////////////////////////////////////////////////////////////////////////<br />
+</p>
+</td></tr>
+<tr><td>
+  <p class="CodeBlack">
+ &#160;&#160; Resource Self-Cal Time Interval &#160; &#160;\selfcalqms &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;\<br />
+ &#160;&#160; Max Self-Cal Time Allowed &#160; &#160; &#160; &#160; &#160;\maxselfcaltime &#160; &#160; &#160; &#160; &#160; &#160;\<br />
+ &#160;&#160; Log scheduled self cal to a file &#160; \scheduledselfcallogging &#160; \false </p>
+ </td></tr>
+ </table>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="autocalibration.html">Back to Autocalibration Overview</a></p>
+ <p>&#160;</p>
+
+ 
+<p class="SectionRevisionHead"><a href="Calibration_Requirements_and_Coverage.html">Calibration Requirements and Coverage</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.1 [2013B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

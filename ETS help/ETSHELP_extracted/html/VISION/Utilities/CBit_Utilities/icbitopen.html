@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>icbitopen( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="icbitopen" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="icbitopen"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">icbitopen</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int icbitopen(), 
+ x0-15;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodePink">icbitopen</span>(x0, x1=-1, x2=-1, x3=-1, x4=-1, x5=-1, x6=-1, x7=-1, 
+ x8=-1, x9=-1, x10=-1, x11=-1, x12=-1, x13=-1, x14=-1, x15=-1);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 650px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">x0-x15</p></td>
+<td style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="650">
+<p class="TableTextProto">An integer 0 &#8211; 127 corresponding to a specific internal 
+ C-Bit or an integer 256 &#8211; 32767 indicating a internal C-Bit group.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent">0 = success, nonzero value = failure</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 555px;"
+		width="555"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 2px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 2px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Open internal cbit16, internal cbit47, and internal cbit17</p>
+  <p class="CodeBlack"><span class="CodePink">icbitopen</span>(<span class="CodeRed">16</span>, <span class="CodeRed">47</span>, <span class="CodeRed">17</span>);</p>
+  <p class="CodeBlack"><span class="CodePink">groupset</span>(<span class="CodeRed">300</span>, <span class="CodeBrick">"Icbit group"</span>, <span class="CodeBrick">"ICBIT0-ICBIT7, ICBIT16 - </span></p>
+  <p class="CodeBlack"><span class="CodeBrick">&#160;&#160;&#160;ICBIT23"</span>);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Open internal CBITs 0-7, internal CBITs 16-23, and internal CBit63</p>
+  <p class="CodeBlack"><span class="CodePink">icbitopen</span>(<span class="CodeRed">300</span>, <span class="CodeRed">63</span>);</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 4.01g</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility takes between 1 and 16 parameters, and each parameter is 
+ an integer representing an internal C-Bit or a group of internal C-Bits. For each 
+ internal C-Bit specified, the relay control line is set to a logic HIGH 
+ level.<br />
+<br />
+Internal C-Bits 0 &#8211; 63 are on the CBIT-64 board on the primary side of 
+ an ETS-600 tester. Internal 
+ C-Bits 64 &#8211; 127 are on the CBIT-64 board on the secondary side of an ETS-600 
+ tester.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: The latest CBIT64 boards have 32 internal 
+ C-Bits. So the primary side CBIT-64 board has internal C-Bits 0 &#8211; 31, and 
+ the secondary side CBIT-64 board has internal C-Bits 64 &#8211; 95.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="c_bits_utilities.html">Back to C-Bits Utilities</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

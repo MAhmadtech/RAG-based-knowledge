@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>Writing and Reading the EEPROM</title>
+
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+
+<!--(BODY)=========================================================-->
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h2><a name="WRITEREADEEPROM" id="WRITEREADEEPROM" />Writing and Reading the EEPROM</h2>
+<p>Here is an example of how you can write to and read from
+a DIB/Application Board EEPROM:</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// In *.h file</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">//{{AFX_DEFINE_ACE_GROUP(App Bd ID)</p>
+<p class="CodeBlack"><span class="CodeBlue">&#35;define</span> PERFORMANCE_BD&#160;&#160;0</p>
+<p class="CodeBlack"><span class="CodeBlue">&#35;define</span> DUT_ADAPTER_BD&#160;&#160;1</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Example EEPROM strings</p>
+<p class="CodeBlack"><span class="CodeBlue">&#35;define</span> PERF_BRD_ID&#160;<span class="CodeBrick">&quot;ID Rev: 1.0, ETS 300&quot;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">&#35;define</span> DAB_ID&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeBrick">&quot;ID Rev: 1.0, Voltage Regulator, switcher, Devices: AX2555, Sites: 2&quot;</span></p>
+<p class="CodeComment">//}}AFX_DEFINE_ACE_GROUP</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// In Test Program</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">BOOL CAX2555::UserInit( <span class="CodeBlue">void</span> )</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">BOOLEAN status = SUCCESS;</p>
+<p class="CodeBlack"><span class="CodeBlue">char</span> buff[_MAX_PATH];</p>
+<p class="CodeComment25pxIndent">/* Change the '0' to '1' to write to the Performance Board and DUT Adapter
+  Board</p>
+<p class="CodeComment25pxIndent">/* EEPROMs, then change it back to '0'.&#160; If this section fails to
+  properly write</p>
+<p class="CodeComment25pxIndent">/* to either EEPROM, the test program will abort, and exit the
+  TestExecutive.</p>
+<p class="CodeComment25pxIndent">&#160;*/</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#if</span> 0</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span> ( <span class="CodePink">write_board_id</span>( PERFORMANCE_BD, 0, PERF_BRD_ID ) == FAILURE ) <span class="CodeBlue">return</span>  FALSE;</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span> ( <span class="CodePink">write_board_id</span>( DUT_ADAPTER_BD, 0, DAB_ID ) == FAILURE ) <span class="CodeBlue">return</span>  FALSE;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">#endif</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">/* Check that the correct DUT-boards are installed before bothering</p>
+<p class="CodeComment25pxIndent">&#160;* with anything else.</p>
+<p class="CodeComment25pxIndent">&#160;*/</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> ( <span class="CodePink">read_board_id</span>( PERFORMANCE_BD, 0, buff ) == FAILURE || </p>
+<p class="Code50pxIndent">stricmp( buff, PERF_BRD_ID ) != SUCCESS )</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment25pxIndent">/* If Performance Board EEPROM data is wrong, say so,</p>
+<p class="CodeComment25pxIndent">&#160;* wait for user acknowledgement then check DAB EEPROM.</p>
+<p class="CodeComment25pxIndent">&#160;*/</p>
+<p class="Code50pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">&quot;\nERROR: App Board ID does not match this
+  test program!\n&quot;</span></p>
+<p class="Code75pxIndent"><span class="CodeBrick">&quot;\nExpected board ID to contain the string:&quot;</span></p>
+<p class="Code75pxIndent"><span class="CodeBrick">&quot;\n\&quot;&quot;</span> PERF_BRD_ID</p>
+<p class="Code75pxIndent"><span class="CodeBrick">&quot;\&quot;\n&quot;</span>, MB_OK | MB_ICONSTOP);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="Code50pxIndent">status = FAILURE;</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> ( <span class="CodePink">read_board_id</span>( DUT_ADAPTER_BD, 0, buff ) == FAILURE ||</p>
+<p class="Code50pxIndent">stricmp( buff, DAB_ID ) != SUCCESS )</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment25pxIndent">/* If DAB EEPROM data is wrong, say so, wait for user acknowledgement
+  then exit.</p>
+<p class="CodeComment25pxIndent">&#160;*/</p>
+<p class="Code50pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">&quot;\nERROR: App Board ID does not match this
+  test program!\n&quot;</span></p>
+<p class="Code75pxIndent"><span class="CodeBrick">&quot;\nExpected board ID to contain the string:&quot;</span></p>
+<p class="Code75pxIndent"><span class="CodeBrick">&quot;\n\&quot;&quot;</span> DAB_ID</p>
+<p class="Code75pxIndent"><span class="CodeBrick">&quot;\&quot;\n&quot;</span>, MB_OK | MB_ICONSTOP);</p>
+<p class="Code75pxIndent">&#160;</p>
+<p class="Code50pxIndent">status = FAILURE;</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> ( status == FAILURE ) <span class="CodeBlue">return</span> FALSE;</p>
+<p class="CodeComment25pxIndent">// Abort Run of ax2555.DLL and exit TestExecutive</p>
+<p class="CodeComment"> // =====================================================================</p>
+</td>
+</tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Chp4-AppBdSignalDefs.html">Back to the ETS-88 Application Board Signal Definitions</a></p>
+<p class="SectionRevisionHead">&#160;</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.1 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

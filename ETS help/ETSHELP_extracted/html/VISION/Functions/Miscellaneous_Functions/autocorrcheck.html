@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>AutoCorrCheck( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="AutoCorrCheck" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="AutoCorrCheck"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">AutoCorrCheck</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">AUTOCORR_RESULTS</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode">AutoCorrInit(), status;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">AutoCorrCheck</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<p class="Util-Text">None:</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">status</span>:&#160;&#160;A 
+ valid <span class="CourierSpan">AUTOCORR_RESULTS</span> enum value.&#160;&#160;</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 108px;">This enum is defined in the testmain.h 
+ file. See the Description section below for more information.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">////////////////////////////////////////////////<br />
+// Bind the Auto Correlation Check to the F5 key <br />
+// so that an Operator can execute the check at <br />
+// any time.<br />
+//</p>
+<p class="CodeBlack">BOOL CUserApp::OnSOT(<span class="CodeBlue">int</span> SotValue)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">&#160;:</p>
+<p class="CodeBlack">&#160;:</p>
+<p class="CodeBlack">&#160;<span class="CodeBlue">if</span>( SotValue == VK_F5 )</p>
+<p class="CodeBlack">&#160;{</p>
+<p class="CodeBlack">&#160;&#160;AUTOCORR_RESULTS status = <span class="CodePink">AutoCorrCheck</span>();</p>
+<p class="CodeBlack">&#160;&#160;return(<span class="CodeRed">0</span>);</p>
+<p class="CodeBlack">&#160;}</p>
+<p class="CodeBlack">&#160;:</p>
+<p class="CodeBlack">&#160;:</p>
+<p class="CodeBlack">&#160;<span class="CodeBlue">return</span>(SotValue);</p>
+<p class="CodeBlack">}</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 2.17</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p><span class="CourierSpan">AutoCorrCheck()</span> lets you run 
+ the Auto Correlation Check based on user input. It performs the same check that the Test Executive performs based on 
+ the <span class="CourierSpan">AutoCorrInit()</span> function call during 
+ <span class="CourierSpan">UserInit()</span>. The 
+ <span class="CourierSpan">AutoCorrInit()</span> function must have been 
+ called before calling <span class="CourierSpan">AutoCorrCheck()</span> 
+ to set up the Auto Correlation Table, file, and report files. If 
+ not, the function call fails.</p>
+<p>&#160;</p>
+<p>To bypass the initial setup dialog for assigning serial numbers, set the Test Main variable '<span class="CourierSpan">BYPASSAUTOCORRDIALOG</span>' to TRUE. Assign serial numbers using <span class="CourierSpan">msSetSerialNumber()</span> before the call to <span class="CourierSpan">AutoCorrInit()</span> when using '<span class="CourierSpan">BYPASSAUTOCORRDIALOG</span>'.</p>
+
+<p class="footnote-text"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<p>The <span class="CourierSpan">AUTOCORR_RESULTS</span> enum is defined 
+ in testmain.h and is included below.</p>
+ 
+ <p>&#160;</p>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack">typedef enum auto_corr_result_t</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack">&#160;AUTOCORR_FAILURE,</p>
+<p class="CodeComment">&#160;// Auto Correlation Check Failed</p>
+<p class="CodeBlack">&#160;AUTOCORR_PASS, </p>
+<p class="CodeComment">&#160;// Auto Correlation Check Passed</p>
+<p class="CodeBlack"
+	style="margin-left: 108.00pt; text-indent: -72.00pt;">&#160;AUTOCORR_BYPASS,</p>
+<p class="CodeComment">&#160;// Auto Correlation Check was Bypassed</p>
+<p class="CodeBlack">} AUTOCORR_RESULTS;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_functions.html">Back to Miscellaneous Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">2.0 [2011A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

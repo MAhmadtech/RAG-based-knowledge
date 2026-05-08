@@ -1,0 +1,1162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38I: PMU Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38I: PMU Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">None.</li>
+</ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, with each board 
+ treated as its own site.&#160; It loads the vector file DPU16DIAG.EVD 
+ to assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>This test checks the operation of the per-pin FV, FI clamps, and voltage 
+ comparators on the DPU-16 board.&#160; It includes the following subtests:<br />
+ &#160;</p>
+
+<h4>Force/Measure Voltage Test (FVMV)</h4>
+
+<p class="Normal-Indent">Using <span style="font-family: 'Courier New';">dpinviset()</span> 
+ in 8 volt and 32mA ranges, forces voltage on all pins on the DPU board 
+ in two passes: it tests the lower eight pins, disconnects, then tests 
+ the upper eight pins.&#160; </p>
+
+<p class="Normal-Indent">This diagnostic is separated due to the Diagnostic 
+ Board's wiring.&#160; <br />
+Voltage force range: -1.0 to 7.0 volts.</p>
+
+<ul style="margin-left: 75px;">
+<li class="level2">Level 1 &#8211; Step Size: 4.0 volts</li>
+<li class="level2">Level 2 &#8211; Step Size: 2.0 volts</li>
+<li class="level2">Level 3 &#8211; Step Size: 1.0 volts</li>
+</ul>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "PMU: FVMV &lt;pin&gt;"<br />&#160;</p>
+
+<h4>Voltage Clamp Tests (FIMV open load)</h4>
+
+<p class="Normal-Indent">Using <span style="font-family: 'Courier New';">dpinviset()</span> 
+ in the 8 volt and 32mA ranges, forces positive and negative currents (open 
+ load) and steps the voltage clamps from -1.0 to +7.0 volts.&#160; <br />
+Positive current forced: 32mA.&#160; <br />
+Negative current forced: -32mA.&#160; <br />
+This test is done in two passes: it tests the lower eight pins, disconnects, 
+ then tests the upper eight pins.</p>
+
+<ul style="margin-left: 75px;">
+<li class="level2">Level 1 &#8211; Step Size: 4.0 volts</li>
+<li class="level2">Level 2 &#8211; Step Size: 2.0 volts</li>
+<li class="level2">Level 3 &#8211; Step Size: 1.0 volts</li>
+</ul>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "PMU: LCLAMP &lt;pin&gt;" and/or "PMU: UCLAMP &lt;pin&gt;"<br />&#160;</p>
+
+<h4>Force/Measure Current Test (FIMI)</h4>
+
+<p class="Normal-Indent">Using <span style="font-family: 'Courier New';">dpinviset()</span>, 
+ forces / measures current on each pin in the 8 volt range.&#160; Current 
+ is forced into the onboard loads according to the following table:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-spacing: 0px;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #c0c0c0;
+				border-right-color: #c0c0c0;
+				border-top-color: #c0c0c0;
+				border-bottom-color: #c0c0c0;
+				width: 500px;
+				margin-top: 5px;
+				margin-bottom: 5px;"
+		width="500"
+		cellspacing="0">
+<col style="width: 125px;" />
+<col style="width: 75px;" />
+<col style="width: 125px;" />
+<col style="width: 75px;" />
+<col style="width: 100px;" />
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="125">
+<p class="TableHeadProto">Range</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="75">
+<p class="TableHeadProto">Load (Ohms)</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="125">
+<p class="TableHeadProto">Min/Max</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="175">
+<p class="TableHeadProto">Step</p></td>
+</tr>
+
+<tr valign="middle">
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">DPIN_32MA</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">33</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">0.0 to 32.0 mA</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">16 mA</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">8 mA</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="100">
+<p class="TableTextProto">4 mA</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">DPIN_8MA</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">33</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">0.0 to 8.0 mA</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">4 mA</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">2 mA</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="100">
+<p class="TableTextProto">1 mA</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">DPIN_2MA</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">2000</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">0.0 to 2 mA</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">1 mA</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">500&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="100">
+<p class="TableTextProto">250&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">DPIN_512UA</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">2000</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">0.0 to 512&#160;&#181;A</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">256&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">128&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="100">
+<p class="TableTextProto">64&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+<td colspan="1"
+	rowspan="3"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">DPIN_128UA</p></td>
+<td colspan="1"
+	rowspan="3"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">20000</p></td>
+<td colspan="1"
+	rowspan="3"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">0.0 to 128&#160;&#181;A</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">64&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">32&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="100">
+<p class="TableTextProto">16&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+<td colspan="1"
+	rowspan="3"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	width="125">
+<p class="TableTextProto">DPIN_32UA</p></td>
+<td colspan="1"
+	rowspan="3"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">20000</p></td>
+<td colspan="1"
+	rowspan="3"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="125">
+<p class="TableTextProto">0.0 to 32&#160;&#181;A</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">16&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">8&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	width="100">
+<p class="TableTextProto">4&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="125">
+<p class="TableTextProto">DPIN_8UA</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">20000</p></td>
+<td rowspan="3"
+	colspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="125">
+<p class="TableTextProto">0.0 to 8&#160;&#181;A</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextProto">Level 1:</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="100">
+<p class="TableTextProto">4&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">Level 2:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100">
+<p class="TableTextProto">2&#160;&#181;A</p></td></tr>
+
+<tr valign="middle">
+
+
+
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">Level 3:</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100">
+<p class="TableTextProto">1&#160;&#181;A</p></td></tr>
+</table>
+</div>
+<p style="margin-left: .5in;"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "PMU: FIMI &lt;pin&gt;"<br />&#160;</p>
+
+<h4>PMU Comparator Test</h4>
+
+<p class="Normal-Indent">This test checks the operation of the PMU comparators 
+ using the <span style="font-family: 'Courier New';">dpinviset()</span> 
+ and <span style="font-family: 'Courier New';">dpinvicompare()</span> utilities.&#160; 
+ The PMU upper and lower comparator thresholds are set to 6.0 and 2.0 volts 
+ respectively using the <span style="font-family: 'Courier New';">dpinvicompare()</span> 
+ utility.&#160; Voltage is then forced using the <span style="font-family: 'Courier New';">dpinviset()</span> 
+ utility in the 8 volt and 2mA ranges.<br />
+ <br />
+ The test proceeds as follows:</p>
+
+<ol style="margin-left: 75px;">
+  <li class="letteredLC">Checks for cases where the 
+ VI voltage is greater than both high and low comparators on all pins, 
+ by forcing 7.0 volts out the VI.<b><i><br />
+Error Text:</i></b> &quot;PMU: Comparator &lt;pin&gt;&quot;</li>
+
+<li class="letteredLC">Checks for cases where the 
+ VI voltage is less than the high comparator, but greater than the low 
+ comparator (MIDBAND) on all pins, by forcing 4.0 volts out the VI.<b><i><br />
+Error Text:</i></b> &quot;PMU: Comparator &lt;pin&gt;&quot;</li>
+
+<li class="letteredLC">Checks for cases where the 
+ VI voltage is less than both the high and low comparators on all pins, 
+ by forcing 0.0 volts out the VI.<b><i><br />
+Error Text:</i></b> &quot;PMU: Comparator &lt;pin&gt;&quot;</li>
+</ol>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 
+ DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38J_Common_Mode_Tests_DPU16.html">Test 
+ 38J: Common Mode Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

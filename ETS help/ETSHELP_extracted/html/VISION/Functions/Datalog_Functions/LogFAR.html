@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogFAR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogFAR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogFAR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogFAR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">LogFAR</span>(), command;</p></td>
+</tr>
+<tr valign="middle">
+<td>
+<p class="TableCode">STDF_FAR*</p></td>
+<td><p class="TableCode">pMyFAR</p></td>
+</tr>
+<tr valign="middle">
+<td>
+<p class="TableCode">ULONG64</p></td>
+<td><p class="TableCode">FieldIDs</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> status = <span class="CodePink">LogFAR</span>(command, pMyFAR, FieldIDs);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure pointed to by <span class="CourierSpan">pMyFAR</span> to zero.</p>  
+      <p class="TableTextProto"> STDF_GET: Returns the <span class="CourierSpan">pMyFAR</span> structure to the overridden values or to the current ETS data if no overrides are present.</p>     
+      <p class="TableTextProto"> STDF_GETETSVALUES: Returns the <span class="CourierSpan">pMyFAR</span> structure to the current ETS data whether overridden values are present or not.</p>      
+    <p class="TableTextProto"> STDF_SET: Overrides ETS data in the STDF file with data supplied in the <span class="CourierSpan">pMyFAR</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+    <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores the ETS data.</p>
+    <p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pMyFAR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Provides a pointer to a structure of the STDF_FAR (File Attributes Record) type.</p></td>
+  </tr>
+  
+     </table>
+  
+  
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">FieldIDs:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The FAR fields on which the function will run. Fields can be combined by using the Addition ( + ) or logical Or ( | ) operators. Contains FAR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="115"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575"><p class="TableTextProto"> FAR_CPU_TYPE</p>
+      <p class="TableTextProto"> FAR_STDF_VER</p>
+      <p class="TableTextProto"> FAR_ALL_FIELDS</p>
+      <p class="TableTextProto">&#160;</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates the function has completed the requested action, even if some warnings were returned. Failure indicates some requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLES:</h2>
+
+<h4>Initialize the Structure
+  <!--(Table)=========================================================-->
+</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_FAR&#160;MyFAR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogFAR</span>(STDF_CLEAR, &amp;MyFAR);</p>
+  </td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Current Tester Values</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_FAR MyFAR;</p>
+  <p class="CodeBlack"><span class="CodePink">LogFAR</span>(STDF_CLEAR, &amp;MyFAR);</p>
+  <p class="CodeBlack"><span class="CodePink">LogFAR</span>(STDF_GET, &amp;MyFAR);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+<p>This function lets you create a File Attribute Record (FAR) in the STDF file containing the CPU type and the STDF version number. However, note that overriding either of these fields may cause STDF analysis software to reject the STDF file. This function is intended for use in <a href="../Test_Control_Functions/UserInit.html"><span class="CourierSpan">UserInit()</span></a>.</p>
+<p>&#160;</p>
+<p> Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are found in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be explicitly included in your test program.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">1.0&#160;[2008B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,884 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>DPU-16 Description</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>DPU-16 Description</h1>
+
+<ul>
+<li class="basic"><a href="DPU-16_Description.html#General">Overview</a></li>
+
+<li class="basic"><a href="DPU-16_Description.html#Timesets">Timesets</a></li>
+
+<li class="basic"><a href="DPU-16_Description.html#I_O">I/O Structure</a></li>
+
+<li class="basic"><a href="DPU-16_Description.html#PSQ">PSQ</a></li>
+
+<li class="basic"><a href="DPU-16_Description.html#CaptureMemory">Capture Memory</a></li>
+
+<li class="basic"><a href="DPU-16_Description.html#QuadTMUSupport">Quad TMU Support</a></li>
+</ul>
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+
+<h4><a name="General"></a>Overview</h4>
+<p>The DPU-16 resource provides 16 full-featured digital 
+ I/O channels supporting vector rates up to 132 MHz (DDR mode), with an 
+ 8&#160;Meg standard vector depth (Same Cycle I/O Mode: 6&#160;MHz at 4&#160;Meg Vectors). The enhanced 
+ version of the resource (DPU-16/8M) includes all functionality of 
+ the standard version, plus twice the pattern memory size (16 Meg for DDR, 
+ and 8 Meg for SDR).</p>
+
+<p class="NOTE--Text">NOTE: In this topic, &quot;DPU-16&quot; 
+ refers to both standard and enhanced versions of the resource, unless 
+ stated otherwise.<br />
+<br />
+NOTE: Standard and enhanced DPU-16 resources cannot coexist in a 
+ test system.</p>
+
+<p>The pin electronics operate over a range of -1.0 V to +7.0 V with independent 
+ programmable drive and receive levels per pin. Resistive 
+ loads, terminated to 16 bit DACs, are also available per pin. Each 
+ channel has two drive timing edges and one receive edge available for 
+ I/O operation in every cycle. A 
+ wide variety of drive data formats are supported (see the data format 
+ chart below), and deskew circuitry is provided for deskewing the edges 
+ of all formats, including the beginning of a period, the leading edge, 
+ and the trailing edge. Each 
+ board has a microcode-based pattern sequencer, which is designed for multisite 
+ operation. For 
+ DC measurements, a per-pin V/I is provided. For 
+ time measurements, a fully integrated TMU multiplexer is also provided.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Plots_and_Charts/Digital_Signals/DPU_DigiDataFormats.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">DPU-16 Digital Data Formats*<br />&#160;</p>
+<p>&#160;</p>
+<h4>Vector Speed and Timing</h4>
+<p>DDR (double data rate) is another feature that allows all 
+ channels to operate at effectively double speed. In 
+ this mode, two sets of pattern data are accessed on every pattern step 
+ and multiplexed to produce double data rates. Any 
+ channel on any step can be configured as I or O. Drive 
+ and Receive data both have independent timing. Instructions 
+ and control bits are executed once per pattern step regardless of mode, 
+ and data can be captured at double data rates. Differential 
+ operation is supported at both data rates. However, differential operation 
+ consumes two channels. Any 
+ combination of channels can operate at single or double data rates 
+ independently.</p>
+<p class="NOTE--Text">*NOTE: Any data being forced is briefly inverted before pattern execution when switching between the KN, RO, CC, CPE, or FORCE_1 
+ data formats and either a static force or any of the other formats. Forced 
+ data is also briefly inverted before application of a static force 
+ using these data formats. Force a tristate condition before switching 
+ to or from the KN, RO, CC, CPE, and FORCE_1 data formats to resolve the 
+ data inversion.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+<h4><a name="Timesets"></a>Timesets</h4>
+
+<p>The DPU-16 also supports timeset switching on-the-fly. At single 
+ data rates (SDR), two timesets are available. However, if a pin is defined 
+ to be unidirectional, then up to four timesets are available per pin. At double 
+ data rates, two timesets are available only if a pin is defined to be 
+ unidirectional. The figure below shows timeset switching on-the-fly.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Plots_and_Charts/Digital_Signals/DPU_TimeSetSwitchingOnFly.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">On-the-Fly Timeset-Switching</p>
+<p>&#160;</p>
+<p class="NOTE--Text">Notes:<br />
+1) If a 
+ pin is defined as a receive pin, then its driver is always tristated.<br />
+2) Receive strobes 
+ are active during drive steps so data can be captured. However, 
+ data comparisons are suppressed.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 400px;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="400">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+
+<tr valign="top">
+<td style="width: 33.333%;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">Pin Type</p></td>
+<td style="width: 33.333%;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">SDR # of Tests</p></td>
+<td style="width: 33.333%;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">DDR # of Tests</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">In</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">2</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">Out</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">2</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">In or Out</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">1</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">In and Out</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 33.333%;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="33.333%">
+<p class="TableTextCenterProto">X</p></td></tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+
+<h4><a name="I_O"></a>I/O Structure</h4>
+
+<p>The DPU-16 can also make fast, accurate 
+ DC measurements with its per-pin V/Is (PPVIs). Each 
+ channel has access to a multirange PPVI for parallel continuity and leakage 
+ measurements. Every 
+ pin on the DPU-16 also has an independent window comparator (and DACs) 
+ whose input is an analog voltage generated by the per-pin V/I. This 
+ window comparator is normally isolated from the DUT pin during patterns 
+ but can be switched in during parametric tests to provide real-time continuity 
+ results without using the onboard ADC. The 
+ dedicated DACs ensure true &quot;set and forget&quot; capability. The 
+ comparator bits for all pins are routed to a single register so that the 
+ status of all comparators can be read in one pass. In 
+ addition, the actual value of the voltage can be measured by the on-board 
+ ADC if desired.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/PPD_i-o_pin_structure.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">DPU-16 I/O Pin Structure<br />&#160;</p>
+
+<p>&#160;</p>
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+<h4><a name="PSQ"></a>PSQ</h4>
+
+<p>A microcoded pattern sequencer (PSQ) supports a 
+ number of sophisticated pattern sequencing operations, including conditional 
+ branching, nested subroutines, nested looping, and match mode.</p>
+
+<p>&#160;</p>
+
+<p>This basic design addresses the various multisite 
+ problems associated with mixed-signal device testing. Each 
+ site or device can operate independently as needed for the highest throughput 
+ with little or no compromise.</p>
+
+<p>&#160;</p>
+
+<p class="basic">Pattern sequencer commands are listed <a href="../Vector_Tools/Editing_Pattern_Sequencer_Instructions.html#Available_Instruction_Set"
+	style="font-weight: bold;">here</a>.<br />&#160;</p>
+
+<p>&#160;</p>
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+<h4><a name="CaptureMemory"></a>Capture Memory</h4>
+
+<p>Some applications require digital signals to be captured for postprocessing. This 
+ is especially true for analog-to-digital converters where an FFT or other 
+ algorithm is customary. The 
+ PSQ supports capture mode operation, where received data can be transferred 
+ to a capture memory on each specified vector step. This 
+ per-step capture control greatly raises the efficiency of capture RAM 
+ utilization. The 
+ onboard DSP can be used for real-time data analysis.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/dpu-16_capture-memory-to-dsp.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Capture Memory Interface to DSP<br />&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+<h4><a name="QuadTMUSupport"></a>Quad TMU Support</h4>
+
+<p>Another integrated feature of the DPU-16 is its 
+ built-in support of the QTMU (Quad Time Measurement Unit). The 
+ QTMU's input structure uses the same pin electronics as standard digital 
+ channels (-1.0 V to +7.0 V). This 
+ means that QTMU measurements do not introduce any extra pin loading to 
+ the DUT. In 
+ addition, both resources use the same controlled-impedance signal paths.</p>
+
+<p>&#160;</p>
+
+<p>For higher voltage applications, a special buffered 
+ high voltage range is provided (-3 V to +21 V). This 
+ specially buffered path has an analog bandwidth of &gt;20&#160;MHz and is 
+ selectable per I/O pin. Each 
+ of the channel's outputs are multiplexed to the QTMU resource as required 
+ for timing measurements.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/dpu-16_qtmu-digichan-input.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">QTMU Digital Channel Input Structure<br />&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr align="left" width="75%" size="3px" />
+
+
+<h4><a name="DPU_16FeatureSummary"></a>Feature Summary</h4>
+
+<p>DPU-16 features are summarized in the following 
+ table. All 
+ channels are bidirectional.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 500px;
+				float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 3px;
+				border-right-style: Solid;
+				border-right-width: 3px;
+				border-top-style: Solid;
+				border-top-width: 3px;
+				border-bottom-style: Solid;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0"
+		width="500">
+<col style="width: 25%;">
+<col style="width: 40%;">
+<col style="width: 35%;">
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="25%">
+<p class="TableHeadProto">Feature</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#C0C0C0" width="40%">
+<p class="TableHeadProto">DDR (Double Data Rate)</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="35%">
+<p class="TableHeadProto">SDR (Single Data Rate)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="25%">
+<p class="TableTextProto">Channels</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextProto">16</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="35%">
+<p class="TableTextProto">16</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="25%">
+<p class="TableTextProto">Vector Rate</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">132 MHz</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="35%">
+<p class="TableTextProto">66 MHz</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="25%">
+<p class="TableTextProto">Vector Depth</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">8 Meg</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="35%">
+<p class="TableTextProto">4 Meg</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="25%">
+<p class="TableTextProto">Formats</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">All (subject to PW limitations)</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="35%">
+<p class="TableTextProto">All</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="25%">
+<p class="TableTextProto">Time-Sets</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="40%">
+<p class="TableTextProto">1 (2 if unidirectional)</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="35%">
+<p class="TableTextProto">2 (4 if unidirectional)</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="25%">
+<p class="TableTextProto">Serial Mode</p></td>
+<td style="width: 40%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;"
+	width="40%">
+<p class="TableTextProto">No</p></td>
+<td style="width: 35%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="35%">
+<p class="TableTextProto">Yes</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DPU-16.html">Back 
+ to 16 Channel Digital Pin Unit (DPU-16) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Specifications/DPU-16_Specifications.html">DPU-16 
+ Specifications</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.0 [2012A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

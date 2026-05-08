@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf3init( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf3init" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf3init"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf3init</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int <span class="CodePink">rf3init</span>(), status;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">rf3init</span>();</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<p class="Util-Text">None</p>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				width: 600px;"
+		width="600"
+		cellspacing="0">
+<col style="width: 100%;" />
+
+<tr valign="top">
+<td
+	width="100%" class="CodeBlack" style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="CodeBlack"><span class="CodeBlue">int</span> status;</p>
+<p class="CodeBlack">status = <span class="CodePink">rf3init</span>(); <span class="CodeGreen">// initialize the RF3000 subsystem</span></p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 3.0a</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility initializes the RF3000 subsystem.  It sets all currently installed Rhode &amp; Schwartz generators to their 
+ reset state (100.0&#160;MHz and -30.0&#160;dBm, with output power switched 
+ off), sets all RF-MUX connections to OFF, sets the downconverter to minimum 
+ gain, opens the QMS relay, and opens all eight DC relays.</p>
+
+<p>&#160;</p>
+
+<p>This utility loads a 1024 array of floats named "spect_correct" 
+ into QMS DSP memory. In 
+ a dual RF-3000 system, the arrays are named "spect_correct0" 
+ for the RF-3000 on the primary side and "spect_correct1" for 
+ the RF-3000 on the secondary side. These 
+ arrays contain a 0 to 5&#160;MHz frequency compensation curve of the downconverter-QMS 
+ circuit in the iffilter = RF3_4MHZ_LP configuration. Use this 
+ curve to correct the spectrum of broadband signals using 
+ the following example code:</p>
+
+<p class="CodeBlack"><span class="CodePink">dspspectrum</span><span class="CourierSpan">(<span class="CodeBrick">"src_name"</span>, <span class="CodeBrick">"dest_name"</span>,  FundBin, reference, <span class="CodeRed">1</span>, <span class="CodeRed">2048</span>); </span></p>
+<p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">dspsubtract</span><span class="CourierSpan">(<span class="CodeBrick">"dest_name"</span>, <span class="CodeBrick">"spect_correct"</span>, <span class="CodeBrick">"dest_name"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">1024</span>);</span></p>
+<p class="CodeBlack">&#160;</p>
+
+<p>For a number of digitized points less than 2048, you can obtain the frequency 
+ compensation curve on the host at rf3c_stat.qms_freq_comp. Build 
+ a new strided array (by skipping over data in the original curve) and 
+ transfer it to the DSP using <span class="CourierSpan"><span class="CodePink">DSP_HOSTTODSP</span>()</span>.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan"><span class="CodePink">rf3init</span>()</span> is called from <span class="CourierSpan"><span class="CodePink">thinit</span>().</span></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-3000_utilities.html">Back to RF-3000 Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

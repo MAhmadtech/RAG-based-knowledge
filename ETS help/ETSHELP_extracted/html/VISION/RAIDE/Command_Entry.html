@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Command Entry</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Command Entry</h1>
+
+<p>&#160;</p>
+
+<p>This group on the RAIDE command bar consists of the <span style="font-weight: bold;">GO</span> 
+ button and the Command Line field. The 
+ <span style="font-weight: bold;">GO</span> button serves two purposes:</p>
+ 
+ <ul>
+ 
+ 	<li class="basic">It signals the start of command line execution.</li>
+    <li class="basic">When RAIDE is 
+ looping on commands (either in LOOP mode or in macro looping), it 
+ terminates looping.</li>
+ 
+ </ul>
+
+<p>&#160;</p>
+
+<h2>Command Line Basics</h2>
+
+<p>The Command Line field allows you to enter a command to directly modify 
+ or retrieve a status from the test head. You can enter any valid utility call that you can include in a test program. The exceptions are that RAIDE cannot call any function that is passed 
+ an array of values, such as <span class="CourierSpan">fssawgload()</span>, 
+ or Test Control functions such as <span class="CourierSpan">UserInit()</span>). 
+ </p>
+
+<p>&#160;</p>
+
+<p>The general syntax of commands entered in the command line is as 
+ follows:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent">Function <span class="CodeRed">{</span>(paramter_1 
+ <span class="CodeRed">{</span>, parameter_2 <span class="CodeRed">}</span>)<span class="CodeRed">}</span> <span class="CodeRed">{</span>;<span class="CodeRed">}</span></p>
+
+<p>&#160;</p>
+
+<p>Anything enclosed by the <span style="color: #ff0000;">{ }</span> brackets 
+ is optional or dependent on the particular function call. You can use spaces and tabs anywhere in the command line. You can omit the terminating semicolon for a single command per line. You can enter a command requiring no input parameters (such as <span class="CourierSpan">thinit()</span>) 
+ with or without an empty set of parentheses.</p>
+
+<p>&#160;</p>
+
+<p>The command line uses a free-form syntax. That is,you can use commas, tabs, and spaces interchangeably as parameter delimiters. RAIDE 
+ assumes the first word on the command line is the utility command to execute, 
+ and all subsequent words up to the next semicolon or end of string are 
+ parameters. Therefore, 
+ you can replace the opening and closing parentheses with spaces or tabs, 
+ as is the case with the commas.</p>
+
+<p>&#160;</p>
+
+<p>The command line also saves the last 50 commands to a history buffer. This 
+ buffer is stored in the Windows<sup>&reg;</sup> 
+ XP registry when RAIDE is closed and is restored when RAIDE is restarted. You can 
+ access the history buffer by activating the command line, then using the 
+ up and down arrow keys or by clicking the combo box button to display 
+ the list of commands. This 
+ feature is useful for repeating lengthy commands or commands with many parameters. You can add to or edit previously 
+ entered commands using the edit portion 
+ of the command line.</p>
+
+<p>&#160;</p>
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: Executing any RAIDE command overrides the resource test conditions under program control. The test program has no knowledge of commands executed from RAIDE.</p>
+<p>&#160;</p>
+
+<p><a href="Command_Entry.html#RAIDE_Command_Line_Features">Features of 
+ the Command Line</a></p>
+
+<p><a href="Command_Entry.html#RAIDE_Command_Line_Numerical_Parameter_Spec">The 
+ Command Line Numerical Parameter Specification</a></p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="RAIDE_Command_Line_Features"></a>Features of the Command Line</h2>
+
+<p>One feature of the RAIDE debugger is that you can place multiple commands on a single command line. This feature has several benefits. Since 
+ you can invoke many commands with little use of the carriage return, more 
+ information from past function calls remains on the screen. And
+ you can do a lot of work with a minimum number of keystrokes. You can accomplish logical 
+ groups of activities on a single line, lending structure 
+ to the debug process.</p>
+
+<p>&#160;</p>
+
+<p>Another feature of the command line is the ability to select and 
+ execute multiple commands from the command line history buffer as shown 
+ in Figure 1 below. To 
+ select multiple commands, first open the command line history by clicking 
+ the down arrow on the right side of the command line. Then do either of the following:</p>
+ 
+ <ul>
+ 	<li class="basic">Select a command, hold down the SHIFT key, and click the 
+ last command in the list you want to select a number of sequential commands or use the down arrow key to select sequential commands from 
+ the list one at a time.</li>
+ 	<li class="basic">Hold the CTRL key and click the 
+ desired commands to select nonsequential commands from the list.</li>
+ 
+ </ul>
+ 
+ <p>Once you select commands, the command line contains the text "&lt;SELECTED 
+ COMMANDS&gt;" indicating that multiple commands are selected in the 
+ buffer. When 
+ you click the <span style="font-weight: bold;">GO</span> button, these commands 
+ are executed in top down order. That is, the selected commands 
+ are executed sequentially according to their position in the history buffer.</p>
+
+<p>&#160;</p>
+
+<p>The command history buffer also lets you select commands and "Macro-ize" them. After 
+ you select commands in the command history buffer, right-click to view 
+ the floating context menu for the history buffer. This 
+ menu lets you <span style="font-style: italic;">Cut</span>, <span style="font-style: italic;">Copy</span>, 
+ <span style="font-style: italic;">Delete</span>, and <span style="font-style: italic;">Select 
+ All</span> commands and execute and macro-ize the selection. "Macro-ize" means that a new macro is created using the selected commands. After you 
+ select the <span style="font-style: italic;">Macro-ize</span> menu command, 
+ the RAIDE Macro editor appears with the selected commands in its edit 
+ window. (See <a href="RAIDE_Macros.html">RAIDE Macros</a> for more information.)</p>
+
+<p class="CenteredFigureLabel">&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/RAIDE/RAIDE_Selected_Commands.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 - Selecting Commands from the Command 
+ Line History Buffer</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h2><a name="RAIDE_Command_Line_Numerical_Parameter_Spec"></a>The Command 
+ Line Numerical Parameter Specification</h2>
+
+<p>A key element of the command line is the numerical parameter. This is the numeric constant that specifies the voltage at which to set a 
+ power supply or the state to which a DUT's output is to be compared. Data types recognizable to debugger are whole number integers 
+ and floating-point (real) numbers. An 
+ integer parameter ranges from -32768 to 32767, or 0 to 65535, although 
+ many commands only accept positive numbers. Unsigned 
+ numbers are implicitly assumed to be positive, though positive numbers 
+ can be explicitly signed. Negative integers require an explicit leading minus sign. Commas 
+ are not allowed, since they serve as parameter separators. Decimal 
+ points are also not allowed, since they imply a fractional part that contradicts 
+ the definition of an integer. A 
+ debugger integer is valid in any of the following number bases:</p>
+
+<ul>	
+	<li class="basic">Binary: A 
+ string of 1's and 0's immediately followed by an upper or lower case 'B' (for example, 11101010b or 011010B).</li>
+	
+	<li class="basic">Octal: An integer with a (mandatory) leading zero, followed by 
+ a string of digits between 0 and 7, inclusively (for example, 0377 or 0525252).</li>
+	
+	<li class="basic">Decimal: A string of numbers, signed or otherwise, without 
+ a leading zero (for example, 32767 or -256).</li>
+	
+	<li class="basic">Hexidecimal: An integer with a '0x' or '0X' prefix on a string 
+ composed of alphanumeric values from 0 to 9 (inclusive) and a to f (inclusive) 
+ in upper or lower case (for example, 0xFFFF, 0x55aa, or 0X80). Negative 
+ hex integers are undefined.</li>
+</ul>
+
+
+<p>Due to C++ language constraints, a floating-point parameter spanning 
+ the range from &#177;9.46x10<sup>-308</sup> 
+ to &#177;1.80x10<sup>308</sup> 
+ is precise to 15 digits. Both 
+ the exponent (magnitude) and the mantissa (significant digits) can be 
+ signed explicitly and, again, are implicitly taken as positive. A 
+ decimal integer that has been entered where a real number is needed is 
+ promoted to the required real. Multiple 
+ decimal points, multiple or contradictory signs, and multiple exponent 
+ specifiers are not allowed. Missing 
+ decimal points, signs, and exponent specifiers are 
+ accepted.</p>
+
+<p>&#160;</p>
+
+<p>The floating point specifier consists of either an ordered combination 
+ of the following parts, or of either of the first two by themselves:</p>
+
+<ul>
+	
+	<li class="basic">A 
+ decimal integer part, with or without a trailing decimal point, with or 
+ without a leading sign;</li>
+	
+	<li class="basic">A 
+ decimal fraction, including a leading decimal point, with or without a 
+ leading sign;</li>
+	
+	<li class="basic">An 
+ exponential part, requiring a leading mantissa, indicated by a leading 
+ 'e' or 'E', immediately followed by a decimal integer between -308 and 
+ +308. Examples 
+ of valid real parameters are as follows:</li>
+</ul>
+
+<p class="Normal-Indent"
+	style="margin-left: 72.00pt;">312 -767. 5.025 +3.0 -.5 0.0125</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 72.00pt;">02.01 1e-3 +2.E+4 .334e3 0e9 -10.0E40</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 72.00pt;">5e0 +0.0000000000000001 987.6543 +555 
+ 21.33333e-6</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Command_Bar_RAIDE.html">Back to RAIDE Command Bar</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Tester_Operations.html">Tester Operations</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.1 [2013A GR]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

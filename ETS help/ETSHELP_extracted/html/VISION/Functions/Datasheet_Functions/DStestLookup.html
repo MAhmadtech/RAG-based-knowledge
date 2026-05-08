@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>DStestLookup( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="DStestLookup" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="DStestLookup"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">DStestLookup</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">DStestLookup</span>(), testNo, indx;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">indx = <span class="CodePink">DStestLookup</span>(testNo);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">testNo:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">An integer that represents the test number to get the 
+ index reference to.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"
+	style="margin-left: 90.00pt; text-indent: -54.00pt;"><span class="CourierSpan">indx:&#160;</span>An integer specifying the index 
+ to be used when trying to obtain information from the datasheet arrays 
+ for the specified test number.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">/* Describe datasheet columns to datasheet system. 
+ */</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> <span class="CodePurple">TEST_COUNT</span> <span class="CodeRed">16</span></p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">lolimits</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">
+ double</span> <span class="CodeGray">hilimits</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">
+ double</span> <span class="CodeGray">force_voltage</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">
+ double</span> <span class="CodeGray">force_current</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">
+ int</span> <span class="CodeGray">vector_tags</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">
+ char</span> *<span class="CodeGray">limit_units</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">
+ char</span> *<span class="CodeGray">force_units</span>[<span class="CodePurple">TEST_COUNT</span>];</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePurple">
+ DECLARE_DSFORMAT</span>(<span class="CodeGray">dsformat</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">&#160;&#160;&#160;&#160;ADD_FORMAT</span>("double", <span class="CodeGray">lolimits</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("double", <span class="CodeGray">hilimits</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("units", <span class="CodeGray">limit_units</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("double", <span class="CodeGray">force_voltage</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("double", <span class="CodeGray">force_current</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("units", <span class="CodeGray">force_units</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("integer", <span class="CodeGray">vector_tags</span>)</p>
+<p class="CodeBlack"><span class="CodePurple">
+ &#160;&#160;&#160;&#160;ADD_FORMAT</span>("remark")</p>
+<p class="CodeBlack"><span class="CodePurple">END_DSFORMAT</span>()</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"><span class="CodePurple">
+ MLOCAL DEFAULT</span> <span style="color: #800000;">test4</span>()</p>
+<p class="CodeBlack"> {</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> 
+ <span class="CodeGray">status</span>;</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"> :</p>
+<p class="CodeComment25pxIndent">/* Run a vector pattern for test 4 */</p>
+<p class="Code25pxIndent"><span class="CodeGray">status</span> 
+ = <span style="color: #800000;">run</span>(<span class="CodeGray">vector_tags</span>[<span 
+ style="color: #800000;">DStestLookUp</span>(<span class="CodeRed">4</span>)]);</p>
+<p class="Code25pxIndent">:</p>
+<p class="Code25pxIndent"> :</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>Use <span class="CodePink">DStestLookup</span><span class="CourierSpan">()</span> to find the proper 
+ index into datasheet arrays for a given test number. It 
+ is needed because of the way the datasheet stores the numbers in the array.</p>
+
+<p class="NOTE--Text">NOTE: <span class="CourierSpan">DStestLookup()</span> 
+ is designed to work with "old style" ETS datasheets (*.ds) and 
+ does not work with applications that use Product Datasheets (*.PDS). Use 
+ <span class="CourierSpan"><a href="DSGetTestLabelIndex.html">DSGetTestLabelIndex()</a></span> 
+ to perform <span class="CourierSpan">DStestLookup()</span>'s 
+ function in applications that use PDS datasheets.&#160;&#160;<br />&#160;</p>
+
+<p>The <span class="CourierSpan">testNo</span> parameter is an integer that 
+ specifies the test number for which to retrieve information.<br />&#160;</p>
+
+<p>The return value &#8211; <span class="CourierSpan">indx</span> &#8211; is an integer 
+ used as an index into the datasheet array. It 
+ corresponds to the test number for which you wish to retrieve information.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datasheet_functions.html">Back to Datasheet Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.0</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

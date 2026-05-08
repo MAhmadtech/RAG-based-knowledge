@@ -1,0 +1,3069 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Run Time Auto Correlation Check</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================--></head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Run Time Auto Correlation Check</h1>
+
+<p>&#160;</p>
+
+<h4><a href="Run_Time_Auto_Correlation_Check.html#AutoCorrSetup">Auto Correlation 
+ Setup</a></h4>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#AutoCorrelationFile">Auto Correlation File</a></h5>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#Creating_MaintainingAutoCorrFiles">Creating 
+ and Maintaining Auto Correlation Files</a><br />
+&#160;</h5>
+
+<h4><a href="Run_Time_Auto_Correlation_Check.html#AutoCorrelationCheckProcedure">Run Time Auto Correlation Check Procedure</a></h4>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#CorrelationCheckTable">Correlation Check Table</a></h5>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#AutoCorrInitFunct"><span class="CourierSpan">AutoCorrInit()</span> 
+ Function</a></h5>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#CorrelationCheckProcedure">Correlation Check</a></h5>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#CorrelationReportFormat">Correlation Report Format</a></h5>
+
+<h5><a href="Run_Time_Auto_Correlation_Check.html#AutoCorrCheckFunct"><span class="CourierSpan">AutoCorrCheck()</span> 
+ Function</a></h5>
+
+<p>&#160;</p>
+
+<p>An ETS Run Time Auto Correlation Check allows you to verify test fixture setups before a production 
+ test run. It determines that the DUT board and tester hardware are 
+ functioning properly before production testing. This 
+ section describes how to set up and activate an Auto Correlation Check.<br />&#160;</p>
+
+
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+
+
+<h2><a name="AutoCorrSetup"></a>Auto Correlation Setup</h2>
+
+<p>Before you can run a correlation check, you must first create 
+ an auto correlation file and add a table to the application's source 
+ code. The 
+ auto correlation file contains "Golden DUT" information used 
+ in the Run Time Auto Correlation Check. The 
+ source code's Correlation Table defines which tests are to be included 
+ in Run Time Auto Correlation.</p>
+
+<p>&#160;</p>
+
+<h4><a name="AutoCorrelationFile"></a>Auto Correlation File</h4>
+
+<p class="Normal-Indent">The auto correlation file is a binary encrypted 
+ file containing information for multiple "Golden DUTs." ETS 
+ uses binary encryption to prevent modification of the contents of 
+ this file. This 
+ prevents a production run unless Auto Correlation 
+ passes (or is bypassed).<br />
+<br />
+While the structure of the file format is not important to operators 
+ or programmers, discussing it here helps explain features 
+ included in the Auto Correlation Check. Information in the auto correlation file is stored on a per-DUT/per-test-number 
+ basis. The 
+ file structure is as follows:<br />&#160;</p>
+
+<p class="CodeBlack"
+	style="margin-left: 125px;">Master Header Record Golden DUT Header 
+ Block Test Number Block<br />
+: <br />
+: <br />
+Test Number Block <br />
+Golden DUT Header Block <br />
+Test Number Block <br />
+: <br />
+: <br />
+Test Number Block<br />&#160;</p>
+
+<p class="Normal-Indent">This sequence is repeated for each Golden DUT contained 
+ in the file. Each 
+ Golden DUT Header block contains the serial number for that 
+ Golden DUT. Each 
+ Test Number Block contains a test number and its associated expected result. At run time, 
+ the Test Executive reads this file and compares the contents against 
+ the last measured values to determine the pass/fail status of correlation.</p>
+
+<p>&#160;</p>
+
+<h4><a name="Creating_MaintainingAutoCorrFiles"></a>Creating and Maintaining 
+ Auto Correlation Files</h4>
+
+<p class="Normal-Indent">Auto correlation files are encrypted 
+ ETS datalog files. Because 
+ these files are encrypted, you must perform additional operations to create 
+ and maintain such files.<br />
+<br />
+To create an auto correlation file, run the production test program (preferably 
+ on a calibrated machine), datalogging the results to a file for each DUT 
+ to appear in the auto correlation file. Next, 
+ execute the ETS Shell menu command <span style="font-style: italic;">Configuration 
+ - Correlation File - New</span> to convert the datalog file into its binary 
+ counterpart. When you select this command, the dialog box shown in Figure 1 appears.</p>
+ 
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Test_Program_Development/AutoCorrUtility.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; ETS Auto Correlation File Conversion 
+ Utility<br />&#160;</p>
+
+<p class="Normal-Indent">The auto correlation file conversion tool lets 
+ you convert back and forth between raw ETS datalog file formats and the 
+ binary auto correlation file format. To 
+ convert to the auto correlation file format, click <span style="font-weight: bold;">Yes</span>, and you are prompted for the file to convert. Once you select a file, the conversion 
+ process starts.<br />
+<br />
+To maintain or modify an existing Auto Correlation file (to add new Golden 
+ DUTs or to remove old ones), repeat the above 
+ sequence, but click <span style="font-weight: bold;">No</span> 
+ to convert the file back to a raw ETS datalog file. Once the Auto Correlation file has been converted back to a raw datalog file, 
+ use Notepad or some other standard text editor to modify the file contents. To add 
+ new Golden DUTs, copy and paste new data from an existing datalog 
+ file into the decrypted file. To 
+ remove existing Golden DUT data, do a cut operation to remove undesired 
+ data. To 
+ edit a file's revision number, edit the line beginning with the numbers 
+ 140,4. The 
+ revision number is the second to last quoted string. For example, we have the following 140,4 line:<br />&#160;</p>
+
+<p class="CodeBlack"
+	style="margin-left: 100px;">140,4,"Example","Eagle Test 
+ Systems","1.0 ","xx/xx/xx",<br />&#160;</p>
+
+<p class="Normal-Indent">The revision string contained in this line is "1.0 
+ ". To 
+ change this revision to 3.14, modify the line as follows:<br />&#160;</p>
+
+<p class="CodeBlack"
+	style="margin-left: 100px;">140,4,"Example","Eagle Test Systems","3.14","xx/xx/xx",<br />&#160;</p>
+
+<p class="Normal-Indent">Once you finish editing the file, follow the 
+ instructions above on how to convert an existing datalog file into an 
+ Auto Correlation file.<br />
+<br />
+Note that an encrypted auto-correlation file can contain extra information. The check 
+ procedure uses only test numbers contained in the source code's Correlation 
+ Table. Data 
+ in the auto correlation file <strong>must</strong> match the format of the Correlation 
+ Table described in the next section. If 
+ there is a mismatch (for example, a table entry in the correlation table but 
+ no corresponding data in the auto correlation file), the auto correlation 
+ check returns an error.<br />&#160;</p>
+
+
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+
+
+<h2><a name="AutoCorrelationCheckProcedure"></a>Run Time Auto Correlation 
+ Check Procedure</h2>
+
+<p class="Normal-Indent">This section describes the tasks necessary 
+ to enable a run time auto correlation check. It 
+ also describes how an auto correlation check is performed.</p>
+
+<p>&#160;</p>
+
+<h4><a name="CorrelationCheckTable"></a>Correlation Check Table</h4>
+
+<p class="Normal-Indent">The Auto Correlation Table directs how auto 
+ correlation interacts with the auto correlation file described 
+ above. The 
+ table is inserted somewhere near the beginning of the source code 
+ and uses the following macros:</p>
+
+<ul>
+	
+	<li class="basic"><span 
+ style="font-weight: bold; font-family: 'Courier New', monospace;">DECLARE_CORRELATION_TABLE(name)</span> Opens the correlation table declaration. It must be paired with the <span class="CourierSpan">END_CORRELATION_TABLE</span> 
+ macro. The 
+ 'name' field designates a name for the table to be used internally by the 
+ Test Executive during auto correlation.</li>
+	
+	<li class="basic"><span 
+ style="font-weight: bold; font-family: 'Courier New', monospace;">END_CORRELATION_TABLE()</span> Signals the end of the correlation table declaration. It must be paired with the <span class="CourierSpan">DECLARE_CORRELATION_TABLE</span> 
+ macro.</li>
+	
+	<li class="basic"><span 
+ style="font-family: 'Courier New', monospace; font-weight: bold;">CHECK_TOLERANCE(major, 
+ minor, tolerance)</span> Indicates that the test number "major.minor" 
+ should be included in the correlation check. The 
+ tolerance parameter is used with the "Saved" value read from 
+ the auto-correlation file when determining the pass fail status of the 
+ correlation check.</li>
+</ul>
+
+<p class="Normal-Indent">ETS may define and add other macros based on customer 
+ specific needs. The 
+ following is an example of a correlation table.<br />&#160;</p>
+
+<h5>Correlation Table Example</h5>
+
+<p class="CodeComment" style="margin-left: 75px;">////////////////////////////////////////////////////////////////////////////<br />
+// Direct Auto Correlation to use hard-coded tolerance values, 
+ <br />
+// using the "Saved" value contained in the auto-correlation 
+ file.<br />
+//</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">DECLARE_CORRELATION_TABLE(myTable)</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">CHECK_TOLERANCE(1, 0, 2.0)</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">CHECK_TOLERANCE(1, 5, 2.5)</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">CHECK_TOLERANCE(3, 0, 130.5)</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">END_CORRELATION TABLE()<br />&#160;</p>
+
+<p class="Normal-Indent">In this example, test numbers 1.0, 1.5, and 
+ 3.0 are to be included in the auto correlation check. For 
+ test 1.5, the check procedure will read the "Saved" value from 
+ the auto-correlation file. It 
+ will then compare the last measured value for test 1.5 against the "Saved" 
+ value and the tolerance "2.5".<br />
+<br />
+The tolerance information placed in the auto correlation table is to 
+ be determined by the user in some external way (such as a gauge study).</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4><a name="AutoCorrInitFunct"></a><span class="CourierSpan">AutoCorrInit()</span> Function</h4>
+
+<p class="Normal-Indent">ETS also supplies a function that must be called 
+ during the <span class="CourierSpan">UserInit()</span> 
+ routine to set up and enable Auto Correlation. This 
+ function must be called to set up the auto correlation table and to request 
+ that Auto Correlation be run. This 
+ function is described as follows:</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">BOOL AutoCorrInit(LPCORRTABLE pTable, LPCTSTR 
+ pCorrFile, LPCTSTR pReportFile);<br />&#160;</p>
+
+<p class="Normal-Indent">Where:</p>
+
+<p class="Normal-Indent"
+	style="margin-left: 75px;"><span class="CourierSpan">pTable</span>: 
+ A pointer to a correlation table that defines which tests are to be included 
+ in the correlation check.<br />
+<span class="CourierSpan">procedurepCorrFile</span>: The path name for the auto correlation file 
+ to load for the correlation check<br />
+.<span class="CourierSpan">procedure.pReportFile</span>: The path name for the auto-correlation report 
+ file. This 
+ file contains a copy of the auto correlation check report.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">See <span class="CourierSpan"><a href="../Functions/Miscellaneous_Functions/AutoCorrInit.html">AutoCorrInit()</a></span> for information 
+ on how to use this function in a test program.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4><a name="CorrelationCheckProcedure"></a>Correlation Check</h4>
+
+<p class="Normal-Indent">A correlation check is triggered by 
+ the application calling the <span class="CourierSpan">AutoCorrInit()</span> 
+ function early in the <span class="CourierSpan">UserInit()</span> 
+ routine. If 
+ this function is called, the correlation check is performed automatically 
+ during test program initialization.<br />
+<br />
+The Operator or System Engineer is presented with a series of dialog 
+ boxes prompting for the DUT serial numbers being used for the 
+ correlation check. These 
+ numbers are stored for later use during the check. Depending 
+ on the number of sites that the test program is written for, a number of serial number prompts are displayed (up to a limit of 16 sites). The 
+ following dialogs show examples of the prompts. Figure 
+ 2 shows the Operator privilege prompt. The 
+ System Engineer prompt replaces the <span style="font-weight: bold;">Quit</span> 
+ button with a <span style="font-weight: bold;">Bypass</span> button.<br />
+<br />
+The <span style="font-weight: bold;">Bypass</span> button allows System 
+ Engineers to bypass auto correlation during 
+ debug of a test program. If you bypass
+ auto correlation, a record of the bypass event is recorded in the datalog file associated with the production run.</p>
+ 
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Test_Program_Development/AutoCorrCheck.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 Operator Auto Correlation Check 
+ Setup Dialog Box<br />&#160;</p>
+
+<p class="Normal-Indent">Once you've set up the Auto Correlation Dialog, click the <span style="font-weight: bold;">Test</span> 
+ button to 
+ run the entire test program and log test results to the screen. The Test 
+ Executive then checks the measured values for each test in the 
+ Auto Correlation Table against the corresponding expected values 
+ in the auto correlation file.<br />
+<br />
+After correlation is complete, you see one of the dialog boxes shown in Figure 3. These 
+ pop-ups allow you to choose whether to print or save the correlation 
+ check report. By 
+ default, the report is generated and displayed on the main output 
+ screen.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Test_Program_Development/AutoCorrResults.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 Auto Correlation Result Management 
+ Dialogs<br />&#160;</p>
+
+<p class="Normal-Indent">If the correlation check passes, clicking the 
+ <span style="font-weight: bold;">Continue</span> button allows you 
+ to start a production run or, in system engineer mode, to continue 
+ a debug session. If, 
+ however, the correlation process fails, the initial screen shown in Figure 
+ 2 is displayed prompting you to retest or quit (bypass) the 
+ correlation procedure.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<h4><a name="CorrelationReportFormat"></a>Correlation Report Format</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 700px;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="700">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td colspan="2"
+	rowspan="1"
+	style="width: 100%;
+			border-left-style: None;
+			border-top-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="TableTextCenterProto">=[ Auto Correlation Report ]=</p></td>
+</tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Report Generated By:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">ETS-500 Utility Version 2.17</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">On:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">07/20/1999&#160;&#160;17:47:23</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Under:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Eagle Test Systems' Windows NT Shell Version 2.17</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Data Collected by Operator:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Valued Eagle Customer</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Data Collected by Station:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&lt;N/A&gt;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Test Name:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Example</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Family Name:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Eagle Example Programs</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">SubFamily Name:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Test Program:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">D:\ets\APPS\Example\Example.dll</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Program Revision:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">1.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Program Revision Date:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">07/20/99</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Product Description:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Example Eagle Test Systems Application</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">DataSheet Name:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">D:\ets\APPS\Example\Example.ds</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">DataSheet Revision:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">1.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">DataSheet Revision Date:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">07/20/99</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Product Description:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Example TestMain Application program</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Vector File:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">D:\ets\APPS\Example\testit.vec</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Vector File Revision:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">1.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Vector File Revision Date:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">07/20/99</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Product Description:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Example Eagle Test Systems Application</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Auto Correlation File:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">D:\ets\APPS\Example\Example.Cor</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">AutoCorr File Rev:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">1.0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">AutoCorr File Rev Date:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">07/20/1999</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">AutoCorr Check Status:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">FAILED</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Report for Lot:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Unavailable</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">Report for SubLot:</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">Unavailable</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextRightProto">&#160;</p></td>
+<td style="width: 50%;
+			border-right-style: None;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="50%">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>Report for DUT Serial#: etsAC02, Site #01&#160;&#160;**** 
+ AUTOCORR PASSED ****</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 700px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		cellspacing="0"
+		width="700">
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P/F</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Serial #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Test #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Units</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Measured</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Expected</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Error</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Tolerance</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC02</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.37</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.85</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.52</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC02</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.84</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.44</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-0.60</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC02</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.74</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.79</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.95</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC02</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">&#181;A</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.05</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.32</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-3.27</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC02</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mA</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.13</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.98</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.15</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+</table>
+
+<p>Report for DUT Serial#:&#160;&#160;&#160;&#160;&#160;etsAC5, 
+ Site #02&#160;&#160;&#160;&#160;&#160;**** 
+ AUTOCORR PASSED ****</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 700px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		cellspacing="0"
+		width="700">
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P/F</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Serial #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Test #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Units</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Measured</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Expected</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Error</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Tolerance</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC5</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.21</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.03</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.82</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC5</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.62</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.14</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.48</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC5</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.64</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.94</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.70</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC5</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">&#181;A</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.81</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.17</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-0.36</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC5</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mA</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.86</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.23</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.63</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+</table>
+
+<p>Report for DUT Serial#:&#160;&#160;&#160;&#160;&#160;etsAC7, 
+ Site #03&#160;&#160;&#160;&#160;&#160;**** 
+ AUTOCORR FAILED ****</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 700px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		cellspacing="0"
+		width="700">
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P/F</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Serial #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Test #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Units</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Measured</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Expected</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Error</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Tolerance</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC7</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.08</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.98</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-0.90</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC7</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.50</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.04</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.46</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC7</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.87</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.24</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.63</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC7</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">&#181;A</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.15</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.43</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-2.28</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">&#160;&#160;&#160;&#160;F</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC7</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mA</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">13.39</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.14</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">10.25</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+</table>
+
+<p>Report for DUT Serial#: etsAC124, Site #04&#160;&#160;&#160;&#160;&#160;**** 
+ AUTOCORR FAILED ****</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 700px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		cellspacing="0"
+		width="700">
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+<col style="width: 12.5%;" />
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P/F</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Serial #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Test #</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Units</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Measured</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Expected</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-top-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Error</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">Tolerance</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC124</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.97</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.61</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-0.64</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC124</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.25</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">2.47</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-0.22</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">&#160;&#160;&#160;&#160;F</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC124</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">3.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mV</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-3.11</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.10</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-7.21</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC124</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">4.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">&#181;A</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.24</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.50</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.74</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+
+<tr valign="top">
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">P</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">etsAC124</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.0</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">mA</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">0.99</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">1.39</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">-0.40</p></td>
+<td style="width: 12.5%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="12.5%">
+<p class="TableTextCenterProto">5.00</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4><a name="AutoCorrCheckFunct"></a><span class="CourierSpan">AutoCorrCheck()</span> 
+ Function</h4>
+
+<p class="Normal-Indent">You can run an Auto Correlation Check at any time using the <span class="CourierSpan">AutoCorrCheck()</span> 
+ function. This 
+ function call performs the same tasks described above that the Test 
+ Executive performs automatically. ;The 
+ <span class="CourierSpan">AutoCorrInit()</span> 
+ function must still be called, however, or the check process will fail. This function 
+ lets you bind one of the special test function keys to run auto correlation. For example, 
+ to define the &lt;F5&gt; key to run Auto Correlation, use the following example:</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">CUserApp::OnSot(int sotvalue)</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">{<br />
+:</p>
+
+<p class="CodeComment" style="margin-left: 75px;">// Perform the Auto Correlation Check</p>
+
+<p class="CodeBlack"
+	style="margin-left: 75px;">if( sotvalue == VK_F5 )<br />
+{<br />
+AutoCorrCheck();<br />
+}<br />
+:<br />
+return sotvalue;<br />
+}<br />&#160;</p>
+
+<p class="Normal-Indent">See the <span class="CourierSpan"><a href="../Functions/Miscellaneous_Functions/AutoCorrCheck.html">AutoCorrCheck()</a></span> function description 
+ for more information.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="auxiliary_test_program_development_operations.html">Back to Auxiliary Test Program Development Operations Overview</a></p>
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Making_a_Customer_DLL.html">Making a Customer DLL</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2011B GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogPLR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogPLR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogPLR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogPLR</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+
+<p class="CodeBlack">int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;LogPLR(), Direction;</p>
+<p class="CodeBlack">STDF_PLR*&#160;&#160;<span class="CourierSpan">pPLRrec</span>;</p>
+<p class="CodeBlack">ULONG64&#160;&#160;&#160;&#160;FieldID;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">RetValue = <span class="CodePink">LogPLR</span>(Direction, <span class="CourierSpan">pPLRrec</span>, FieldID);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Direction:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">The operation that will run.<br />Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_SET</p>
+      <p class="TableTextProto">STDF_GET</p>
+      <p class="TableTextProto">STDF_CLEAR</p>
+      <p class="TableTextProto">STDF_RESET</p>
+      <p class="TableTextProto">STDF_GETESTVALUES.</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pPLRrec:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">A pointer to an instance of STDF_PLR, a structure containing Pin List Record (PLR) data. The "stdfstructures.h" file defines STDF_PLR.</p>
+    <p class="TableTextProto">This parameter cannot be null when using STDF_GET, STDF_GETVALUES or STDF_CLEAR, but it can be null when using STDF_SET and STDF_RESET.</p>
+    </td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">FieldID:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The PLR fields on which the function will run. The only legitimate value for this function is PLR_ALL_FIELDS, which is also the default value of this parameter. You do not need to explicitly state a value for this parameter.</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">&#160;</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">SUCCESS or FAILURE. Many conditions can lead to failure, including:</p>
+<ul>
+  <li class="basic">An invalid <span class="CourierSpan">Direction</span> parameter (see the domain list above)</li>
+  <li class="basic">A NULL	structure pointer with STDF_GET, STDF_GETETSVALUES or STDF_CLEAR</li>
+  <li class="basic"> Computer hardware failure</li>
+</ul>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Example 1: Set with Stack Allocation</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack"><span class="CodeGreen">/// stack allocations</span></p>
+  <p class="CodeBlack">STDF_PLR&#160;&#160;&#160;&#160;&#160;&#160; PLRrec;</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span> n = <span class="CodeRed">0</span>;</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span> grp_indx[<span class="CodeRed">3</span>] = {<span class="CodeRed">24</span>, <span class="CodeRed">89</span>, <span class="CodeRed">14</span>};</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span> grp_mode[<span class="CodeRed">3</span>] = {<span class="CodeRed">34</span>, <span class="CodeRed">37</span>, <span class="CodeRed">72</span>};</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>&#160; grp_radx[<span class="CodeRed">3</span>] = {<span class="CodeRed">16</span>, <span class="CodeRed">8</span>, <span class="CodeRed">4</span>};</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>&#160; pgm_char_size[<span class="CodeRed">3</span>] = {<span class="CodeRed">18</span>, <span class="CodeRed">18</span>, <span class="CodeRed">19</span>};&#160; <span class="CodeGreen">// room for \0</span></p>
+  <p class="CodeBlack">LPTSTR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; pgm_char[<span class="CodeRed">3</span>];</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>&#160; rtn_char_size[<span class="CodeRed">3</span>] = {<span class="CodeRed">18</span>, <span class="CodeRed">18</span>, <span class="CodeRed">19</span>};&#160; <span class="CodeGreen">// room for \0</span></p>
+  <p class="CodeBlack">LPTSTR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; rtn_char[<span class="CodeRed">3</span>];</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>&#160; pgm_chal_size[<span class="CodeRed">3</span>] = {<span class="CodeRed">18</span>, <span class="CodeRed">18</span>, <span class="CodeRed">19</span>};&#160; <span class="CodeGreen">// room for \0</span></p>
+  <p class="CodeBlack">LPTSTR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; pgm_chal[<span class="CodeRed">3</span>];</p>
+  <p class="CodeBlack"><span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>&#160; rtn_chal_size[<span class="CodeRed">3</span>] = {<span class="CodeRed">18</span>, <span class="CodeRed">18</span>, <span class="CodeRed">19</span>};&#160; <span class="CodeGreen">// room for \0</span></p>
+  <p class="CodeBlack">LPTSTR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; rtn_chal[<span class="CodeRed">3</span>];</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string1_1[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString11"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string1_2[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString12"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string1_3[<span class="CodeRed">19</span>] = <span class="CodeBrick">"SampleString13"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string2_1[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString21"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string2_2[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString22"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string2_3[<span class="CodeRed">19</span>] = <span class="CodeBrick">"SampleString23"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string3_1[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString31"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string3_2[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString32"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string3_3[<span class="CodeRed">19</span>] = <span class="CodeBrick">"SampleString33"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string4_1[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString41"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string4_2[<span class="CodeRed">18</span>] = <span class="CodeBrick">"SampleString42"</span>;</p>
+  <p class="CodeBlack">TCHAR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; string4_3[<span class="CodeRed">19</span>] = <span class="CodeBrick">"SampleString43"</span>;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">PLRrec.grp_cnt = <span class="CodeRed">3</span>;&#160;&#160; <span class="CodeGreen">// array size</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Put string pointers in the pgm_char array.</span></p>
+  <p class="CodeBlack">pgm_char[<span class="CodeRed">0</span>] = string1_1;</p>
+  <p class="CodeBlack">pgm_char[<span class="CodeRed">1</span>] = string1_2;</p>
+  <p class="CodeBlack">pgm_char[<span class="CodeRed">2</span>] = string1_3;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Put string pointers in the rtn_char array.</span></p>
+  <p class="CodeBlack">rtn_char[<span class="CodeRed">0</span>] = string2_1;</p>
+  <p class="CodeBlack">rtn_char[<span class="CodeRed">1</span>] = string2_2;</p>
+  <p class="CodeBlack">rtn_char[<span class="CodeRed">2</span>] = string2_3;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Put string pointers in the pgm_chal array.</span></p>
+  <p class="CodeBlack">pgm_chal[<span class="CodeRed">0</span>] = string3_1;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</p>
+  <p class="CodeBlack">pgm_chal[<span class="CodeRed">1</span>] = string3_2;</p>
+  <p class="CodeBlack">pgm_chal[<span class="CodeRed">2</span>] = string3_3;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Put string pointers in the rtn_chal array.</span></p>
+  <p class="CodeBlack">rtn_chal[<span class="CodeRed">0</span>] = string4_1;</p>
+  <p class="CodeBlack">rtn_chal[<span class="CodeRed">1</span>] = string4_2;</p>
+  <p class="CodeBlack">rtn_chal[<span class="CodeRed">2</span>] = string4_3;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Add pointers to PLR structure.</span></p>
+  <p class="CodeBlack">PLRrec.grp_indx&#160;&#160;&#160;&#160;&#160; = grp_indx;</p>
+  <p class="CodeBlack">PLRrec.grp_mode&#160;&#160;&#160;&#160;&#160; = grp_mode;</p>
+  <p class="CodeBlack">PLRrec.grp_radx&#160;&#160;&#160;&#160;&#160; = grp_radx;</p>
+  <p class="CodeBlack">PLRrec.pgm_char_size = pgm_char_size;</p>
+  <p class="CodeBlack">PLRrec.pgm_char&#160;&#160;&#160;&#160;&#160; = pgm_char;</p>
+  <p class="CodeBlack">PLRrec.rtn_char_size = rtn_char_size;</p>
+  <p class="CodeBlack">PLRrec.rtn_char&#160;&#160;&#160;&#160;&#160; = rtn_char;</p>
+  <p class="CodeBlack">PLRrec.pgm_chal_size = pgm_chal_size;</p>
+  <p class="CodeBlack">PLRrec.pgm_chal&#160;&#160;&#160;&#160;&#160; = pgm_chal;</p>
+  <p class="CodeBlack">PLRrec.rtn_chal_size = rtn_chal_size;</p>
+  <p class="CodeBlack">PLRrec.rtn_chal&#160;&#160;&#160;&#160;&#160; = rtn_chal;</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodePink">LogPLR</span>(STDF_SET, &amp;PLRrec);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// code that uses PLRrec</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// automatic stack deallocations</span></p>
+</td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Example 2: Get with Heap Allocation</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeBlack"><span class="CodeBlue">int</span>&#160;&#160; n;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</p>
+  <p class="CodeBlack">STDF_PLR PLRrec;&#160; <span class="CodeGreen">// Stack allocation of the struct itself.</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// Clear the structure just allocated. This NULLs all string pointers.</span></p>
+  <p class="CodeBlack"><span class="CodePink">LogPLR</span>(STDF_CLEAR, &amp;PLRrec);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// Get grp_cnt. </span></p>
+  <p class="CodeBlack"><span class="CodePink">LogPLR</span>(STDF_GET, &amp;PLRrec, PLR_GRP_CNT);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeComment">// End of allocation round 1. Start of round 2. //</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Allocate space for the string size arrays.</span></p>
+  <p class="CodeBlack">PLRrec.pgm_char_size = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.rtn_char_size = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.pgm_chal_size = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.rtn_chal_size = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Get string sizes. </span></p>
+  <p class="CodeBlack"><span class="CodePink">LogPLR</span>(STDF_GET,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;PLRrec,</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; PLR_PGM_CHAR | PLR_RTN_CHAR | PLR_PGM_CHAL | PLR_RTN_CHAL);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// End of allocation round 2. Start of round 3. //</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Allocate space remaining arrays - including string arrays.</span></p>
+  <p class="CodeBlack">PLRrec.grp_indx = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.grp_mode = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">short</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.grp_radx = <span class="CodeBlue">new</span> <span class="CodeBlue">unsigned</span> <span class="CodeBlue">char</span>[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.pgm_char = <span class="CodeBlue">new</span> LPTSTR[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.rtn_char = <span class="CodeBlue">new</span> LPTSTR[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.pgm_chal = <span class="CodeBlue">new</span> LPTSTR[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">PLRrec.rtn_chal = <span class="CodeBlue">new</span> LPTSTR[PLRrec.grp_cnt];</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Loop through string arrays and allocate memory for each string.</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">for</span>( n = <span class="CodeRed">0</span>; n &lt; PLRrec.grp_cnt; n++ )</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; PLRrec.pgm_char[n] = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[PLRrec.pgm_char_size[n]];</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; PLRrec.rtn_char[n] = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[PLRrec.rtn_char_size[n]];</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; PLRrec.pgm_chal[n] = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[PLRrec.pgm_chal_size[n]];</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; PLRrec.rtn_chal[n] = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[PLRrec.rtn_chal_size[n]];</p>
+  <p class="CodeBlack">}</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// Now get  everything in the latest PLR.</span></p>
+  <p class="CodeBlack"><span class="CodePink">LogPLR</span>(STDF_GET, &amp;PLRrec);</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// code that uses PLRrec</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">// Deallocate heap memory to avoid a memory leak.</span></p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeGreen">/// Loop through string arrays and deallocate memory for each string.</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">for</span>(n = <span class="CodeRed">0</span>; n &lt; PLRrec.grp_cnt; n++)</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; <span class="CodeBlue">delete</span> [] PLRrec.pgm_char[n];</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; <span class="CodeBlue">delete</span> [] PLRrec.rtn_char[n];</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; <span class="CodeBlue">delete</span> [] PLRrec.pgm_chal[n];</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160; <span class="CodeBlue">delete</span> [] PLRrec.rtn_chal[n];</p>
+  <p class="CodeBlack">}</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.grp_indx;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.grp_mode;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.grp_radx;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.pgm_char;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.rtn_char;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.pgm_chal;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.rtn_chal;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.pgm_char_size;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.rtn_char_size;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.pgm_chal_size;</p>
+  <p class="CodeBlack"><span class="CodeBlue">delete</span> [] PLRrec.rtn_chal_size;</p>
+ 
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This function only works if you select &quot;STDF V4 Datalog Format&quot; in the <a href="../../Shell/TECP_Datalogging_Options_Window.html">Datalog Options</a> settings of the ETS Test Executive Control Panel.</p>
+
+<p>&#160;</p>
+<p>This function creates STDF Pin List Records (PLRs) and performs related operations. The <span class="CourierSpan">Direction</span> parameter tells this function which specific operations to perform.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_SET, this function takes information from the structure pointed to by the <span class="CourierSpan">pPLRrec</span> parameter and creates information called "memory PLR" that is written at the end of each DUT and is stored in the computer's RAM until the end of a DUT, when it is flushed to disk. STDF datalogging must be enabled before any STDF records are output by the ETS software.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_GET, this function takes information from the most recently created memory PLR and puts it into the structure in the <span class="CourierSpan">pPLRrec</span> parameter.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_RESET, this function removes all memory PLRs from the computer's RAM. </p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_CLEAR, this function clears the structure in the <span class="CourierSpan">pPLRrec</span> parameter. It sets all numeric fields to zero and all pointer fields to NULL. STDF_CLEAR does not affect any existing overrides; it only affects the structure that is passed into the function call.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTES:</p>
+<ul>
+  <li class="basic">Since the PLR is a header record, <span class="CourierSpan">LogPLR()</span> should be called from <span class="CourierSpan">UserInit()</span>.</li>
+  <li class="basic">The ETS Shell does not produce PLRs unless you have the <span class="CourierSpan">LogPLR(STDF_SET,...)</span> call.</li>
+  <li class="basic">A <span class="CourierSpan">LogPLR(STDF_SET,...)</span> call must come before any <span class="CourierSpan">LogPLR(STDF_GET,...)</span> calls.</li>
+  <li class="basic">In sets, clears, and resets, this function only supports operations that act on all fields in one function call. For example, you cannot set "grp_mode" or "prg_char" or "rtn_chal" only. You also cannot "reset grp_radx" only. You cannot set, clear, or reset one field without setting, clearing, or resetting all of them.</li>
+  <li class="basic">All "memory PLR" information that is created appears in the final log file, unless you do a reset before the first iteration of the test loop.</li>
+  <li class="basic">The string size fields ("chan_nam_size," "phy_nam_size" and "log_nam_size") control most operations on the corresponding string fields ("chan_nam," "phy_nam" and "log_nam"). In an STDF_SET, the string size fields tell this function how many input characters are valid. In an STDF_GET, the string size fields tell this function how much memory you have allocated.</li>
+  <li class="basic">In the most general case of an STDF_GET, such as in Example 2, you need three rounds of memory allocation:
+    <ol>
+      <li class="numbered">Allocate space for an instance of STDF_PLR, then perform an STDF_GET to get the array size.</li>
+      <li class="numbered">Allocate space for string size arrays, then perform an STDF_GET to get the sizes of individual strings in the string arrays.</li>
+      <li class="numbered">Allocate space for strings and arrays not yet allocated, then perform an STDF_GET to get all data from the most recent memory PLR.</li>
+    </ol>
+</li>
+</ul>
+    <p class="Normal-Indent-More">At the conclusion of each allocation, do an STDF_GET to retrieve size data for the next round.</p>
+<ul>
+  <li class="basic">You can allocate memory on the heap or on the stack. Stack allocations are significantly easier, but you must know the maximum size of the data at compile time. Usually STDF_SET involves stack allocations only. The code in Example 1 is typical. Example 2 uses heap allocations to do an STDF_GET.</li>
+  <li class="basic">The STDF_CLEAR value nulls all pointers, whether you need them or not. Since heap allocations want non-null pointers for de-allocation, watch the use of STDF_CLEAR to avoid memory leaks.</li>
+  <li class="basic">Never do an STDF_CLEAR after any heap allocation and STDF_CLEAR will not cause memory leaks. Example 2 shows a safe use of <span class="CourierSpan">LogPLR(STDF_CLEAR...)</span>.</li>
+</ul>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.4&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>DScomment( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="DScomment" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="DScomment"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">DScomment</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td><p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">*<span class="CodePink">DScomment</span>(), *comment;</p></td></tr>
+
+<tr valign="middle">
+<td><p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">*comment_name;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">comment = <span class="CodePink">DScomment</span>(comment_name);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">comment_name:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">A character pointer to the name of the comment to be 
+ searched for.&#160;&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">comment</span>:&#160;A character pointer to the comment 
+ that was associated with the <span class="CourierSpan">comment_name</span> 
+ in the (last loaded) datasheet or NULLPTR if no comment by that <span class="CourierSpan">comment_name</span> was found.</p>
+
+<p>&#160;</p>
+
+<h2>SEQUENCE:</h2>
+
+<ol>
+	
+	<li class="numbered">Search internal 
+ comment list for comment that was identified by <span class="CourierSpan">comment_name</span></li>
+	
+	<li class="numbered">Return either 
+ 0000:0000 or the address of a user-accessible string, depending on whether 
+ or not the comment could be found</li>
+</ol>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#include</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; ab.h <span class="CodeGreen">/* contains NULLPTR definition  */</span></p>
+  <p class="CodeBlack">BOOL CUserApp::<span class="CodePink">UserInit</span>()</p>
+  <p class="CodeBlack">{</p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span> *datafile_name;</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">/* Retrieve Datafile name referenced  in the datasheet */</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; datafile_name = <span class="CodePink">DScomment</span>(<span class="CodeBrick">"Datafile name"</span>);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">if</span>(datafile_name == NULLPTR)</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">etsprintf</span>(<span class="CodeBrick">"Warning: no template datafile specified !\n);</span></p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeBlue">else</span></p>
+  <p class="Code75pxIndent">load(datafile_name);</p>
+  <p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160; :</p>
+  <p class="CodeBlack">}</p>
+ </td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CodePink">DScomment</span><span class="CourierSpan">()</span> retrieves comments that were 
+ loaded into memory from a datasheet.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">comment_name </span>parameter is the identifier that you 
+ specify in your datasheet. If 
+ present, the datasheet system will have stored any information located 
+ to the right of the colon on the comment-line under the name <span class="CourierSpan">comment_name</span>.&#160;&#160;A 
+ pointer to this string is returned to the caller of the <span class="CodePink">DScomment</span><span class="CourierSpan">() </span>function when found. For 
+ both the <span class="CourierSpan">comment_name </span>identifier and the 
+ <span class="CourierSpan">comment </span>returned, any leading or trailing 
+ spaces or tabs are removed before use.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datasheet_functions.html">Back to Datasheet Functions</a></p>
+
+<p>&#160;</p>
+
+		<p></p>
+		<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">2.0 [2009B]</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

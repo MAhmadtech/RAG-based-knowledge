@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>blockread( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="blockread" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="blockread"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">blockread</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">blockread</span>(), pos, count, actualCount;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">actualCount = <span class="CodePink">blockread</span>(pos, count);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td rowspan="1"
+	colspan="2">
+<p class="TableTextProto">Board location of a (digitizing) resource whose data 
+ is to be read into utility data space.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 500px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="500">
+<col width="45%" />
+<col width="55%" />
+
+<tr valign="top">
+<td class="basicell" style="width: 45%;" width="45%">
+<p class="TableTextProto">0 &#8211; 63</p></td>
+<td class="basicell" style="width: 55%;" width="55%">
+<p class="TableTextProto">For individual ISO-COMM-based resources 
+ on all testers except the ETS-600, where the valid range is 0 &#8211; 95</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">256 &#8211; 32767</p></td>
+<td class="basicell"><p class="TableTextProto">For groups of resources</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">DPS_POS = -1</p></td>
+<td class="basicell"><p class="TableTextProto">DPS board</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">DVI_POS = -2</p></td>
+<td class="basicell"><p class="TableTextProto">DVI board</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">LC_POS = -3</p></td>
+<td class="basicell"><p class="TableTextProto">LCB board</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell">
+<p class="TableTextProto">PMCU_AD17_POS = -4</p></td>
+<td class="basicell"><p class="TableTextProto">PMCU 17-bit ADC</p></td></tr>
+
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">PMCU_DIFF_AMP_POS = -5</p></td>
+<td class="basicell"><p class="TableTextProto">PMCU board</p></td></tr>
+</table>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">count</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Number of samples to be read from the resource or 
+ -1 to read all available data.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">actualCount</span>:&#160;Actual number of samples read; -1 if an error occurs.</p>
+
+<p class="Normal-Indent-More">For SPU-250:<br />
+&#160; 
+ &#160; 
+ &#160; 
+ &#160; 
+ &#160;-2 if no voltage data or not enough voltage data; <br />
+&#160; 
+ &#160; 
+ &#160; 
+ &#160; 
+ &#160;-3 if no current data or not enough current data.</p>
+
+<p class="Normal-Indent-More">For SPU-500, 
+ SPU-112, SPU-100, and HPU:<br />
+&#160; 
+&#160; 
+&#160; 
+&#160; 
+&#160;-2 if no voltage or current data or not enough voltage or current data.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">/* Find the rise and fall times of the 100 kHz (10 us period) 50% duty cycle</p>
+  <p class="CodeComment">/* square wave captured at 10 MHz (100 samples per captured period). Use 10% and 90% of </p>
+  <p class="CodeComment">/* (Voh-Vol) as the rise and fall time thresholds. Allow 10 us rise and fall times</p>
+  <p class="CodeComment">/* between output states (for the calculation of Voh and Vol). The DUT is expected to be</p>
+  <p class="CodeComment">/* faster than this. This example shows the use of the following work area array </p>
+  <p class="CodeComment">/* processing utilities:</p>
+  <p class="CodeComment">/* &#160;</p>
+  <p class="CodeComment">/* <a href="blockread.html">blockread()</a> <a href="duplicate.html">duplicate()</a> <a href="risetime.html">risetime()</a> <a href="average.html">average()</a></p>
+  <p class="CodeComment">/* <a href="namedata.html">namedata()</a> <a href="movavg_dspmovavg.html">movavg()</a></p>
+  <p class="CodeComment">/* <a href="falltime.html">falltime()</a> <a href="freedata_all.html">freedata_all()</a></p>
+  <p class="CodeComment">/* </p>
+  <p class="CodeComment">*/</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeBlue">#include</span> <span class="CodeBrick">&lt;stdlib.h&gt;</span></p>
+  <p class="CodeComment">/* definitions and prototypes */</p>
+  <p class="CodeBlack"><span class="CodeBlue">#include</span> <span class="CodeBrick">"port500d.h"</span></p>
+  <p class="CodeComment">/* #defines for next include files */</p>
+  <p class="CodeBlack"><span class="CodeBlue">#include</span> <span class="CodeBrick">"cdef500d.h"</span></p>
+  <p class="CodeComment">/* for the definition of PI */</p>
+  <p class="CodeBlack"><span class="CodeBlue">#include</span> <span class="CodeBrick">"ets500d.h"</span></p>
+  <p class="CodeComment">/* for the utility prototypes */</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack"><span class="CodeBlue">void</span> doit(<span class="CodeBlue">void</span>)</p>
+  <p class="CodeBlack">{</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">double</span>&#160;Voh, Vol;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">double</span>&#160;V10percent, V90percent;</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">double</span>&#160;Trise, Tfall;</p>
+  <p class="CodeComment25pxIndent">/* Use WCU 22, direct connect in the 20&#160;V range centered about 0&#160;V */</p>
+  <p class="Code25pxIndent"><span class="CodeBlue">if</span>(<span class="CodePink">wcuset</span>(<span class="CodeRed">22</span>, WCU_HV_INPUT, <span class="CodeRed">10</span>, <span class="CodeRed">20</span>, <span class="CodeRed">0</span>) != <span class="CodeRed">0</span>)</p>
+  <p class="Code25pxIndent">{</p>
+  <p class="Code50pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">"FAILURE: can't set WCU #22"</span>);</p>
+  <p class="Code50pxIndent"><span class="CodeBlue">return</span>;</p>
+  <p class="Code25pxIndent">}</p>
+  <p class="CodeComment25pxIndent">/* Start hardware and capture two cycles of signal; name the data "Response" and</p>
+  <p class="CodeComment25pxIndent">/* smooth out noise components ("in place"). Note that the movavg() utility effectively</p>
+  <p class="CodeComment25pxIndent">/* invalidates the first 'breadth' data points (10 in this example), so we'll be careful not</p>
+  <p class="CodeComment25pxIndent">/* to refer to them later.</p>
+  <p class="CodeComment25pxIndent">*/</p>
+  <p class="Code50pxIndent">:</p>
+  <p class="Code50pxIndent">:</p>
+  <p class="Code25pxIndent"><span class="CodePink">blockread</span>(<span class="CodeRed">22</span>, <span class="CodeRed">200</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">namedata</span>(<span class="CodeBrick">"Response"</span>, <span class="CodeRed">22</span>, <span class="CodeRed">1</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">movavg</span>(<span class="CodeBrick">"Response"</span>, <span class="CodeBrick">"Response"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">200</span>, <span class="CodeRed">10</span>);</p>
+  <p class="Code25pxIndent">&#160;</p>
+  <p class="CodeComment25pxIndent">/* Analyze waveform (for example purposes) break up the sections of the</p>
+  <p class="CodeComment25pxIndent">/* waveform into separately named work areas. Then perform averages for Voh and Vol data </p>
+  <p class="CodeComment25pxIndent">/* to determine the rise and fall time "corners". Finally, determine the rise and fall</p>
+  <p class="CodeComment25pxIndent">/* times, and free up all unused work areas. By design, data has been captured during</p>
+  <p class="CodeComment25pxIndent">/* transition from low-to-high state.</p>
+  <p class="CodeComment25pxIndent">*/</p>
+  <p class="Code25pxIndent"><span class="CodePink">duplicate</span>(<span class="CodeBrick">"Response"</span>, <span class="CodeBrick">"Voh-to-Vol"</span>, <span class="CodeRed">46</span>, <span class="CodeRed">55</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">duplicate</span>(<span class="CodeBrick">"Response"</span>, <span class="CodeBrick">"Vol"</span>, <span class="CodeRed">56</span>, <span class="CodeRed">95</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">duplicate</span>(<span class="CodeBrick">"Response"</span>, <span class="CodeBrick">"Vol-to-Voh"</span>, <span class="CodeRed">96</span>, <span class="CodeRed">105</span>);</p>
+  <p class="Code25pxIndent"><span class="CodePink">duplicate</span>(<span class="CodeBrick">"Response"</span>, <span class="CodeBrick">"Voh"</span>,<span class="CodeRed">106</span>, <span class="CodeRed">145</span>);</p>
+  <p class="Code25pxIndent">Vol = <span class="CodePink">average</span>(<span class="CodeBrick">"Vol"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">40</span>);</p>
+  <p class="Code25pxIndent">Voh = <span class="CodePink">average</span>(<span class="CodeBrick">"Voh"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">40</span>);</p>
+  <p class="Code25pxIndent">V10percent = <span class="CodeRed">0.10</span> * (Voh - Vol);</p>
+  <p class="Code25pxIndent">V90percent = <span class="CodeRed">0.90</span> * (Voh - Vol);</p>
+  <p class="Code25pxIndent">&#160;</p>
+  <p class="Code25pxIndent">Trise = <span class="CodePink">risetime</span>(<span class="CodeBrick">"Vol-to-Voh"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">20</span>, V10percent, V90percent);</p>
+  <p class="Code25pxIndent">Tfall = <span class="CodePink">falltime</span>(<span class="CodeBrick">"Voh-to-Vol"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">20</span>, V90percent, V10percent);</p>
+  <p class="Code25pxIndent"><span class="CodePink">freedata_all</span>();</p>
+  <p class="CodeBlack">&#160;</p>
+  <p class="CodeBlack">}</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility moves count data points from the FIFOs in the resource 
+ at <span class="CourierSpan">pos</span> into 
+ a raw data area in utility data space. If 
+ <span class="CourierSpan">count</span> is -1, all data found in the resource is read, if inefficiently, 
+ by alternately reading the FIFO then checking the FIFO empty flag 
+ to see if there is more data to read. An 
+ <span class="CourierSpan">actualCount</span> 
+ of -1 is returned if no digitizing resource is found at <span class="CourierSpan">pos</span>, 
+ or if the digitizing resource has not captured any new data since it was 
+last read. For SPU-250 resources, -2 is returned if there is no voltage data or not enough voltage data, and -3 is returned there is if no current data or not enough current data. For SPU-500, 
+ SPU-112, SPU-100, and HPU resources, -2 is returned if there is no voltage or current data or not enough voltage or current data.</p>
+<p>&#160;</p>
+<p>If <span class="CourierSpan">pos</span> specifies a valid group number, then all resources in the group have their respective data moved into utility data space.</p>
+<p>&#160;</p>
+<p class="NOTE--Text"
+	style="margin-bottom: 0;">NOTES:</p>
+
+<p class="NOTE--Text">This utility is a functional replacement 
+ for the blockread utilities whose names begin with the name of the resource 
+ (such as <span class="CourierSpan">fssblockread()</span> and <span class="CourierSpan">wcublockread()</span>). Current 
+ and future test program development should use <span class="CodePink">blockread</span><span class="CourierSpan">()</span> 
+instead of its counterparts.</p>
+<p class="NOTE--Text">Caution: A <span class="CodePink">blockread</span><span class="CourierSpan">()</span>, <a href="../SPU-100_Utilities/sp100mv.html"><span class="CourierSpan">sp100mv()</span></a> or <a href="../SPU-100_Utilities/sp100mi.html"><span class="CourierSpan">sp100mi()</span></a> destroys the data available after running the master clock with an 
+ SPU-100 VI Control Based Pattern selected. Therefore, 
+ perform any analysis on VI Control Based Pattern 
+slices before calling any of these utilities.</p>
+<p class="NOTE--Text">Caution: A <span class="CodePink">blockread</span><span class="CourierSpan">()</span>, <a href="../SPU-112_Utilities/sp112mv.html"><span class="CourierSpan">sp112mv()</span></a> or <a href="../SPU-112_Utilities/sp112mi.html"><span class="CourierSpan">sp112mi()</span></a> destroys the data available after running the master clock with an 
+ SPU-112 VI Control Based Pattern selected. Therefore, 
+ perform any analysis on VI Control Based Pattern 
+slices before calling any of these utilities.</p>
+<p class="NOTE--Text">Do not turn off resources or change ranges between digitizing (<a href="../MCU_Utilities/mcurun.html"><span class="CourierSpan">mcurun()</span></a>, <a href="../MCU_Utilities/mcustart.html"><span class="CourierSpan">mcustart()</span></a>, or <a href="../MCLK_Utilities/mclkstart.html"><span class="CourierSpan">mclkstart()</span></a> calls) and the <span class="CodePink">blockread</span><span class="CourierSpan">()</span> command! The <span class="CodePink">blockread</span><span class="CourierSpan">()</span> command interrogates a resource to determine scaling factors for retrieved, measured data. Making 
+ such changes can produce improperly scaled digitized data.<br />
+&#160;</p>
+<p class="NOTE--Text"
+	style="margin-bottom: 0;">PU-100, SPU-112, and HPU NOTES:</p>
+<p class="NOTE--Text">A <span class="CodePink">blockread</span><span class="CourierSpan">()</span> 
+ is <strong>not</strong> required after digitizing 
+ when the DSP functionality is enabled using <a href="dspmode.html"><span class="CourierSpan">dspmode()</span></a>. Measurement 
+ data is DMA'd directly to the DSP and is immediately available for <a href="namearray.html"><span class="CourierSpan">namearray()</span></a> once 
+ the measurement is complete. In 
+ this case, use NAMEARRAY_SP100_VADC_DSP, NAMEARRAY_SP100_IADC_DSP, 
+ <span class="NOTE--Text" style="margin-bottom: 0;">NAMEARRAY_SP112_VADC_DSP, NAMEARRAY_SP112_IADC_DSP, </span>NAMEARRAY_HPU_VADC_DSP, or NAMEARRAY_HPU_IADC_DSP as the <span class="CourierSpan">ResourceType</span> 
+ when calling <span class="CodePink">namearray</span><span class="CourierSpan">()</span>.</p>
+
+<p class="NOTE--Text"
+	style="margin-bottom: 0;">A <span class="CodePink">blockread</span><span class="CourierSpan">()</span> 
+ <strong>is</strong> required when DSP functionality is unavailable or is disabled 
+ using <span class="CodePink">dspmode</span><span class="CourierSpan">()</span>. In these 
+ cases, use NAMEARRAY_SP100_VADC, NAMEARRAY_SP100_IADC, <span class="NOTE--Text" style="margin-bottom: 0;">NAMEARRAY_SP112_VADC, NAMEARRAY_SP112_IADC, </span>or NAMEARRAY_HPU_VADC, 
+ or NAMEARRAY_HPU_IADC as the <span class="CourierSpan">ResourceType</span> 
+ when calling <span class="CodePink">namearray</span><span class="CourierSpan">()</span>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">5.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

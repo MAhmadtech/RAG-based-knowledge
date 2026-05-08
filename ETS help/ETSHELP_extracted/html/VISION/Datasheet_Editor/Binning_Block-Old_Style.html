@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Binning Block, Old Style</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Binning Block</h1>
+
+<p>&#160;</p>
+
+<p>The Binning Block &#8211; located in the lower left split view (see <a href="Old_Style_Datasheet_Files.html">Old Style Datasheet Files Figure 1</a> and Figure&#160;1 below) &#8211; contains bin descriptions (name of the bins), and bin types 
+ (pass, fail, or alarm) for 32 possible bins. Bin types 
+ are denoted with a P, F, or A in the P/F/A column of the Binning Block. To 
+ change the bin type, double-click the desired field, and a combo 
+ box appears displaying possible bin types for the bin field. A 
+ "P" declares a passing bin, an "F" declares a failing 
+ bin, and an "A" signifies the alarm bin. Downgrading 
+is accomplished by declaring multiple passing bins.</p>
+
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../Graphics/Screen_Captures/EV/Datasheet_Editor/Old_Style/Old_Style_Binning_Block.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Old Style Datasheet Binning Block</p>
+
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<p>When the Binning Block is set up in a datasheet as shown in Figure 
+ 1, the only details needed in the test program to use this information 
+ are <a href="../Functions/Datasheet_Functions/dsinit.html"><span class="CourierSpan">DSinit()</span></a> to load this data block and the Test Information Block into the program, 
+and <a href="../Functions/Binning_Functions/failbin.html"><span class="CourierSpan">failbin()</span></a> to designate the selected bin.</p>
+
+<p>&#160;</p>
+
+<p>Bins are determined by the following factors:</p>
+
+<ol>
+  <li class="basic">If the alarm bin is flagged (using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility), this will be the 
+ resultant bin. Only 1 alarm bin is allowed.</li>
+	
+	<li class="basic">If the failing bin is flagged (using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility), select the lowest 
+ fail bin number that has been flagged.</li>
+	
+	<li class="basic">If no failing bin is flagged (using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility), select the lowest 
+ pass bin number that has not been flagged.</li>
+	
+	<li class="basic">If no failing bin is flagged (using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility) and all pass bins are flagged (via the 
+ <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility), then select the lowest fail bin number.</li>
+ 
+  <li class="basic">If no failing or pass bin is flagged (using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility) or if bins are not datalogged, bin to the alarm bin and fail.</li>
+
+</ol>
+
+<p class="Normal-Indent">To summarize:</p>
+
+<ul>
+  <li class="basic">Select failing bins and alarm bins using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> 
+ utility. For example, to declare a Duty Cycle/Frequency failure, you would bin the 
+ failing DUT to bin 5 by calling<span class="CodePink"> failbin</span><span class="CourierSpan">("5"); </span></li>
+	
+	<li class="basic">Deselect passing bins using the <span class="CodePink">failbin</span><span class="CourierSpan">()</span> utility. To select 
+ a downgrade to bin 2, you would deselect bin 1 by calling <span class="CodePink">failbin</span><span class="CourierSpan">("1")</span>. To select a downgrade to bin 3, you would deselect bin 1 and bin 2 
+ by calling the following:</li>
+</ul>
+<p class="Code100pxIndent"><span class="CodePink">failbin</span>("1");</p>
+<p class="Code100pxIndent"><span class="CodePink">failbin</span>("2");</p>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Old_Style_Datasheet_Files.html">Back to Old Style Datasheet Files</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_Information_Block-Old_Style.html">Test Information Block</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

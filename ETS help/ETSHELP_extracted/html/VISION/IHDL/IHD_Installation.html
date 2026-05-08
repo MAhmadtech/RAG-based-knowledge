@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Installation, Handling Equipment Interface</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h2>IHDL Installation</h2>
+
+<p>&#160;</p>
+
+<p>The Integrated Handler Driver Library (IHDL) is completely installed 
+ during normal installation of the ETS Shell system software. No 
+ other installation is necessary for first time installation.</p>
+
+<p>&#160;</p>
+
+<h3><a name="Individual_Driver_Updates"></a>Individual Driver Updates</h3>
+<p>Most interface functionality of handler/prober drivers is 
+ integrated with the ETS Shell system software, but any specific functionality 
+ for individual handler/prober devices is contained in a Dynamically 
+ Linked Library (DLL) file, which is located in the X:\ets\bin\HDLDrivers 
+ directory (where X: is the drive letter where the ETS Shell system software 
+ is located). These 
+ files may need to be updated from time to time, or a new driver may need 
+ to be added to the directory.</p>
+
+<p>&#160;</p>
+
+<p>You don't need to reinstall the entire ETS Shell system software 
+ to update an individual driver DLL file. Whenever 
+ an updated driver becomes available, or a new driver needs to be added, 
+ a separate installation program is provided to allow installation 
+ of the updated or new driver without having to reinstall the entire ETS Shell 
+ system. </p>
+
+<p>&#160;</p>
+
+<p>To run the IHDL installation program, run the Setup.exe program 
+ and follow the on-screen instructions.</p>
+
+<p>&#160;</p>
+
+<h3><a name="ETSHandler_ini_File_Update"></a>ETSHandler.ini File Update</h3>
+<p>At the end of the IHDL installation process, the ETSHandler.ini file 
+ is updated as well. The 
+ following events occur as a part of this update process:</p>
+
+<ol style="list-style: decimal;"
+	type="1">
+	
+	<li class="numbered">ETSHandler.txt file is copied into the X:\ets\bin\shell 
+ directory.</li>
+	
+	<li class="numbered">If there is no existing ETSHandler.ini file, the 
+ program creates one from the ETSHandler.txt file. If 
+ the ETSHandler.ini already exists in the X:\ets\bin\shell directory before installation, the install script attempts to update the file to the 
+ latest version and creates a backup of the existing file (ETSHandler.bak). The update 
+ process proceeds as follows:</li>
+	
+	<ol style="list-style: lower-alpha;"
+		type="a">
+		
+		<li class="letteredLC">Make a backup copy of the original ETSHandler.ini 
+ file, and name it ETSHandler.bak.</li>
+		
+		<li class="letteredLC">Copy the ETSHandler.txt file to the 
+ X:\ets\bin\shell directory where the original ETSHandler.ini file is located.</li>
+		
+		<li class="letteredLC">Make a list of all sections in the ETSHandler.ini 
+ and ETSHandler.txt files.</li>
+		
+		<li class="letteredLC">Compare the two lists and copy any sections 
+ that are present in the ETSHandler.txt but are not present in the ETSHandler.ini 
+ file, from the ETSHandler.txt file to the ETSHandler.ini file.</li>
+		
+		<li class="letteredLC">Copy any values from the VALID_PROPERTIES 
+ key of the ETSHandler.txt file that are not present in the ETSHandler.ini 
+ file into the appropriate section in the ETSHandler.ini file.</li>
+	</ol>
+</ol>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="handling_equipment_interface.html">Back to Integrated Handling Equipment 
+ Interface (IHD) Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Integrated_Driver_Interface.html">IHD Technical Description</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

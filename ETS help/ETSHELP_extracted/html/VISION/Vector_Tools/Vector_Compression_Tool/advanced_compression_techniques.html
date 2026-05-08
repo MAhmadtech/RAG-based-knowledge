@@ -1,0 +1,265 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Advanced Compression Techniques</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Advanced Compression Techniques</h2>
+
+<p>&#160;</p>
+
+<p>The Vector Compression Tool has some useful features that may 
+ help you to debug and maintain vector sets. This section 
+ provides information on these advanced compression techniques.</p>
+
+<h5>&#160;</h5>
+
+<h5><a href="advanced_compression_techniques.html#Flattening_VectorSets_with_Subroutines">Flattening 
+ (Linearizing) a Vector Set with Subroutines</a></h5>
+
+<h5><a href="advanced_compression_techniques.html#Adding_VectorCounts_to_the_Vector_File">Adding 
+ Vector Counts to the Vector File</a></h5>
+
+<h5><a href="advanced_compression_techniques.html#Checking_the_Generated_Vector_File">Checking 
+ the Generated Vector File</a></h5>
+
+<h5><a href="advanced_compression_techniques.html#Linearizing_Part_of_a_Vector_File">Linearizing 
+ Part of a Vector File</a></h5>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Flattening_VectorSets_with_Subroutines"></a>Flattening (Linearizing) 
+ a Vector Set with Subroutines</h4>
+
+<p>At times, you may want to eliminate subroutines. For example, a vector set executes a subroutine a number of times, and a 
+ failure occurs in the subroutine. It may be difficult to determine 
+ how many times the subroutine was called when that failure occurred. 
+ Or, you may want to change a single vector in a subroutine when the 
+ subroutine is called for the fourth time, to observe how doing so affects 
+ a test. The Compression Tool includes features for fulfilling 
+ such requirements.</p>
+
+<p>&#160;</p>
+
+<p>Use the settings shown in Figure 1 to linearize a vector set that includes 
+ subroutines.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/Vector_Tools/Vector_Compression_Tool/Linearizing_w_Subroutines.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Settings for Linearizing Vector 
+ Sets that Include Subroutines</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">Compressing a 
+ test using the &quot;Single test&quot; setting with no bursts or subroutines 
+ actually expands the test, making easier to analyze. The tool flattens all subroutine calls to a linear or flattened vector set.
+ </p>
+
+<p class="NOTE--Text">NOTE: When using this procedure, leave the 
+ &quot;Replace source sheet after optimization&quot; option <u>unchecked</u> 
+ to leave the original vector file unchanged for future reference.
+ </p>
+
+<p class=BodyText2
+	style="margin-top: 0in;
+			margin-right: .5in;
+			margin-bottom: 2.4pt;
+			margin-left: .75in;">Hint: If the point of interest occurs 
+ before the end of the original test, you can trim the new test down 
+ to isolate the issue.<br />&#160;</p>
+
+<p class=BodyText2
+	style="margin-top: 0in;
+			margin-right: .5in;
+			margin-bottom: 2.4pt;
+			margin-left: .75in;">Hint: Copy the source comments and step 
+ number to facilitate debugging. This information tells you where 
+ in the original test the failure has occurred.</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Adding_VectorCounts_to_the_Vector_File"></a>Adding Vector Counts 
+ to a Vector File</h4>
+
+<p class="Normal-Indent">In certain instances, you may need to know which 
+ vectors are executed at a specific vector count. Run the compression 
+ with the "entire sheet" and "add vector count" options selected to generate 
+ this information. The vector count is appended to the comments. 
+ By turning off subroutine and burst reduction, the original sheet is 
+ not changed other than the addition of the vector count.</p>
+
+<p class="Normal-Indent"
+	style="margin-bottom: .0001pt;">&#160;</p>
+
+<p class="Normal-Indent"
+	style="margin-bottom: .0001pt;">&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Checking_the_Generated_Vector_File"></a>Checking a Generated 
+ Vector File</h4>
+
+<p class="Normal-Indent">If you are concerned about the integrity of a vector 
+ file after compression, run the sheets that have been compressed using 
+ the "Single test" method without bursts or subroutines, and select "Add 
+ vector count." This linearizes the sheet. Compare the 
+ vector count of the last step (i.e. the step with the HALT instruction) 
+ in the compressed and decompressed versions of the file. The count should 
+ be the same.</p>
+
+<p class="Normal-Indent"
+	style="margin-bottom: .0001pt;">&#160;</p>
+
+<p class="Normal-Indent"
+	style="margin-bottom: .0001pt;">&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Linearizing_Part_of_a_Vector_File"></a>Linearizing Part of 
+ a Vector File</h4>
+
+<p class="Normal-Indent">Occasionally, you may only want to linearize (flatten) 
+ a few steps in a test; for example, if a test is failing at 
+ certain point, and that section of test can be isolated or removed. 
+ Use the following procedure to linearize specific steps in a test:</p>
+
+
+<ol>
+<li class="numbered">Add labels to the start and stop steps of the part of the test to be extracted.</li>
+
+<li class="numbered">Run the tool using the "Single test" method without bursts or subroutines, 
+ and save the compressed vectors to a new sheet. Specify the start 
+ and stop range using the labels you just added. For example, if the sheet 
+ name is MYTEST1 and the start and stop labels you just added were mylabel1 
+ and mylabel2, specify the range as follows:</li>
+ </ol>
+
+<p style="text-align: center;"
+	align="center">MYTEST1:mylabel1-mylabel2</p>
+
+<ol start="3">
+
+<li class="numbered">On the original sheet, at the first step of the section where the test was 
+ extracted (in this case, step mylabel1), add a jump instruction pointing 
+ to the new sheet.</li>
+
+<li class="numbered">At then end of the extracted test (in this case, step mylabel2), replace 
+ the HALT instruction with a conditional jump back to the step in the original 
+ file where the test was extracted.</li>
+
+<li class="numbered">Run the test.</li>
+</ol>
+<p class="Normal-Indent">Only steps in the specified range are linearized.
+ </p>
+
+<p style="margin-top: 0in;
+			margin-right: .1in;
+			margin-bottom: .0001pt;
+			margin-left: .5in;">&#160;</p>
+
+<p style="margin-top: 0in;
+			margin-right: .1in;
+			margin-bottom: .0001pt;
+			margin-left: .5in;">&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vector_compression_tool.html">Back 
+ to Vector Compression Tool</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2007B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

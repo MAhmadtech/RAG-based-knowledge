@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>ETS-88 System - Resources</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-ANGE-THI8-8SYSTEMRSRCS" />
+<meta name="Microsoft.Help.F1" content="ETS-88 System Resources" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(stylesheet Link - will need to adjust according to topic location)======================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+</head>
+
+<!--(BODY)=========================================================-->
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<h1>ETS-88&trade; System &#8211; System Resources</h1>
+<ul>
+<li class="basic"><a href="#INTRO">Introduction</a></li>
+<li class="basic">Test Head Resources
+<ul>
+	<li class="level2"><a href="#THROVERVIEW">Overview</a></li>
+    <li class="level2"><a href="#THUSERINT">User Interface</a></li>
+    <li class="level2"><a href="#IMPNOTES">Implementation Notes</a></li>
+    <li class="level2"><a href="#INDIERES">Individual Resources</a></li>
+    </ul>
+    </li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="INTRO" id="INTRO" />Introduction</h2>
+
+<p>This section discusses the ETS-88&trade;'s hardware resources. 
+These resources are described by:</p>
+
+<ol>
+<li class="numbered">Function and features of hardware</li>
+
+<li class="numbered">Interfacing hardware resource with app. board </li>
+
+<li class="numbered">Hardware specifications.</li>
+</ol>
+
+<p style="margin-left: 25px; text-indent: 25px;">Each description includes a
+programmer's block diagram and implementation notes for the practical
+application and use of each resource.&#160; Figures 1 and 2 below show simplified
+block diagrams of the overall ETS-88 tester, to illustrate how all the
+resources are related from a system perspective.</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: Resource availability is dependent on the system
+software.&#160; Refer to each resource's &#34;Software Support&#34; section to
+determine compatibility with your system.&#160; For programming details, see the
+applicable software's help file.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h2><a name="THR" id="THR" />Test&#160;Head Resources</h2>
+
+<h3><a name="THROVERVIEW" id="THROVERVIEW" />Overview</h3>
+
+<p>This section explains the overall configuration of the
+resources available in the ETS-88&trade;.&#160; Each functional block of the system is
+explained individually in subsequent sections.</p>
+<p>&#160;</p>
+<p>The Test&#160;Head Interface Board, commonly known as the THIB, is located
+on the TCB (Testhead Control Board) as opposed to a stand-alone board that is
+found on other ETS systems.&#160; The THIB portion of the TCB is responsible for controlling the activities
+of the entire test&#160;head.&#160; The THIB controls test&#160;head operation, and
+also handles the various test&#160;head interfaces:</p>
+<ul>
+<li class="basic">The Operator Box Interface</li>
+
+<li class="basic">The Handler/Prober Interface</li>
+
+<li class="basic">The IEEE-488
+Interface</li>
+</ul>
+
+<div align="center" style="margin-top: 10px; margin-bottom: 10px;">
+<img src="../../../../Graphics/Drawings/Block_Diagrams/ETS-88/ETS-88_Block_Diagram-Dual_Site.png" alt="dualsite" width="800" height="565"/>
+<p class="CenteredFigureLabel">Figure&#160;1 – Example ETS-88&trade; System Simplified Block Diagram (Dual Test Head 1 Configuration)</p>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../../Graphics/Drawings/Block_Diagrams/ETS-88/ETS-88_Block_Diagram-Quad_Site.png" alt="Dual Test Head 1 and 2 ETS-88 Block Diagram" width="800" height="1111" />
+  <p class="CenteredFigureLabel">Figure&#160;2 – Example ETS-88&trade; System Simplified Block Diagram (Dual Test Head 1 &#38; 2 Configuration) </p>
+</div>
+
+<p>&#160;</p>
+
+<h3><a name="THUSERINT" id="THUSERINT" />User Interface</h3>
+
+<p>A test program for a DUT usually does more than exercise
+the device and determines whether it passes or fails.&#160; Particularly in a
+production environment, the program must also recognize start-of-test signals,
+output an end-of-test signal, and communicate information to an operator,
+automatic handler, or external instrument.&#160; The ETS-88&trade; features several ports
+that facilitate this exchange of information.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">All communication over the system ports is accomplished through calls to ETS-88&trade;
+utilities.&#160; The ports are listed below, accompanied by the names of the
+applicable utilities:</p>
+
+<ul>
+<li class="basic">Operator Box - <a href="../../Functions/Test_Control_Functions/onsot.html"><span class="CourierSpan">onsot()</span></a>, <a href="../../Utilities/Binning_Utilities/bin.html"><span class="CourierSpan">bin()</span></a>, <a href="../../Utilities/Binning_Utilities/lbin.html"><span class="CourierSpan">lbin()</span></a>, <a href="../../Utilities/Binning_Utilities/aux_util.html"><span class="CourierSpan">aux()</span></a></li>
+<li class="basic">MS
+Handler Port – <a href="../../Utilities/Binning_Utilities/mshsotset.html"><span class="CourierSpan">mshsotset()</span></a>, <a href="../../Utilities/Binning_Utilities/mshhandler.html"><span class="CourierSpan">mshhandler()</span></a>,
+<a href="../../Utilities/Binning_Utilities/mshinit.html"><span class="CourierSpan">mshinit()</span></a>, <a href="../../Utilities/Binning_Utilities/bin.html"><span class="CourierSpan">bin()</span></a>, <a href="../../Utilities/Binning_Utilities/lbin.html"><span class="CourierSpan">lbin()</span></a></li>
+
+<li class="basic">GPIB
+Port – <a href="../../Utilities/GPIB_Utilities/gpib.html"><span class="CourierSpan">gpib()</span></a></li>
+</ul>
+
+<p style="margin-left: 25px; text-indent: 25px;">See <a href="AppdxA-ConnsAndPinouts.html">Appendix A</a> for cable pinout diagrams.</p>
+
+<p>&#160;</p>
+
+<h3><a name="IMPNOTES" id="IMPNOTES" />Implementation Notes</h3>
+
+<p>A typical test program waits for a start signal to
+determine when to begin the next test.&#160; Three sources can start a test:</p>
+
+<ul>
+<li class="basic">The
+&#34;Start Test&#34; switch on the Operator Box
+</li>
+<li class="basic">The
+handler test control line on the MS Handler port</li>
+
+<li class="basic">The
+console keyboard</li>
+</ul>
+
+<p style="margin-left: 25px; text-indent: 25px;">The auxiliary switches on the operator box can be
+used to control the mode of a test program.&#160; For example, an auxiliary switch
+could be used to switch between &#34;stop on fail&#34; and &#34;continue
+after fail&#34; operation.</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p><a name="INDIERES" id="INDIERES" />Refer to the following topics for information on the individual ETS-88 resources:</p>
+
+<ul>
+<li class="basic"><a href="../../Resources/APU-12.html">APU-12 (Analog Pin Unit, 12 Channel)</a></li>
+<li class="basic"><a href="../../Resources/DPU-16.html">DPU-16, DPU-16/8M (Digital Pin Unit, 16 Channel)</a></li>
+<li class="basic"><a href="../../Resources/HPU-25_100.html">HPU-25/100 (High Power Unit)</a></li>
+<li class="basic"><a href="../../Resources/LCR_Meter.html">LCR Meter, 20 Hz to 2 MHz</a></li>
+<li class="basic"><a href="../../Resources/QMS.html">QMS / QMS-T (Quad Measurement System)</a></li>
+<li class="basic"><a href="../../Resources/QTMU.html">QTMU (Quad Time Measurement Unit)</a></li>
+<li class="basic"><a href="../../Resources/SPECII.html">SPECII (Smart Power Expansion Chassis II)</a></li>
+<li class="basic"><a href="../../Resources/SPU-100.html">SPU-100 (Smart Pin Unit 100 V / 2 A)</a></li>
+<li class="basic"><a href="../../Resources/SPU-112.html">SPU-112 (Smart Pin Unit 100 V / 12 A)</a></li>
+<li class="basic"><a href="../../Resources/SPU-500.html">SPU-500 (Smart Pin Unit 500 V / 50 mA)</a></li>
+<li class="basic"><a href="../../Resources/TCB.html">TCB (Test Head Control Board)</a></li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="ETS-88_System.html">Back to the ETS-88 System Overview</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

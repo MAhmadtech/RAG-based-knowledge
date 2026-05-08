@@ -1,0 +1,44 @@
+Nested Loop Test Specification
+
+Test Method: Advanced Nested Loop Testing
+
+Objective: Perform comprehensive testing using nested loops with multiple conditions and measurements.
+
+Test Requirements:
+1. Outer loop: Test temperatures from -40°C to 125°C in 5°C steps
+2. Inner loop: For each temperature, test voltages from 0V to 5V in 0.5V steps
+3. Inner-most loop: For each voltage, test frequencies from 1kHz to 100kHz in 10kHz steps
+4. Measure response parameters at each combination
+5. Log results in 3D matrix format
+6. Generate pass/fail map for all conditions
+
+Test Conditions:
+- Temperature range: -40°C to 125°C
+- Voltage range: 0V to 5V
+- Frequency range: 1kHz to 100kHz
+- Total test points: 34 × 11 × 10 = 3740 combinations
+- Test time per point: 10ms
+- Total test time: ~37 seconds
+
+Resources Required:
+- TEMP_APU_GP for temperature control
+- VOLT_APU_GP for voltage forcing
+- FREQ_APU_GP for frequency generation
+- MEAS_APU_GP for response measurement
+
+Loop Structure:
+- Loop through temperatures (outer loop)
+  - Loop through voltages (middle loop)
+    - Loop through frequencies (inner loop)
+      - Apply test conditions
+      - Measure response
+      - Log results
+      - Check pass/fail criteria
+
+Expected Output:
+- Separate function for this test method
+- Triple nested loop implementation
+- 3D result matrix logging
+- Pass/fail map generation
+- Progress tracking during test
+- Error handling for each loop level

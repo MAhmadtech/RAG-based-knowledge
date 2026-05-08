@@ -1,0 +1,3276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 45K: MV/MI with PGA (Effective Range Changing)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h4>Test 45K: MV/MI with PGA (Effective Range Changing)</h4>
+
+<p>&#160;</p>
+
+<p>First, this test uses VI FV mode to force and measure voltages using 
+ the 10X and 100X gain settings on the measurement PGA.&#160; </p>
+
+<p>&#160;</p>
+
+<p>If the HPU is on the bench or in a tester without a diagnostic board, 
+ the test then forces voltages across the onboard 51&#160;k&#937;, 
+ 1&#160;M&#937;, and 100&#160;&#937; loads, and measures current 
+ using the 10X and 100X gains.&#160; </p>
+
+<p>&#160;</p>
+
+<p>If a diagnostic board is present, the test then checks each current 
+ range by forcing various voltages across different loads on the diagnostic 
+ DUT board, and measuring the resultant currents using the 10X and 100X 
+ PGA gains.</p>
+
+<p>&#160;</p>
+
+<p>The tables below show the ranges checked by this test:</p>
+
+<p>&#160;</p>
+
+<h4>Measure Gain</h4>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 3px;
+				border-right-width: 3px;
+				border-top-width: 3px;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				border-spacing: 0px;
+                width: 350px;"
+                width="350"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-width: 2px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+    bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableHeadLeftProto">Set<br />
+  Range</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">1X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">10X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">100X</p></td></tr>
+
+<tr valign="top">
+
+<td rowspan="1"
+	colspan="3"
+	style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-width: 2px;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableHeadProto">Effective Range</p></td>
+
+</tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;V</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">75&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">75&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">7.5&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">750&#160;mV</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">30&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">30&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">3&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">300&#160;mV</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10vV</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;V</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mV</p></td></tr>
+</table>
+
+<p style="text-autospace: none;">&#160;</p>
+
+<h4>100V Range</h4>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 3px;
+				border-right-width: 3px;
+				border-top-width: 3px;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				border-spacing: 0px;
+                width: 350px;"
+                width="350"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-width: 2px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableHeadLeftProto">Current 
+ <br />
+Range</p></td>
+<td colspan="3"
+	rowspan="1"
+	style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">Measure Gain</p></td>
+
+</tr>
+
+<tr valign="top">
+
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">1X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">10X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">100X</p></td></tr>
+
+<tr valign="top">
+
+<td rowspan="1"
+	colspan="3"
+	style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-width: 2px;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableHeadProto">Effective Range</p></td>
+
+</tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">500&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">500&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">50&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">5&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;nA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;nA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;nA</p></td></tr>
+</table>
+
+<p style="text-autospace: none;">&#160;</p>
+
+<h4>75V Range</h4>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 3px;
+				border-right-width: 3px;
+				border-top-width: 3px;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				border-spacing: 0px;
+                width: 350px;"
+                width="350"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-width: 2px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableHeadLeftProto">Current 
+ <br />
+Range</p></td>
+<td colspan="3"
+	rowspan="1"
+	style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">Measure Gain</p></td>
+
+</tr>
+
+<tr valign="top">
+
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">1X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">10X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">100X</p></td></tr>
+
+<tr valign="top">
+
+<td rowspan="1"
+	colspan="3"
+	style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-width: 2px;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableHeadProto">Effective Range</p></td>
+
+</tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">4&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">4&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">400&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">40&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;nA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;nA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;nA</p></td></tr>
+</table>
+
+<p style="text-autospace: none;">&#160;</p>
+
+<h4>30V Range</h4>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 3px;
+				border-right-width: 3px;
+				border-top-width: 3px;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				border-spacing: 0px;
+                width: 350px;"
+                width="350"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-width: 2px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableHeadLeftProto">Current 
+ <br />
+Range</p></td>
+<td colspan="3"
+	rowspan="1"
+	style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">Measure Gain</p></td>
+
+</tr>
+
+<tr valign="top">
+
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">1X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">10X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">100X</p></td></tr>
+
+<tr valign="top">
+
+<td rowspan="1"
+	colspan="3"
+	style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-width: 2px;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableHeadProto">Effective Range</p></td>
+
+</tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">4&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">4&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">400&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">40&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;nA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;nA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;nA</p></td></tr>
+</table>
+
+<p style="text-autospace: none;">&#160;</p>
+
+<h4>10V Range</h4>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-top-style: Solid;
+				border-right-style: Solid;
+				border-bottom-style: Solid;
+				border-left-width: 3px;
+				border-right-width: 3px;
+				border-top-width: 3px;
+				border-bottom-width: 3px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				border-spacing: 0px;
+                width: 350px;"
+                width="350"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+<col style="width: 25%;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="3"
+	style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-width: 2px;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-bottom-style: Solid;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+	width="25%"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableHeadLeftProto">Current 
+ <br />
+Range</p></td>
+<td colspan="3"
+	rowspan="1"
+	style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">Measure Gain</p></td>
+
+</tr>
+
+<tr valign="top">
+
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">1X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">10X</p></td>
+<td style="x-cell-content-align: center;
+			background-color: #d3d6c6;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+            width: 25%;"
+	width="25%"
+	bgcolor="#D3D6C6"
+	valign="middle">
+<p class="TableHeadProto">100X</p></td></tr>
+
+<tr valign="top">
+
+<td rowspan="1"
+	colspan="3"
+	style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-width: 2px;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableHeadProto">Effective Range</p></td>
+
+</tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">100&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">10&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">1&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">100&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">4&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">4&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">400&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">40&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">2&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">200&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;mA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">20&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">2&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;mA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">200&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;&#181;A</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">20&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;nA</p></td></tr>
+
+<tr valign="top">
+<td style="x-cell-content-align: center;
+			background-color: #c0c0c0;
+			border-left-style: solid;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-width: 2px;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	bgcolor="#C0C0C0"
+	valign="middle">
+<p class="TableTextProto">2&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">2&#160;&#181;A</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">200&#160;nA</p></td>
+<td style="x-cell-content-align: center;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="middle">
+<p class="TableTextProto">20&#160;nA</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_45_-_high_power_unit_hpu-25_100.html">Back to Test 45 &#8211; High Power Unit (HPU-25/100)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_45L_ICLAMP.html">Test 45L: ICLAMP</a></p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.0</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

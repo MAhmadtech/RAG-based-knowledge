@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>boardpoweron( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="boardpoweron" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="boardpoweron"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">boardpoweron</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0" style="width: 535px;" width="535">
+<col width="25%" />
+<col width="75%" />
+
+<tr>
+<td style="width: 25%;"
+	width="25%">
+<p class="TableCode">int</p></td>
+<td style="width: 75%;"
+	width="75%">
+<p class="TableCode"><span class="CodePink">boardpoweron</span>(), boardResourceType, BoardNum, return;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">return = <span class="CodePink">boardpoweron</span>(boardResourceType, boardNum);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">boardResourceType</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A valid board type from enum &quot;board_power_on_e&quot; (\ets\inc\cdef500d.h).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p>&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;Example: BOARDPOWERON_DUT</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">BoardNum</p></td>
+<td colspan="2"
+	rowspan="1"><p class="TableTextProto">Number of the board to check power.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid value is BOARDPOWERON_DUT = 0.</p></td></tr>
+
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="5%" />
+<col width="75%" />
+
+<tr>
+<td style="width: 20%;"
+	width="20%">
+<p class="TableTextRightProto">TRUE (1)</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">=</p></td>
+<td style="width: 75%;"
+	width="75%">
+<p class="TableTextProto">Power is ON.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">FALSE (0)</p></td>
+<td>
+<p class="TableTextCenterProto">=</p></td>
+<td>
+<p class="TableTextProto">Power is OFF.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">FAILURE (-1)</p></td>
+<td>
+<p class="TableTextCenterProto">=</p></td>
+<td>
+<p class="TableTextProto">An error was detected.</p></td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">//boardpoweron() typically resides in OnSot()</p>
+<p class="CodeBlack"> <span class="CodeBlue">int</span> isDutPowerON;<br />
+isDutPowerON = <span class="CodePink">boardpoweron</span>(BOARDPOWERON_DUT, 0)<br />
+<br />
+<span class="CodeBlue">if</span>(isDutPowerON == TRUE)<br />
+{</p>
+<p class="Code25pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">&quot;DUT power is on.&quot;</span>);</p>
+ <p class="CodeBlack">}<br />
+<span class="CodeBlue">else if</span> (isDutPowerON == FALSE)<br />
+{</p>
+<p class="Code25pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">&quot;DUT power is off.&quot;</span>);</p>
+ <p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">else</span><br />
+{</p>
+<p class="Code25pxIndent"><span class="CodePink">etsprintf</span>(<span class="CodeBrick">&quot;FAILURE: There is a problem.&quot;</span>);</p>
+ <p class="CodeBlack">}<br /></p>
+
+
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2014A</p>
+
+<p>&#160;</p>
+
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility checks if the specified board is currently powered ON. This is a real time check with no history information.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan"><span class="CodePink">boardpoweron</span>()</span> is not supported on ETS-500 and ETS-564 test systems. This utility returns a FAILURE status and a fatal error on those testers.</p>
+
+<p>&#160;</p>
+
+<p><strong>NOTE: An invalid <span class="CourierSpan">BoardNum</span> or <span class="CourierSpan">boardResourseType</span> value returns a fatal error.</strong></p>
+
+<p>&#160;</p>
+
+<div align="center">
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 400px;" width="400">
+<col width="25%" />
+<col width="75%" />
+<tr>
+<th	style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;" width="25%">
+<p class="TableHeadProto">Error Code #</p></th>
+<th	style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #003366;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 75%;" width="75%">
+  <p class="TableHeadProto">Description</p></th>
+</tr>
+
+<tr valign="top">
+   <td class="basicell"><p class="TableTextCenterProto">2076</p> </td>
+   <td class="basicell"><p class="SmallTableTextProto">The requested board number is invalid.</p></td>
+  </tr>
+ <tr valign="top">
+   <td class="basicell"><p class="TableTextCenterProto">2077</p> </td>
+   <td class="basicell"><p class="SmallTableTextProto">The requested board type is invalid.</p></td>
+  </tr>
+<tr valign="top">
+   <td class="basicell"><p class="TableTextCenterProto">2078</p> </td>
+   <td class="basicell"><p class="SmallTableTextProto">Command is not supported in this configuration.</p></td>
+  </tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<p>See <span class="CourierSpan"><a href="onerr.html">onerr()</a></span> for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Miscellaneous_utilities.html">Back to Miscellaneous Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.1 [EV 2014A]</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

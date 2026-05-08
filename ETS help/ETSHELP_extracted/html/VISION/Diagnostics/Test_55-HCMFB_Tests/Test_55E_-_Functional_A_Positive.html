@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 55E: Functional A Positive</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+<body lang="EN-US">
+
+<h2>Test 55E: Functional A Positive</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+  <li class="basic">PCIB</li>
+  <li class="basic">THIB</li>
+  <li class="basic">ISO-COMM</li>
+  <li class="basic">HCMFB Diagnostic Board</li>
+  <li class="basic">One SPU-100 in the standard floating resource cage</li>
+</ul>
+
+<p>&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+  <li class="basic">Run at all levels</li>
+</ul>
+
+<p>The high side of the first SPU channel is connected to the force input of the mux-under-test, while the high side of second SPU channel is connected to the sense input. The low sides of both SPUs are connected to ground. The force and sense switches are connected in series with a 2K precision resistor between the high side of the SPU and ground.</p>
+<p>&#160;</p>
+<p>The first SPU channel forces 5V using the 1&#160;A range for the force switches. The second SPU channel forces 4V using the 1A range for the sense switches. The ACP pattern "Patt_FuncA" runs and the resulting currents on each SPU are digitized.</p>
+<p>&#160;</p>
+<p>The first step of the pattern has all switches turned off. The current is expected to be 0&#160;mA.</p>
+<p>&#160;</p>
+<p>In the second step, all switches are turned on. The current is expected to increase to 10&#160;mA on the force input and 8&#160;mA on the sense input.</p>
+<p>&#160;</p>
+<p>The test verifies that a transition occurs on the force side of the mux-under-test from 0&#160;mA through 1.25&#160;mA, 3.75&#160;mA, 6.25&#160;mA, and 8.75&#160;mA.</p>
+<p>&#160;</p>
+<p>On the sense side, the test verifies that a transition occurs from 0&#160;mA through 1&#160;mA, 3&#160;mA, 5&#160;mA, and 7&#160;mA.</p>
+<p>&#160;</p>
+<p></p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_55_-_High_Current_Mux_Family_Board_HCMFB.html">Back 
+to Test 55 &#8211; High Current Mux Family Board (HCMFB) Diagnostic Tests</a></p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_55F_-_Functional_A_Negative.html">Test 55F &#8211; Functional A Negative</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+<p class="SectionRevisionNumber">1.0 [2008B]</p>
+
+<p>&#160;</p>
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

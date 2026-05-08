@@ -1,0 +1,977 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>sp112awgloader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sp112awgloader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sp112awgloader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sp112awgloader</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">sp112awgloader</span>(), status;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">pos, mode, vrange, irange, size;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">*name;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">*pattern;</p></td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><font style="color: #808080;">status</font> = <span class="CodePink">sp112awgloader</span>(pos, 
+ name, mode, vrange, irange, pattern, size);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pos:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The SPU-112 channel to set.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 63 for all testers except the ETS-600 
+ where the valid range is 0 &#8211; 255.<br />
+If grouping is used, <span class="CourierSpan">'pos' </span>(which becomes 
+ a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">name<span>:</span></p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The name of the pattern. This 
+ is the name that needs to be supplied to <span class="CourierSpan">sp112awgselect()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">NULLPTR is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">mode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The mode in which to load the SPU-112's pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 325px;
+				float: alignleft;
+				margin-left: 25px;"
+		cellspacing="0"
+		width="325">
+<col />
+<col />
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;">
+<p class="TableTextProto">SP_CLEAR = -1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">SP_DRV_16BIT = 6</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;">
+<p class="TableTextProto">SP_DRV_18BIT = 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">SP_FV = 1</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">SP_FI = 2</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">SP_FORCE_AUDIO = 10</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">SP_FV_HC = 14</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">SP_FI_HC = 15</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">vrange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The voltage range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid <span class="CourierSpan">'vrange'</span>s are:<span 
+ style="font-weight: bold;"><br />
+For Driver modes &#8211;</span></p>
+<p class="TableText25pxIndentProto">SP_30V=1<br />
+SP_10V=2.<br />&#160;</p>
+<p class="TableTextProto"><span style="font-weight: bold;">For V/I modes &#8211;</span></p>
+<p class="TableText25pxIndentProto">SP_100V=0, <br />
+SP_30V=1 <br />
+SP_10V=2.<br />&#160;</p>
+<p class="TableTextProto"><span style="font-weight: bold;">For SP_FORCE_AUDIO 
+ mode &#8211;</span></p>
+<p class="TableText25pxIndentProto">SP_10V=2 <br />
+SP_1V=3.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">irange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The current range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid ranges are:<span style="font-weight: bold;"><br />
+For the 100 Volt Range</span> &#8211;</p>
+<p class="TableText25pxIndentProto">SP_500MA = 7,<br />
+SP_100MA = 9,<br />
+SP_10MA = 1,<br />
+SP_1MA = 2,<br />
+SP_100UA = 3, <br />
+SP_10UA = 4,<br />
+SP_1UA = 15.<br />&#160;</p>
+<p class="TableTextProto"><span style="font-weight: bold;">For the 30 Volt Range</span> 
+ &#8211;</p>
+<p class="TableText25pxIndentProto">SP_12A = 16,<br />
+SP_1A = 6,<br />
+SP_100MA = 9,<br />
+SP_10MA = 1,<br />
+SP_1MA = 2,<br />
+SP_100UA = 3,<br />
+SP_10UA = 4,<br />
+SP_1UA = 15.<br />&#160;</p>
+<p class="TableTextProto"><span style="font-weight: bold;">For the 10 Volt Range</span> 
+ &#8211;</p>
+<p class="TableText25pxIndentProto">SP_12A = 16,<br />
+SP_2A = 5, <br />
+SP_200MA = 8,<br />
+SP_20MA = 10,<br />
+SP_2MA = 11,<br />
+SP_200UA = 12,<br />
+SP_20UA = 13,<br />
+SP_2UA = 14.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">pattern:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">A pointer to an array of doubles that contains the 
+ pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>These values are in volts or milliamps.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">size:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of elements in the pattern array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p>Valid range is 0 to 65536.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p>status:</p>
+
+<p class="Normal-Indent">0 = success, non-zero (fatal error number) = error.</p>
+
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"
+												class="style1">onerr()</a> 
+ description for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLE:</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 1.80pt;
+				margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">double</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> vsin_pattern[<span class="CodeRed">500</span>];</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">double</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> vpulse[<span class="CodeRed">150</span>];</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">BOOL 
+ CUserApp::<span class="CodePink">UserInit</span>( <span class="CodeBlue">void</span> 
+ )</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Fill in arrays</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ vsin_pattern[] = ;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ vpulse[] = ;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Load the AWG patterns in the arrays into 
+ SPU-112 at Pos 0.</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgloader</span>(<span class="CodeRed">0</span>, 
+ <span style="color: #000080;">&quot;VSIN&quot;</span>, SP_FV, SP_10V, 
+ SP_2MA, &amp;vsin_pattern, <span class="CodeRed">500</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgloader</span>(<span class="CodeRed">0</span>, 
+ <span style="color: #000080;">&quot;VPULSE&quot;</span>, SP_FV, SP_10V, 
+ SP_2MA, &amp;vpulse, <span class="CodeRed">150</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ .&#160;.</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">return</span> TRUE;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">int</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> UserTest1(<span class="CodeBlue">void</span>)</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Set the SPU-112 at Pos 0, select the 
+ previously loaded AWG pattern, and</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// run the master clock</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112set</span>(<span class="CodeRed">0</span>, 
+ SP_FVAWG, <span class="CodeRed">0.0</span>, SP_10V, SP_2MA);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgselect</span>(<span class="CodeRed">0</span>, 
+ <span style="color: #000080;">&quot;VSIN&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstop</span>();</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgselect</span>(<span class="CodeRed">0</span>, 
+ <span style="color: #000080;">&quot;VPULSE&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstop</span>();</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">return</span> SUCCESS;</span></p>
+<p class="CodeBlack"><span style="line-height: 115%;
+										font-family: 'Courier New';
+										font-size: 9.0pt;">}</span></p>
+<p class="CodeBlack">&#160;</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 1.80pt;
+				margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #008000;">// SPU-112 
+ Resources at positions 10 and 20 were grouped in UserInit using </span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #008000;">// the 
+ define GP_VIN=256 and the groupset() utility.</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">double</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> vsin_pattern[<span class="CodeRed">500</span>];</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">double</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> vpulse[<span class="CodeRed">150</span>];</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">BOOL 
+ CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Fill in arrays</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ vsin_pattern[] = ;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ vpulse[] = ;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Load the AWG patterns into the SPU-112s 
+ in group GP_VIN.</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgloader</span>(GP_VIN, <span style="color: #000080;">&quot;VSIN&quot;</span>, 
+ SP_FV, SP_10V, SP_2MA, &amp;vsin_pattern, <span class="CodeRed">500</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgloader</span>(GP_VIN, <span style="color: #000080;">&quot;VPULSE&quot;</span>, 
+ SP_FV, SP_10V, SP_2MA, &amp;vpulse, <span class="CodeRed">150</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ .&#160;.</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ </span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">return</span> TRUE;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">int</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> UserTest1(<span class="CodeBlue">void</span>)</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112set</span>(GP_VIN, SP_FVAWG, <span class="CodeRed">0.0</span>, SP_10V, SP_2MA);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgselect</span>(GP_VIN, <span style="color: #000080;">&quot;VSIN&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstop</span>();</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112awgselect</span>(GP_VIN, <span style="color: #000080;">&quot;VPULSE&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstop</span>();</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">return</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> SUCCESS;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"><span style="line-height: 115%;
+										font-family: 'Courier New';
+										font-size: 9.0pt;">}</span></p>
+<p class="CodeComment">&#160;</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p class="NOTE--Text">NOTE: This utility can be used with the AWG Editor 
+ tool, which is available in the 4.03a release. The 
+ AWG Editor can be invoked from the ACE dialog window for this utility.</p>
+
+<p>This utility loads multiple patterns into the AWG of the specified SPU-112 
+ with a 64K memory limit. If 
+ the <span class="CourierSpan">'pos'</span> parameter is -1, then all SPU-112s 
+ are programmed. If 
+ a group <span class="CourierSpan">'pos'</span> is used, all valid resources 
+ in the group are programmed. Values in the <span class="CourierSpan">'pattern'</span> array are range 
+ checked with any values in the pattern outside of the allowed range returning 
+ a utility error.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">'name'</span> parameter is a character string 
+ used to identify each pattern. The 
+ utility <span class="CourierSpan">sp112awgselect()</span> is used to select 
+ which pattern runs during the next <span class="CourierSpan">mclkstart()</span>. A call 
+ to <span class="CourierSpan">sp112set()</span> is still needed to actually 
+ program the SPU-112 forcing condition since <span class="CourierSpan">sp112awgloader()</span> 
+ and <span class="CourierSpan">sp112awgselect()</span> only load the AWG 
+ and select which pattern to run. If 
+ the SPU-112 is not in the correct forcing mode for the AWG pattern selected, 
+ <span class="CourierSpan">mclkstart()</span> returns a utility error.</p>
+
+<p>&#160;</p>
+
+<p>You can load a pattern from a work&#160;area that 
+ has been created by the <span class="CourierSpan">namearray()</span> utility. To do this, 
+ specify the <span class="CourierSpan">'pattern'</span> parameter 
+ as a NULLPTR. The <span class="CourierSpan">'name'</span> parameter 
+ should be the same name as the work&#160;area name. The 
+ <span class="CourierSpan">'size'</span> parameter specifies how many 
+ points to take from the work area. The 
+ values taken from the work area are loaded as voltage or current 
+ as specified by <span class="CourierSpan">'mode'</span>. Note that only work areas in the host computer 
+ memory can be loaded as AWG patterns. Work 
+ areas in DSP memory, such as a work area in a QMS, cannot 
+ be loaded as AWG patterns.</p>
+
+<p>&#160;</p>
+
+<p>To clear all patterns loaded into a SPU-112's AWG, call <span class="CourierSpan">sp112awgloader()</span> with the SP_CLEAR define 
+ specified for <span class="CourierSpan">'mode'</span>. All 
+ other parameters are ignored and other pointers can be specified 
+ as NULLPTR. Clearing 
+ individual AWG patterns is not supported.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<p class="NOTE--Text">1.) Make sure that the <span class="CourierSpan">'pattern'</span> 
+ array is <span class="CourierSpan">'size'</span> elements long.<br />
+2.) Be careful when setting the filters with <span class="CourierSpan">sp112filter()</span> 
+ when digitizing!<br />
+3.) The AWG can run up to 25 Msps in 16-Bit Driver mode.<br />
+4.) The AWG can run from 1&#160;Hz to 600&#160;kHz in Audio Force mode.<br />
+5.) The AWG can run from 1&#160;Hz to 400&#160;kHz in all modes.<br />
+6.) The FV_HC and FI_HC '<span class="CourierSpan">mode</span>'s are intended 
+ for pulsed operation only.</p>
+
+<p>&#160;</p>
+<p>For additional SPU-112 programming rules and recommendations, see the <a href="../../Resources/SPU_Best_Practices.html">SPU Best Practices</a>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Smart_Pin_Unit_100V_12A_SPU-112_Utilities.html">Back 
+ to Smart Pin Unit 100 V/12 A (SPU-112) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">1.2 [EV 2015A-IR1]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

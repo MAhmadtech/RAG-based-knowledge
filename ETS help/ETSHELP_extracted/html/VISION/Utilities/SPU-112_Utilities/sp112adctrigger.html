@@ -1,0 +1,1095 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>sp112adctrigger( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sp112adctrigger" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sp112adctrigger"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sp112adctrigger</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">sp112adctrigger</span>(), status;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">pos, trigger_mode, trigger_source, holdoffsamplecnt, 
+ pretriggersamplecnt, posttriggersamplecnt;</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">double</p></td>
+<td>
+<p class="TableCode">triggerlevel;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = 
+ <span class="CodePink">sp112adctrigger</span>( pos, triggermode, triggersource, 
+ triggerlevel, holdoffsamplecnt, pretriggersamplecnt, posttriggersamplecnt 
+ );</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pos:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The SPU-112 to set for trigger.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 63 for all testers except the ETS-600 
+ where the valid range is 0 &#8211; 255.&#160;&#160;<br />
+If grouping is used, <span class="CourierSpan">'pos' </span>(which becomes 
+ a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">triggermode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The trigger mode to set up.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are:</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="x-cell-content-align: Center;
+				width: 350px;
+				margin-left: 25px;
+				float: alignleft;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="350">
+<col style="width: 175px;" />
+<col style="width: 175px;" />
+
+<tr valign="middle">
+<td style="width: 175px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="175">
+<p class="TableTextProto">SP_NO_TRIGGER = -1</p></td>
+<td style="width: 175px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">SP_NEG_LEVEL = 0</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="175">
+<p class="TableTextProto">SP_POS_LEVEL = 1</p></td>
+<td style="width: 175px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">SP_NEG_EDGE = 2</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 175px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="175">
+<p class="TableTextProto">SP_POS_EDGE = 3</p></td>
+<td style="width: 175px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="175">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">triggersource:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The source of the trigger.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are:<br />
+SP_VOLTAGE_TRIGGER = 0 or SP_CURRENT_TRIGGER = 1.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">triggerlevel:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The voltage or current level needed to trigger the 
+ Voltage or Current Digitizer.&#160;&#160;<br />
+This value must be within the voltage or current range determined by <span class="CourierSpan">sp112set()</span> and <span class="CourierSpan">sp112adcmode()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Voltage values are in volts while current values are 
+ in milliamps.&#160;&#160;<br />
+USE_ACCUM is acceptable if a different trigger level is required for each 
+ member in a group.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">holdoffsamplecnt:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of samples to hold off before digitizing.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are: 0 &#8211; 65535.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">pretriggersamplecnt:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of samples to be acquired before the actual 
+ trigger point.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are: 0 &#8211; 4096.<span class="CourierSpan"><br />
+'pretriggersamplecnt'</span> + <span class="CourierSpan">'posttriggersamplecnt'</span> 
+ must be less than 4096.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">posttriggersamplecnt:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of samples to be acquired after the actual 
+ trigger point.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are: 0 &#8211; 4096.<span class="CourierSpan"><br />
+'pretriggersamplecnt'</span> + <span class="CourierSpan">'posttriggersamplecnt'</span> 
+ must be less than 4096.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p>status:</p>
+
+<p class="Normal-Indent">0 = success, non-zero (fatal error number) = error.</p>
+
+<p class="Normal-Indent">Please refer to the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> 
+ description for a list of error codes and their meanings.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE <span style="font-size: 10pt; font-weight: normal;">(Comments 
+ precede the lines they describe, or represent areas for user entry)</span>:</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+<col />
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;"
+	valign="top">
+<p class="CodeComment">// Use the SPU-112 at ISO-COMM position 26 to trigger 
+ when<br />
+// its input signal goes from below 5.0&#160;V to above 5.0&#160;V ( Level 
+ Trigger ).<br />
+// Hold-off (delay the trigger) for 100 points then capture 10 points<br />
+// in front of the trigger point and 20 points after it.<br />
+// Get the digitized voltage waveform into ETS workspaces.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">#define</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> PIN0&#160;26</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">int</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> trig_stat;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkset</span> ( <span class="CodeRed">10.0</span> 
+ );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkmode</span> ( MCLK_CH0, MCLK_CLOCK, 
+ <span class="CodeRed">100</span>, <span class="CodeRed">0</span> 
+ );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkchannel</span>( MCLK_CH0, <span style="color: #000080;">&quot;sp112_26&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclksequence</span> ( MCLK_CH0, <span style="color: #000080;">&quot;CLEAR, 
+ 1000 ON&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112set</span>( PIN0, SP_FV, <span class="CodeRed">0.0</span>, 
+ SP_30V, SP_10MA );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112adcmode</span>( PIN0, SP_MV_1X, SP_MI_1X, 
+ <span class="CodeRed">1</span> );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">sp112adctrigger</span> ( PIN0, SP_POS_LEVEL, 
+ SP_VOLTAGE_TRIGGER, <span class="CodeRed">5.0</span>, <span class="CodeRed">100</span>, 
+ <span class="CodeRed">10</span>, <span class="CodeRed">20</span> 
+ )</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstart</span>( <span class="CodeRed">0</span>, 
+ <span class="CodeRed">0</span> );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">mclkstop</span> ( );</span><br />&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Check the status of the triggered event</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ trig_stat = <span class="CodePink">sp112adctriggerstat</span>( 
+ PIN0 );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">if</span> ( trig_stat == SP_POST_TRIGGER_TC 
+ )</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ {</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Expected triggered but PostSample Terminal 
+ Count error</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ }</span><br />
+&#160; </p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">else</span> <span class="CodeBlue">if</span> 
+ ( trig_stat == SP_PRE_TRIGGER_TC )</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ {</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// No trigger, no Pre Sample Terminal Count</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ }</span><br />&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">else</span> <span class="CodeBlue">if</span> 
+ ( trig_stat == SP_HOLD_OFF_TC )</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ {</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// No trigger, no Hold off Terminal Count</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ }</span><br />&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeBlue">else</span> <span class="CodeBlue">if</span> 
+ ( trig_stat == SP_NOT_TRIGGERED )</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ {</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// No trigger...</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ }</span><br />&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ else&#160;<span class="CodeGreen">// Triggered and 'trig_stat' number 
+ of data points are available</span></span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ {</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">blockread</span> ( PIN0, trig_stat );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">namearray</span>( <span style="color: #000080;">&quot;Vadc&quot;</span>, 
+ NAMEARRAY_sp112_VADC, PIN0, <span class="CodeRed">1</span> );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ ......</span></p>
+<p class="CodeBlack"><span style="line-height: 115%;
+										font-family: 'Courier New';
+										font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ }</span></p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+<col />
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;"
+	valign="top">
+<p class="CodeComment">// SPU-112 Resources at positions 10 and 20 were 
+ grouped in UserInit using<br />
+// the define GP_VIN=256 and the groupset() utility.<br />
+// Set the grouped SPU-112s (GP_VIN) to trigger when their input signal<br />
+// goes from below 5.0&#160;V to above 5.0&#160;V ( Level Trigger ).<br />
+// Hold-off ( delay the trigger ) for 100 points then capture 10 points<br />
+// in front of the trigger point and 20 points after it.<br />
+// Get their digitized voltage waveforms into ETS workspaces.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">int</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> trig_stat;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">int</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> site = MS_SITE1;</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #008000;">// List 
+ of SPUs per site, these SPUs were grouped in UserInit</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">int</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> Inst_to_setup [NUM_SITES] 
+ = { <span class="CodeRed">10</span>, <span class="CodeRed">20</span> 
+ };</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;</p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">mclkset</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> ( <span class="CodeRed">10.0</span> 
+ );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">mclkmode</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> ( MCLK_CH0, MCLK_CLOCK, 
+ <span class="CodeRed">100</span>, <span class="CodeRed">0</span> 
+ );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">mclkchannel</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;">( MCLK_CH0, <span 
+ style="color: #000080;">&quot;GROUP256&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">mclksequence</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> ( MCLK_CH0, <span 
+ style="color: #000080;">&quot;CLEAR, 1000 ON&quot;</span>);</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">sp112set</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;">( GP_VIN, SP_FV, 
+ <span class="CodeRed">0.0</span>, SP_30V, SP_10MA );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">sp112adcmode</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;">( GP_VIN, SP_MV_1X, 
+ SP_MI_1X, <span class="CodeRed">1</span> );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">sp112adctrigger</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> ( GP_VIN, SP_POS_LEVEL, 
+ SP_VOLTAGE_TRIGGER, <span class="CodeRed">5.0</span>, <span class="CodeRed">100</span>, 
+ <span class="CodeRed">10</span>, <span class="CodeRed">20</span> 
+ );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">mclkstart</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;">( <span class="CodeRed">0</span>, 
+ <span class="CodeRed">0</span> );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #ff00ff;">mclkstop</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> ( );</span><br />
+&#160; </p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #008000;">// Grouping 
+ is not available for adctriggerstat so we need to get</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #008000;">// the 
+ status from each member in the group seperately....</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">FOR_EACH_SITE(site, 
+ <span class="CodePink">GetTestMainVariable</span>(GPI2))</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			margin-left: 25px;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">trig_stat 
+ = <span class="CodePink">sp112adctriggerstat</span>( Inst_to_setup 
+ [site] );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			margin-left: 25px;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">if</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> ( trig_stat == 
+ SP_POST_TRIGGER_TC )</span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// Expected triggered but PostSample Terminal 
+ Count error</span></span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span><br />&#160;</p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">else</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> <span class="CodeBlue">if</span> 
+ ( trig_stat == SP_PRE_TRIGGER_TC )</span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// No trigger, no Pre Sample Terminal Count</span></span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span><br />&#160;</p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">else</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> <span class="CodeBlue">if</span> 
+ ( trig_stat == SP_HOLD_OFF_TC )</span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// No trigger, no Hold off Terminal Count</span></span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span><br />&#160;</p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New';
+												font-size: 9.0pt;
+												color: #0000ff;">else</span><span 
+ style="font-family: 'Courier New'; font-size: 9.0pt;"> <span class="CodeBlue">if</span> 
+ ( trig_stat == SP_NOT_TRIGGERED )</span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodeGreen">// No trigger...</span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span><br />&#160;</p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">else&#160;<span class="CodeGreen">// Triggered and 'trig_stat' number of data points 
+ are available</span></span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">{</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">blockread</span>( Inst_to_setup [site] , 
+ trig_stat );</span></p>
+<p class="CodeBlack"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">&#160;&#160;&#160;&#160;&#160;&#160; 
+ <span class="CodePink">namearray</span>( <span style="color: #000080;">&quot;Vadc&quot;</span>, 
+ NAMEARRAY_sp112_VADC, Inst_to_setup [site], <span class="CodeRed">1</span> 
+ );</span></p>
+<p class="Code50pxIndent"
+	style="margin-bottom: .0001pt;
+			line-height: normal;
+			text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">......</span></p>
+<p class="Code50pxIndent"
+	style="line-height: normal; text-autospace: none;"><span style="font-family: 'Courier New'; font-size: 9.0pt;">}</span></p>
+<p class="CodeBlack"
+	style="line-height: normal; text-autospace: none;">}</p>
+<p style="margin-top: 0.0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Util-Text">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility allows the user to set a trigger point when digitizing 
+ in order to capture just a portion of some clocked event.&#160;&#160;The 
+ <span class="CourierSpan">'triggermode'</span> parameter determines whether 
+ the SPU is to trigger on negative or positive levels or edges.&#160;&#160;The 
+ <span class="CourierSpan">'triggersource'</span> parameter determines 
+ whether the source of the trigger is voltage or current.&#160;&#160;The 
+ trigger levels must be within the voltage or current range determined 
+ by <span class="CourierSpan">sp112set()</span> and <span class="CourierSpan">sp112adcmode()</span>.&#160;&#160;All error 
+ checking is done in <span class="CourierSpan">mclkstart()</span> or <span class="CourierSpan">mcurun()</span>.</p>
+
+<p>&#160;</p>
+
+<p>This utility accepts the USE_ACCUM constant in the place of <span class="CourierSpan">'triggerlevel'</span>.&#160;&#160;This 
+ allows the user to set different trigger levels for individual members 
+ of a group.&#160;&#160;See 
+ <span class="CourierSpan">groupsetaccumulator()</span> for details on 
+ usage.</p>
+
+<p>&#160;</p>
+
+<p><strong><u>A triggered event has 4 stages associated with it:</u></strong></p>
+
+<p>The <u>first stage</u> is the hold-off period.&#160;&#160;The 
+ digitizer does not start collecting data <span class="CourierSpan">'holdoffsamplecnt'</span> 
+ clocks have been sent to the SPU.&#160;&#160;A 
+ Hold-Off Terminal Count error occurs if <span class="CourierSpan">'holdoffsamplecnt'</span> 
+ is greater than the number of clocks sent to the SPU.&#160;&#160;The 
+ digitizer begins collecting data after the hold-off period expires.</p>
+
+<p>&#160;</p>
+
+<p>The <u>second stage</u> is the pre-trigger sample period.&#160;&#160;This 
+ is the number of samples the user would like to view before the actual 
+ trigger point.&#160;&#160;A 
+ potential trigger point is ignored if it occurs after the hold-off period 
+ and before <span class="CourierSpan">'pretriggersamplecnt'</span> more 
+ clocks have been sent to the SPU.&#160;&#160;A 
+ Pre-Trigger Terminal Count error occurs if the <span class="CourierSpan">'holdoffsamplecnt'</span> 
+ plus the <span class="CourierSpan">'pretriggersamplecnt'</span> is greater 
+ than the number of clocks sent to the SPU.</p>
+
+<p>&#160;</p>
+
+<p>The <u>third stage</u> is reaching the trigger point.&#160;&#160;Once 
+ the hold-off and the pre-trigger sample periods have been satisfied, the 
+ digitizer begins searching for the trigger point.&#160;&#160;A 
+ No-Trigger error occurs if the trigger point is never reached during the 
+ entire clocked event.</p>
+
+<p>&#160;</p>
+
+<p>The <u>final stage</u> is the post-trigger sample period.&#160;&#160;The 
+ digitizer stops collecting data after a trigger has been detected and 
+ <span class="CourierSpan">'posttriggersamplecnt'</span> more clocks are 
+ sent to the SPU.&#160;&#160;A 
+ Post-Trigger Terminal Count error occurs if <span class="CourierSpan">'posttriggersamplecnt'</span> 
+ more clocks are not sent to the SPU after the trigger has been detected.</p>
+
+<p>&#160;</p>
+
+<p>The data available to the user includes <span class="CourierSpan">'pretriggersamplecnt'</span> 
+ samples before the trigger point and <span class="CourierSpan">'posttriggersamplecnt'</span> 
+ samples after the trigger point.&#160;&#160;The 
+ trigger point is included in <span class="CourierSpan">'posttriggersamplecnt'</span>.&#160;&#160;See <span class="CourierSpan"><a href="sp112adctriggerstat.html">sp112adctriggerstat()</a></span> 
+ for getting the data and determining if any errors occurred during the 
+ triggered event.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:<br />
+1.) Triggering of the ADC is NOT allowed when using VI Control Based Patterns.</p>
+
+<p>&#160;</p>
+<p>For additional SPU-112 programming rules and recommendations, see the <a href="../../Resources/SPU_Best_Practices.html">SPU Best Practices</a>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Smart_Pin_Unit_100V_12A_SPU-112_Utilities.html">Back 
+ to the Smart Pin Unit 100V / 12A (SPU-112) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">1.1 [EV 2015A-IR1]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

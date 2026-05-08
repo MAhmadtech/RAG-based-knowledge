@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IBLINES</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="IBLINES" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="IBLINES"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">IBLINES</span></h1>
+
+<p class="Util-Descript">Board-Level</p>
+
+<h2>Purpose</h2>
+
+<p class="Util-Text">Return the status of the eight GPIB control lines.</p>
+
+<h2>Format</h2>
+
+<h4>C</h4>
+
+<p class="CodeBlack">int iblines (int ud, short *clines)</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<h4>Visual Basic</h4>
+
+<p class="CodeBlack">CALL iblines (ud%, clines%)</p>
+
+<p class="Normal-Indent">or</p>
+
+<p class="CodeBlack">status% = illines (ud%, clines%)</p>
+
+<h2>Input</h2>
+
+<p class="Util-Text"><span class="CourierSpan">ud</span>&#160;Interface descriptor</p>
+
+<h2>Output</h2>
+
+<p class="Util-Text"><span class="CourierSpan">clines</span>&#160;&#160;Returns 
+ GPIB control line state information</p>
+
+<p class="Util-Text">Function Return&#160;&#160;The value of <span class="CourierSpan">ibsta</span></p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span class="CourierSpan">iblines</span> returns the state of the GPIB 
+ control lines in clines.&#160;&#160;The 
+ low-order byte (bits 0 through 7) of clines contains a mask indicating 
+ the capability of the GPIB interface to sense the status of each GPIB 
+ control line.&#160;&#160;The 
+ upper byte (bits 8 through 15) contains the GPIB control line state information.&#160;&#160;The following 
+ is a pattern of each byte.</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 425px;
+				margin-left: 1.80pt;
+				x-border-left: 1px table-solid;
+				x-border-top: 1px table-solid;
+				x-border-right: 1px table-solid;
+				x-border-bottom: 1px table-solid;
+				border-collapse: separate;"
+		cellspacing="0"
+		width="425
+		border=1">
+
+<tr valign="top">
+<td style="width: 49px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="49">
+<p class="TableTextCenterProto">7</p></td>
+<td style="width: 50px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextCenterProto">6</p></td>
+<td style="width: 52px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="52">
+<p class="TableTextCenterProto">5</p></td>
+<td style="width: 52px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="52">
+<p class="TableTextCenterProto">4</p></td>
+<td style="width: 45px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="45">
+<p class="TableTextCenterProto">3</p></td>
+<td style="width: 61px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="61">
+<p class="TableTextCenterProto">2</p></td>
+<td style="width: 61px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="61">
+<p class="TableTextCenterProto">1</p></td>
+<td style="width: 51px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="51">
+<p class="TableTextCenterProto">0</p></td></tr>
+
+<tr valign="top">
+<td style="width: 49px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="49">
+<p class="TableTextCenterProto">EOI</p></td>
+<td style="width: 50px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="50">
+<p class="TableTextCenterProto">ATN</p></td>
+<td style="width: 52px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="52">
+<p class="TableTextCenterProto">SRQ</p></td>
+<td style="width: 52px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="52">
+<p class="TableTextCenterProto">REN</p></td>
+<td style="width: 45px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="45">
+<p class="TableTextCenterProto">IFC</p></td>
+<td style="width: 61px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="61">
+<p class="TableTextCenterProto">NRFD</p></td>
+<td style="width: 61px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="61">
+<p class="TableTextCenterProto">NDAC</p></td>
+<td style="width: 51px;
+			border-top: 0.50pt solid #000000;
+			border-bottom: 0.50pt solid #000000;
+			border-left: 0.50pt solid #000000;
+			border-right: 0.50pt solid #000000;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="51">
+<p class="TableTextCenterProto">DAV</p></td></tr>
+</table>
+</div>
+<p>To determine if a GPIB control line is asserted, first check the appropriate 
+ bit in the lower byte to determine if the line can be monitored.&#160;&#160;If 
+ the line can be monitored (indicated by a 1 in the appropriate bit position), 
+ check the corresponding bit in the upper byte.&#160;&#160;If 
+ the bit is set (1), the corresponding control line is asserted.&#160;&#160;If the 
+ bit is clear (0), the control line is unasserted.</p>
+
+<p>&#160;</p>
+
+<h2>Example</h2>
+
+<p class="CodeBlack">short lines;<br />
+iblines (ud, &amp;lines);</p>
+
+<p class="CodeComment">/* check to see if REN is asserted */</p>
+
+<p class="CodeBlack">if (lines &amp; ValidREN) { <br />
+if (lines &amp; BusREN) {<br />
+printf ("REN is asserted");<br />
+}<br />
+}</p>
+
+<h2>Possible Errors</h2>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: alignleft;
+				margin-left: 25px;
+				margin-top: 5px;
+				border-spacing: 0px;
+                width: 500px;"
+                width="500"
+		cellspacing="0">
+<col style="width: 20%;" />
+<col style="width: 80%;" />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+            width: 20%;"
+            width="20%">
+<p class="TableTextProto">EARG</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-width: 1px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+            width: 80%;"
+            width="80%">
+<p class="TableTextProto"><span class="CourierSpan">ud</span> is valid but does 
+ not refer to an interface.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">EDVR</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Either <span class="CourierSpan">ud</span> is invalid 
+ or the NI-488.2 driver is not installed.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">ENEB</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">The interface is not installed or is not properly configured.</p></td></tr>
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">EOIP</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<p class="TableTextProto">Asynchronous I/O is in progress.</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 3.02</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="national_instruments_gpib_functions.html">Back to the National Instruments GPIB Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

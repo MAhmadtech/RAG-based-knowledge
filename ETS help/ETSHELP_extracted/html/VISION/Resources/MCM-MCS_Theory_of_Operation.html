@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>MCM/MCS/&quot;Pass-Thru&quot; Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>MCM/MCS/&quot;Pass-Thru&quot; Theory of Operation</h1>
+
+<ul>
+<li class="basic"><a href="#OVERVIEW">Overview</a></li>
+<li class="basic"><a href="#CLKCHN0">Clock Channel 0</a></li>
+<li class="basic"><a href="#CLKMODES">Clock Modes</a></li>
+<li class="basic"><a href="#CLKSEQ">Clock Sequences</a></li>
+<li class="basic"><a href="#CBITS">Programmable Control Bits (C-Bits)</a></li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+<h2><a name="OVERVIEW" id="OVERVIEW" />Overview</h2>
+<p>The Master Clock resources control clock timing for the entire test head and all ETS instruments. The following Master Clock resource configurations are possible in ETS-300 Family test systems:</p>
+<ul>
+  <li class="basic">Master Clock Master (MCM-8) + &quot;Pass-Thru&quot; Board (Standard config. for ETS-300 and ETS-200T test systems &ndash; 8 channels)</li>
+  <li class="basic">Master Clock Master (MCM-4) + &quot;Pass-Thru&quot; Board (Standard config. for ETS-200 test systems &ndash; 4 channels)</li>
+  <li class="basic">Master Clock Master (MCM) + Master Clock Slave (MCS) (Original config. for ETS-300/200T test systems &ndash; 8 channels [Not offered on new testers])</li>
+  <li class="basic">Master Clock Master (MCM) only (Original config. for ETS-200 test systems &ndash; 4 channels [Not offered on new testers])</li>
+  <li class="basic">MCM-4 with Optional Upgrade (MCM-4 to MCM-8 Conversion Kit for ETS-200 test systems &ndash; 8 channels)</li>
+</ul>
+<p>All of these configurations work on similar principles and have similar functionality. The Master Clock can be programmed between 10&#160;MHz and 20&#160;MHz, providing clock channels with frequencies ranging from 153&#160;Hz to 10&#160;MHz simply by selecting the proper master clock frequency and an appropriate divider value (1-65536) for an individual clock channel. Timing delays can be programmed for an individual clock channel (they are skewed from the Master Clock signal) and are programmable from 0&#160;ns to the clock period. The Master Clock Master hosts the DDS Module, which generates the master clocking frequency, and the Dual Master Clock Channel module, which divides clock channel timing.<br />
+  <br />
+With the MCM/&quot;Pass-Thru&quot; configuration, the Master Clock Master includes four or eight identical channels that are individually user-programmed. Four clock channels (0,1,6,7) are distributed to the test head. The other four channels (2,3,4,5) are cabled to the Master Clock &quot;Pass-Thru&quot; board for distribution.<br />
+  <br />
+With the MCM/MCS configuration, the Master Clock Master includes four identical channels that are individually user-programmed. Two clock channels (6 and 7) are used for digital pins, and two (0 and 1) are used for floating resource pins or circuitry on the application board. The Master Clock Slave contains four additional identical channels (2,3,4,5) with the same specifications and frequency as those provided by the Master Clock Master board. These channels can be used for floating resource pins or circuitry on the application board.<br />
+  <br />
+Channels 2,3,4,5 are not available standard on ETS-200 testers.<br />
+  <br />
+Master Clock Master boards are powered by +5&#160;VDC, -5.2&#160;VDC, and +15&#160;VDC. In addition, +3.3&#160;V regulators power each Dual Master Clock Channel module.<br />
+  <br />
+As shown in Figure 1, the MCM-4 or MCM-8 resides in the Master Clock Master slot (#5) of the Digital Card Cage of ETS-300 family test systems, and the Master Clock &quot;Pass-Thru&quot; or Master Clock Slave board resides in the Master Clock Slave slot (#4).</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Drawings/System_Components/ETS-300_Family/Test_Head/DigiCardCage.png" alt="ETS-300 Family Digital Card Cage" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; ETS-300 Family Digital Card Cage Layout</p>
+</div>
+<p>&#160;</p>
+<p>The Master Clock Master (MCM-8 or MCM-4) and Master Clock &quot;Pass-Thru&quot; boards replace the older Master Clock Master and Master Clock Slave boards due to part obsolescence. Certain clock board versions provide the minimum load required by particular DC power supplies located in the Mainframe cabinet, while others do not. The Master Clock board/DC power supply compatibilities/requirements are outlined in the following chart.</p>
+<p class="BodyTextULTRATight"><a name="MCMCOMPAT" id="MCMCOMPAT" />&#160;</p>
+<div align="center">
+<p class="TableCaption">Table 1 &#8211; Master Clock/DC Power Supply Compatibility</p>
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 700px;" width="700">
+<col width="23%" />
+<col width="25%" />
+<col width="37%" />
+<col width="15%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 23%;"
+width="23%">
+<p class="TableHeadProto">Tester <br />
+  Type</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;"
+width="25%"><p class="TableHeadProto">Digital Card Cage<br />
+  Slot 4</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 37%;"
+width="37%"><p class="TableHeadProto">Digital Card Cage<br />
+  Slot 5</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 15%;"
+width="15%"><p class="TableHeadProto">DC Power Supply</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-300/ETS-200T</p></td>
+<td class="basicell"><p class="TableTextProto">MCM &ndash; ASM3009</p></td>
+<td class="basicell"><p class="TableTextProto">MCS &ndash; ASM3019</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3008</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-300/ETS-200T</p></td>
+<td class="basicell"><p class="TableTextProto">MCM-8 &ndash; ASM3161</p></td>
+<td class="basicell"><p class="TableTextProto">Master Clock &quot;Pass-Thru&quot; &ndash; ASM3163</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3208</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-300/ETS-200T</p></td>
+<td class="basicell"><p class="TableTextProto">MCM-8 &ndash; ASM3161</p></td>
+<td class="basicell"><p class="TableTextProto">Master Clock &quot;Pass-Thru&quot; &ndash; ASM3236</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3208 or ASM3008</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-200</p></td>
+<td class="basicell"><p class="TableTextProto">MCM &ndash; ASM3009</p></td>
+<td class="basicell"><p class="TableTextProto">&lt;empty&gt;</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3008</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-200</p></td>
+<td class="basicell"><p class="TableTextProto">MCM-4 &ndash; ASM2621</p></td>
+<td class="basicell"><p class="TableTextProto">Master Clock &quot;Pass-Thru&quot; &ndash; ASM3236</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3208 or ASM3008</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-200</p></td>
+<td class="basicell"><p class="TableTextProto">MCM-4 to MCM-8<br />
+ Upgrade &ndash; ASM2622*</p></td>
+<td class="basicell"><p class="TableTextProto">Master Clock &quot;Pass-Thru&quot; &ndash; ASM3236<br />
+ (As part of ASM2622)</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3208 or ASM3008</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-200</p></td>
+<td class="basicell"><p class="TableTextProto">MCM-4 &ndash; ASM2621</p></td>
+<td class="basicell"><p class="TableTextProto">&lt;empty&gt;</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3208</p></td>
+</tr>
+</table>
+</div>
+<p class="CenteredText">* Optional Upgrade</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="CLKCHN0" id="CLKCHN0" />Clock Channel 0</h2>
+
+<p>As shown in the <a href="MCM-MCS_Block_Diagram.html">MCM/MCS/&quot;Pass-Thru&quot; Block Diagrams</a>, clock channel 0 must be used in all cases where a clocking signal is desired from the Master Clock. In addition, clock channel 0 must also contain the longest time duration sequence of clock channels 0-7. If multiple sequences are used, the clock channel with the most sequences must again be clock channel 0. Basically, clock channel 0 is used as the primary clock channel to notify the hardware of end of sequence.<br />
+&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="CLKMODES" id="CLKMODES" />Clock Modes</h2>
+
+<p>Two clock modes are available on each clock channel, MCLK_CLOCK and MCLK_GATE. MCLK_CLOCK is a clock signal for FSS, APU, MPU and VI-1200 resources. The number of clocks and the way in which clocks are applied to the instrument are programmable. MCLK_GATE is intended for use with WCUs as an active-low gating signal, which the WCU needs to start digitizing. When digitization is desired, the clock signal is &quot;ON,&quot; and when no digitization is desired the clock signal is &quot;OFF.&quot;<br />&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="CLKSEQ" id="CLKSEQ" />Clock Sequences</h2>
+
+<p>In the MCLK_CLOCK mode the clock sequence describes how many clock pulses to generate. For example, <span class="CodePink">mclksequence</span><span class="CourierSpan">(MCLK_CH0, </span><span class="CodeBrick">&quot;50, ON, 10, OFF, 50, ON, 10, OFF, 50, ON&quot;</span><span class="CourierSpan">);</span> performs the following:</p>
+<ul>
+  <li class="basic">50 clock pulses</li>
+  <li class="basic">Wait 10 pulses (clock hi)</li>
+  <li class="basic">50 clock pulses</li>
+  <li class="basic">Wait 10 pulses (clock hi)</li>
+  <li class="basic">50 clock pulses.</li>
+</ul>
+<p>The <span class="CourierSpan">MCLK_GATE</span> mode yields a completely different type of signal. Using the same example as above in <span class="CourierSpan">MCLK_GATE</span> mode would do the following:</p>
+<ul>
+  <li class="basic">'lo' 50 clock periods</li>
+  <li class="basic">'hi' 10 periods</li>
+  <li class="basic">'lo' 50 clock periods</li>
+  <li class="basic">'hi' 10 periods</li>
+  <li class="basic">'lo' 50 clock periods.</li>
+</ul>
+<p>For both clock modes, you can declare a &lt;number&gt; up to 65535 &quot;ON/OFF&quot; clocks. In addition, multiple sequences can be loaded into each clock channel up to a cumulative total of 1024 &quot;ON/OFF&quot; events (where &quot;<span class="CourierSpan">50, ON</span>&quot; is 1 event). Multiple sequences are loaded with additional calls to <span class="CourierSpan"><a href="../Utilities/MCLK_Utilities/mclksequence.html">mclksequence()</a></span> and are selected when calling <span class="CourierSpan"><a href="../Utilities/MCLK_Utilities/mclkstart.html">mclkstart()</a></span>.&#160; If necessary, you can clear a clock channel by using the keyword &quot;CLEAR&quot; in the <span class="CourierSpan"><a href="../Utilities/MCLK_Utilities/mclksequence.html">mclksequence()</a></span> utility. Figure 1 below shows a graphical example of a typical clocking sequence.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<p class="CenteredText"><img src="../../../Graphics/Drawings/Plots_and_Charts/MCLOCK_Sequence.png" alt="Typical Clocking Sequence" /></p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Typical Clocking Sequence Example</p>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+<h2><a name="CBITS" id="CBITS" />Programmable Control Bits (C-Bits)</h2>
+<p>The MCM-8 contains 64 programmable C-Bits that are used primarily as relay drivers. C-Bit pins 0-31 are driven directly from the Master Clock Master to the application board. C-Bit pins 32-63 are driven to the Master Clock &quot;Pass-Thru&quot; through the MCM-8 C-Bits cable, then to the application board.<br />
+  <br />
+The MCM-4 contains 32 programmable C-Bits that are used primarily as relay drivers. C-Bit pins 0-31 are driven directly from the Master Clock Master to the application board. As mentioned above, in ETS-300 and ETS-200T test systems, the MCM-8 provides 32 additional C-Bit pins (32-63). Because the MCM-8 is only available standard on ETS-300 and ETS-200T test systems, these C-Bit pins are not available in ETS-200 test systems without an optional upgrade (ASM2622).<br />
+<br />
+MCM and MCS boards each contain 32 programmable C-Bits, which are used primarily as relay drivers. The MCM drives C-Bit pins 0-31 directly to the Application Board. The MCS drives C-Bit pins 32-63 directly to the Application Board.</p>
+<p class="NOTEnew">&gt;&gt; NOTE: ETS-200&reg; test systems using the ASM3009 Master Clock Master are limited to 32 C-Bits because the Master Clock Slave board is not available for ETS-200 testers. An MCM upgrade is required to gain access to 64 C-Bits in an ETS-200 test system. See <a href="#MCMCOMPAT">Table 1</a> above for more on Master Clock availability in ETS-300 Family test systems.<br />
+  <br />
+The control circuitry is located on the C-Bit modules. </p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="MCM-MCS.html">Back to MCM/MCS/&quot;Pass-Thru&quot; Overview</a></p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="../Resources/MCM-MCS_Block_Diagram.html">MCM/MCS/&quot;Pass-Thru&quot; Block 
+ Diagrams</a></p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

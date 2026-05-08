@@ -1,0 +1,3448 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>GetTestMainVariable( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="GetTestMainVariable" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="GetTestMainVariable"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1 class="utility"><span class="CodePink">GetTestMainVariable</span>( )</h1>
+<p class="NOTEnew">&gt;&gt; NOTE: For site-specific or multisite variable controls, see <a href="../Multisite_Functions/Multisite_Functions.html">Multisite Functions</a>.</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">type</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">GetTestMainVariable</span>(), TMvar;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">typedef enum</p></td>
+<td>
+<p class="TableCode">Variable;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">TMvar = <span class="CodePink">GetTestMainVariable</span>(Variable);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td rowspan="3"
+	colspan="1"
+	style="width: 150px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">Variable:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="650">
+<p class="TableTextProto">Can be one of the following variable types defined 
+ in the testmain.h<span class="CourierSpan"> </span>file:</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">TMSTR_TYPE<br />
+TMINT_TYPE<br />
+USER_SWITCHES<br />
+TEST_SWITCHES<br />
+DLOG_SWITCHES</p></td></tr>
+
+<tr valign="top">
+
+<td colspan="2"
+	rowspan="1"
+	style="width: 650px;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="650">
+<p class="TableTextProto">See Description section for more information.</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Normal-Indent"><span class="CourierSpan">Tmvar</span>:<span class="CourierSpan">&#160;</span>Value returned depends on the type 
+ of call made.<br />
+&#160; See the Description section for return types.<br />
+&#160; Returned types are either a constant character pointer, an integer, 
+ or a Boolean.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodePurple">MLOCAL</span> 
+ <span class="CodeBlue">int</span> <span class="CodeGray">test2</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodeGray">exit_stat = SUCCESS;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">LPCTSTR</span> 
+ <span class="CodeGray">TMstr;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodeGray">TMint;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> 
+ <span class="CodeGray">user_switch, test_switch, dlog_switch;</span></p>
+<p class="CodeBlack">:</p>
+<p class="CodeComment" style="margin-left: 60px; margin-right: 10px;">// Get the Lot Number</p>
+<p class="CodeBlack"><span class="CodeGray">TMstr =</span> 
+ <span class="CodePink">GetTestMainVariable</span>(LOT_NUMBER);</p>
+<p class="CodeComment" style="margin-left: 60px; margin-right: 10px;">// Get the value of 
+ the General Purpose Integer #4</p>
+<p class="CodeBlack"><span class="CodeGray">TMint =</span> 
+ <span class="CodePink">GetTestMainVariable</span>(GPI4);</p>
+<p class="CodeComment" style="margin-left: 60px; margin-right: 10px;">// Get the status of 
+ General Purpose Switch #2</p>
+<p class="CodeBlack"><span class="CodeGray">user_switch 
+ =</span> <span class="CodePink">GetTestMainVariable</span>(GP2)</p>
+<p class="CodeComment" style="margin-left: 60px; margin-right: 10px;">// Get the status of 
+ the stop-on-fail switch</p>
+<p class="CodeBlack"><span class="CodeGray">test_switch 
+ =</span> <span class="CodePink">GetTestMainVariable</span>(STOP_ON_FAIL)</p>
+<p class="CodeComment" style="margin-left: 60px; margin-right: 10px;">// Get the status of 
+ the Datalog To Disk Flag</p>
+<p class="CodeBlack"><span class="CodeGray">dlog_switch 
+ =</span> <span class="CodePink">GetTestMainVariable</span>(DLOGD)</p>
+<p class="CodeBlack">:</p>
+<p class="CodeBlack"><span class="CodeBlue">return</span>(<span class="CodeGray">exit_stat</span>);</p>
+<p class="CodeBlack">}</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>The <span class="CodePink">GetTestMainVariable</span><span class="CourierSpan">() </span>function is 
+ actually a series of functions you can use to retrieve TestMain 
+ variables to which users have access. The 
+ <span class="CodePink">GetTestMainVariable</span><span class="CourierSpan">() </span>function suite 
+ uses the C++ polymorphism property to have the same function call 
+ perform different tasks. The <span class="CodePink">GetTestMainVariable</span><span class="CourierSpan">() </span>functions and function declarations are as follows:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="margin-top: 5px;
+				float: alignleft;
+				x-cell-content-align: Center;
+				margin-left: 10px;
+                width: 450px;"
+                width="450"
+		cellspacing="0">
+<col style="width: 25%;" />
+<col style="width: 75%;" />
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+            width: 25%;"
+            width="25%"
+	valign="top">
+<p class="CodeBlack"><span class="CodeBlue">LPCTSTR</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+            width: 75%;"
+            width="75%"
+	valign="top">
+<p class="CodeBlack"><span class="CodePink">GetTestMainVariable</span><span 
+ style="color: #000000;">(</span><span class="CodeBlue">TMSTR_TYPE</span> 
+ <span style="color: #000000;">variable);</span></p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodeBlue">int</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodePink">GetTestMainVariable</span><span 
+ style="color: #000000;">(</span><span class="CodeBlue">TMINT_TYPE</span> 
+ <span style="color: #000000;">variable);</span></p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodePink">GetTestMainVariable</span><span 
+ style="color: #000000;">(</span><span class="CodeBlue">USER_SWITCHES</span> 
+ <span style="color: #000000;">variable);</span></p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodePink">GetTestMainVariable</span><span 
+ style="color: #000000;">(</span><span class="CodeBlue">TEST_SWITCHES</span> 
+ <span style="color: #000000;">variable);</span></p></td></tr>
+
+<tr valign="middle">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span></p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="CodeBlack"><span class="CodePink">GetTestMainVariable</span><span 
+ style="color: #000000;">(</span><span class="CodeBlue">DLOG_SWITCHES</span> 
+ <span style="color: #000000;">variable);</span></p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>Due to the use of C++ polymorphism, you cannot access these functions using regular C++ program modules. The 
+ files where these functions are called must have the .CPP extension. The 
+ TMSTR_TYPE, TMINT_TYPE, USER_SWITCHES, TEST_SWITCHES and DLOG_SWITCHES 
+ enumerations are defined in the testmain.h file.</p>
+
+<ul>
+<li class="basic"><a href="GetTestMainVariable.html#Type1_Variables">Type 1 Variables</a> 
+ (Constant character pointer LPCTSTR returned)</li>
+
+<li class="basic"><a href="GetTestMainVariable.html#Type2_Variables">Type 2 Variables</a> 
+ (Global TestMain integer values returned)</li>
+
+<li class="basic"><a href="GetTestMainVariable.html#Type3_Variables">Type 3 Variables</a> 
+ (TRUE/FALSE status retrieved for each available User Switch)</li>
+
+<li class="basic"><a href="GetTestMainVariable.html#Type4_Variables">Type 4 Variables</a> 
+ (TRUE/FALSE status retrieved for each available Test Switch)</li>
+
+<li class="basic"><a href="GetTestMainVariable.html#Type5_Variables">Type 5 Variables</a> 
+ (TRUE/FALSE status retrieved for each available Datalog Switch)</li>
+ </ul>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			height: 4px;
+			color: #000080;"
+            align="left" />
+
+
+<h4><a name="Type1_Variables"></a>Type 1 Variables</h4>
+
+<p>The first function definition returns a constant character pointer (LPCTSTR) 
+ to TestMain string variables. In 
+ this case, the <span class="CourierSpan">Variable</span> parameter has 
+ the following values:</p>
+
+<p>&#160;</p>
+
+<h5><a href="GetTestMainVariable.html#T1_GP_Int">General Purpose Integer 
+ Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T1_GP_Switch">General Purpose Switch 
+ Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T1_Misc">Miscellaneous Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T1_Popup_Flyby">Popup/Flyby-Specific 
+ Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T1_STDF">STDF-Specific Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T1_TDE">TDE-Specific Variables</a></h5>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T1_GP_Int"></a>General Purpose Integer Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #1 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #2 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #3 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #4 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #5 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME6</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #6 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME7</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #7 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME8</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #8 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME9</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #9 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INTEGER_NAME10</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer #10 name</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T1_GP_Switch"></a>General Purpose Switch Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #1 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #2 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #3 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #4 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #5 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME6</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #6 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME7</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #7 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME8</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #8 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME9</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #9 name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			border-left-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SWITCH_NAME10</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #10 name</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T1_Misc"></a>Miscellaneous Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">AUTOCORR_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Auto Correlation File name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">AUTOCORR_REPORT_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto Correlation Report File name</p></td></tr>
+
+<tr>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+    <p class="TableTextProto">BUILD_CPU_SPEED</p></td>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+    <p class="TableTextProto">// Computer CPU speed setting for the project</p></td>
+</tr>
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">COPYRIGHT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// "LegalCopyright" string from the Version 
+ resource</p></td></tr>
+<tr>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+    <p class="TableTextProto">CURR_CPU_SPEED</p></td>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+    <p class="TableTextProto">// Current CPU speed of the computer</p></td>
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOG_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog File name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOG_LOGGING_FOLDER</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog Transfer folder</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DS_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// DataSheet File name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DUT_BOARD_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// DUT Board ID string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DUT_SERIAL</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// DUT Serial string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">EXE_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Test Executable File name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FAMILY_NAME</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Project Family name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HANDLER_PROBER_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Handler/Prober ID string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HDL_DRV_NAME</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Name of currently selected handler/prober driver</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HDL_TYPEID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Type portion of the handler/prober device ID string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HDL_USERID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// User portion of the handler/prober device ID string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">LOAD_BOARD_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Load Board ID</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">LOT_NUMBER</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Lot Number string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">OP_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Operator Identification string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PC_STEP</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Process Control Step string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PC_ZONE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Process Control Zone string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PROBE_CARD_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Probe Card ID</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PRODUCT_NAME</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// "ProductName" string from the Version 
+ resource</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PRODUCT_VER</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// "ProductVersion" string from the Version 
+ resource</p></td></tr>
+<tr>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"><p class="TableTextProto">PROJECT_SPEED</p></td>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"><p class="TableTextProto">// Speed setting of the project</p></td>
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SELECTEDTESTS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Selected Tests string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">STATION_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Station Identification string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUBFAM_NAME</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Project SubFamily name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUBLOT_NUMBER</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Sub Lot Number string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SYS_DIR</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Shell System directory</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SYS_DRIVE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Shell System drive</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SYS_DICT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Shell System dictionary</p></td></tr>
+<tr>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"><p class="TableTextProto">SYSTEM_SPEED</p></td>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"><p class="TableTextProto">// Actual speed at which the system is running</p></td>
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TEST_NAME</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Project Test name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TESTER_NUM</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Test Head Identifier string</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TH_CONFIG_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Alternate Test Head Configuration File name</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">VEC_FILE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Digital Vector File name</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T1_Popup_Flyby"></a>Popup/Flyby-Specific Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">FLYBY_CONTROLS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for Controls button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_EXIT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for Exit button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_F1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for F1 button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_F2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for F2 button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_F3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for F3 button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_F4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for F4 button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_F5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for F5 button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #1</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #2</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #3</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #4</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #5</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER6</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #6</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER7</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #7</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER8</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #8</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER9</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #9</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_INTEGER10</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Integer #10</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_QUIT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for the Quit button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_RETEST</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for Re-Test button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_RUN</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for Run button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #1</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #2</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #3</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #4</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #5</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH6</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #6</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH7</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #7</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH8</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #8</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH9</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #9</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_SWITCH10</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for GP Switch #10</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_TEST</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for the Test button</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FLYBY_VIEWSUMMARY</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Popup Help window text for the View Summary button</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T1_STDF"></a>STDF-Specific Variables (Ordered According to STDF 
+ Convention)</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">TEST_MODE_CODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Test Mode Code String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">RETEST_CODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Retest Code String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">COMMAND_MODE_CODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Command Mode Code String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">STDF_TEST_TEMP</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"
+	style="text-indent: -20px; margin-left: 25px;">// STDF MIR Test 
+ Temperature</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FACILITY_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Test Facility ID String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PROCESS_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Fabrication Process ID String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">STDF_OPERATION_FREQUENCY</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"
+	style="text-indent: -20px; margin-left: 25px;">// STDF MIR Operation 
+ Frequency or Step</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TEST_FLOW_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Test Flow ID String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DESIGN_REV</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Device Design Revision</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">ENG_LOT_ID</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF MIR Engineering Lot ID String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HANDLER_PROBER_TYPE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF Handler/Prober Type String</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">STDF_TESTNUMBER_FORMAT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"
+	style="text-indent: -20px; margin-left: 25px;">// Format string 
+ for changing ETS Test <br />
+and SubTest numbers into STDF's <span class="CourierSpan"><br />
+test_num</span> field.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T1_TDE"></a>TDE-Specific Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">TDE_COMMENT_DELIM</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Output File Comment Delimiter</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_INFILE_EXT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Input File Extension</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_INFILE_PATH</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Input File Path</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_OUTFILE_EXT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Output File Extension</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_OUTFILE_PATH</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Output File Path</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_SELECTEDTESTS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Selected Tests String</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			height: 4px;
+			color: #000080;"
+            align="left" />
+
+
+<h4><a name="Type2_Variables"></a>Type 2 Variables</h4>
+
+<p>The second function definition returns the values of the global 
+ TestMain integers that you can access. In 
+ this case, the <span class="CourierSpan">Variable</span> parameter can 
+ take the following values:</p>
+
+<p>&#160;</p>
+
+<h5><a href="GetTestMainVariable.html#T2_General">General Purpose Integer 
+ Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T2_Misc">Miscellaneous Variables</a></h5>
+
+<h5><a href="GetTestMainVariable.html#T2_TDE">TDE-Specific Variables</a></h5>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T2_General"></a>General Purpose Integer Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">GPI1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 1</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 2</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 3</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 4</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 5</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI6</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 6</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI7</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 7</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI8</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 8</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI9</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 9</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GPI10</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Integer 10</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T2_Misc"></a>Miscellaneous Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">AUTO_CLR</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Datalog/Summary File auto clear</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">AUTOPRINT_LOT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto print summary and end of LOT</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">AUTOPRINT_SUBLOT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto print summary and end of SUBLOT</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">AUTOPRINT_MODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto Print Summary mode</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">AUTOPRINT_ALL</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto print site setup - all, totals</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">BIN_DISPLAY</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Real-Time Bin Display mode</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">BINVALUE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Bin value of DUT</p></td>
+
+</tr>
+
+<tr>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"><p class="TableTextProto">BYPASSAUTOCORRDIALOG</p></td>
+  <td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"><p class="TableTextProto">// Flag to indicate whether to skip the initial autocorrelation setup dialog</p></td>
+</tr>
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">CONVERTUNITS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Enable conversion of units</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DATALOG_COUNT_</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Number of datalog statements</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DATALOGSELECT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog Select mode</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DGET_ERRNO</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Unused</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOG_COLLISION_MODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog Transfer Filename Collision Protection mode</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOG_DATATYPE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Type dlog file's data type, either 'W'afer 
+ or 'P'ackage</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOG_UPDATE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Update Datalog File counter</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DUALCOLUMN_PRINT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Flag to print reports in single or dual columns</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">EXECUTION_MODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Test Executive mode of operation</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FIRST_FAILBIN</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Bin to first Fail Bin flagged if TRUE</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">FIRST_SITE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// First Site number</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HDW_BINVALUE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Current hardware Bin value</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HIGHYIELD_WARNING</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// High Yield Percentage threshold</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HISTO_OVER_RANGE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Percentage increase for histogram analysis range</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HSOT_ENABLE</p></td>
+<td rowspan="1"
+	style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Enable the integrated handler/prober <span class="CourierSpan">HDLSot()</span> 
+ function</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">INT_HDL_DISABLE</p></td>
+<td rowspan="1"
+	style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Disable the entire IHD system</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">LAST_FAILBIN</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Bin to the last Fail Bin flagged if TRUE</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">LOT_DUTS_PASSED</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Total number of passing DUTs in current LOT</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">LOT_DUTS_TESTED</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Total number of DUTs tested in current LOT</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">LOWYIELD_WARNING</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Low Yield Percentage threshold</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">NUM_HISTO_BINS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Number of histogram bins</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">OUTLIER_RANGE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Statistical outlier range</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PASSFAIL</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// SubTest Pass/Fail flag</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PFORNO&#160;</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog Display mode (pforno)</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PROGFLOW_INDEX</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Current Program Flow Function number</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PROGFLOW_PASSFAIL</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Overall pass/fail status of test run</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SECURITY_LVL</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Security level (Operator/Floor/System Engineer)</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SOT_VALUE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Start of Test value</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">STDF_SITE_GROUP</p></td>
+<td rowspan="1"
+	style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// STDF SDR/WIR/WRR Site Group Number</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUBLOT_DUTS_PASSED</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Total number of passing DUTs in current SUBLOT</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUBLOT_DUTS_TESTED</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Total number of DUTs tested in current SUBLOT</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUBTEST_NUMBER</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Current SubTest number</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUM_LOG_COUNT</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Update Summary File counter</p></td>
+
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TEST_NUMBER</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Current Test number</p></td>
+
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 50%;
+			color: #c0c0c0;"
+            align="left" />
+
+
+<h5><a name="T2_TDE"></a>TDE-Specific Variables</h5>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">TDE_COMMENTS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Comments enabled</p></td>
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_MODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Mode</p></td>
+</tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TDE_UNITS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Tester Data Exchange Units Control Mode</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			height: 4px;
+			color: #000080;"
+            align="left" />
+
+
+<h4><a name="Type3_Variables"></a>Type 3 Variables</h4>
+
+<p>The third function definition retrieves a TRUE/FALSE status for each available User Switch. You can also use the <span class="CourierSpan">GetUserSwitch() 
+ </span>function to retrieve these values. In 
+ this case, <span class="CourierSpan">Variable</span> can take the 
+ following values:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">GP1</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #1</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP2</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #2</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP3</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #3</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP4</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #4</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP5</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #5</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP6</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #6</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP7</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #7</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP8</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #8</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP9</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #9</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">GP10</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// General Purpose Switch #10</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			height: 4px;
+			color: #000080;"
+            align="left" />
+
+
+<h4><a name="Type4_Variables"></a>Type 4 Variables</h4>
+
+<p>The fourth function definition returns a TRUE/FALSE status for each accessible Test Switch. You can also use the <span class="CourierSpan">GetTestSwitch() 
+ </span>function to retrieve these values. In 
+ this case <span class="CourierSpan">Variable</span> can take the following 
+ values:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">ALARM_DEBUG_MODE</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Alarm Debug Mode switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">ALARMS_TO_FAILBIN</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto bin alarms to fail bin or alarm bin switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">ASK_FOR_SERIAL</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Ask For Serial Number switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">AUTO_INC</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Auto Increment Serial Number switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">PASSFAILSWITCH</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Pass/Fail switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">STOP_ON_FAIL,&#160;</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Stop On Fail switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">TEST_TIMING</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Test Execution Timing switch</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			height: 4px;
+			color: #000080;"
+            align="left" />
+
+
+<h4><a name="Type5_Variables"></a>Type 5 Variables</h4>
+
+<p>The last function definition again returns a TRUE/FALSE status for 
+ each Datalog Switch. You can also use the <span class="CourierSpan">GetDlogSwitch() 
+ </span>to retrieve these values. In this case, <span class="CourierSpan">Variable</span> can take the following values:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+width: 550px;"
+width="550"
+		cellspacing="0">
+<col style="width: 40%;" />
+<col style="width: 60%;" />
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 40%;"
+            width="40%"
+	valign="top">
+<p class="TableTextProto">DLOGD,&#160;</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+            width: 60%;"
+            width="60%"
+	valign="top">
+<p class="TableTextProto">// Datalog to Disk switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOGETS</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog to Disk in ETS Format switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOGP,&#160;</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog to Printer switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DLOGSTDF</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Datalog to Disk in STDF Format switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">HISTOD,&#160;</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Real Time Histogram to Disk switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">REALTIMEBIN</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Real Time Binning Screen Display switch</p></td></tr>
+
+<tr>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">SUMP</p></td>
+<td style="padding-left: 0px;
+			padding-right: 0px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">// Summary to Printer switch</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">To set the value of a global TestMain variable, 
+ see descriptions of <a href="SetTestMainVariable.html"><span class="CourierSpan">SetTestMainVariable()</span></a> functions.</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Miscellaneous_functions.html">Back to Miscellaneous Functions</a></p>
+
+<p>&#160;</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">9.1 [EV 2012A]</p>
+
+<p style="margin-bottom: 0;">&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

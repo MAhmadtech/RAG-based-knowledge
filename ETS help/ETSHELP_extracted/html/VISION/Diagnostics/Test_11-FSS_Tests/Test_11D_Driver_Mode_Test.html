@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 11D: Driver Mode Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 11D: Driver Mode Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the FSS driver mode by forcing static voltages in 10&#160;V 
+ increments and increasing the current range.</p>
+
+<ul>
+	
+	<li class="basic">For the FSS-2000: 
+ from -30&#160;V to +30&#160;V, from 1&#160;A to 1&#160;&#181;A.</li>
+	
+	<li class="basic">For the FSS-2010: 
+ from -10&#160;V to +10&#160;V, from 2&#160;A to 2&#160;&#181;A.</li>
+</ul>
+
+<p>The main loop of this test calls a subroutine that performs the voltage 
+ measurements to insure correct operation of the voltage force.&#160;&#160;The 
+ subroutine performs the following tasks:</p>
+
+<ul>
+	
+	<li class="basic">Clears the 
+ ADC bits in the FSS output mode register</li>
+	
+	<li class="basic">Sets the 
+ Sense, ADC0, and FS-SHORT bits in the output mode register</li>
+	
+	<li class="basic">Resets the 
+ FIFO register</li>
+	
+	<li class="basic">Strobes 10 
+ measurements into the FIFO via the Voltage ADC.</li>
+	
+	<li class="basic">Reads the 
+ 10 numbers from the FIFO, and converts the ADC counts to a voltage and 
+ takes the average over the 10 numbers.</li>
+</ul>
+
+<h4>Speed Improvements:</h4>
+
+<h5>Level 1:</h5>
+
+<p class="Normal-Indent">Perform above test on ranges 0 and 6, stepping in 
+ 10&#160;V increments.</p>
+
+<h5>Level 2:</h5>
+
+<p class="Normal-Indent">Perform above tests on ranges 0, 3, and 6, stepping 
+ in 5&#160;V increments.</p>
+
+<h5>Level 3:</h5>
+
+<p class="Normal-Indent">Perform the above test on ranges 0, 2, 4, 6, stepping 
+ in 2.5&#160;V increments.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11_Floating_Signal_Source_Boards_FSS.html">Back to Test 11 - Floating Signal Source Boards (FSS)</a></p><p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_11E_V_I_Mode_Test.html">Test 11E: V/I Mode Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

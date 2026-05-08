@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qpluadcmode( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qpluadcmode" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qpluadcmode"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qpluadcmode</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qpluadcmode</span>() ret;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">pin, source, clkratio;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qpluadcmode</span>(pin, source, clkratio=1);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+  <!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+ 
+<tr valign="top">
+<td rowspan="3" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pin</p></td>
+    <td colspan="2" rowspan="1"><p class="TableTextProto">The QPLU pin to program.</p></td>
+    
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;"
+	width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;"
+	width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 1023; or, 1024 &#8211; 32767 for groups of pins.<br />
+     -1 measures all QPLU pins.</p></td>
+  </tr>
+  <tr>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="3"
+	style="width: 20%;"
+	width="20%"><p class="TableCode">source</p></td>
+    <td colspan="2" rowspan="1"><p class="TableTextProto">Selects whether to digitize voltage.</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;"
+	width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;"
+	width="70%"><p class="TableTextProto">Valid values are:</p>
+<p class="TableText25pxIndentProto">QPLU_OFF = -1<br />
+ QPLU_MV = 0</p>
+<p class="TableTextProto"><strong>NOTE: The maximum digitizing frequency is 800&#160;kHz.</strong></p></td>
+  </tr>
+  <tr>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+  </tr>
+  <tr valign="top">
+    <td colspan="1"
+	rowspan="3"
+	style="width: 20%;"
+	width="20%"><p class="TableCode">clkratio</p></td>
+    <td colspan="2" rowspan="1"><p class="TableTextProto">A divider count used to create the ADC clock from the master clock.</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;"
+	width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;"
+	width="70%"><p class="TableTextProto">Valid range is 1 &#8211; 255.</p></td>
+  </tr>
+  <tr>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+    <td class="SmallTableTextProto"><p>&#160;</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="10%" />
+<col width="5%" />
+<col width="85%" />
+
+<tr>
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 85%;"
+	width="85%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+  <tr>
+    <td><p class="TableTextRightProto">1662</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Specified QPLU pin is not in test system.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1663</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid QPLU pin or group number.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1671</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">QPLU pins in the group are not in the same state.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1687</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid servoset mode setting.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1710</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid ADC <span class="CourierSpan">source</span> parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1712</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Invalid <span class="CourierSpan">clkratio</span> parameter.</p></td>
+  </tr>
+  <tr>
+    <td><p class="TableTextRightProto">1716</p></td>
+    <td><p class="TableTextCenterProto">--</p></td>
+    <td><p class="TableTextProto">Master clock is running.</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#define</span> VOUT 0</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(int DSIndex, LPCTSTR TestLabel)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Use the QPLU at ISO-COMM position 0 to digitize 100 points at 100 kHz</p>
+<p class="CodeComment25pxIndent">// Move both the digitized voltage and current data into ETS workspaces</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkset</span>(<span class="CodeRed">10.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkmode</span>(MCLK_CH0, MCLK_CLOCK, <span class="CodeRed">100</span>, <span class="CodeRed">0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkchannel</span>(MCLK_CH0, <span class="CodePurple">&quot;QPLU 0&quot;</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclksequence</span>(MCLK_CH0, <span class="CodePurple">&quot;CLEAR, 100 ON&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Set up QPLU for DAC testing</p>
+<p class="Code25pxIndent"><span class="CodePink">qplumode</span>(VOUT, QPLU_DAC, QPLU_FIXED, NULL);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluservoset</span>(VOUT, QPLU_FV, <span class="CodeRed">0.0</span>, QPLU_10X, QPLU_120MV);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluadcmode</span>(VOUT, QPLU_MV, <span class="CodeRed">1</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>(<span class="CodePurple">&quot;Vadc&quot;</span>, NAMEARRAY_QPLU_ADC, VOUT, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Return w/status</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">} <span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">#define</span> VOUT 0</p>
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(int DSIndex, LPCTSTR TestLabel)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Resources were grouped in UserInit using the define <br />
+ // GP_VOUT=256 and the groupset() utility</p>
+<p class="Code25pxIndent"> <span class="CodePink">mclkset</span>(<span class="CodeRed">10.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkmode</span>(MCLK_CH0, MCLK_CLOCK, <span class="CodeRed">100</span>, <span class="CodeRed">0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkchannel</span>(MCLK_CH0, <span class="CodePurple">&quot;GROUP256&quot;</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclksequence</span>(MCLK_CH0, <span class="CodePurple">&quot;CLEAR, 100 ON&quot;</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Set up QPLU for DAC testing</p>
+<p class="Code25pxIndent"><span class="CodePink">qplumode</span>(VOUT, QPLU_DAC, QPLU_FIXED, NULL);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluservoset</span>(GP_VOUT, QPLU_FV, 0.0, QPLU_10X, QPLU_120MV);</p>
+<p class="Code25pxIndent"><span class="CodePink">qpluadcmode</span>(GP_VOUT, QPLU_MV, <span class="CodeRed">1</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>(<span class="CodePurple">&quot;Vadc&quot;</span>, NAMEARRAY_QPLU_ADC, GP_VOUT, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment25pxIndent">// Return w/status</p>
+<p class="Code25pxIndent"> <span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">} 	<span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+<p class="CodeBlack"></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2007B</p>
+
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>This utility sets up the digitizing mode for the digitizer on a QPLU pin. The digitizer runs during a <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span>/<span class="CourierSpan"><span class="CodePink">mcustart</span>()</span>/<span class="CourierSpan"><span class="CodePink">mcurun</span>()</span> call. Digitizing is only valid if the QPLU pin is in QPLU_FV mode. If the QPLU pin is in QPLU_FVCUT mode, a utility error is returned</p>
+<p>&#160;</p>
+<p>If the <span class="CourierSpan">pin</span> parameter is in the range of 0 &#8211; 1023, a single QPLU pin is programmed. If <span class="CourierSpan">pin</span> is in the range of 1024 &#8211; 32767, then it represents a group that has been programmed by the <span class="CourierSpan"><span class="CodePink">groupset</span>()</span> call. All QPLU pins in the group that are in the tester and members of an active site are programmed. Use the <span class="CourierSpan"><span class="CodePink">msGroupSite</span>()</span> utility to assign QPLU pins to sites. If <span class="CourierSpan">pin</span> is -1, then all QPLU pins are programmed.</p>
+<p>&#160;</p>
+<p>The value measured is the difference between the pedestal DAC and the sum output. The value is automatically divided by the PGA gain specified by the <span class="CourierSpan">gain</span> parameter. </p>
+<p>&#160;</p>
+<p>This utility holds digitized data in QPLU sample memory.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">1.0 [2009B]</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

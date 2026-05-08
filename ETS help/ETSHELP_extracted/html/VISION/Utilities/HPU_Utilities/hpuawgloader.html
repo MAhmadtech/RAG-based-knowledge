@@ -1,0 +1,708 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hpuawgloader( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hpuawgloader" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hpuawgloader"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hpuawgloader</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">hpuawgloader</span>(), status;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">pos, mode, vrange, irange, size;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*name;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="150">
+<p class="TableCode">char</p></td>
+<td style="width: 450px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="450">
+<p class="TableCode">*pattern;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hpuawgloader</span>(<span class="CodeGray">pos</span>, name, mode, vrange, irange, pattern, 
+ size);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The name of the pin or group of pins to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">The name is a string defined in the Pin Map Editor (PME). If you are not using the PME to map your pins, then the default value format is HPU_#, where # is the pin number defined in config.ets. No default value.<br />
+ &#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">name</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The name of the pattern. This 
+ is the name to be supplied to <span class="CourierSpan">h</span><span class="CourierSpan">puawgselect()</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">NULLPTR is accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">mode</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The mode to load the HPU's pattern in.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are:</p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				float: alignleft;
+				width: 425px;"
+		cellspacing="0"
+		width="425">
+<col style="width: 50%;" />
+<col style="width: 50%;" />
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_CLEAR = -1</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_DRV_16BIT = 0,</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_DRV_16BIT = 8,</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_DRV_18BIT = 1,</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_DRV_18BIT = 9,</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_FV = 4,</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_FV = 12,</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_LO_FI = 5,</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_HI_FI = 13,</p></td>
+<td style="width: 50%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="50%">
+<p class="TableTextProto">HPU_FORCE_AUDIO = 16.</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">vrange</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The voltage range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid <span class="CourierSpan">'vrange'</span>s are:</p>
+<p class="TableTextProto"><strong><u>High Current Path:</u></strong></p>
+<p class="TableTextProto" style="font-style:italic;">For Driver modes -</p>
+<p class="TableText25pxIndentProto">HPU_30V = 2<br />HPU_10V = 3</p>
+<p class="TableTextProto" style="font-style:italic;">For V/I modes -</p>
+<p class="TableText25pxIndentProto">HPU_75V = 1<br />HPU_30V = 2<br />HPU_10V = 3</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto"><strong><u>Low Current Path:</u></strong></p>
+<p class="TableTextProto" style="font-style:italic;">For Driver modes -</p>
+<p class="TableText25pxIndentProto">HPU_30V = 2<br />HPU_10V = 3</p>
+<p class="TableTextProto" style="font-style:italic;">For V/I modes -</p>
+<p class="TableText25pxIndentProto">HPU_100V = 0,<br />HPU_30V = 2,<br />HPU_10V = 3</p>
+<p class="TableTextProto" style="font-style:italic;">For HPU_FORCE_AUDIO mode &#8211;</p>
+<p class="TableText25pxIndentProto">HPU_10V = 3<br />
+HPU_1V = 4<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">irange</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The current range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto"><strong><u>High Current Path:</u></strong></p>
+<p class="TableTextProto" style="font-style:italic;">For the 75 V Range -</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">VI mode only:</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_100A = 0</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_10A = 1</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_4A = 2</p>
+<p class="TableTextProto" style="font-style:italic;">For the 30 V Range -</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">VI mode only:</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_100A = 0</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_10A = 1</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_4A = 2</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">VI and Driver Modes:</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_1A = 4</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_100MA = 7</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_10MA = 9</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_1MA = 11</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_100UA = 13</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_10UA = 15</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_1UA = 17</p>
+<p class="TableTextProto" style="font-style:italic;">For the 10 V Range &#8211;</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">VI mode only:</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_100A = 0</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_10A = 1</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_4A = 2</p>
+<p class="TableTextProto"
+	style="margin-left: 25px; font-weight: bold;">VI and Driver Modes:</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_2A = 3</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_200MA = 6</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_20MA = 8</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_2MA = 10</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_200UA = 12</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_20UA = 14</p>
+<p class="TableTextProto"
+	style="margin-left: 50px;">HPU_2UA = 16</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto"><strong><u>Low Current Path:</u></strong></p>
+<p class="TableTextProto" style="font-style:italic;">For the 100 V Range &#8211;</p>
+<p class="TableText25pxIndentProto">HPU_500MA = 5</p>
+<p class="TableText25pxIndentProto">HPU_100MA = 7</p>
+<p class="TableText25pxIndentProto">HPU_10MA = 9</p>
+<p class="TableText25pxIndentProto">HPU_1MA = 11</p>
+<p class="TableText25pxIndentProto">HPU_100UA = 13</p>
+<p class="TableText25pxIndentProto">HPU_10UA = 15</p>
+<p class="TableText25pxIndentProto">HPU_1UA = 17</p>
+<p class="TableTextProto" style="font-style:italic;">For the 30 V Range &#8211;</p>
+<p class="TableText25pxIndentProto">HPU_1A = 4</p>
+<p class="TableText25pxIndentProto">HPU_100MA = 7</p>
+<p class="TableText25pxIndentProto">HPU_10MA = 9</p>
+<p class="TableText25pxIndentProto">HPU_1MA = 11</p>
+<p class="TableText25pxIndentProto">HPU_100UA = 13</p>
+<p class="TableText25pxIndentProto">HPU_10UA = 15</p>
+<p class="TableText25pxIndentProto">HPU_1UA = 17</p>
+<p class="TableTextProto" style="font-style:italic;">For the 10 V Range &#8211;</p>
+<p class="TableText25pxIndentProto">HPU_2A = 3</p>
+<p class="TableText25pxIndentProto">HPU_200MA = 6</p>
+<p class="TableText25pxIndentProto">HPU_20MA = 8</p>
+<p class="TableText25pxIndentProto">HPU_2MA = 10</p>
+<p class="TableText25pxIndentProto">HPU_200UA = 12</p>
+<p class="TableText25pxIndentProto">HPU_20UA = 14</p>
+<p class="TableText25pxIndentProto">HPU_2UA = 16<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">pattern</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to an array of doubles that contains the 
+ pattern.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p>These values are in volts or milliamps.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">size</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The number of elements in the pattern array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p>Valid range is 0 to 65536.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 = operation successful, nonzero = failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 1.80pt;
+				margin-top: 5px;
+				width: 625px;"
+		cellspacing="0"
+		width="625">
+
+<tr>
+<td style="width: 684px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="684">
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">vsin_pattern</span>[<span class="CodeRed">500</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">vpulse</span>[<span class="CodeRed">150</span>];</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(void)<br />
+{</p>
+<p class="CodeComment25pxIndent">// Fill in arrays </p>
+<p class="Code25pxIndent"><span class="CodeGray">vsin_pattern[] = ;<br />
+</span><span class="CodeGray">vpulse[] = ;</span></p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Load the AWG patterns in the arrays into 
+ HPU at Pos 0.</p>
+<p class="Code25pxIndent"><span class="CodePink">hpuawgloader</span>(0, "VSIN", <font color="purple">HPU_HI_FV</font>, <font color="purple">HPU_10V</font>, <font color="purple">HPU_4A</font>, &amp;vsin_pattern, <span class="CodeRed">500</span>);<br />
+	<span class="CodePink">hpuawgloader</span>(0, "VPULSE", <font color="purple">HPU_HI_FV</font>, <font color="purple">HPU_10V</font>, <font color="purple">HPU_4A</font>, &amp;vpulse, <span class="CodeRed">150</span>);</p>
+<p class="Code25pxIndent">...</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodePurple">TRUE</span>;</p>
+<p class="CodeBlack">}</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodePink">UserTest1</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Set the HPU at Pos 0, select the previosly 
+ load AWG pattern, and</p>
+<p class="CodeComment25pxIndent">// run the master clock</p>
+<p class="Code25pxIndent"><span class="CodePink">hpuset</span>(<span class="CodeRed">0</span>, <span class="CodePurple">HPU_HI_FVAWG</span>, <span class="CodeRed">0.0</span>, <span class="CodePurple">HPU_10V</span>, <span class="CodePurple">HPU_4A</span>);<br />
+	<span class="CodePink">hpuawgselect</span>(<span class="CodeRed">0</span>, "VSIN");<br />
+	<span class="CodePink">mclkstart</span>(<font color="purple">MCLK_SGL</font>, <span class="CodeRed">0</span>);<br />
+	<span class="CodePink">mclkstop</span>();</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">hpuawgselect</span>(<span class="CodeRed">0</span>, "VPULSE");<br />
+	<span class="CodePink">mclkstart</span>(<span class="CodePurple">MCLK_SGL</span>, <span class="CodeRed">0</span>);<br />
+	<span class="CodePink">mclkstop</span>();</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> SUCCESS;</p>
+<p class="CodeBlack">}<span style="margin-top: 0.0; margin-bottom: 0;"><br />
+&#160;</span></p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 1.80pt;
+				margin-top: 5px;
+				width: 700px;"
+		cellspacing="0"
+		width="700">
+
+<tr>
+<td style="width: 684px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="684">
+<p class="CodeComment">// HPU Resources at positions 10 and 20 were grouped 
+ in UserInit using the define</p>
+<p class="CodeComment">// GP_VIN=256 and the groupset() utility.</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">vsin_pattern</span>[<span class="CodeRed">500</span>];</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">vpulse</span>[<span class="CodeRed">150</span>];</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">BOOL</span> CUserApp::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{ </p>
+<p class="CodeComment25pxIndent">// Fill in arrays </p>
+<p class="Code25pxIndent"><span class="CodeGray">vsin_pattern</span>[] = ;<br />
+	<span class="CodeGray">vpulse</span>[] = ;</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Load the AWG patterns into the HPUs in 
+ group GP_VIN.</p>
+<p class="Code25pxIndent"><span class="CodePink">hpuawgloader</span>(GP_VIN, "VSIN", <span class="CodePurple">HPU_HI_FV</span>, <span class="CodePurple">HPU_10V</span>, <span class="CodePurple">HPU_10A</span>, &amp;vsin_pattern, <span class="CodeRed">500</span>);<br />
+	<span class="CodePink">hpuawgloader</span>(GP_VIN, "VPULSE", <span class="CodePurple">HPU_HI_FV</span>, <span class="CodePurple">HPU_10V</span>, <span class="CodePurple">HPU_10A</span>, &amp;vpulse, <span class="CodeRed">150</span>);</p>
+<p class="Code50pxIndent">...</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodePink">UserTest</span>1(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">hpuset</span>(GP_VIN, <font color="purple">HPU_HI_FVAWG</font>, <span class="CodeRed">0.0</span>, <span class="CodePurple">HPU_10V</span>, <span class="CodePurple">HPU_10A</span>);<br />
+	<span class="CodePink">hpuawgselect</span>(GP_VIN, "VSIN");</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(<span class="CodePurple">MCLK_SGL</span>, <span class="CodeRed">0</span>);<br />
+	<span class="CodePink">mclkstop</span>();</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">hpuawgselect</span>(GP_VIN, "VPULSE");<br />
+	<span class="CodePink">mclkstart</span>(<span class="CodePurple">MCLK_SGL</span>, <span class="CodeRed">0</span>);<br />
+	<span class="CodePink">mclkstop</span>();</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> <span class="CodePurple">SUCCESS</span>;</p>
+<p class="CodeBlack">}<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p class="NOTE--Text">NOTE: This utility can be used with the AWG Editor. You can invoke the 
+ AWG Editor from the ACE dialog window for this utility.</p>
+
+<p>This utility loads multiple patterns into the AWG of the specified HPU 
+ with a 64K memory limit. If 
+ the <span class="CourierSpan">pos</span> 
+ parameter is -1, then all HPUs present are programmed. If a group <span class="CourierSpan">pos</span> 
+ is used, all valid resources in the group are programmed. Values in the <span class="CourierSpan">pattern</span> 
+ array are range checked with any values in the pattern outside of 
+ the allowed range returning a utility error.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">name</span> 
+ parameter is a character string used to identify each pattern. Use 
+ <span class="CourierSpan">hpuawgselect()</span> 
+ to select which pattern runs during the next <span class="CourierSpan">mclkstart()</span>. A call 
+ to <span class="CourierSpan">hpuset()</span> 
+ is still needed to program the HPU forcing condition since <span class="CourierSpan">hpuawgloader()</span> and 
+ <span class="CourierSpan">hpuawgselect()</span> 
+ only load the AWG and select which pattern to run. If 
+ the HPU is not in the correct forcing mode for the AWG pattern selected, 
+ <span class="CourierSpan">mclkstart()</span> 
+ returns a utility error.</p>
+
+<p>&#160;</p>
+
+<p>You can load a pattern from a work area that has 
+ been created by the <span class="CourierSpan">namearray()</span> 
+ utility. To 
+ do this, specify the <span class="CourierSpan">pattern</span> 
+ parameter as a NULLPTR. The <span class="CourierSpan">name</span> 
+ parameter should be the same name as the work area name. The <span class="CourierSpan">size</span> parameter 
+ specifies how many points to take from the work area. Values taken from the work area are loaded as voltage or current 
+ as specified by <span class="CourierSpan">mode</span>. Note that only work areas in the host computer memory can 
+ be loaded as AWG patterns. Work 
+ ares in DSP memory, such as a work area in a QMS, cannot 
+ be loaded as AWG patterns.</p>
+
+<p>&#160;</p>
+
+<p>To clear all patterns loaded into an HPU AWG, call <span class="CourierSpan">hpuawgloader()</span> 
+ with the HPU_CLEAR define specified for <span class="CourierSpan">mode</span>. All 
+ other parameters are ignored and other pointers can be specified as 
+ NULLPTR. Clearing 
+ individual AWG patterns is not supported.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTES:</p>
+
+<ul>
+	<li class="basic">Make sure that the 
+ <span class="CourierSpan">pattern</span> 
+ array is <span class="CourierSpan">size</span> 
+ elements long.</li>
+	
+	<li class="basic">Be careful when setting 
+ filters using <span class="CourierSpan">hpufilter()</span> when digitizing.<br />
+Using filters may affect the bandwidth of your signal.</li>
+	
+	<li class="basic">The AWG can run as 
+ fast as the Master Clock in 16-Bit Driver mode.</li>
+	
+	<li class="basic">The AWG can run from 
+ 1 Hz to 600 kHz in Audio Force mode.</li>
+	
+	<li class="basic">The AWG can run from 
+ 1 Hz to 400 kHz in all other 18-bit modes.</li>
+	<li class="basic">Audio mode is not allowed when the HPU resides in a remote card cage.</li>
+</ul>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="hpu_utilities.html">Back to High Power Unit (HPU-25/100) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">4.0 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>RF-3000 Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>RF-3000 Theory of Operation</h1>
+
+<p>&#160;</p>
+
+<h2>Source</h2>
+
+<p>Figure 1 shows a block diagram of the RF Source Interface module. Note 
+ that this module is used in the path of two of the possible three RF sources 
+ that supply DUT RF signals. The 
+ third RF Source can be connected directly to the switch matrix. In 
+ the absence of the third RF source, its rear test head port is available 
+ as a bidirectional path to the DUT for troubleshooting. (A fourth RF signal 
+ generator is used as a local oscillator for the downconverter.) <br />
+<br />
+The 3 GHz RF source is rack mounted and connected to the test head through 
+ low-loss RF cabling. The 
+ RF amplifier amplifies and buffers the signal before it enters the switch 
+ matrix. The 
+ amplifier provides higher RF signal levels to the DUT.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/rfsourceblock.jpg" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; RF Source Interface Block Diagram</p>
+
+<p>&#160;</p>
+
+<h2>Measure</h2>
+
+<p>Figure 2 shows the block diagram of the measurement section of the 
+ RF Resource. The 
+ input has four selectable RF paths, depending on the level of the input 
+ signal. The 
+ various paths provide a spurious-free dynamic range of almost 100 dB.</p>
+
+<p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Block_Diagrams/Resources/rfdownconvert.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; RF Measure/Down Converter Block 
+ Diagram</p>
+
+<p>&#160;</p>
+
+<p>The measured signal is fed into the input of a double-balanced active 
+ mixer. The 
+ local oscillator frequency is adjustable to allow centering of the signal 
+ in one of two bandpass filters. The 
+ bandpass filters allow accurate signal measurements at specific bandwidths. The narrow 
+ bandpass filter has a bandwidth of approximately 40 kHz. The 
+ wideband filter's bandwidth is approximately 100 kHz to 4 MHz.</p>
+
+<p>The RF resource uses two adjustable-gain IF amplifiers to maximize 
+ the dynamic range of the QMS digitizer.</p>
+ 
+ <p>&#160;</p>
+
+<h2>RF Switch Matrix</h2>
+
+<p>The RF switch matrix is a 4x8 crosspoint switch, which uses solid 
+ state GaAs switches for long term reliability. Custom 
+ coupling circuitry allows DC tests to be made without disrupting the 50 
+ &#937; impedance of the 
+ RF path.<br />
+<br />
+In addition, diagnostic loopback circuitry is present in the switch 
+ matrix. This 
+ circuitry operates in factory-selected pairs of DUT ports. Two 
+ DUT ports are connected together to allow you to loop back signals. Thus, 
+ for the eight DUT port matrix configuration, four loopback pairs are available 
+ to assist in troubleshooting.</p>
+ 
+ <p>&#160;</p>
+
+<h2>Calibration/Diagnostics Module</h2>
+
+<p>The Calibration/Diagnostics Module attaches to the test head for calibration 
+ and troubleshooting. Source 
+ calibration is performed using an external, NIST-traceable RF power meter. Once the 
+ source levels are verified at the DUT interface, they are connected back 
+ to the downconverter using switches inside the Calibration/Diagnostics 
+ Module. The 
+ downconverter is then calibrated at each of its input ranges and IF bandwidths.<br />
+<br />
+The Focused Calibration feature allows calibration at the specific 
+ frequency of DUT operation for increased accuracy. User 
+ frequencies are entered into a text file and calibration points are added 
+ at these specific frequencies in addition to the standard calibration 
+ frequencies.<br />
+<br />
+During diagnostics, a RF-to-DC converter inside the Calibration/Diagnostics 
+ Module provides a go/no go determination of the presence of RF signals 
+ from the RF sources. These 
+ known signals are then connected back into the downconverter for its diagnostics. This allows 
+ diagnostics to be performed without the external RF power meter.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-3000.html">Back to RF-3000 Source/Measure Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Specifications/RF-3000_Specifications.html">RF-3000 Specifications</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

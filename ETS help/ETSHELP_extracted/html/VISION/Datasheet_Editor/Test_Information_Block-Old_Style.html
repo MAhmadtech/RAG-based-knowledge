@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test Information Block, Old Style</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>The Test Information Block</h1>
+
+<p>&#160;</p>
+
+<p>The Test Information block &#8211; located in the right split view 
+(see <a href="Old_Style_Datasheet_Files.html">Old Style Datasheet 
+ Files Figure 1</a> , and Figure 1 below) &#8211; contains data to be 
+ used within the test program. The Test Information Block is 
+ a free format data table. This means that the table 
+ can be constructed in any manner desired with one exception: the first 
+ column <b>must</b> be a unique whole-numbered test number. The remaining 
+ columns can be added to, removed from, and made larger or smaller as needed. To 
+ insert a column or row, right click in the Test Information 
+ Block view and select the appropriate command from the popup context menu.</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../Graphics/Screen_Captures/EV/Datasheet_Editor/Old_Style/Old_Style_Test_Info_Block.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Old Style Datasheet Test Information 
+ Block</p>
+
+<p style="text-align: center;"
+	align="center">&#160;</p>
+
+<p>The popup context menu includes the following commands:</p>
+
+<ul>
+	
+	<li class="basic"><span style="font-weight: bold;">Insert 
+ Row</span> &#8211; This function inserts a row at the current location. If you 
+ have right-clicked outside of the grid, it adds a row to the bottom of 
+ the datasheet.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Delete 
+ Row</span> &#8211; This function deletes the row at the current cursor location. Right-clicking 
+ the context menu outside the grid invalidates this option.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Header/Data 
+ Row</span> &#8211; This option allows you to expand or shrink the number of 
+ the fixed rows at the top of the Test Information Block. These 
+ grayed rows are ignored by the <a href="../Functions/Datasheet_Functions/dsinit.html"><span class="CourierSpan">DSinit()</span></a> function 
+ and assumed to be Test Information Block Comment rows. Only 
+ rows that lie on the Header boundary can be converted to Data or Header 
+ rows.<br />
+	<br />
+	Using this command, you can skip a test function. This 
+ ability helps with the debug process by allowing you 
+ to focus on tests of interest. Note, however, 
+ that you should make sure that by skipping test 6 (as shown in Figure 
+ 1 above) that no setups from test 6 are needed for test 7.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Insert 
+ Column</span> &#8211; This function inserts a column at the current location. If you 
+ have right-clicked outside of the grid, this function adds a column to 
+ the right of the datasheet.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Delete 
+ Column</span> &#8211; This function deletes the column at the current cursor 
+ location. Right clicking the context menu outside the grid, 
+ invalidates this option.</li>
+	
+	<li class="basic"><span style="font-weight: bold;">Ignore 
+ Test</span> &#8211; This option (when checked) instructs the Test Executive 
+ to ignore this entry in the program flow table. When the test 
+ program is then run, this test is not executed. Tests that 
+ will be ignored have a red circle with a white x in them (see Figure 1 
+ above). The entire row must be selected before you can select 
+ this option in the context menu. If 
+ multiple rows are selected, this option affects all selected rows.</li>
+</ul>
+
+<p>The layout of the Test Information Block must match the dsformat structure 
+ declared in your test application code. The example below shows 
+ how a typical datasheet declaration might look:</p>
+ <p>&#160;</p>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue"><span class="CodeBlue">#define</span></span> TEST_COUNT(sizeof(UserFlow) / sizeof(PRG_FLOW))</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">int</span> tnm [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">double</span> lol [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">double</span> hil [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">double</span> iddle [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">char</span>* um [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">double</span> VCC [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">double</span> Iout [TEST_COUNT + 1];</p>
+<p class="CodeBlack">
+GLOBAL <span class="CodeBlue">char</span>* desc [TEST_COUNT + 1];</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">
+DECLARE_DSFORMAT (dsformat)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">int</span>, tnm)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">double</span>, lol)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">double</span>, hil)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">double</span>, iddle)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">character</span>, um)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">double</span>, VCC)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">double</span>, Iout)</p>
+<p class="CodeBlack">
+ADD_FORMAT (<span class="CodeBlue">character</span>, desc)</p>
+<p class="CodeBlack">
+END_DSFORMAT( )</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>Each column of the Test Information Block corresponds to an ADD_FORMAT 
+ entry in the DECLARE_DSFORMAT macro shown in the previous example. The 
+ first parameter passed to the ADD_FORMAT informs the <span class="CodePink">DSinit</span><span class="CourierSpan">()</span> function of the type of values 
+ contained in the corresponding datasheet column. The types 
+ of data allowed include the following:<br />
+&#160;</p>
+
+<p class="Normal-Indent">(i)nteger,<br />
+(l)ong integer,<br />
+(d)ouble precision,<br />
+(c)haracter array,<br />
+(r)emark<br />&#160;</p>
+
+<p>The Test Information Block's data in the datasheet is loaded into the 
+ test program arrays during the execution of the <span style="font-size: 11pt;"><span class="CodePink">DSinit</span><span class="CourierSpan">()</span></span> function as shown in the following 
+ example:</p>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeBlack"><span class="CodeBlue">if</span>(DSinit(<span class="CodePink">GetTestMainVariable</span>(DS_FILE), dsformat))</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodePink">etsMessageBox</span>( Could Not Initialize the Datasheet !!, </p>
+<p class="Code25pxIndent">MB_OK | MB_ICONSTOP );</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> FALSE;&#160;&#160;<span class="CodeGreen">// Abort Run of Example.DLL and exit TestExecutive</span></p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>The requirements for using the Datasheet Test Information Block are as follows:</p>
+
+<ol>
+	
+	<li class="numbered">The 1st column 
+ in the datasheet must contain the test number for the data on that line.</li>
+	
+	<li class="numbered">You 
+ must declare all variable names and types used in each column in the test 
+ program. Each column must be represented by a single variable 
+ in the test program.</li>
+</ol>
+
+<p>Test numbers in the 1st column do not need to be in a specific order, 
+ nor do they need to be consecutive. However, they should correspond to 
+ the same test number function names (for example, test <span style="font-size: 11pt;"><span class="CourierSpan">100()</span></span>) called in the test 
+ program. <br />
+ <br />
+ One other item is the use of a double quote ( &quot; ) to carry the 
+ value from the line above. Figure 1 above shows an example 
+ of this item in use (see the VCC column).</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Old_Style_Datasheet_Files.html">Back to 
+ the Old Style Datasheet Files</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38Q: Differential Mode Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38Q: Differential Mode Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">PSQ 
+ Module</li>
+ 
+<li class="basic">PEM 
+ Modules</li>
+ 
+<li class="basic">Diagnostic 
+ DUT Board &#8211; DDR Differential Tests</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test verifies the differential mode for DPU-16 boards.&#160; It 
+ tests both Single Data Rate and Double Data Rate differential pins.&#160; 
+ Test Double Data Rate Pins requires a Diagnostic DUT Board.<br />
+<br />
+This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; <br />&#160;</p>
+
+<p>A pattern run containing the incorrect number of failures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt; &lt;pattern 
+ frequency&gt; Failure Count</span>"<br />&#160;</p>
+
+<p>A pattern run containing unexpected failures or an incorrect failure 
+ generates the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Fail Data @STEP&lt;step&gt;</span>"<br />&#160;</p>
+
+<p>A pattern run containing the incorrect number of captures generates 
+ the following error:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "DIFFERENTIAL&lt;<span style="color: #000000;"> test label&gt;&lt;pattern 
+ frequency&gt;Capture Count</span>"<br />&#160;</p>
+
+<p>A pattern run containing incorrect or unexpected capture data generates 
+ the following errors:</p>
+
+<p><b style="font-weight: bold;"><i style="font-style: italic;">Error Text:</i></b> 
+ "DIFFERENTIAL&lt; test label&gt;&lt;pattern frequency&gt;CaptData@STEP&lt;step&gt;"<br />&#160;</p>
+
+<p>This test includes the following subtests:</p>
+
+<p>&#160;</p>
+
+<h4>SDR Differential Mode</h4>
+
+<p class="Normal-Indent">This test verifies the operation of the Single Data 
+ Rate (SDR) Differential mode.&#160; It runs a pattern on the DPU-16 board 
+ with pins in Differential mode.&#160; Forces Failures and Captures and 
+ compares the results to expected values.&#160; The pattern is run using 
+ the DPIN_NF (no format) format.&#160; Drive Levels are 5.0, 0.0, and Receive 
+ Levels are 4.0, 1.0; This test will run set the Master Clock to 50 MHz 
+ and divide ratio to 10 for a vector rate of 5 MHz for both calibrated 
+ and un-calibrated boards.</p>
+
+<p>&#160;</p>
+
+<h4>DDR Differential Mode</h4>
+
+<p class="Normal-Indent">This test verifies the operation of the Double Data 
+ Rate (DDR) Differential mode.&#160; It runs a pattern on the DPU-16 board 
+ with pins in Differential mode.&#160; Forces Failures and Captures and 
+ compares the results to expected values.&#160; The pattern is run using 
+ the DPIN_NF (no format) format.&#160; Drive Levels are 3.0, 0.0, and Receive 
+ Levels are 1.75, 1.25; This test will run set the Master Clock to 50 MHz 
+ and divide ratio to 10 for a vector rate of 5 MHz for both calibrated 
+ and un-calibrated boards.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="AC_Tests_DPU_16.html">Back to DPU-16 AC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38R_Pattern_Capture_Tests_DPU16.html">Test 38R: Pattern Capture 
+ Tests</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

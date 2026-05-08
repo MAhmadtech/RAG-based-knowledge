@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:mshelp="http://msdn.microsoft.com/mshelp">
+
+<head>
+
+<title>configload( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="configload" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="configload"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">configload</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">configload</span>();</p></td></tr>
+
+<tr>
+<td>
+<p class="TableCode">const char*</p> </td>
+<td>
+<p class="TableCode">filename;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">retstat = <span class="CodePink">configload</span>(filename);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2><!--(Table)=========================================================-->
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" style="width: 20%;" width="20%;"><p class="TableCode">filename</p></td>
+<td colspan="2"><p class="TableTextProto">A string that contains the full pathname of the new configuration file to load.</p></td>
+</tr>
+<tr valign="top">
+<td style="width: 10%;" width="10%;"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%;"><p class="TableTextProto">&#160;</p>
+  <p>&#160;</p></td>
+</tr>
+
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p>0 on successful completion, nonzero for an error condition. Errors
+are reported to the message handler application.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2><!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment"># This macro directs utilities to load</p>
+<p class="CodeComment"># the alternate configuration file &quot;myconfig.ets&quot;</p>
+<p class="CodeBlack"><span class="CodePink">configload</span>(&quot;C:\ets\bin\myconfig.ets&quot;)</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This function loads an alternate
+configuration file based on unique test head requirements. If <span class="CourierSpan">filename</span> is
+blank, then a file selector box appears allowing you to select an
+alternate configuration file. <strong>Call this function
+only from RAIDE.</strong></p>
+
+<p>&#160;</p>
+
+<p>To switch to RAIDE while debugging or running an
+application and call this function, you must exit and restart the Test Executive. This
+ ensures that the Test Executive is aware of changes made to
+the system configuration.</p>
+
+<p>&#160;</p>
+
+<p>This function internally calls the <span class="CourierSpan"><span class="CodePink">thinit</span>()</span>,
+ <span class="CourierSpan"><span class="CodePink">etsinit</span>()</span>, <span class="CourierSpan"><span class="CodePink">lclr</span>()</span>,
+ and <span class="CourierSpan"><span class="CodePink">lconfig</span>()</span> utilities. It
+ also checks the firmware revision of any loaded QMSs (downloading new
+versions if necessary) and resets the named data areas.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTE: You cannot use this function to change to a configuration file with a different tester type. If the tester type in the new configuration file does not match the current tester type, a utility error is returned, and the new configuration file is not loaded.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="raide_specific_controls.html">Back to RAIDE Specific Controls</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

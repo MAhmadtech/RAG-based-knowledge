@@ -1,0 +1,1018 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>vi2kset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="vi2kset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="vi2kset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">vi2kset</span>( )</h1>
+
+<h2>DECLARATIONS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">vi2kset(), ret, pos;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">mode, vrange, irange;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign=top
+	width="450">
+<p class="TableCode">value, clamp;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">vi2kset</span>(pos, mode, value, vrange, irange, clamp)</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">pos:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The position of the VI-2000 to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid range is -1&#160;&#8211;&#160;63 for all testers except 
+ the ETS-600, where the valid range is -1&#160;&#8211;&#160;95.&#160;&#160;<br />
+A -1 will program all VI-2000s in the system.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">mode:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The mode in which to set the VI-2000.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid modes are:</p>
+<p class="TableText25pxIndentProto">VI2K_OFF = -1&#160;<br />
+VI2K_FV = 0<br />
+VI2K_FI = 1<br />
+VI2K_FVAWG = 2<br />
+VI2K_FIAWG = 3<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">value:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The value to force in volts or mA depending on the 
+ mode.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">vrange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The voltage forcing range in which to put the VI-2000.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid ranges are:</p>
+<p class="TableText25pxIndentProto">VI2K_2KV = 0<br />
+VI2K_200V = 1<br />
+VI2K_20V = 2<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">irange:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The current range to put the VI-2000 in</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid ranges are:</p>
+<p class="TableText25pxIndentProto">VI2K_1A = 0<br />
+VI2K_100MA = 1<br />
+VI2K_10MA = 2<br />
+VI2K_1MA = 3<br />
+VI2K_100UA = 4<br />
+VI2K_10UA = 5<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">clamp:</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The value in volts or mA depending on the range to 
+ which you are clamping the output.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">0 - operation successful, nonzero - Failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="500">
+<col>
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+  <p class="CodeBlack"><span class="CodeBlue">#define</span><span class="CourierSpan"> VI@K_POS <span class="CodeRed">10</span></span></p>
+  <p class="CodeComment">/* Set VI-2000 to  force 500V in the 2 KV range */</p>
+  <p class="CodeBlack"><span style="line-height:115%; font-family:'Courier New'; font-size:9.0pt; color:fuchsia; ">vi2kset</span><span class="CourierSpan">(VI2K_FV, <span class="CodeRed">500.0</span>, VI2K_2KV, VI2K_1A, <span class="CodeRed">200.0</span>);</span></p>
+  <p class="CodeBlack">&#160;</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This routine will set a mode, a static forcing value, the voltage and 
+ current ranges, and the clamp values for the VI-2000.&#160;&#160;The descriptions 
+ for the various modes of operation are as follows:</p>
+
+<ul>
+	
+	<li class="basic">VI2K_OFF:&#160;This 
+ mode will turn off the output of the VI-2000. &#160;<span class="CourierSpan"><br />
+	value</span>, <span class="CourierSpan">vrange</span>, <span class="CourierSpan">irange</span>, and <span class="CourierSpan">clamp 
+ </span>are not used.&#160;&#160;<br />
+	The AWG module will keep any previously loaded wave forms at the completion 
+ of the utility call.</li>
+	
+	<li class="basic">VI2K_FV:&#160;The 
+ V/I voltage force mode. &#160;<span class="CourierSpan"><br />
+	value </span>is in volts. &#160;<span class="CourierSpan"><br />
+	vrange </span>is valid for the defines described above. &#160;<span class="CourierSpan"><br />
+	irange </span>is valid for the defines described above. &#160;<span class="CourierSpan"><br />
+	clamp </span>is the current clamp in units of mA. &#160;<span class="CourierSpan"><br />
+	value </span>V will be forced upon completion of this utility.</li>
+	
+	<li class="basic">VI2K_FI: 
+ The V/I force current mode. &#160;<span class="CourierSpan"><br />
+	value </span>is in mA, <span class="CourierSpan">vrange </span>is valid 
+ for the defines described above. &#160;<span class="CourierSpan"><br />
+	irange </span>is valid for the defines described above. &#160;<span class="CourierSpan"><br />
+	clamp </span>is the voltage clamp in units of volts. &#160;<span class="CourierSpan"><br />
+	value </span>mA will be forced upon completion of this utility.</li>
+	
+	<li class="basic">VI2K_FVAWG:&#160;The 
+ V/I arbitrary voltage force waveform. &#160;<span class="CourierSpan"><br />
+	value (</span>in volts) is the initial value to force before performing 
+ the arbitrary waveform force. &#160;<span class="CourierSpan"><br />
+	vrange </span>and <span class="CourierSpan">irange </span>are valid 
+ for the defines described above. &#160;<span class="CourierSpan"><br />
+	clamp </span>is the current clamp with units in mA. &#160;<span class="CourierSpan"><br />
+	value </span>in volts will be forced upon utility completion.</li>
+	
+	<li class="basic">VI2K_FIAWG:&#160;The 
+ V/I arbitrary current wave form force. &#160;<span class="CourierSpan"><br />
+	value (</span>in mA) is the initial forcing value prior to clocking 
+ the forcing current waveform. &#160;<span class="CourierSpan"><br />
+	vrange </span>and <span class="CourierSpan">irange </span>are valid 
+ for the defines described above. &#160;<span class="CourierSpan"><br />
+	clamp </span>is the voltage clamp with units of volts. &#160;<span class="CourierSpan"><br />
+	value </span>mA will be forced upon utility completion.</li>
+</ul>
+
+<p>The <span class="CourierSpan">clamp </span>parameter is a positive number 
+ based on the mode and range that the VI-2000 is currently in.&#160;&#160;It 
+ represents the positive half of the total clamping range of the VI-2000.&#160;&#160;The 
+ above example shows a clamping value of 200 mA.&#160;&#160;This implies 
+ a total range of 400 mA centered around zero.&#160;&#160;If the user enters 
+ a negative value for the current or voltage clamp, a fatal error will 
+ be generated.</p>
+
+<p>&#160;</p>
+
+<p>If catastrophic errors have occurred (over-temp, oscillation, Kelvin), 
+ this utility will first try to clear the offending alarm register.&#160;&#160;If 
+ the alarm remains active, a fatal error will be generated and the VI-2000 
+ will not be programmed.&#160;&#160;A special case is when an oscillation 
+ alarm is detected &#8211; the VI-2000 will turn on the current compensation 
+ in an attempt to eliminate the oscillation detect error.&#160;&#160;If 
+ the error still persists, then the oscillation detect fatal error will 
+ be returned.</p>
+
+<p>&#160;</p>
+
+<p>If the AWG has a wave form pattern, it will not be clocked out by a 
+ call to <span class="CourierSpan">mclkstart() </span>as a voltage or current 
+ wave form unless the VI2K_FVAWG or VI2K_FIAWG forcing mode has been selected.&#160;&#160;Also, if 
+ the user has a valid pattern loaded and tries to switch modes from current 
+ to voltage (or voltage to current) or if the user tries to change voltage 
+ or current ranges a fatal error will be generated.</p>
+
+<p>&#160;</p>
+
+<p>When changing ranges, the VI-2000 will attempt to pull the output down 
+ to zero volts before changing ranges.&#160;&#160;If the output cannot 
+ be pulled zeroed after a specified delay, a fatal error will be generated.</p>
+
+<p>&#160;</p>
+
+<p>Compensations that are on by default are described in the compensation 
+ table below:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;
+				width: 400px;
+				margin-top: 10px;
+				margin-bottom: 10px;"
+		width="400"
+		cellspacing="0">
+<col style="width: 100px;" />
+<col style="width: 100px;" />
+<col style="width: 100px;" />
+<col style="width: 100px;" />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">V/I Ranges</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">2000&#160;V</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">200&#160;V</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">20&#160;V</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">1&#160;A</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">VCOMP</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">100&#160;mA</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V COMP</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">10&#160;mA</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V COMP</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">1&#160;mA</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V COMP</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">100&#160;&#181;A</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">&#160;</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">I COMP</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V COMP</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">10&#160;&#181;A</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V/I COMP</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V/I COMP</p></td>
+<td style="width: 100px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;"
+	width="100">
+<p class="TableTextCenterProto">V COMP</p></td></tr>
+</table>
+</div>
+<p>This utility will generate a fatal error if the user tries to select 
+ the VI2K_2KV voltage range and the VI2K_1A range simultaneously.&#160;&#160;This 
+ is an invalid condition for this utility.&#160;&#160;To use these two 
+ ranges together, see the <a href="vi2kpulse.html" style="font-family: 'Courier New', monospace;"><font 
+ style="color: #0000ff; font-family: 'Courier New', monospace;"
+	color=#0000FF
+	face="Courier New">vi2kpulse()</font></a><span class="CourierSpan"> 
+ </span>utility.&#160;&#160;If in the PULSE mode (caused by a call to <span class="CourierSpan">vi2kpulse()</span>), this utility will clear the 
+ AWG RAM of any data before continuing on with the output setup.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="vi_2000_utilities.html">Back to the VI-2000 Utilities</a></p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 10 - Isolated Communication Boards (ISO-COMM)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Test 10 &#8211; Isolated Communication Boards (ISO-COMM)</h1>
+
+<p class="NOTE--Text">NOTE: The ISO-COMM test is dependent upon proper operation 
+ of the PCIB, and THIB.&#160;&#160;Tests 
+ 11, 14, 15, 16, 18, 25, 26, 27, 30, 32, 33 and 35 are dependent upon a 
+ properly functioning ISO-COMM, so a failing ISO-COMM may cause reports 
+ from these tests to fail or report as questionable.</p>
+
+<ul>
+	
+	<li class="basic">For ETS-88 
+ systems, this test checks the ISO-COMM section of the Test Head Control 
+ Board (TCB).</li>
+</ul>
+
+<h2 style="margin-bottom: 0.00pt;">Test 10A: Port Test</h2>
+
+<p>This test performs a write and read test on all registers present on 
+ each Isolated Communication Board.&#160;&#160;Failures 
+ are displayed with expected and actual data values.</p>
+
+<p>&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 10B: Loopback Test</h2>
+
+<p>This test performs a loopback test from each host Isolated Communication 
+ module to its associated remote module.&#160;&#160;A 
+ control word is sent from the host module to the remote and the remote 
+ sends back a diagnostic return code.&#160;&#160;Failures 
+ are reported by channel number with expected and actual values.</p>
+
+<p>&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 10C: Master Clock Test</h2>
+
+<p>This test scans the testhead for all resources that can be clocked by 
+ the MCB.&#160;&#160;It 
+ then clocks each of these resources with MCLK Channels 0 through 7 with 
+ a known number of clocks.&#160;&#160;A 
+ blockread of -1 (which returns the amount of data found in each FIFO) 
+ is then performed and its results are compared to the number of clocks 
+ each resource received.&#160;&#160;Failures 
+ are reported with the resource, the MCB channel and the amount of clocks 
+ used.</p>
+
+<p>&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 10D: Firmware PCLOCK Test</h2>
+
+<p>This test runs only during Level 3 diagnostics on an ISO-COMM Turbo 
+ board, and does not use the Diagnostic Board. You must have an available 
+ ISO-COMM Turbo license to run this test.<br />&#160;</p>
+
+<p>This tests checks that the Firmware PCLOCK generator on the ISO-COMM 
+ Turbo board can be properly programmed and routed to all ISO-COMM channels. 
+ It uses the internal counter on the ISO-COMM Turbo board to count the 
+ clock cycles. The test connects each ISO-COMM channel to the internal 
+ counter, then programs the Firmware PCLOCK generator with various number 
+ of clock cycles at various frequencies, and verifies that the generated 
+ clock finishes in the proper amount of time and that it generates the 
+ proper number of cycles.</p>
+
+<p>&#160; </p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 10E: TURBO Test</h2>
+
+<p>This test runs only during Level 3 diagnostics on an ISO-COMM Turbo 
+ board, and does not use the Diagnostic Board. You must have an available 
+ ISO-COMM Turbo license to run this test.<br />&#160;</p>
+
+<p>Since this test is one that uses multiple ISO-COMM channels at the same 
+ time, it will only run when the last enabled channel is run. For example, 
+ if ISO-COMM channels 0 &#8211; 63 are enabled in the configuration screen, then 
+ this test will run when channel 63 is diagnosed. This test checks the 
+ Turbo capability of the ISO-COMM Turbo board. It runs a Turbo test on 
+ each of the two FPGAs(32 channels) on each ISO-COMM Turbo board, primary 
+ and secondary. For each channel enabled on each FPGA, the test enables 
+ the loopback capability and turns on the proper ISO-COMM Turbo Enable 
+ bit. Then a transmit data pattern is written to the ISO-COMM Turbo Send 
+ data port. The ISO-COMM Turbo receive single data word port is then polled 
+ for the number of reads to correspond with the number of channels turned 
+ on in the ISO-COMM Turbo Enable port. The data coming in is verified that 
+ it is the proper data, and that the data comes in for each channel in 
+ the proper channel order.</p>
+
+<p>&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 10F: ICOM64 IMAGE Test</h2>
+
+<p>This test runs only during Level 3 diagnostics on an ISO-COMM Turbo 
+ board, and does not use the Diagnostic Board. You must have an available 
+ ISO-COMM Turbo license to run this test.<br />&#160;</p>
+
+<p>Since this test uses multiple ISO-COMM channels at the same time, it 
+ is only run when the last enabled channel is run. For example, if ISO-COMM 
+ channels 0 - 63 are enabled in the configuration screen, then this subtest 
+ will run when channel 63 is diagnosed. This test checks that the ISO-COMM 
+ Turbo board can be properly switched to its ICOM64 image, and that the 
+ image works properly. The test will first stay in the ISO-COMM Turbo image, 
+ and verify that the FPGA rev, FPGA sub rev and Board ID values from port 
+ 0 match the values that are also in common ports between the TURBO and 
+ ICOM64 images. These ports are FPGA rev(0x1e), Sub Rev(0x1f), and Turbo(0x73). 
+ The test then switches to the ICOM64 image by calling <span class="CourierSpan">icombootimage()</span>, 
+ and verifies that no fatal errors have occurred.<br />&#160;</p>
+
+<p>If the switch is successful, then a simple ICOM64 port test verifies 
+ that the old ISOCOMM_ID (0x74) is present at port 0 of each of the ICOM64 
+ base addresses. Then the common ports for the FPGA rev, FPGA sub rev and 
+ Board ID ports are verified in the ICOM64 image to ensure that they match 
+ the values read during the TURBO image. Then the existing internal loopback 
+ test runs on all channels while in the ICOM64 image. Last, the firmware 
+ image switches back to the ISO-COMM Turbo image.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Diagnostic_Test_Descriptions.html">Back 
+ to the Test Descriptions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [2010A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

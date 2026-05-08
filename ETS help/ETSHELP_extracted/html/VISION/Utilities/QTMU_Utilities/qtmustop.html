@@ -1,0 +1,956 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qtmustop( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qtmustop" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qtmustop"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qtmustop</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="top">
+<td style="width: 30%;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qtmustop</span>(), tmu, pinType, slope, Holdoff, RetriggerHoldoff, retval;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">pinName;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="150">
+<p class="TableCode">double </p></td>
+<td>
+<p class="TableCode">AnalogLevel;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">retval = <span class="CodePink">qtmustop</span>(tmu, pinName, pinType, slope, Holdoff=0, RetriggerHoldoff=QTMU_NOFILTER, AnalogLevel=0.0);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">tmu</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The TMU to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p class="TableTextProto">Valid range is QTMU_ALL (-1) and QTMU0 (0) through QTMU7 (7).<br />
+If grouping is used, <span class="CourierSpan">pos</span> (which becomes 
+ a group number) can range from 256 -- 32767.</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">pinName</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The input pin to connect to the stop channel of the 
+ TMU. The 
+ pin name can be a name defined in the Vector Editor.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Other keywords that are accepted are: </p>
+<!--(Table)=========================================================-->
+<div align="left">
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				width: 425px;
+				float: alignleft;"
+		cellspacing="0"
+		width="425">
+<col />
+<col />
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;">
+<p class="TableTextProto">Any pin name</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Driver/Receiver pins defined in vector file</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextProto">&quot;DP0&quot; through &quot;DP127&quot;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Direct Driver pins</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextProto">&quot;RP0&quot; through &quot;RP127&quot;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Direct Receiver pins</p></td></tr>
+<tr valign="top">
+  <td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;"><p class="TableTextProto">&quot;IO0&quot; through &quot;IO255&quot;</p></td>
+  <td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"><p class="TableTextProto">Direct I/O pins</p></td>
+</tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;">
+<p class="TableTextProto">&quot;Direct&quot;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Direct signals from the DUT board</p></td></tr>
+
+<tr valign="top">
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-style: Solid;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;">
+<p class="TableTextProto">&quot;Off&quot;</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;">
+<p class="TableTextProto">Disconnects the stop channel</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">pinType</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The input from the specified <span class="CourierSpan">pinName</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows:</p>
+<ul class="cellist">
+<li class="cellbullet">QTMU_RCVL (0)</li>
+<li class="cellbullet">QTMU_RCVH (1)</li>
+<li class="cellbullet">QTMU_DIRECTA (3)</li>
+<li class="cellbullet">QTMU_DIRECTB (4)</li>
+<li class="cellbullet">QTMU_DRVL (5)</li>
+<li class="cellbullet">QTMU_DRVH (6)</li>
+<li class="cellbullet">QTMU_DRVL_R (7)</li>
+<li class="cellbullet">QTMU_DRVH_R (8)</li>
+</ul>
+<p class="TableHeadLeftProto">NOTES:</p>
+<ul class="cellist">
+<li class="cellbullet">QTMU_RCVL and QTMU_RCVH are used for DPU-16 boards.</li>
+<li class="cellbullet">QTMU_DRVL and QTMU_DRVH should be used for DPU-16 Driver pins.</li>
+<li class="cellbullet">QTMU_DRVL_R and QTMU_DRVH_R should be used for DPU-16 Driver pins when the corresponding Receiver levels are set to a value representing the reflected section of the Drive signal.<br />&#160;</li>
+</ul>
+</td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">slope</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The slope of the source signal.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p>Valid values are QTMU_POS (0) and QTMU_NEG (1).</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">Holdoff</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of events to be ignored.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p>Range is 0 -- 65535.</p>
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">RetriggerHoldoff</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The low pass filter value in ns.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid values are as follows:</p>
+<ul class="cellist">
+  <li class="cellbullet">For QTMU Modules revision 90.2 or greater (see <a href="#NOTE1">NOTE 1</a> in the Description section below for information on determining your 
+    modules' revision number) --<br />
+    QTMU_NOFILTER=0</li>
+  </ul>
+<p class="TableText25pxIndentProto" style="text-indent:-50px; margin-left:100px;">1 to 1000 -- any number is accepted, but it is rounded to 10 or 30 -- 1000 in steps of 5 ns.</p>
+<p class="TableText25pxIndentProto" style="text-indent:-50px; margin-left:100px;">1001 to 3200 -- any number is accepted, but it is rounded in steps of 12.5&#160;ns.</p>
+<p class="TableText25pxIndentProto" style="text-indent:-50px; margin-left:100px;">3201 to 405000 -- any number is accepted, but it is rounded in steps of 1.6&#160;&#181;s.</p>
+<p>&#160;</p>
+<ul class="cellist">
+  <li class="cellbullet">For QTMU Modules before revision 90.2 (see <a href="#NOTE1">NOTE 1</a> in the Description section below for information on determining the 
+    module revision number) --<br />
+    QTMU_NOFILTER=0, 10, 30 to 1000 in steps 
+  of 5.</li>
+</ul>
+ <p class="TableHeadLeftProto">NOTE: The retrigger holdoff should always be less than half the period of the signal being measured. Otherwise, unpredictable results or fatal errors may occur.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">AnalogLevel</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The trigger level.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p>Only valid for direct sources.<br />
+Range is &#177;50&#160;V.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 625px;"
+		cellspacing="0"
+		width="625">
+<col />
+
+<tr valign="top">
+<td style="border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;">
+<h4>Single Resource Example 1</h4>
+<p class="CodeComment">// PROGRAM A SINGLE QTMU IN TIMER MODE TO MEASURE 
+ DIRECT SIGNALS.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmumode</span>(<span class="CodeRed">0</span>, QTMU_TIMER);</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustart</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Direct"</span>, QTMU_DIRECTA, QTMU_POS, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustop</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Direct"</span>, QTMU_DIRECTB, QTMU_POS, <span class="CodeRed">1</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>);</p>
+<p class="CodeComment25pxIndent">// QTMU is armed after this call.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmuarm</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"AUTO"</span>, <span class="CodeRed">100</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Cause the DUT to generate signals.</p>
+
+<p class="Code25pxIndent">actTime = <span class="CodePink">qtmumt</span>(<span class="CodeRed">0</span>, QTMU_READTIME, <span class="CodeRed">5000</span>);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h4>Single Resource Example 2</h4>
+<p class="CodeComment">// PROGRAM A SINGLE QTMU IN EVENT COUNTER MODE.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmumode</span>(<span class="CodeRed">0</span>, QTMU_EVENTCOUNTER);</p>
+<p class="CodeComment25pxIndent">// Only the start input is used in Event Counter mode.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustart</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"Direct"</span>, QTMU_DIRECTA, QTMU_POS, <span class="CodeRed">0</span>, <span class="CodeRed">0</span>, <span class="CodeRed">5.0</span>);</p>
+<p class="CodeComment25pxIndent">// QTMU is armed after this call.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmuarm</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"AUTO"</span>, <span class="CodeRed">1</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Cause the DUT to generate signals.</p>
+<p class="Code25pxIndent">NumEdges = <span class="CodePink">qtmumt</span>(<span class="CodeRed">0</span>, QTMU_READCOUNTER, <span class="CodeRed">5000</span>);</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h4>Single Resource Example 3</h4>
+<p class="CodeComment">// PROGRAM A QTMU TO MEASURE AN EVENT FROM THE ATTENUATOR 
+ PATH OF A <br />
+// DIGITAL PIN.</p>
+<p class="CodeComment25pxIndent">// Turn on attenuator path on receiver (Split) pin 2</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinrcvset</span>(<span class="CodeBrick">"RP2"</span>, DPIN_RCV_ATTEN, <span class="CodeRed">7</span>, <span class="CodeRed">0.5</span>, MS_ALL);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Put qtmu 3 in the timer mode.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmumode</span>(<span class="CodeRed">3</span>, QTMU_TIMER);</p>
+<p class="CodeComment25pxIndent">// These calls will connect qtmu3 to RP2.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustart</span>(<span class="CodeRed">3</span>, <span class="CodeBrick">"RP2"</span>, QTMU_RCVL, QTMU_POS);</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustop</span>(<span class="CodeRed">3</span>, <span class="CodeBrick">"RP2"</span>, QTMU_RCVH, QTMU_POS);</p>
+<p class="CodeComment25pxIndent">// QTMU is armed after this call.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmuarm</span>(<span class="CodeRed">3</span>, <span class="CodeBrick">"AUTO"</span>, <span class="CodeRed">50</span>);</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment25pxIndent">// Cause the DUT to generate signals.</p>
+<p class="Code25pxIndent">actTime = <span class="CodePink">qtmumt</span>(<span class="CodeRed">3</span>, QTMU_READTIME, <span class="CodeRed">5000</span>);</p>
+<p class="CodeComment" style="margin-left: 75px; margin-right: 5px;">&#160;</p>
+<p>&#160;</p>
+<h4 class="Normal-Indent">Single Resource Example 4 (Measure Frequency)</h4>
+<p class="CodeComment">// PROGRAM A SINGLE TMU TO MEASURE FREQUENCY THROUGH 
+ RECEIVER PIN 0<br />
+// number of cycles to average</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> num_cycles=<span class="CodeRed">1000</span>;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> freq;</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// qtmu in timer mode, software armed</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmumode</span>(<span class="CodeRed">0</span>, QTMU_TIMER, QTMU_ARMOUTOFF);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// set receiver pin comparator thresholds</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinrcvset</span>(<span class="CodeBrick">"RP0"</span>, DPIN_RCV_SPLIT, <span class="CodeRed">2.8</span>, <span class="CodeRed">2.0</span>, MS_ALL);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// start connected to receiver hi comparator, re-arm holdoff=50ns</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustart</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"RP0"</span>, QTMU_RCVH, QTMU_NEG,<span class="CodeRed">0</span>,<span class="CodeRed">50</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// stop connected to receiver hi comparator, averaged num_cycles,</p>
+<p class="CodeComment25pxIndent">// re-arm holdoff=50ns</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustop</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"RP0"</span>, QTMU_RCVH, QTMU_NEG, num_cycles, <span class="CodeRed">50</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmuarm</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"AUTO"</span>, <span class="CodeRed">1</span>, QTMU_EDGE, QTMU_POS);</p>
+<p class="Code25pxIndent">freq=<span class="CodePink">qtmumt</span>(<span class="CodeRed">0</span>, QTMU_READFREQ, <span class="CodeRed">10000</span>)*num_cycles;</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// turn off receiver pin</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinrcvset</span>(<span class="CodeBrick">"RP0"</span>, DPIN_OFF);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p>
+<h4>Grouped Resources</h4>
+<p class="CodeComment">// PROGRAM A GROUP OF QTMUs TO MEASURE AN EVENT FROM 
+ A DIGITAL PATTERN.</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment25pxIndent">// Load the vector file.</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinvecload</span>(<span class="CodeBrick">"Example.vec"</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(<span class="CodeRed">300</span>, <span class="CodeBrick">"Qtmu Grp"</span>, <span class="CodeBrick">"Qtmu0, Qtmu1"</span>);</p>
+<p class="CodeComment25pxIndent">// Assign qtmu0 to site 1</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(MS_SITE1, <span class="CodeBrick">"QTMU0"</span>);</p>
+<p class="CodeComment25pxIndent">// Assign qtmu1 to site 2</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(MS_SITE2, <span class="CodeBrick">"QTMU1"</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuset</span>(MCU_MAIN, <span class="CodeRed">48.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mcuclksource</span>(MCU_CLKA, MCU_MAIN);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// The clock frequency for the Digital Pattern is 2&#160;MHz</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinperiod</span>(<span class="CodeRed">24</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// "Dig Pins" is a group of 2 digital pins defined in the Vector file.</p>
+<p class="CodeComment25pxIndent">// It consists of DP0 in site 1 and DP8 in site 2.</p>
+<p class="Code25pxIndent"><span class="CodePink">dpinlevel</span>(<span class="CodeBrick">"Dig Pins"</span>, <span class="CodeBrick">"Example"</span>, <span class="CodeRed">5.0</span>, <span class="CodeRed">0.1</span>, <span class="CodeRed">4.5</span>, <span class="CodeRed">0.5</span>, MS_ALL);</p>
+<p class="Code25pxIndent"><span class="CodePink">dpintiming</span>(<span class="CodeBrick">"Dig Pins"</span>, <span class="CodeBrick">"Example"</span>, DPIN_NF, DPIN_IGNORE_TIMING,</p>
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160; DPIN_IGNORE_TIMING, DPIN_IGNORE_TIMING, MS_ALL);</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Put both QTMUs in the timer mode.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmumode</span>(<span class="CodeRed">300</span>, QTMU_TIMER);</p>
+<p class="CodeComment25pxIndent">// These calls connect qtmu0 to DP0 and qtmu1 to DP8.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustart</span>(<span class="CodeRed">300</span>, <span class="CodeBrick">"Dig Pins"</span>, QTMU_RCVL, QTMU_POS);</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmustop</span>(<span class="CodeRed">300</span>, <span class="CodeBrick">"Dig Pins"</span>, QTMU_RCVL, QTMU_NEG, <span class="CodeRed">0</span>);</p>
+<p class="CodeComment25pxIndent">// This call arms both QTMUs from a PSQ group defined in the</p>
+<p class="CodeComment25pxIndent">// vector file.</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmuarm</span>(<span class="CodeRed">300</span>, <span class="CodeBrick">"PsqGroup"</span>, <span class="CodeRed">100</span>, QTMU_EDGE);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">mcurun</span>(NULL, <span class="CodeBrick">"Example"</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">qtmumt</span>(<span class="CodeRed">300</span>, QTMU_READTIME, <span class="CodeRed">500</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>(<span class="CodeBrick">"DBus Timing"</span>, NAMEARRAY_QTMU, <span class="CodeRed">300</span>, <span class="CodeRed">1</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">average</span>(<span class="CodeBrick">"DBus Timing"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">100</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent">RESULTS_STR results[<span class="CodeRed">2</span>];</p>
+<p class="Code25pxIndent"><span class="CodePink">groupgetresults</span> (results, <span class="CodeRed">2</span>);</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>This utility connects the stop input to the specified TMU. If 
+ the <span class="CourierSpan">tmu</span> parameter is QTMU_ALL, then 
+ all TMUs are programmed. If 
+ <span class="CourierSpan">tmu</span> is a group number, 
+ all TMUs in the group that are on are programmed based on rules 
+ defined below.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">pinName</span> parameter can be a digital 
+ pin name that was defined in the Vector Editor. The 
+ name can define either a single digital pin or a group of pins that also 
+ have association to sites. The 
+ following rules apply when connecting the TMU stop input.</p>
+
+<ul>
+	<li class="basic">If <span class="CourierSpan">tmu</span> is a single TMU, then <span class="CourierSpan">pinName</span> must be a single pin.</li>
+	<li class="basic">If <span class="CourierSpan">tmu</span> is a group, then if <span class="CourierSpan">pinName</span> is a single pin it is connected to all TMUs in the group.</li>
+	<li class="basic">If <span class="CourierSpan">tmu</span> is a group, then if <span class="CourierSpan">pinName</span> is a group the group sizes must match. The TMU from site 1 is connected to the pin from site1, and so on. If 
+ there is more than one TMU and digital pin per site, then the first TMU 
+ in the site is connected to the first digital pin in the site, the 
+ second TMU is connected to the second pin in the site, and so on.</li>
+</ul>
+
+<p>The <span class="CourierSpan">pinType</span> parameter selects the 
+ input source from the specified <span class="CourierSpan">pinName</span>. If 
+ <span class="CourierSpan">pinName</span> specifies a digital pin, then 
+ <span class="CourierSpan">pinType</span> selects one of the following 
+inputs:</p>
+<ul>
+  <li class="basic">QTMU_DRV uses the driver signal from a DPU-8 pin.</li>
+  <li class="basic">QTMU_RCVH uses the high comparator from a DPU-8 receiver pin.</li>
+  <li class="basic">QTMU_RCVL uses the low comparator from a DPU-8 receiver pin.</li>
+  <li class="basic">QTMU_DRVH and QTMU_DRVH_R use the high comparator receiver from a DPU-16.</li>
+  <li class="basic">QTMU_DRVL and QTMU_DRVL_R use the low comparator receiver from a DPU-16.</li>
+</ul>
+<p>You can program voltage levels for the receiver comparators using the <a href="../DPIN_Utilities/dpinlevel.html"><span class="CourierSpan">dpinlevel()</span></a> utility or the <a href="../DPIN_Utilities/dpinrcvset.html"><span class="CourierSpan">dpinrcvset()</span></a> utility.</p>
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">pinName</span> specifies the "Direct" 
+ keyword, then <span class="CourierSpan">pinType</span> is used to select 
+ one of two possible pins on the DUT board.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">slope</span> parameter programs the TMU to measure on either the rising edge (QTMU_POS) or the falling edge 
+ (QTMU_NEG) of the input signal.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">Holdoff</span> parameter specifies 
+ how many stop events to ignore before making a measurement. If 
+ <span class="CourierSpan">Holdoff</span> is 0, then the first stop event 
+ is recognized and used.</p>
+
+<p>&#160;</p>
+
+<p>The <span class="CourierSpan">RetriggerHoldoff</span> 
+ parameter can enable low pass filtering on the start input signal. For 
+ QTMU modules that are less than revision 0x90.2, <span class="CourierSpan">RetriggerHoldoff</span> 
+ must be either 0 (OFF), 10 (ns), or 30 (ns), 35 (ns), 
+ &#8211; up to 1000 (ns) in steps of 5. For 
+ QTMU modules that are revision 0x90.2 or greater, <span class="CourierSpan">RetriggerHoldoff</span> 
+ can be specified up to 405 (&#181;s). Any 
+ number is accepted, but the filter value used is rounded 
+ according to the following table:</p>
+ 
+ <p>&#160;</p>
+
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="width: 450px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;
+				float: aligncenter;"
+		cellspacing="0"
+		width="450">
+<col style="width: 30%;" />
+<col style="width: 70%;" />
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;"
+	width="30%">
+<p class="TableTextProto">0</p></td>
+<td style="width: 70%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+	width="70%">
+<p class="TableTextProto">NOFILTER</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="30%">
+<p class="TableTextProto">1 to 10</p></td>
+<td style="width: 70%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="70%">
+<p class="TableTextProto">10</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="30%">
+<p class="TableTextProto">11 to 30</p></td>
+<td style="width: 70%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="70%">
+<p class="TableTextProto">30</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="30%">
+<p class="TableTextProto">31 to 1000</p></td>
+<td style="width: 70%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="70%">
+<p class="TableTextProto">Rounded to nearest 5 ns increment</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	width="30%">
+<p class="TableTextProto">1001 to 3200</p></td>
+<td style="width: 70%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="70%">
+<p class="TableTextProto">Rounded to nearest 12.5 ns increment</p></td></tr>
+
+<tr valign="top">
+<td style="width: 30%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	width="30%">
+<p class="TableTextProto">3201 to 405000</p></td>
+<td style="width: 70%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	width="70%">
+<p class="TableTextProto">Rounded to nearest 1600 ns (1.6&#160;&#181;s) increment</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+
+<p>The function of <span class="CourierSpan">RetriggerHoldoff</span> is shown in the following figure:</p>
+
+<p>&#160;</p>
+
+
+<p style="text-align: center;"
+	align="center"><img src="../../../../Graphics/Drawings/Plots_and_Charts/retriggerholdoff.jpg" alt="images\RetriggerHoldoff.jpg" /> </p>
+
+<p class="CenteredFigureLabel">Figure 1 &ndash;<span class="CourierSpan"> <span 
+ style="font-weight: normal;">RetriggerHoldoff</span></span> Definition<br />
+&#160;</p>
+
+<p class="NOTE--Text"><a name="NOTE1" id="NOTE1" />NOTE: To view QTMU module revision numbers, use the 
+ QTMU status button available from RAIDE.<br />
+First, right-click the QTMU status button and enable the "Display 
+ Slice Info" option as shown in Figure 2.</p>
+ 
+ <p>&#160;</p>
+
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/RAIDE/RAIDE_QTMU_Button-Display_Slice_Info.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &ndash; Displaying Slice Information</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="NOTE--Text">Then, left-click the QTMU status button, and a status 
+ screen will appear as shown in Figure 3. The 
+ QTMU module revisions are displayed in the header of the second table.</p>
+ 
+  <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../../Graphics/Screen_Captures/EV/RAIDE/RAIDE_QTMU_Module_Revs.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &ndash; QTMU Status Screen<br />&#160;</p>
+
+<p class="NOTE--Text">The module firmware revision number is a hex value.<br />&#160;</p>
+
+<p>The <span class="CourierSpan">AnalogLevel</span> parameter is only 
+ valid if the input source is a "Direct" input. It 
+ sets the trigger level for the input signal and the valid range is 
+ &#177;50&#160;V. </p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: Four QTMU lines are available per 
+ DPU Board, allowing four TMU connections per DPU Board for single threshold 
+ and single pin measurements (such as a frequency, period or duty cycle), 
+ or two TMU connections per board for more complex measurements such as 
+ propagation delay (two unique pins) or risetime (two unique threshold 
+ levels), which require all four lines simultaneously.</p>
+
+<p >&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Quad_Time_Measurement_Unit_QTMU_utilities.html">Back to Quad Time Measurement Unit (QTMU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.1 [EV 2016A GR]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

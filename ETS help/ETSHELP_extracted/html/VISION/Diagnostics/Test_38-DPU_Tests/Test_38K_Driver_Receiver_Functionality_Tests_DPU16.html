@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38K: Driver / Receiver Functionality Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+
+
+
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 38K: Driver / Receiver Functionality Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<p class="Normal-Indent">None (Will operate with and without PEM modules.&#160; 
+ If no PEM modules are present, the test uses the internal forcing capability 
+ of the Venus Chips.).<br />&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test only runs when testing the last DPU-16 board in the test list.&#160; 
+ It tests all DPU-16 boards in the test list in parallel, treating each 
+ board as its own site.&#160; It loads the vector file DPU16DIAG.EVD to 
+ assign boards to sites and to set up the digital pin map.&#160; </p>
+
+<p>&#160;</p>
+
+<p>This test checks the functionality of the Driver and Receiver circuits.&#160; 
+It includes the following subtests:<br />&#160;</p>
+
+<h4>Force/Measure Drive High Test</h4>
+
+<p class="Normal-Indent">Using <span style="font-family: 'Courier New';">dpinforce()</span>, 
+ forces a high voltage on all pins on the DPU board in two passes: it tests 
+ the lower eight pins, disconnects, then tests the upper eight pins.&#160; 
+ <br />
+This test is separated due to the Diagnostic Board's wiring.&#160; <br />
+Voltage force range: -1.0 to 7.0 volts.</p>
+
+<ul style="margin-left: 75px;">
+<li class="level2">Level 1 &#8211; Step Size: 4.0 volts</li>
+
+<li class="level2">Level 2 &#8211; Step Size: 2.0 volts</li>
+
+<li class="level2">Level 3 &#8211; Step Size: 1.0 volts</li>
+</ul>
+
+<p style="margin-left: .5in;"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "DRV/RCV: DRV HIGH&#160; &lt;pin&gt;"<br />&#160;</p>
+
+<h4>Force/Measure Drive Low Test</h4>
+
+<p class="Normal-Indent">Using <span style="font-family: 'Courier New';">dpinforce()</span>, 
+ forces a low voltage on all pins on the DPU board in two passes: it tests 
+ the lower eight pins, disconnects, then tests the upper eight pins.&#160; 
+ <br />
+This test is separated due to the Diagnostic Board's wiring.&#160; <br />
+Voltage force range: -1.0 to 7.0 volts.</p>
+
+<ul style="margin-left: 75px;">
+<li class="level2">Level 1 &#8211; Step Size: 4.0 volts</li>
+
+<li class="level2">Level 2 &#8211; Step Size: 2.0 volts</li>
+
+<li class="level2">Level 3 &#8211; Step Size: 1.0 volts</li>
+</ul>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> "DRV/RCV: DRV LOW&#160; &lt;pin&gt;"<br />&#160;</p>
+
+<h4>Force Drive Tristate / VI Resistive Load Test</h4>
+
+<p class="Normal-Indent">This test checks the Driver pin's ability to force 
+ a tristate.&#160; It also checks the VI's resistive load mode.&#160; This 
+ test is done on all pins in two passes: it tests the lower eight pins, 
+ disconnects, then tests the upper eight pins.&#160; <br />
+This test is separated due to the Diagnostic Board's wiring.&#160; It proceeds 
+ as follows:</p>
+
+<ol>
+<li class="numbered">Using <span style="font-family: 'Courier New';">dpinviset()</span>, 
+ places the VI into the DPIN_LOAD mode forcing &#8211;1.0 volts.</li>
+
+<li class="numbered">Using <span style="font-family: 'Courier New';">dpinforce()</span>, 
+ forces a tristate on the digital output pins.</li>
+
+<li class="numbered">Measures voltage on the pin.</li>
+</ol>
+
+<p class="Normal-Indent"><b style="font-weight: bold;"><i style="font-style: italic;">Error 
+ Text:</i></b> &quot;DRV/RCV: DRV TRISTATE &lt;pin&gt;&quot;<br />&#160;</p>
+
+<h4>Receiver Tests</h4>
+
+<p class="Normal-Indent">This test checks the operation of the Receiver comparators 
+ using the <span style="font-family: 'Courier New';">dpinforce()</span>, 
+ and <span style="font-family: 'Courier New';">dpinstrobe()</span> utilities.&#160; 
+ The Receiver upper and lower comparator thresholds are set to 4.0 and 
+ 2.0 volts respectively using the <span style="font-family: 'Courier New';">dpinrcvset()</span> 
+ utility.&#160; Voltage is then forced using the <span style="font-family: 'Courier New';">dpinforce()</span> 
+ utility.&#160; The Receiver states are checked via the <span style="font-family: 'Courier New';">dpinstrobe()</span> 
+ utility:</p>
+
+<ol>
+<li class="numbered">Checks for cases where the 
+ Driver voltage is greater than both the high and low comparators on all 
+ pins, by forcing 5.0 volts out the Driver<b><i><br />
+Error Text:</i></b> &quot;DRV/RCV: RCV HIGH &lt;pin&gt;&quot;</li>
+
+<li class="numbered">Checks for cases where the 
+ Driver voltage is less than the high comparator, but greater than the 
+ low comparator on all pins, by forcing 3.0 volts out the Driver.<b><i><br />
+Error Text:</i></b> &quot;DRV/RCV: RCV MID &lt;pin&gt;&quot;</li>
+
+<li class="numbered">Checks for cases where the 
+ VI voltage is less than both the high and low comparators on all pins, 
+ by forcing 1.0 volt out the Driver.<b><i><br />
+Error Text:</i></b> &quot;PMU: RCV LOW &lt;pin&gt;&quot;</li>
+</ol>
+
+<h4>VTT Tests</h4>
+
+<p class="Normal-Indent">This test checks the operation of the VTT mode of 
+ the Driver pin electronics.&#160; This test checks the transitions from 
+ off to VTT, High to VTT and Low to VTT.&#160; <br />
+This test is separated due to the Diagnostic Board's wiring.&#160; <br />
+Voltage force range: -1.0 to 7.0 volts.&#160; The test proceeds as follows:</p>
+
+<ol>
+<li class="numbered">Using <span class="CourierSpan">dpinforce()</span>, 
+ forces a VTT voltage on all pins on the DPU board in two passes: tests 
+ the lower eight pins, disconnects, then tests the upper eight pins.<b><i><br />
+Error Text:</i></b> &quot;DRV/RCV: DRV VTT-HIGH &lt;pin&gt;&quot;</li>
+
+<li class="numbered">Next, forces a high value to 
+ make sure the High Voltage level remains unchanged by VTT programming.<b><i><br />
+Error Text:</i></b> &quot;DRV/RCV: DRV VTT-LOW &lt;pin&gt;&quot;</li>
+
+<li class="numbered">Finally, forces a low value 
+ to make sure the Low Voltage level remains unchanged by VTT programming.<b><i><br />
+Error Text:</i></b> &quot;DRV/RCV: DRV VTT &lt;pin&gt;&quot;</li>
+</ol>
+
+<ul style="margin-left: 75px;">
+<li class="level2">Level 1 &#8211; VTT Step Size: 4.0 volts</li>
+
+<li class="level2">Level 2 &#8211; VTT Step Size: 2.0 volts</li>
+
+<li class="level2">Level 3 &#8211; VTT Step Size: 1.0 volts</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38L_DUT_Board_Continuity_Tests_DPU16.html">Test 38L: DUT Board Continuity Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

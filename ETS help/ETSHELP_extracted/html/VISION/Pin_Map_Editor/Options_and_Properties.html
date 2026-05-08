@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Options and Properties</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Options and Properties</h2>
+
+<p>&#160;</p>
+
+<p>The PME includes options that allow you to customize interface. These 
+ options are available in the <i>Options</i> menu. The following 
+ sections describe the settings for each option:</p>
+
+<ul>
+<li class="basic"><a href="Options_and_Properties.html#Font">Font</a></li>
+<li class="basic"><a href="Options_and_Properties.html#Properties">Properties</a>
+<ul>
+<li class="level2"><a href="Options_and_Properties.html#First_Site_Policy">First Site Policy</a></li>
+<li class="level2"><a href="Options_and_Properties.html#Display_Colors">Colors</a></li>
+</ul>
+</li>
+</ul>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Pin_Map_Editor_Feature_Details.html">Back to Pin Map Editor Feature Details</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Error_Checking.html">Error Checking</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Font"></a>Font</h4>
+
+<p>You can change the size and font of the text displayed in the PME.</p>
+
+<p>&#160;</p>
+
+<p>To change the PME font settings, use the <i>Options 
+ &#8211; Font</i> menu command. Change the font in the standard dialog 
+ box that pops up. The PME remembers font settings based on the Windows 
+ user login name.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Options_and_Properties.html">Back to Pin Map Editor Options and Properties</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<h4><a name="Properties"></a>Properties</h4>
+
+<ul>
+<li class="basic"><a href="Options_and_Properties.html#First_Site_Policy">First 
+ Site Policy</a></li>
+
+<li class="basic"><a href="Options_and_Properties.html#Group_Ordering_During_Run_Time">Group 
+ Ordering During Run Time</a></li>
+
+<li class="basic"><a href="Options_and_Properties.html#Display_Colors">Colors</a></li>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="First_Site_Policy"></a>First Site Policy</h5>
+
+<p>To change the first site number, select the <i>Options 
+ &#8211; Properties</i> menu command and then select the "Policy" 
+ tab on the Pin Map Editor Properties dialog box (Figure 1).</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Pin_Map_Editor/PME_Setting_First_Site_Policy.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Setting the First Site Policy<br />&#160;</p>
+
+<p>Set the first site number using the radio buttons 
+ in the "First site" box.</p>
+
+<p>&#160;</p>
+
+<p>Changing first site 
+ number changes the name of each site pin. For example, if the 
+ pin name is Ch0 and the first site is 1, the first site pin name would 
+ be Ch0_S1. If the first site number were changed to 0, the name 
+ would become Ch0_S0. The resource type and number are not affected 
+ by a first site number change. If a pin name is used in a group, 
+ the site pin name is automatically changed in the group.</p>
+
+<p>&#160;</p>
+
+<p>Use caution when changing 
+ the first site number since the PME does not change the rest of your 
+ application. If an individual site pin Ch0_S0 is used by name somewhere 
+ in the application, you must change this to Ch0_S1 if you change the first site setting. Therefore, avoid changing the first site after the initial Pin Map definitions.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="Group_Ordering_During_Run_Time"></a>Group Order During Run 
+ Time</h5>
+
+<p>Many test applications are set up to execute tests 
+ on a site-by-site basis. Thus, when setting up groups, the PME orders 
+ them by site by default. Some test situations, however, require 
+ that groups be arranged by pin name. This means all pins for 
+ a given site are listed first in the code generated by the PME. 
+ During execution of the test program, after all pins for one site 
+ are processed, the program then goes to the next site, proceeding in this 
+ manner until all sites are complete. This is the opposite of the 
+ default setting.</p>
+
+<p>&#160;</p>
+
+<p>Use any of the following methods to set group 
+ ordering:</p>
+
+<ul>
+<li class="basic">Select the <i>Options &#8211; Properties</i> menu command or click the <b>Properties</b> toolbar button to open the Pin Map Editor 
+ Properties dialog box (Figure 2).</li>
+
+<li class="basic">Click the Policy tab.</li>
+
+<li class="basic">Use the radio buttons in the "Group ordering during 
+ execution" box to set the group ordering policy.</li>
+ </ul>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Pin_Map_Editor/PME_Setting_Group_Ordering_Policy.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Selecting Group Ordering Option<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>If a group contains 
+ no-site pins, they appear first in the group regardless of which 
+ of these options you select.</p>
+
+<p>&#160;</p>
+
+<p>Note that after you 
+ change the group ordering setting and click <b>OK</b> on the Pin Map 
+ Editor Properties dialog box, an asterisk appears in the title bar of 
+ the PME and the <b>Apply Changes</b> button is enabled. You must 
+ apply this change by clicking the <b>Apply Changes</b> button 
+ to save the "order by sites" or "order by pins" setting in the test application.</p>
+
+<p>&#160;</p>
+
+<p>The following is an example of setting group ordering. In the pin map below, the OddPins 
+ group contains three named pins: APin_1, APin_3, and Apin_5. The 
+ resource type is APU.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Pin_Map_Editor/PME_Example_Group_Odd_Pins.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; Example Group OddPins<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>With the default "order 
+ by sites" setting, a screen dump of the OddPins group in RAIDE appears 
+ as shown in Figure 4. Note the order of the APUs listed as it relates 
+ to the PME setup from Figure 3 above. It proceeds through Site 0 first 
+ (APU8 [APin_1_<span style="color: #000080;">S0</span>], APU24 [APin_3_<span 
+ style="color: #000080;">S0</span>], APU40 [APin_5_<span style="color: #000080;">S0</span>]), 
+ then moves to Site 1 (APU9 [APin_1_<span style="color: #000080;">S1</span>], 
+ APU25 [APin_3_<span style="color: #000080;">S1</span>], APU41 [APin_5_<span 
+ style="color: #000080;">S1</span>]) and so on.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Pin_Map_Editor/PME_Odd_Pins_RAIDE_SortBySite.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; RAIDE Output of OddPins Using "Order-by-Sites" 
+ Setting<br />&#160;</p>
+ 
+ <p>&#160;</p>
+
+<p>With the "order by 
+ pin" option selected, the RAIDE output for OddPins would be as shown in 
+ Figure 5. Note how the order of the APUs has changed, moving through 
+ row-by-row on the PME grid (pin-by-pin) rather than column-by-column (site-by-site): 
+ APU8 (APin_1_<span style="color: #000080;">S0</span>), APU9 (APin_1_<span 
+ style="color: #000080;">S1</span>), APU10 (APin_1_<span style="color: #000080;">S2</span>), 
+ and so on.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Pin_Map_Editor/PME_Odd_Pins_RAIDE.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 5 &#8211; RAIDE Output of OddPins Using "Order-by-Pins" 
+ Setting<br />&#160;</p>
+
+<p>&#160;</p>
+
+<h5><a name="Display_Colors"></a>Display Colors</h5>
+
+<p>The PME grid is color-coordinated to help differentiate between different items and conditions. You can change the color 
+ scheme to meet your needs. To modify the colors, click the <b>Properties</b> toolbar button to 
+ open the Pin Map Editor Properties dialog, then click the "Colors" 
+ tab.</p>
+
+<p>&#160;</p>
+
+<p>Change the color setting 
+ for each item by clicking the color button to the left of the item name. 
+ After setting the colors, click <b>OK</b> to apply the new color scheme 
+ and return to the PME.</p>
+
+<p>&#160;</p>
+
+<p>The PME remembers color schemes based on the Windows 
+ user login.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Pin_Map_Editor/PME_ColorScheme_Dialog.png" alt="image" /> </p>
+
+<p class="CenteredFigureLabel">Figure 6 &#8211; Setting the PME Color Scheme<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Options_and_Properties.html">Back to Pin Map Editor Options and Properties</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 37F: Output Continuity</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 37F: Output Continuity</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the output relays for shorts or opens and, most importantly, 
+ checks for continuity out to the Diagnostic DUT board.&#160; If this test fails, 
+no other tests are performed.</p>
+<p>&#160;</p>
+<h3>Fault Isolation with Diagnostics Board</h3>
+<p>Enhanced diagnostic testing of the SPU-100 output section's FH, SH, Kelvin FH/SH shorting, FL, SL, and FL/SL shorting is available for ETS-88, ETS-364, ETS-364B, and ETS-600 systems with a standard (non-instrument-specific) diagnostic board installed.<br />
+  <br />
+When a diagnostics board is present, it connects multiple FH, SH, FL, and SL pins together over several ISO-COMM slots.&#160; This creates a fault isolation &quot;ambiguity group.&quot; &#160;If diagnostics reports a failure, the other ISO-COMM boards within the ambiguity group may be the cause of the failure.&#160; Removing the other resource boards in the ambiguity group and retesting allows you to determine if the failure is with the reported board, or is caused by another board.&#160; The table below outlines Eagle Vision support for fault isolation for the SPU-100.</p>
+<div class="table" align="center">
+  <p class="TableCaption">Table 1 &#8211; Tester ISO-COMM Groups for Enhanced Diagnostic Testing Using Fault Isolation</p>
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 650px;" width="650">
+<col width="25%" />
+<col width="25%" />
+<col width="50%" />
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;"
+width="25%">
+<p class="TableHeadProto">Tester Type</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 25%;"
+width="25%"><p class="TableHeadProto">Diagnostic Board</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 50%;"
+width="50%"><p class="TableHeadProto">Ambiguity Groups (ISO-COMM Number)</p></th>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-364, ETS-364B, ETS-600</p></td>
+<td class="basicell"><p class="TableTextProto">ASM3606</p></td>
+<td class="basicell"><p class="TableTextProto">0-9, 10-19, 20-29, 30-39, 40-49, 50-59, 61-69, 70-77</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextProto">ETS-88 (Bridged Mode)</p></td>
+  <td class="basicell"><p class="TableTextProto">ASM5107</p></td>
+  <td class="basicell"><p class="TableTextProto">0-11, 12-23</p></td>
+</tr>
+<tr valign="middle">
+<td class="basicell"><p class="TableTextProto">ETS-88 (Single Sector)</p></td>
+<td class="basicell"><p class="TableTextProto">ASM5167</p></td>
+<td class="basicell"><p class="TableTextProto">0-11</p></td>
+</tr>
+</table>
+</div>
+<p>Note that when running test 37F on ETS-300 family (200, 200T, 200T/FT, 300) testers, ETS-500 family testers, or with an HCMUX diagnostic board on ETS-364, ETS-364B, or ETS-600 testers, all other portions of the test still run, fault isolation using ambiguity groups is simply not available.</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_37_smart_pin_unit_100v_2a_spu_100.html">Back to Test 37 - Smart Pin Unit 100 V / 2 A (SPU-100)</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_37G_H_I_J_Acronym_Guide.html">Test 37G, H, I, J Acronym Guide</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [EV 2015A]</p>
+
+<p class="SectionRevisionNumber">&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

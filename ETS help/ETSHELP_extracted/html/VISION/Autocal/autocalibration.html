@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>autocalibration</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<style type="text/css">
+<!--
+.style2 {font-size: 14pt}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p>&#160;</p>
+
+<p class="Chapter">Autocalibration</p>
+
+<p>&#160;</p>
+<p>The Automatic Calibration (Autocal) System for the ETS family of testers 
+ allows you to calibrate test system to instruments that are traceable 
+to the National Institute of Standards &amp; Technology (NIST).</p>
+<p>&#160;</p>
+<p>The following classes of calibration apply to an ETS test system installation:</p>
+<ul>
+  <li class="basic">Autocal by Contract &#8211; The tester is calibrated at the factory before shipment to the customer. It can also be calibrated on-site by contract with ETS.</li>
+  <li class="basic">Autocal by Owner &#8211; The customer has procured the Autocalibration Package from ETS, allowing the autocalibration of the tester independently at the customer's convenience.</li>
+</ul>
+<p>&#160;</p>
+<p>This section includes the following topics:</p>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0" style="width: 900px;" width="900">
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="top">
+<td
+	width="30%" style="width: 30%;">
+<ul class="cellist">
+<li class="cellbullet"><a href="TheoryOfOps.html">Calibration Theory 
+ of Operation</a>
+<ul>
+<li class="level2"><a href="TheoryOfOps-Overview.html">Overview</a></li>
+<li class="level2"><a href="Modes_of_Calibration.html">Modes 
+ of Calibration</a></li>
+<li class="level2"><a href="calibration_dut_board.html">Calibration DUT Board</a></li>
+<li class="level2"><a href="calibration_examples.html">Calibration Examples</a></li>
+</ul>
+</li>
+<li class="cellbullet"><a href="Calibration_ReqsConns.html">Calibration Requirements and Connections</a></li>
+<li class="cellbullet"><a href="Installing_the_Autocal_Package.html">Installing the Autocal Package </a></li>
+<li class="cellbullet"><a href="the_calibration_procedure.html">The Calibration Procedure </a></li>
+<li class="cellbullet"><a href="Calibration_Editor_CalEdit.html">Calibration Editor (CalEdit)</a></li>
+<li class="cellbullet"><a href="Re-Calibration_of_Standards.html">Re-Calibration of Standards</a></li>
+<li class="cellbullet"><a href="Self-Calibration.html">Self-Calibration</a></li>
+<li class="cellbullet"><a href="Scheduled_Self-Calibration.html">Scheduled Self-Calibration</a></li>
+<li class="cellbullet"><a href="Calibration_Requirements_and_Coverage.html">Calibrated Resource Requirements and Coverage</a></li>
+<li class="cellbullet"><a href="Starting_Autocal_Manually.html">Starting Calibration Manually</a></li>
+</ul></td>
+<td	width="70%" style="width: 70%;">
+<p class="CenteredFigureLabel">Calibration Equipment</p>
+
+<!--(TABLE)===============================================-->
+<table class="proto" cellpadding="2" cellspacing="0" style="width: 630px;" width="630">
+<col width="16%" />
+<col width="10%" />
+<col width="8%" />
+<col width="11%" />
+<col width="11%" />
+<col width="10%" />
+<col width="10%" />
+<col width="7%" />
+<col width="7%" />
+<col width="10%" />
+
+
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 16%;"
+width="16%">
+<p class="TableHeadProto">System    <span class="style2">&#8594;</span><br />
+      Equipment <span class="style2">&#8595;</span></p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-500(/D)</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 8%;"
+width="8%"><p class="TableHeadProto">ETS-564</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-200/<br />
+  ETS-300</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-364/<br />
+  ETS-600</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Single Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Dual (Bridged) Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 7%;"
+width="7%"><p class="TableHeadProto">ETS-88</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 7%;"
+width="7%"><p class="TableHeadProto">ETS-200T</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-200T/FT</p></th>
+</tr>
+
+  <tr>
+    <td colspan="10" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableHeadLeftProto">Calibration Package (includes custom cabinet    that contains <abbr class="tooltip" title="Digital Multi-Meter">DMM</abbr>, <abbr class="tooltip" title="Stanford Research Systems">SRS</abbr> Counter, HV Power Supply, General Calibration Board,    Cabling and Manual)</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Cal    Kiosk (ASM1788)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Kiosk    (ASM3210)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Kiosk    (ASM3767)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Kiosk    for Single Sector (ASM5150)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Kiosk    for Dual (Bridged) Sector (ASM5250)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 16%;"
+width="16%">
+<p class="TableHeadProto">System    <span class="style2">&#8594;</span><br />
+      Equipment <span class="style2">&#8595;</span></p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-500(/D)</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 8%;"
+width="8%"><p class="TableHeadProto">ETS-564</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-200/<br />
+  ETS-300</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-364/<br />
+  ETS-600</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Single Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Dual (Bridged) Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 7%;"
+width="7%"><p class="TableHeadProto">ETS-88</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 7%;"
+width="7%"><p class="TableHeadProto">ETS-200T</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-200T/FT</p></th>
+</tr>
+  
+  <tr>
+    <td colspan="10" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableHeadLeftProto">Calibration    DIBs</p>      </td>
+    </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">General    Calibration Board (ASM1739)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Digital    Calibration Board (ASM1802)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">General    Calibration Board (ASM2211)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">General    Calibration Board (ASM3022)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">General    Calibration Board (ASM3983)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Single    Sector Calibration Board (ASM5220)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Dual    (Bridged) Sector Calibration Board (ASM5249)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto"><a href="../Specifications/QMS_Specifications.html">QMS    Focus Calibration</a> (ASM4731)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  
+<tr valign="middle">
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 16%;"
+width="16%">
+<p class="TableHeadProto">System    <span class="style2">&#8594;</span><br />
+      Equipment <span class="style2">&#8595;</span></p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-500(/D)</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 8%;"
+width="8%"><p class="TableHeadProto">ETS-564</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-200/<br />
+  ETS-300</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 11%;"
+width="11%"><p class="TableHeadProto">ETS-364/<br />
+  ETS-600</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Single Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-88 Dual (Bridged) Sector</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 7%;"
+width="7%"><p class="TableHeadProto">ETS-88</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 7%;"
+width="7%"><p class="TableHeadProto">ETS-200T</p></th>
+<th style="border-top-style: solid;
+border-top-color:#000000;
+border-top-width: 2px;
+border-bottom-style: solid;
+border-bottom-color: #0070C0;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color:#333333;
+border-left-width: 1px;
+background-color: #D9D9D9;
+width: 10%;"
+width="10%"><p class="TableHeadProto">ETS-200T/FT</p></th>
+</tr>
+  
+  <tr>
+    <td colspan="10" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableHeadLeftProto">Calibration    Cable</p>      </td>
+    </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">DIB to    Kiosk (ASM1762)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">RTP/QOM    to DIB (ASM2662)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">QLM to    DIB (ASM2662)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">TRU to    DIB (ASM2662)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto">&#160;</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Kiosk to    Test Head &#8211; GPIB 4M (ASM0686)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+  <tr>
+    <td class="basicell"><p class="TableTextProto">Cal    Package Interconnect &#8211; GPIB 1M (ASM0728)</p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+    <td class="basicell"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Checko.png" align="middle" alt="Check" /></p></td>
+  </tr>
+</table>
+<p>The AutoCal program recognizes which DUT board is on the tester and only allows the appropriate resources to be calibrated.</p>
+<p>&#160;</p>
+<p>The standards are cabled directly to a special calibration DUT board, which is placed on the tester during calibration. The standards are maintained independently from the test system and are calibrated through the normal means at regular intervals. If desired, a customized kiosk is available to house the standards, cabling and DUT board. The kiosk also makes it easier to move the standards between test systems when performing multiple calibrations.</p>
+<p>&#160;</p>
+<p>The calibration program controls the instruments through the IEEE-488 General Purpose Instrument Bus (GPIB) port of the tester. Click <a href="calibration_instrument_connections.html">here</a> for information on the connections of the instruments to each other and to the DUT board cable.</p>
+<p>GPIB addresses for the primary calibration instruments are as follows:<br />&#160;</p>
+
+<ul class="cellist">
+	
+	<li class="cellbullet">SR620 16</li>
+	
+	<li class="cellbullet">3458A 12</li>
+</ul>
+<p>Certain ETS resources require additional instrumentation for calibration. See <a href="Calibration_Requirements_and_Coverage.html">Calibrated Resource Requirements and Coverage</a> for details on calibration requirements for each ETS resource.</p></td>
+</tr>
+</table>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../System_Software.html">Back to 
+ System Software </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [EV 2014B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

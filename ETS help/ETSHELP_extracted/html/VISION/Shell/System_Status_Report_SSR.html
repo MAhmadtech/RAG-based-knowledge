@@ -1,0 +1,757 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>System Status Report (SSR)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p class="Chapter">System Status Report (SSR)</p>
+
+<p>&#160;</p>
+
+<p>The System Status Report (SSR) software tool simplifies the collection 
+ of tester and configuration information to be sent, along with service 
+ requests, to ETS Customer Support. The 
+ SSR tool also facilitates transfer of this data to ETS Customer Support 
+ once it is collected, so that technicians can use it to assist users with 
+ test system issues.<br />&#160;</p>
+
+<p>When an issue occurs that requires customer support, the first step 
+ is to run the SSR tool. To 
+ run the tool, click <i>Service Request</i> - <i>System Status Report...</i> 
+ in the ETS Shell main screen's <i>Help</i> menu and then click <b>OK</b>. 
+ This command brings up the SSR tool's Report Information Dialog 
+ (RID), as shown in Figure 1 below.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/SSR_RID.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; SSR Report Information Dialog 
+ (RID)<br />&#160;</p>
+
+<p>On this screen, use the Operating Mode, Severity, and Frequency radio 
+ button groups to describe the nature of the problem. Then enter a description of the problem in the Summary/Additional Details field. This is 
+ a free text field with no limit to the amount of text you can 
+ enter, so be as specific as possible. The 
+ window automatically scrolls to accommodate any amount of text. All 
+ fields on the RID are required.<br />&#160;</p>
+
+<p>When you click <span style="font-weight: bold;">OK</span>, 
+ the SSR tool automatically combines information from the RID with your test system configuration information into a single System Status 
+ Report file. This 
+ may take a few moments. A 
+ progress window appears while data is being written to the file. The file 
+ is given an extension of .XML and is named according to the 
+ computer name, with the date and time included in the filename. This 
+ filename is not user-selectable. The 
+ file is created and temporarily stored in the System Status Reports 
+ folder in your computer's ets\bin directory. Some 
+ files are also stored in the RmaFiles folder, under System Status Reports. 
+ (If these folders do not exist, the SSR program creates them.) The 
+ SSR relies on this directory structure, and automatically manages 
+ the archived files it contains. Therefore, do not modify these folders and the files 
+ they contain.<br />&#160;</p>
+
+<p>After the SSR file is created, a final instructions box appears. This box 
+ allows you to view the contents of the SSR file and includes an option 
+ for printing the SSR instructions. When 
+ you close this window, the SSR file is automatically sent to the directory 
+ specified through the SSR Datalog Destination field on the <span style="color: #0000ff;"><a href="System_Status_Report_Tab.html">System Status Report tab</a></span> 
+ of the <a href="Shell_Preferences.html">Shell Preferences</a> dialog box. This destination 
+ directory is discussed more later in this section.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/SSR_Instructions.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; SSR Instructions Dialog Box</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%;" />
+
+
+<h4>SSR File</h4>
+
+<p>The SSR file contains information such as the Customer Name, Customer 
+ Location, and Tester Serial Number in XML format. This 
+ allows the data to be inserted automatically into databases maintained 
+ by ETS.<br />&#160;</p>
+
+<p>The XML file is organized into the following sections.</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				margin-left: 50px;"
+		cellspacing="0">
+<col style="width: 150px;" />
+<col style="width: 300px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">FILE_INFO</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">A copy of the instructions.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">ISSUE</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The operator-supplied information on the issue from 
+ the RID screen.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">CONFIGURATION</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The configuration of the tester from the computer's 
+ memory.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">RESOURCE</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">Identifying information on all the installed resources, 
+ including serial and revision numbers for the boards and their components.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">Config.ETS</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">A copy of the current Config.ets file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"
+	style="color: #0000ff;">&lt;<span style="color: #800000;">ELF</span>&gt;</p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The Event Log files from the current and previous month.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">CAL</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The latest Calibration file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">DIAG</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The Diagnostics file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">CALEDIT</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The Cal Edit file.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">MSG</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">The Message files from the current and previous month.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">IMSG</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">Internal System Message files.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">ARCHIVED_ELF</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">Archived Event Log files (Archived according to the 
+ &quot;Number Of Months To Archive&quot; and &quot;Number Of Archives To 
+ Report&quot; fields on the SSR Preferences page).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">ARCHIVED_MSG</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">Archived Message files (Archived according to the &quot;Number 
+ Of Months To Archive&quot; and &quot;Number Of Archives To Report&quot; 
+ fields on the SSR Preferences page).</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto"><span style="color: #0000ff;">&lt;</span><span style="color: #800000;">ARCHIVED_IMSG</span><span 
+ style="color: #0000ff;">&gt;</span></p></td>
+<td style="width: 300px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="300">
+<p class="TableTextProto">Archived Internal Message files (Archived according 
+ to the &quot;Number Of Months To Archive&quot; and &quot;Number Of Archives 
+ To Report&quot; fields on the SSR Preferences page).</p></td></tr>
+</table>
+
+<p class="Normal-Indent">&#160;</p>
+
+<p class="Normal-Indent">If ETS support personnel require additional 
+ information to help resolve your problem, you will be contacted with a 
+ request for it.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%;" />
+
+
+<h4>Event Logging</h4>
+
+<p>The SSR tool automatically archives Event Log and Message data on a 
+ monthly basis and deletes log files that are over a year old by default. The Administrator 
+ Shell's SSR page allows administrators to enter the maximum number of 
+ months or archive files to store (limit of 99) and the maximum number 
+ of archived files to include in an SSR report (maximum twelve months of 
+ archived files). These 
+ archiving options apply to Event Logs, Message Handler Logs, and Internal 
+ Message Logs. <br />
+<br />
+Event Log files are stored in the ets\bin\System Status Reports\RmaFiles 
+ folder. The 
+ SSR tool maintains the files in this folder automatically, so do 
+ not alter this folder or its contents.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%;" />
+
+
+<h4>Datalog File Destination Selection</h4>
+
+<p>The datalog process takes the SSR file from the System Status Reports 
+ folder, where it is built, and moves it to the designated datalog folder, 
+ which might be on the system computer, or another computer on your network. It may 
+ take some time to complete this transfer depending on system conditions 
+ and the queue retry interval specified for your configuration. (The default 
+ setting for this is 15 minutes.) If 
+ the requested network drive is not available when the SSR is requested, 
+ the transfer remains pending until the network is back up.<br />&#160;</p>
+
+<p>You can specify the destination directory for datalogging in two ways. In 
+ the first case, the System Administrator can set a destination for the 
+ SSR file using the SSR Preferences Screen of the Administrator Shell (Figure 
+ 3 below). Alternately, 
+ Operators can enter the destination on the <a href="System_Status_Report_Tab.html">System 
+ Status Report tab</a> of the Shell Preferences dialog box (Figure 4 below), 
+ available using the <a href="Shell_Preferences.html">Configuration &#8211; Shell 
+ Preferences</a> menu command on the Shell main screen. See 
+ <a href="Queue_Settings_Tab.html">Queue Settings Tab</a> 
+ for more information.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Admin_Shell/AdminShell-SSR_Page.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; Administrator Shell SSR Page</p>
+
+<p class="CenteredFigureLabel">&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/Shell_Main_Menus_and_Dialogs/ShellPrefs_SystemStatusReportTab.png" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; Shell Preferences, System 
+ Status Report Tab<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>After the SSR process is complete, you are responsible for 
+ sending the SSR file from your computer or server to Eagle Test Systems 
+ for analysis (per the SSR Instructions). Once 
+ this is done, Customer Support will have enough information to begin working 
+ on your problem. If 
+ additional information is required, you will be contacted with the 
+ request.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Help_Menu.html">Back to Help Menu</a> 
+ </p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../System_Software.html">Back to 
+ System Software</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">4.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

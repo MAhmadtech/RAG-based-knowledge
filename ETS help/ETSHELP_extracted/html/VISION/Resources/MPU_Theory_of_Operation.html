@@ -1,0 +1,1335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>MPU Theory of Operation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>MPU Theory of Operation</h1>
+
+<ul>
+<li class="basic"><a href="MPU_Theory_of_Operation.html#MPU_VI">V/I Mode</a></li>
+
+<li class="basic"><a href="MPU_Theory_of_Operation.html#MPU_CLAMPS">Voltage and Current 
+ Clamps</a>
+<ul>
+<li class="level2"><a href="MPU_Theory_of_Operation.html#MPU_Clamp_Guide">Clamping Guidelines</a></li>
+</ul>
+</li>
+
+<li class="basic"><a href="MPU_Theory_of_Operation.html#MPU_AWG">Arbitrary Waveform Generator 
+ (AWG)</a></li>
+
+<li class="basic"><a href="MPU_Theory_of_Operation.html#MPU_WD">Waveform Digitizer</a></li>
+</ul>
+
+<p>The basic modes of operation are: V/I Mode (Force [DC or AWG] and Measure 
+ [Single or Digitized]). This 
+ one instrument combines the AWG, Waveform Digitizer, DC Supply (or DC 
+ Force/Measure).<br />&#160;</p>
+
+<p>Typical applications for such an instrument are RDS<span style="font-size: 8pt;">(ON)</span>, 
+ V<span style="font-size: 8pt;">FORWARD</span>, VCE<span style="font-size: 8pt;">(SAT)</span> 
+ and similar tests that require high currents at voltages up to 120 V. Since the 
+ MPU is a floating resource, multiple MPUs in a configuration can be stacked 
+ to obtain higher voltages, or paralleled to obtain higher currents.<br />&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="MPU_VI"></a>V/I Mode</h2>
+
+<p>The MPU has a full four quadrant V/I with three voltage ranges and six 
+ current ranges. Remote 
+ sensing is accomplished using a four-wire output (High Force/Sense, Low 
+ Force/Sense). Sense 
+ must be connected or force and measure voltage will not function. The 
+ MPU is fully floating and can be used to force and measure signals up to 
+ 1200 V with respect to chassis GND.<br />&#160;</p>
+
+<p class="NOTE--Text">NOTE: You must connect force and sense at the 
+ DUT board for the force voltage and measure voltage functions 
+ to work properly.<br />&#160;</p>
+
+<p>Force and measure functions both have 16-bit resolution. As 
+ a standard part of the software, measurement averaging is supported to 
+ provide flexibility in obtaining the best trade-off between 
+ measurement repeatability and test time.<br />&#160;</p>
+
+<p>Use the utilities <a href="../Utilities/MPU_Utilities/mpumi.html"
+						style="font-family: 'Courier New', monospace;">mpumi()</a> 
+ and <span class="CourierSpan"><a href="../Utilities/MPU_Utilities/mpumv.html">mpumv()</a></span> 
+ to measure DC current and voltage, respectively. DC 
+ voltage and current measurements can be obtained without using the 
+ waveform digitizer.<br />&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="MPU_CLAMPS"></a>Voltage and Current Clamps</h2>
+
+<p>Each voltage and current range has programmable upper and lower clamps. These clamps 
+ essentially define a window of allowable voltage or current. Current 
+ clamps and voltage clamps can be programmed simultaneously. In 
+ the FV mode, current clamps are enabled, while in the FI mode, 
+ voltage clamps are enabled.<br />
+<br />
+Use the utility <span class="CourierSpan"><a href="../Utilities/MPU_Utilities/mpuset.html">mpuset()</a></span> to program 
+ the clamps, as well as other parameters.<br />&#160;</p>
+
+<h4><a name="MPU_Clamp_Guide"></a>Clamping Guidelines</h4>
+
+<p>Use the following guidelines to set current and voltage clamps correctly 
+ in applications.<br />&#160;</p>
+
+<h5>Clamp Resolution</h5>
+
+<p>The following tables list the clamping ranges for 
+ the MPU, including the resolution of each range:</p>
+ 
+ <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				margin-left: 25px;
+				border-left-color: #000000;
+				border-left-style: Solid;
+				border-top-color: #000000;
+				border-top-style: Solid;
+				border-right-color: #000000;
+				border-right-style: Solid;
+				border-bottom-color: #000000;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;"
+		cellspacing="0">
+<col style="width: 125px;" />
+<col style="width: 75px;" />
+<col style="width: 75px;" />
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="3"
+	style="width: 275px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #808080;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#808080" width="275">
+<p class="TableHeadProto">ASM1911 MPU Current Clamps</p></td>
+
+</tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="125">
+<p class="TableHeadProto">Voltage<br />
+Ranges</p></td>
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="75">
+<p class="TableHeadProto">Current<br />
+Range</p></td>
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="75">
+<p class="TableHeadProto">Clamp<br />
+Resolution</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="125">
+<p class="TableTextCenterProto">10 V, 40 V, 120 V</p></td>
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextCenterProto">400&#160;<span class="basic">&#181;</span>A</p></td>
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextCenterProto">102 nA</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">10 V, 40 V, 120 V</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">4 mA</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">1.02&#160;<span class="basic">&#181;</span>A</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">10 V, 40 V, 120 V</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">40 mA</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">10.4&#160;<span class="basic">&#181;</span>A</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">10 V, 40 V, 120 V</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">40 mA</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">104&#160;<span class="basic">&#181;</span>A</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">10 V, 40 V, 120 V</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">4 A</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">1.04 mA</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 125px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">10 V, 40 V, 120 V</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">40 A</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">10.4 mA</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				margin-left: 25px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-left-color: #000000;
+				border-right-color: #000000;
+				border-top-color: #000000;
+				border-bottom-color: #000000;"
+		cellspacing="0">
+<col style="width: 75px;" />
+<col style="width: 125px;" />
+<col style="width: 75px;" />
+
+<tr valign="middle">
+<td rowspan="1"
+	colspan="3"
+	style="width: 275px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #808080;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			border-bottom-width: 1px;"
+	bgcolor="#808080" width="275">
+<p class="TableHeadProto">ASM1911 MPU Voltage Clamps</p></td>
+
+</tr>
+
+<tr valign="middle">
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="75">
+<p class="TableHeadProto">Voltage<br />
+Ranges</p></td>
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 2px;"
+	bgcolor="#C0C0C0" width="125">
+<p class="TableHeadProto">Current<br />
+Ranges</p></td>
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			background-color: #c0c0c0;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 2px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="75">
+<p class="TableHeadProto">Clamp<br />
+Resolution</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-left-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextCenterProto">10 V</p></td>
+<td style="width: 125px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="125">
+<p class="TableTextCenterProto">400&#160;<span class="basic">&#181;</span>A,<br />
+4 mA,<br />
+40 mA,<br />
+400 mA,<br />
+4 A,<br />
+40 A</p></td>
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;"
+	width="75">
+<p class="TableTextCenterProto">2.6 mV</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 75px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">40 V</p></td>
+<td style="width: 125px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">400&#160;<span class="basic">&#181;</span>A,<br />
+4 mA,<br />
+40 mA,<br />
+400 mA,<br />
+4 A,<br />
+40 A</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">10.4 mV</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 75px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">120 V</p></td>
+<td style="width: 125px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="125">
+<p class="TableTextCenterProto">400&#160;<span class="basic">&#181;</span>A,<br />
+4 mA,<br />
+40 mA,<br />
+400 mA,<br />
+4 A,<br />
+40 A</p></td>
+<td style="width: 75px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextCenterProto">31.2 mV</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h5>Clamping Tips</h5>
+
+<p>The following list describes commonly overlooked factors related to 
+ setting MPU clamps, and provides tips for avoiding problems due 
+ to each factor.</p>
+ 
+  <p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="x-cell-content-align: Center;
+				margin-left: 25px;
+				width: 70%;"
+		cellspacing="0"
+		width="70%">
+<col style="width: 25px;" />
+<col style="width: 25px;" />
+<col>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;"
+	width="25">
+<p class="SmallTableHeadProto" style="text-align:right;">1.)</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-top-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">The clamps have approximately &#177;5 counts of offset 
+ error during setup.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto"><u><i>Tip</i></u>: 
+ Write your program accordingly, factoring in this offset error.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableHeadProto" style="text-align:right;">2.)</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">The programmable voltage and current clamps are 
+ 12 bits, and these clamps are not calibrated.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto"><u><i>Tip</i></u>: Take precautions when setting these clamps 
+ to avoid problems due to assumed trip points. Test the clamps to determine 
+ exactly where they trip. This helps you determine precisely where 
+ to set each clamp.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableHeadProto" style="text-align:right;">3.)</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">Setting the clamps too close together can produce 
+ non-uniform clamp levels when comparing negative and positive clamp response 
+ because of clamp overlap.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto"><u><i>Tip</i></u>: 
+ Set negative and positive clamps at least 10 counts of resolution 
+ apart to prevent clamp overlap.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableHeadProto" style="text-align:right;">4.)</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">Setting current and voltage clamps to 0 will 
+ always cause the clamps to trigger. </p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto"><u><i>Tip</i></u>: 
+ Be sure the clamps in your application are set to a value greater than 
+ zero. Refer 
+ to the tables in the &quot;Clamp Resolution&quot; section above to determine 
+ the proper clamp value for the conditions of your test.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableHeadProto" style="text-align:right;">5.)</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">Setting either the upper or lower current clamp 
+ to or near 0 can prevent the MPU from sourcing or sinking current, resulting 
+ in unexpected operation such as the appearance of a railed 
+ condition.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto"><u><i>Tip</i></u>: 
+ Always set upper and lower current clamps to values appropriate for the 
+ conditions of the test. Refer 
+ to the tables in the &quot;Clamp Resolution&quot; section above for valid 
+ clamp values according to range.</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;
+			border-left-style: None;"
+	width="25">
+<p class="SmallTableHeadProto" style="text-align:right;">6.)</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto">When forcing voltage, the force-voltage feedback 
+ loop is in control. If 
+ a current clamp condition occurs, the feedback loop changes to a current 
+ feedback loop (switching modes during a clamp condition). When 
+ this happens, and the output has no load, the MPU is forcing current into 
+ an open, causing the voltage to rail.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-bottom-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 25px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="25">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-bottom-style: None;
+			border-right-style: None;">
+<p class="SmallTableTextProto"><u><i>Tip</i></u>: 
+ Implement protection for such situations where they are most likely or 
+ have historically occurred.</p></td></tr>
+</table>
+
+&#160; 
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="MPU_AWG"></a>Arbitrary Waveform Generator (AWG)</h2>
+
+<p>The 16-bit AWG allows you to reproduce any waveform from a sine 
+ wave to simulating the output of a digital driver into the DUT. The 
+ AWG has a maximum clock rate of 1 MHz and 4K (64K optional) RAM pattern 
+ depth. You can force either current or voltage, depending on the mode selected. The software 
+ allows you to load concatenated patterns with one utility call into 
+ the AWG and then run these patterns in any order.<br />&#160;</p>
+
+<p>Use the utility <span class="CourierSpan"><a href="../Utilities/MPU_Utilities/mpuawg.html">mpuawg()</a></span> to load 
+ an array of values, in volts or amps, into AWG memory. Use 
+ the utility <span class="CourierSpan"><a href="../Utilities/MPU_Utilities/mpuawgstartstep.html">mpuawgstartstep()</a></span> 
+ to specify an AWG start address other than 0. The 
+ Master Clock Unit (MCU) furnishes the signal that clocks data out of the 
+ AWG. You are responsible for selecting and connecting an MCU channel to the 
+ MPU and for programming the channel with the necessary timing sequences. See 
+ the Waveform Digitizer discussion for an example of programming the AWG. 
+ <br />&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" style="width: 70%; height: 3px; color: #c0c0c0; float: alignleft;" />
+
+
+<h2><a name="MPU_WD"></a>Waveform Digitizer</h2>
+
+<p>The 4K RAM Waveform Digitizer provides a powerful measurement 
+ tool. The 
+ clock coming into the MPU can be divided down to a sampling rate between 
+ 1 Hz and 100 kHz. Having 
+ a separate clock divider for the digitizer allows you to measure 
+ at one frequency and force data with the AWG at a higher frequency. <br />&#160;</p>
+
+<p>The digitizer can run concurrently with any forcing function, such as 
+ the AWG described above or a DC voltage/current. As 
+ with the AWG, the Master Clock Unit (MCU) furnishes the signal that clocks 
+ data into the digitizer. You are responsible for selecting and connecting an MCU channel to the 
+ MPU and for programming the channel with the necessary timing sequences.<br />&#160;</p>
+
+<h5>EXAMPLE: </h5>
+
+<p>Clock 1000 voltage values at 100 kHz out of the 
+ AWG of MPU8 using MCU channel 2. Set 
+ the digitizer to digitize the resultant current at 50 kHz. Voltage 
+ values have already been loaded using <span class="CourierSpan"><a href="../Utilities/MPU_Utilities/mpuawg.html">mpuawg()</a></span>. Comments 
+ precede the lines they describe.<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// Set MCU clock to 10 MHz</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcuset</span>(<span class="CodePurple">MCU_MAIN</span>, <span class="CodeRed">50.0</span>);<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// 10 MHz/100 = 100 kHz</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcumode</span>(<span class="CodePurple">MCU_CH2</span>, <span class="CodePurple">MCU_CLK</span>, 
+ <span class="CodeRed">500</span>);<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// Connect Channel 2 to MPU8</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcuconnect</span>(<span class="CodePurple">MCU_CH2</span>, &quot;MPU8&quot;);<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// 100 kHz/2 = 50 kHz</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mpuadcmode</span>(8, 
+ <span class="CodePurple">MPU_MI</span>, <span class="CodeRed">2</span>);<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// Create Sequence 0</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcusequence</span>(<span class="CodePurple">MCU_CH2</span>, &quot;Seq 0&quot;, &quot;CLEAR, 
+ 1000 ON&quot;);<br />&#160;</p>
+
+<p class="CodeComment50pxIndent">// Run Sequence 0</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcustart</span>(&quot;Seq 
+ 0&quot;);</p>
+
+<p class="Code50pxIndent"><span class="CodePink">mcustop</span>();<br />&#160;</p>
+
+<p>After the clock stops, use ETS data analysis utilities 
+ to retrieve digitized values, plot, perform mathematical operations, and so on.<br />&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="MPU.html">Back 
+ to Medium Power Unit (MPU120-40) Overview</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.1 [EV 2012A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

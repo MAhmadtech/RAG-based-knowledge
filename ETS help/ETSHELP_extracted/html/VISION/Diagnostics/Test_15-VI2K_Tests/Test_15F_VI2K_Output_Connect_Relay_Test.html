@@ -1,0 +1,247 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 15F: VI2K Output Connect Relay Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2 value="Version 4.01a &#8211;2002 Eagle Test Systems, Inc.">Test 15F: VI2K 
+ Output Connect Relay Test</h2>
+
+<p>&#160;</p>
+
+<h3>Goal:</h3>
+
+<p class="Normal-Indent">To check the operation of the output connect relays.&#160;&#160;This diagnostic 
+ will be performed on all levels.</p>
+
+<h3>Description:</h3>
+
+<p class="Normal-Indent">This test utilizes a similar methodology as described 
+ in TEST C.&#160;&#160;This test uses the 1&#160;k&#937; 
+ resistor on the diagnostic DUT board to force a current of 10&#160;mA.<br />
+<br />
+After the forcing condition has been setup (20&#160;V, 10&#160;mA current 
+ ranges, forcing 20&#160;V clamping 10&#160;mA current), the shunt 0&#160;V 
+ relay will be closed to inhibit the voltage control loop and force the 
+ output to 0&#160;V.&#160;&#160;After the output has reached 0&#160;V, 
+ the output connect relays will be opened, and the shunt 0&#160;V relay 
+ opened.&#160;&#160;The resulting current should be near 0 (actually the 
+ voltage is measured and should be 20&#160;V as was the forcing condition).&#160;&#160;This 
+ will check for a shorted output connect relay(s).<br />
+<br />
+Next, the shunt 0&#160;V relay is again closed forcing the output to 0&#160;V.&#160;&#160;The output 
+ connect relay(s) is closed, and the shunt 0&#160;V relay is opened.&#160;&#160;The 
+ VI2K should measure 10&#160;V, or 10&#160;mA due to the 1&#160;k&#937; load on the DUT board.<br />
+<br />
+This test is performed on all test levels.&#160;&#160;If any of the above 
+ tests fail, a global variable will be set to inhibit further testing of 
+ the VI-2000.</p>
+
+<h3>Coverage:</h3>
+
+<p class="Normal-Indent">This test checks the following relays simultaneously:</p>
+
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				width: 250px;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="250">
+<col style="width: 100px;" />
+<col style="width: 150px;" />
+
+<tr>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-top-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="100">
+<p class="TableHeadProto">Relay</p></td>
+<td style="padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			background-color: #c0c0c0;"
+	bgcolor="#C0C0C0" width="150">
+<p class="TableHeadProto">Description</p></td></tr>
+
+<tr>
+<td style="x-cell-content-align: center;
+			text-align: middle;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+	valign="middle"
+	width="100">
+<p class="TableTextCenterProto">K28</p></td>
+<td style="x-cell-content-align: center;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto">High Guard Relay</p></td></tr>
+
+<tr>
+<td style="x-cell-content-align: center;
+			text-align: middle;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;"
+            valign="middle"
+	width="100">
+<p class="TableTextCenterProto">K29</p></td>
+<td style="x-cell-content-align: center;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto">High Force Relay</p></td></tr>
+
+<tr>
+<td style="x-cell-content-align: center;
+			text-align: middle;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-width: 1px;
+			border-left-width: 1px;
+			border-left-style: solid;
+			border-bottom-width: 1px;"
+	valign="middle"
+	width="100">
+<p class="TableTextCenterProto">K30</p></td>
+<td style="x-cell-content-align: center;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	valign="middle"
+	width="150">
+<p class="TableTextProto">High Sense Relay</p></td></tr>
+</table>
+</div>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_15_vi_2000.html">Back to Test 15 - VI-2000</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_15H_VI2K_FIFO_Tests.html">TEST 15H - VI2K FIFO Tests</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>sp112init( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="sp112init" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="sp112init"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+
+.style1 {
+	font-family: "Courier New", Courier, monospace;
+}
+
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">sp112init</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS:</h2>
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">sp112init</span>(), pos, status;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><font style="color: #808080;">status</font> = <span class="CodePink">sp112init</span>( 
+ pos );</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">pos:</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The SPU-112 channel to initialize.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 63 for all testers except the ETS-600 
+ where the valid range is 0 &#8211; 255.&#160;&#160;<br />
+Value of -1 sets all sp112s.&#160;&#160;<br />
+If grouping is used, <span class="CourierSpan">'pos'</span> (which becomes 
+ a group number) can range from 256 &#8211; 32767.</p></td></tr>
+</table>
+
+<p class="Util-Text">&#160;</p>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p>status: </p>
+
+<p class="Normal-Indent">0 = operation successful, nonzero (fatal error code) 
+ = failure. </p>
+
+<p class="Normal-Indent">Please refer to the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes 
+ and their meanings.</p>
+
+<p class="Util-Text">&#160;</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE <span style="font-size: 10pt; font-weight: normal;">(Comments 
+ precede the lines they describe)</span>:</h2>
+
+<h4>Single Resource</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 1.80pt;
+				border-spacing: 0px;
+				width: 300px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="300">
+
+<tr valign="top">
+<td style="width: 666px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="666">
+<p class="CodeComment">// Initialize SPU-112 at Pos 4</p>
+<p class="CodeBlack"><span class="CodePink">sp112init</span> ( <span class="CodeRed">4</span> 
+ );</p>
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h4>Grouped Resources</h4>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 1.80pt;
+				border-spacing: 0px;
+				width: 300px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="300">
+
+<tr valign="top">
+<td style="width: 666px;
+			padding-left: 1px;
+			padding-top: 1px;
+			padding-right: 1px;
+			padding-bottom: 1px;"
+	width="666">
+<p class="CodeComment">// Resources were grouped in </p>
+<p class="CodeComment">// UserInit using the define </p>
+<p class="CodeComment">// GPR_PIN0 =500 and the </p>
+<p class="CodeComment">// groupset() utility</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment">// Initialize SPU-112s in </p>
+<p class="CodeComment">// group GRP_PIN0</p>
+<p class="CodeBlack"><span class="CodePink">sp112init</span> ( GRP_PIN0 
+ );</p>
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2009B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This utility initializes the SPU-112(s).&#160;&#160;It puts a SPU-112 
+ into a safe state, parks the channel(s), and forces 0&#160;mA into the 
+ home load.&#160;&#160;It also re-initializes many of the software variables 
+ used by the SPU-112 software.</p>
+
+<p class="NOTE--Text">EMULATION NOTE: When initialized after a call to <span class="CourierSpan">sp112init()</span>, the SPU-112 is in a &quot;neutral&quot; 
+ state, meaning it is neither in &quot;native&quot; mode, nor &quot;emulation&quot; 
+ mode.&#160;&#160;The first utility call to the device will determine its 
+ mode.&#160;&#160;As a result, calls made in a mode other than the initial 
+ mode will result in an error. &#160;&#160;For example, SPU-100 utility 
+ calls made while in native mode will result in an error; likewise, SPU-112 
+ utility calls made when in emulation mode will result in an error. &#160;&#160;The 
+ emulation mode can be reset to &quot;neutral&quot; with either a <span class="CourierSpan">sp112init()</span> call, or a <span class="CourierSpan">sp100init()</span> 
+ call.</p>
+
+<p class="NOTE--Text">NOTE: Due to the processing time of this utility, is 
+ not recommended for use during applications.</p>
+
+<p>&#160;</p>
+<p>For additional SPU-112 programming rules and recommendations, see the <a href="../../Resources/SPU_Best_Practices.html">SPU Best Practices</a>.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Smart_Pin_Unit_100V_12A_SPU-112_Utilities.html">Back 
+ to the Smart Pin Unit 100V / 12A (SPU-112) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">2.1 [EV 2015A-IR1]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Per-Site Retest</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h1>Per-Site Retest</h1>
+
+<p>&#160;</p>
+
+<p>You can trigger per-site retest in the following ways:</p>
+<ul>
+  <li class="basic">You click the <strong>Retest</strong> button.<br />
+(Select the &quot;Manual Per-Site Retest&quot; check box in the Test Executive Control Panel.)</li>
+  <li class="basic">The application's <a href="../Functions/Test_Control_Functions/onsot.html"><span class="CourierSpan">OnSOT( )</span></a> function returns the -3 code.</li>
+  <li class="basic"> Handler or prober driver supplies the -3 code from the <span class="CourierSpan"><a href="../Functions/IHD_Functions/hdlsot.html">HDLSot( )</a></span> function.</li>
+</ul>
+<p>In all cases, per-site retest allows retest of individual sites. You can specify retest of a device or devices that are tested at a particular site or sites.</p>
+<p>&#160;</p>
+<p>ETS datalogs all per-site retests, as well as all original tests. This is true whether the final output is ETDF or STDF. Datalogging is the same for per-site retest triggered either using Test Executive or an external software agent.</p>
+<p>&#160;</p>
+<h3>RAW ETDF Output</h3>
+<p>Note the following about raw ETDF output:</p>
+<ul>
+  <li class="basic">Retest is supported in ETDF File V2.04 or later.</li>
+  <li class="basic">The End of Test Site Record (130 Record) includes a retest count field. This records the number of consecutive retests for a device.</li>
+  <li class="basic">The Summary Information Record (3 Record) contains the total number retests across all sites.</li>
+  <li class="basic">The Site Summary Information Record (203 Record) contains the total number of retests for each site in the test application. There is one Site Summary Information Record for each site in the application.</li>
+</ul>
+
+<h3>Formatted ETDF Output</h3>
+<p>Note the following about formatted ETDF output:</p>
+<ul>
+  <li class="basic">The formatted datalog output for a device contains the &quot;Num Of Retests&quot; field. This field records the number of consecutive retests for a device.</li>
+  <li class="basic">The formatted summary output for a collection of devices displays the total number of passing, failing, and retested devices.</li>
+</ul>
+
+<p>If you retest a device that was last tested during the last iteration of the test loop, ETS software performs the necessary rollbacks and produces correct statistical reports. However, if you retest a device several test loop iterations after the previous test, rollbacks may not be possible and statistical reports may be inaccurate.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Retest.html">Back to Retest Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Configuring_Per_Site_Retest_Using_Test_Executive.html">Configuring Per-Site Retest Using Test Executive</a></p>
+ 
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2009A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

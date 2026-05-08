@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogPTR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogPTR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogPTR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogPTR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent" >int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;LogPTR(), status, command</p>
+
+<p class="Code25pxIndent" >STDF_PTR*&#160;&#160;&#160;MyPTR</p>
+
+<p class="Code25pxIndent" >ULONG64&#160;&#160;&#160;&#160;&#160;Fields</p>
+
+<p>&#160;</p>
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodePink">LogPTR</span>(<span class="CodeBlue">int</span> <font style="color:gray;">command</font>, STDF_PTR &amp;<font style="color:gray;">MyPTR</font>, ULONG64 <font style="color:gray;">Fields</font> = PTR_ALL_FIELDS);</p>
+ <p>&#160;</p>
+<h2>PARAMETERS:</h2>
+ <table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+     <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+   </tr>
+   <tr valign="top">
+     <td style="width: 10%;" width="10%">&#160;</td>
+     <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR</p>
+       <p class="TableTextProto">STDF_GET</p>
+       <p class="TableTextProto">STDF_GETETSVALUES</p>
+       <p class="TableTextProto">STDF_SET</p>
+       <p class="TableTextProto">STDF_RESET</p>
+     <p class="TableTextProto">STDF_LOT_GET</p>
+     <p>&#160;</p></td>
+   </tr>
+   <tr valign="top">
+     <td>
+<p class="TableCode">MyPTR:</p></td>
+     <td colspan="2">
+<p class="TableTextProto"><span class="Util_Text">Provides a pointer to a structure of the STDF_PTR type.</span></p></td>
+   </tr>
+
+   </table>
+
+ 
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+     <td colspan="2">
+<p class="TableTextProto">Fields can be combined by using the Addition ( + ) and logical Or ( | ) operators. Contains PTR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+   </tr>
+   <tr valign="top">
+     <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+     <td style="width: 70%;" width="70%"><p class="TableTextProto">PTR_HEAD_NUM</p>
+       <p class="TableTextProto">PTR_SITE_NUM</p>
+       <p class="TableTextProto">PTR_TEST_FLG</p>
+       <p class="TableTextProto">PTR_PARM_FLG</p>
+       <p class="TableTextProto">PTR_RESULT</p>
+       <p class="TableTextProto">PTR_TEST_TXT</p>
+       <p class="TableTextProto">PTR_ALARM_ID</p>
+       <p class="TableTextProto">PTR_OPT_FLAG</p>
+       <p class="TableTextProto">PTR_RES_SCAL</p>
+       <p class="TableTextProto">PTR_LLM_SCAL</p>
+       <p class="TableTextProto">PTR_HLM_SCAL</p>
+       <p class="TableTextProto">PTR_LO_LIMIT</p>
+       <p class="TableTextProto">PTR_HI_LIMIT</p>
+       <p class="TableTextProto">PTR_UNITS</p>
+       <p class="TableTextProto">PTR_C_RESFMT</p>
+       <p class="TableTextProto">PTR_C_LLMFMT</p>
+       <p class="TableTextProto">PTR_C_HLMFMT</p>
+       <p class="TableTextProto">PTR_LO_SPEC</p>
+       <p class="TableTextProto">PTR_HI_SPEC</p></td>
+   </tr>
+ </table>
+ <p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Get current tester values of the PTR record for site 3 of test 1</h4>
+
+<p class="Util_Text" >This gets the buffer sizes for the character arrays but does not get the character data itself, since the user has not provided any space to store the data.</p>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_PTR&#160;MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" >MyPTR.test_num = 1;</p>
+
+<p class="CodeBlack" >MyPTR.site_num = MS_SITE3;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_GET, &amp;MyPTR);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Set Low and High Limits Values for Site 2, Test 3 and Leave All Other Fields With the Default Value</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_PTR&#160;MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" >MyPTR.test_num = <span class="CodeRed">3</span>;</p>
+
+<p class="CodeBlack" >MyPTR.site_num = MS_SITE2;</p>
+
+<p class="CodeBlack" >MyPTR.lo_limit = .<span class="CodeRed">15</span>;</p>
+
+<p class="CodeBlack" >MyPTR.hi_limit = <span class="CodeRed">9</span>.<span class="CodeRed">995</span>;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_SET, &amp;MyPTR, PTR_LO_LIMIT | PTR_HI_LIMIT);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Results Scaling Factor for Test 1 When STDF_SET Was Executed Prior</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_PTR&#160;MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" >MyPTR,test_num = <span class="CodeRed">1</span>;</p>
+
+<p class="CodeBlack" >MyPTR.site_num = MS_SITE0;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_GETETSVALUES, &amp;MyPTR, PTR_RES_SCAL);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Record to ETS Tester Default Values for All Sites</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_RESET, NULL);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Only Site 1, Test 4 to ETS Tester Default Values for All Sites</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_PTR&#160;MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" >MyPTE.test_num = <span class="CodeRed">4</span>;</p>
+
+<p class="CodeBlack" >MyPTR.site_num = MS_SITE1;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_RESET, &amp;MyPTR);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Only opt_flag for Site 3 to ETS Tester Default Value</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_PTR&#160;MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" >MyPTR.test_num = <span class="CodeRed">4</span>;</p>
+
+<p class="CodeBlack" >MyPTR.site_num = MS_SITE3;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_RESET, &amp;MyPTR, PTR_OPT_FLAG);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Variable Length Field Using Static Memory</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" ><span class="CodeBlue">char</span> MyTestTxt[<span class="CodeRed">255</span>];</p>
+
+<p class="CodeBlack" >STDF_PTR MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" >MyPTR.test_txt_size = <span class="CodeRed">255</span>;</p>
+
+<p class="CodeBlack" >MyPTR.test_txt = MyTestTxt;</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;// Since MyTestTxt is an array this stores the address</font></p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_GET, &amp;MyPTR, PTR_TEST_TXT);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Variable Length Field Using Dynamic Memory</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_PTR MyPTR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_CLEAR, &amp;MyPTR);</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_GET, &amp;MyPTR, PTR_TEST_TXT);</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;// Will return with part_id_size buffer requirement set</font></p>
+
+<p class="CodeBlack" ><span class="CodeBlue">char</span> * MyTestTxt = <span class="CodeBlue">new char</span>[MyPTR.test_txt_size];</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;//Allocate the space;</font></p>
+
+<p class="CodeBlack" >MyPTR.test_txt = MyTestTxt;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogPTR</span>(STDF_GET, &amp;MyPTR, PTR_TEST_TXT);</p>
+
+<p class="CodeBlack" ><font style="color:green;">&#160;// Will return with the character data zero terminated</font></p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008A</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>The <span class="CourierSpan">LogPTR</span> function allows you to override data contained in a PTR record that will be output to an STDF file. You can override any or all fields in this record. If you override a field, the ETS software will not write to that field with any data generated by ETS operations until you issue STDF_RESET on that field. STDF_RESET removes the override, as if it was never issued.</p>
+
+<p>&#160;</p><p>The use of STDF_ALL_SITES for the "site_num" field is restricted in this record and cannot be used in any override. A valid "site_num" and "test_num" are required to identify the PTR record to be overridden.</p>
+
+<p>&#160;</p><p>The PTR record also operates on lot summary data as well as sublot data. You can use <span class="CourierSpan">LogPTR</span> to examine the lot summary data, but overrides to PTR lot summary data are not permitted.</p>
+
+<p>&#160;</p><p>Definitions that are required by this function are found in the "stdfstructures.h" file.</p>
+
+<p>&#160;</p><p>A PTR record contains several variable length character fields, such as the "alarm_id" or "units" field. You must provide the buffer space if these fields are to be read or written. This buffer must provide for a zero termination byte. For example, the "alarm_id_size" should be the buffer size, not the character count. If you dynamically allocate these buffers in memory, you are also responsible for de-allocation. The maximum number of characters that can be contained in these is 254 for a buffer size of 255.</p>
+
+<p>&#160;</p><p>Variable length fields can be set directly, but a two step process may be necessary to get the existing variable length data to provide you with the size of the field before memory is dynamically allocated. You can also statically declare a memory buffer of the maximum possible size for a one step read.</p>
+
+<p>&#160;</p><p>Use caution to only present valid buffer pointers and correct buffer sizes when using the <span class="CourierSpan">LogPTR</span> function. Invalid buffer pointer or size may result in data overwriting the heap, which can lead to unpredictable system behavior and program crashes. Do not reuse <span class="CourierSpan">MyPTR</span> structures or call <span class="CourierSpan">LogPTR( STDF_CLEAR, &amp;MyPTR)</span> between uses.</p>
+
+<p>&#160;</p><p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p><p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">1.1&#160;[2008A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

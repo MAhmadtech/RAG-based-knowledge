@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38F: Capture RAM Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38F: Capture RAM Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<p class="Normal-Indent">None.<br />&#160;</p>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test has three subtests: </p>
+<ol>
+<li class="numbered"><strong>Capture RAM Address Line Walk &#8211;</strong><br />
+Walks the address lines from 0 to 0x100000.<br />
+<strong><em>Error Text:</em></strong> "CAPTURE&#160;RAM: Address Walk&#160; &lt;address&gt;"</li>
+
+<li class="numbered"><strong>Reset Address Test &#8211;</strong><br />
+Resets the capture RAM address back to 0, and checks the address.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;CAPTURE&#160; RAM: RESET ADDRESS&quot;</li>
+
+<li class="numbered"><strong>Capture RAM Auto-Increment Test &#8211;</strong><br />
+Selects a random address in a single chip's range, 
+ then writes 0x100 bytes to the capture RAM as follows:
+
+	<ol>
+	<li class="letteredLC">Writes random data to the capture RAM at a random starting address, and checks the address at 0x10 address intervals.<br />
+	<b><i>Error Text:</i></b> &quot;CAPTURE RAM: WRITE ADDRESS&quot;</li>
+
+	<li class="letteredLC">Reads back the 0x100 bytes from the capture RAM.<br />
+<b><i>Error Text:</i></b> "CAPTURE RAM: READ DATA &lt;address&gt;"</li>
+</ol>
+</li>
+</ol>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38G_DSP_RAM_Tests_DPU16.html">Test 38G: DSP Module RAM Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

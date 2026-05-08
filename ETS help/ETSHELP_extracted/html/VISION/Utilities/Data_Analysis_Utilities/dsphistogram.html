@@ -1,0 +1,1175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>histogram( ), dsphistogram( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="histogram" />
+   <MSHelp:Keyword Index="F" Term="dsphistogram" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="histogram"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">histogram</span>( ), <span class="CodePink">dsphistogram</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table style="width: 625px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="625">
+<col style="width: 150px;" />
+<col style="width: 475px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 475px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="475">
+<p class="TableCode"><span class="CodePink">histogram</span>(), <span class="CodePink">dsphistogram</span>(), status, start, length, 
+ bins;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">float</p></td>
+<td style="width: 475px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="475">
+<p class="TableCode">max_range, min_range;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">PINT</p></td>
+<td style="width: 475px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="475">
+<p class="TableCode">out_of_range;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">LPCTSTR</p></td>
+<td style="width: 475px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="475">
+<p class="TableCode">srcName, dstName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">histogram</span>(srcName, dstName, <span class="CodeGray">start</span>, <span style="color: #800000;">length</span>, 
+min_range, max_range, bins, <span class="CodeBlue"> out_of_range</span>);</p>
+
+<p class="Code25pxIndent">status = <span class="CodePink">dsphistogram</span>(srcName, dstName, <span class="CodeGray">start</span>, <span style="color: #800000;">length</span>, 
+min_range, max_range, bins, <span class="CodeBlue"> out_of_range</span>);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">srcName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">Address of a string referencing an existing named source 
+ work area.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto"><span class="CourierSpan">srcName</span> 
+ work area samples are stored as floats.</p>
+<ul>
+  <li class="cellbullet">If <span class="CourierSpan">srcName</span> is <em>not</em> = <span class="CourierSpan">NULL</span> and <span class="CourierSpan">dstName</span> does not exist, then the <span class="CourierSpan">dstName</span> is created and initialized to zero.</li>
+  <li class="cellbullet">If <span class="CourierSpan">srcName</span> is <em>not</em> = <span class="CourierSpan">NULL</span> and <span class="CourierSpan">dstName</span> does exist, then the histogram <strong>accumulates</strong> to the existing bins.</li>
+  <li class="cellbullet">If <span class="CourierSpan">srcName</span> is = <span class="CourierSpan">NULL</span> and <span class="CourierSpan">dstName</span> does exist, then <span class="CourierSpan">dstName</span> bins are zeroed and initialized for a fresh histogram.</li>
+</ul></td>
+</tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">dstName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">Address of a string referencing a destination"work 
+ area.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto"><span class="CourierSpan">dstName</span> 
+ work area bin values are stored as floats.<br />&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">start</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">Sample number That is the first sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto"><span class="CourierSpan">start</span> 
+ can be anywhere in <span class="CourierSpan">srcName</span> 
+ &#8211; from 1 to the last element of <span class="CourierSpan">srcName</span>.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">length</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">Length of number of samples.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto"><span class="CourierSpan">length</span> 
+ can range from 1 to the size of <span class="CourierSpan">srcName</span>.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">min_range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The minimum range of the histogram.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">max_range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The maximum range of the histogram </p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">bins</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The number of bins in the histogram.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">out_of_range</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">Pointer to out-of-range count.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+  <ul>
+    <li class="cellbullet"><span class="CourierSpan">NULL</span> is not accepted as a pointer to <span class="CourierSpan">out_of_range</span>. You must declare an out-of-range variable.</li>
+    <li class="cellbullet">If all bins are summed (using <span class="CourierSpan">vsum()</span>), and that sum is added to <span class="CourierSpan">out_of_range</span>, the final sum should equal the total number of samples that have been binned.</li>
+  </ul></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: 
+ SUCCESS (0) if OK; nonzero (fatal error number) on error:</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: .5in;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0">
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">499</p></td>
+<td style="border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-top-color: #000000;
+			border-top-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-top-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">Not enough memory for work-area (analysis package)</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">528</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">Invalid <span class="CourierSpan">start</span> 
+ parameter (analysis package)</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">714</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">Grouped <span class="CourierSpan">namedata</span> 
+ workspace not big enough (analysis package)</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">738</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DSP command error</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">743</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DSP invalid resource</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">855</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DSP math error, detected by DSP processor</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">767</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto">DSP command timed out</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">1610</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"><span class="CourierSpan">SrcName</span> 
+ and <span class="CourierSpan">DstName</span> 
+ cannot be both NULL/or equal</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">1611</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"><span class="CourierSpan">DstName</span> 
+ must already exist</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-left-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">1612</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"><span class="CourierSpan">SrcName</span> 
+ and <span class="CourierSpan">DstName</span> 
+ mismatch</p></td></tr>
+
+<tr>
+<td style="border-left-color: #000000;
+			border-left-style: Solid;
+			border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-left-width: 1px;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextRightProto">1613</p></td>
+<td style="border-right-style: none;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextCenterProto">&#8211;</p></td>
+<td style="border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-bottom-width: 1px;
+			border-right-width: 1px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	valign="top">
+<p class="TableTextProto"><span class="CourierSpan">DstName</span> 
+ size cannot fit into existing 'work area'</p></td></tr>
+</table>
+
+<p class="Util-Text">&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				width: 800px;"
+		cellspacing="0"
+		width="800">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<h4>Host Application:</h4>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodeGray">i, HistoOutRange</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">float</span> <span class="CodeGray">ramp</span>[<span class="CodeRed">65536</span>] 
+ = {<span class="CodeRed">0.0</span>};</p>
+<p class="CodeBlack"><span class="CodeBlue">for</span> (<span class="CodeGray">i</span> = <span class="CodeRed">0</span>; 
+ <span class="CodeGray">i</span> &lt; <span class="CodeRed">32768</span>; 
+ <span class="CodeGray">i</span>++) <span class="CodeGray">ramp</span>[i] 
+ = i - <span class="CodeRed">16384.0</span>; <span class="CodeGreen">// 
+ Make first ramp</span></p>
+<p class="CodeBlack"><span class="CodeBlue">for</span> (i = <span class="CodeRed">32768</span>; i &lt; <span class="CodeRed">65536</span>; 
+ i++) <span class="CodeGray">ramp</span>[i] = i - <span class="CodeRed">16384.0</span> 
+ - <span class="CodeRed">32768.0</span>; <span class="CodeGreen">// 
+ Make second ramp</span></p>
+<p class="CodeBlack"><span class="CodeGray">ramp</span>[<span class="CodeRed">5</span>] = <span class="CodeRed">12345678.0</span>; 
+ <span class="CodeGreen">// Corrupt one point.</span></p>
+<p class="CodeBlack"><span class="CodePink">paste</span>("DataSource", 
+ <span class="CodeGray">ramp</span>, <span class="CodeRed">1</span>, 
+ <span class="CodeRed">65536</span>); <span class="CodeGreen">// 
+ Copy data to named workspace<br />
+&#160;</span></p>
+<p class="CodeComment">// Now bin the two ramps into 32768 bins.</p>
+<p class="CodeBlack"><span class="CodePink">histogram</span>("DataSource", "histo", <span class="CodeRed">1</span>, 
+ <span class="CodeRed">65536</span>, -<span class="CodeRed">16384</span>, 
+ <span class="CodeRed">16383</span>, <span class="CodeRed">32768</span>, 
+ &amp;<span class="CodeGray">HistoOutRange</span>);<br />&#160;</p>
+<p class="CodeComment">// Every bin of "histo" should have a count 
+ of two,<br />
+// except for bin 5 which should have a count of 1.<br />&#160;</p>
+<p class="CodeComment">// HistoOutRange should have a count of 1.</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeComment">// Initialize destination work area for fresh histogram.</p>
+<p class="CodeBlack"><span class="CodePink">histogram</span>(NULL, &quot;histo&quot;, <span class="CodeRed">1</span>, <span class="CodeRed">65536</span>, -<span class="CodeRed">16384</span>, <span class="CodeRed">16383</span>, <span class="CodeRed">32768</span>, &amp;HistoOutRange);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p>
+<h4>QHSU DSP Single Site Application:</h4>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodeGray">i, HistoOutRange</span>;</p>
+<p class="CodeBlack"><span class="CodeBlue">float</span> <span class="CodeGray">ramp</span>[<span class="CodeRed">65536</span>] 
+ = {<span class="CodeRed">0.0</span>};</p>
+<p class="CodeBlack"><span class="CodeBlue">for</span> (<span class="CodeGray">i</span> = <span class="CodeRed">0</span>; 
+ <span class="CodeGray">i</span> &lt; <span class="CodeRed">32768</span>; 
+ <span class="CodeGray">i</span>++) <span class="CodeGray">ramp</span>[<span class="CodeGray">i</span>] = <span class="CodeGray">i</span> 
+ - <span class="CodeRed">16384.0</span>; <span class="CodeGreen">// 
+ Make first ramp</span></p>
+<p class="CodeBlack"><span class="CodeBlue">for</span> (<span class="CodeGray">i</span> = <span class="CodeRed">32768</span>; 
+ <span class="CodeGray">i</span> &lt; <span class="CodeRed">65536</span>; 
+ <span class="CodeGray">i</span>++) <span class="CodeGray">ramp</span>[<span class="CodeGray">i</span>] = <span class="CodeGray">i</span> 
+ - <span class="CodeRed">16384.0</span> - <span class="CodeRed">32768.0</span>; 
+ <span class="CodeGreen">// Make second ramp</span></p>
+<p class="CodeBlack"><span class="CodeGray">ramp</span>[<span class="CodeRed">5</span>] = <span class="CodeRed">12345678.0</span>; 
+ <span class="CodeGreen">// Corrupt one point.</span></p>
+<p class="CodeBlack"><span class="CodePink">dsppaste</span>("DataSource", <span class="CodePurple">DSP_QHSU</span>, 
+ 0, <span class="CodeGray">ramp</span>, <span class="CodeRed">1</span>, 
+ <span class="CodeRed">65536</span>); <span class="CodeGreen">// 
+ Copy data to QHSU0 DSP.</span><br />&#160;</p>
+<p class="CodeComment">// Now bin the ramp into 32768 bins.</p>
+<p class="CodeBlack"><span class="CodePink">dsphistogram</span>("DataSource", "histo", <span class="CodePurple">DSP_QHSU</span>, 
+ <span class="CodeRed">1</span>, <span class="CodeRed">65536</span>, 
+ -<span class="CodeRed">16384</span>, <span class="CodeRed">16383</span>, 
+ <span class="CodeRed">32768</span>, &amp;<span class="CodeGray">HistoOutRange</span>);<br />&#160;</p>
+<p class="CodeComment">// Every bin of "histo" should have a count 
+ of one, except for bin 6, <br />
+// which should have a count of 0.</p>
+<p class="CodeComment">// HistoOutRange should have a count of 1.</p>
+<p class="CodeComment">// Now accumulate the same 32768 bins second time.</p>
+<p class="CodeBlack"><span class="CodePink">dsphistogram</span>("DataSource", "histo", <span class="CodePurple">DSP_QHSU</span>, 
+ 1, 65536, -16384, 16383, 32768, &amp;<span class="CodeGray">HistoOutRange</span>);<br />&#160;</p>
+<p class="CodeComment">// Every bin of "histo" should have a count 
+ of two, except for bin 6, <br />
+// which should have a count of 1.</p>
+<p class="CodeComment">// HistoOutRange should have a count of 1.</p>
+<p class="CodeComment">// Initialize "histo" array to 0.0</p>
+<p class="CodeBlack"><span class="CodePink">dsphistogram</span>(<span class="CodePurple">NULL</span>, "histo", <span class="CodeRed">1</span>, 
+ <span class="CodeRed">65536</span>, -<span class="CodeRed">16384</span>, 
+ <span class="CodeRed">16383</span>, <span class="CodeRed">32768</span>, 
+ &amp;<span class="CodeGray">HistoOutRange</span>);</p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">&#160;</p>
+<h4>QHSU DSP Multisite Application Using <span class="CourierSpan">namearray()</span>:</h4>
+<p class="CodeComment">// Run the ramp pattern</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(); 
+ <span class="CodeGreen">// Get more data.</span></p>
+<p class="CodeComment">// pinGrp contains "QHSU0, QHSU4"</p>
+<p class="CodeBlack"><span class="CodePink">namearray</span> 
+ ("DataSource", QHSU, pinGrp); &#160;<span class="CodeGreen">// Move data from 
+ capture memory to DSP working memory.</span></p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> <span class="CodeGray">HistoOutRange</span>[<span class="CodeRed">2</span>]; 
+ <span class="CodeGreen">// The '2' is for two QHSU channels</span></p>
+<p class="CodeBlack"><span class="CodePink">dsphistogram</span>("DataSource", "histo", <span class="CodePurple">DSP_QHSU</span>, 
+ <span class="CodeRed">1</span>, <span class="CodeRed">900000</span>, 
+ -<span class="CodeRed">5.0</span>, <span class="CodeRed">5.0</span>, 
+ <span class="CodeRed">65636</span>, <span class="CodeGray">HistoOutRange</span>);</p>
+<p class="CodeComment">// At this point, 900K data points have been binned 
+ into 65636 bins of "histo" array.</p>
+<p class="CodeComment">// Run the pattern a second time</p>
+<p class="CodeBlack"><span class="CodePink">mcurun</span>(); 
+ <span class="CodeGreen">// Get more data.</span></p>
+<p class="CodeBlack"><span class="CodePink">namearray</span> 
+ ("DataSource", QHSU, pinGrp ); &#160;<span class="CodeGreen">// Move data from 
+ capture memory to DSP working memory.</span></p>
+<p class="CodeComment">// Accumulating the bins a second time</p>
+<p class="CodeBlack"><span class="CodePink">dsphistogram</span>("DataSource", "histo", <span class="CodePurple">DSP_QHSU</span>, 
+ <span class="CodeRed">1</span>, <span class="CodeRed">900000</span>, 
+ -<span class="CodeRed">5.0</span>, <span class="CodeRed">5.0</span>, 
+ <span class="CodeRed">65636</span>, <span class="CodeGray">HistoOutRange</span>);</p>
+<p class="CodeComment">// At this point, 1.8 million data points have been 
+ binned into 65636 bins of "histo" array.</p>
+<p class="CodeComment">// Initialize "histo" array to 0.0. Prepare 
+ for next histogram.</p>
+<p class="CodeBlack"><span class="CodePink">dsphistogram</span>( 
+ <span class="CodePurple">NULL</span>, "histo", <span class="CodePurple">DSP_QHSU</span>, 
+ <span class="CodeRed">1</span>, <span class="CodeRed">900000</span>, 
+ -<span class="CodeRed">5.0</span>, <span class="CodeRed">5.0</span>, 
+ <span class="CodeRed">65636</span>, <span class="CodeGray">HistoOutRange</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text"><span class="CodePink">dsphistogram</span><span class="CourierSpan">()</span>: 
+ ETS Software Rev. 4.05a</p>
+
+<p class="Util-Text"><span class="CodePink">histogram</span><span class="CourierSpan">()</span>: 
+ ETS Software Rev. 4.07</p>
+
+<p class="Util-Text">&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CodePink">histogram</span><span class="CourierSpan">()</span> 
+ and <span class="CodePink">dsphistogram</span><span class="CourierSpan">()</span> 
+ utilities generate an accumulating histogram of the values in the <span class="CourierSpan">srcName</span> work area. You must manage the accumulated data by clearing the work area at test run initialization.<br />
+ <br />
+ The <span class="CodePink">histogram</span><span class="CourierSpan">()</span> utility 
+ runs on the host side, while <span class="CodePink">dsphistogram</span><span class="CourierSpan">()</span> 
+ runs on the DSP processors embedded in various ETS resources. 
+ As 
+ of ETS Software Rev. 2007A, the DPU-16, QHSU, and SPU-112 resources support the 
+ use of <span class="CodePink">dsphistogram</span><span class="CourierSpan">()</span>.<br />
+ <br />
+ The output of the histogram is placed in the <span class="CourierSpan">dstName</span> 
+ work area. The 
+ out-of-range count is output into the integer <span class="CourierSpan">out_of_range</span>.<br />
+<br />
+The width of each bin is calculated as (max - min) / (bins - 1).<br />
+If a sample is not in the range min &#8804; sample &#8804; max, then an 
+out-of-range counter is incremented, and no bin in the bin array is affected.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">5.0 (EV  2015A [2015.1.2.IR1])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

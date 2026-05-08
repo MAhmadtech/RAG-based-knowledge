@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>spect( ), dspspect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="spect" />
+   <MSHelp:Keyword Index="F" Term="dspspect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="spect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">spect</span>( ), <span class="CodePink">dspspect</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">int </p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="TableCode">spect() <span style="font-family: Arial, sans-serif; color: #000000;">or</span> 
+ dspspect(), start, points;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">const char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="TableCode">*SrcName, *DestName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">spect</span>(SrcName, DestName, <span class="CodeGray">start, points</span>);<br />&#160;</p>
+
+<p class="NOTE--Text">NOTE: For DPU-16, QHSU, and SPU-112 DSPs, a call to <span class="CourierSpan">dspgenffttwids()</span> 
+ is required before any <br />
+FFT-related utility calls. See
+ the examples below.<br />
+Also see the <span class="CourierSpan"><a 
+ href="dspgenffttwids.html">dspgenffttwids()</a></span> help topic for more 
+ examples and details.<br />
+This requirement does not apply to host FFT processes or FFT-related utilities.</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">SrcName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing an existing named source.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">DestName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing a destination.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">start</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The sample in vector on which to start the spectrum.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;"
+	width="150">
+<p class="TableCode">points</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="690">
+<p class="TableTextProto">The number of points in the sample vector.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-bottom-style: none;
+			border-right-style: none;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:</p>
+<p style="margin-left: 25px;">For HPU, QMS, SPU-100: 256, 512, 1024, 2048, 
+ and 4096</p>
+<p style="text-indent: -125px; margin-left: 150px;">For DPU-16, QHSU, SPU-112: 64, 
+ 128, 256, 512, 1024, 2048, 4096, <br />
+8192, 16384, 32768, and 65536.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">status</span>: &#160;SUCCESS 
+ (0) if OK; nonzero (fatal error number) on error.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Example 1: HPU, QMS, and SPU-100 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Compute a 2048 point SPECT on the data set called 
+ "Input" and <br />
+// store the results in "Spect"</p>
+<p class="CodeBlack"><span class="CodePink">dspspect</span>("Input", "Spect", 
+ <span class="CodeRed">1</span>, 
+ <span class="CodeRed">2048</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Example 2: For QHSU DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;"
+		cellspacing="0"
+		width="600">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Suppose group '1000' was formed by QHSU-0, QHSU-1 
+ and QHSU-2</p>
+<p class="CodeComment">// Call dspgenffttwids(), normally in UserInit(), only once</p>
+<p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_QHSU, <span class="CodeRed">1000</span>, <span class="CodePurple">FFT_1K</span>|<span class="CodePurple">FFT_4K</span>|<span class="CodePurple">FFT_32K</span>, 
+ <span class="CodePurple">REAL_FFT</span>);<br />&#160;</p>
+<p class="CodeComment">// Later in the test, compute a 2k SPECT on group 
+ '1000' and <br />
+// store the results in "Spect_1k"</p>
+<p class="CodeBlack"><span class="CodePink">dspspect</span>("Input", 
+ "Spect_1k", <span class="CodeRed">1</span>, <span class="CodeRed">2048</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Example 3: For DPU-16 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 650px;"
+		cellspacing="0"
+		width="650">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Suppose group 'myGrp' was formed by DPU-16's site0, 
+ site1 and site16<br />
+// Call dspgenffttwids(), normally in UserInit(), only once</p>
+<p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_DPU16, "myGrp", <span class="CodePurple">FFT_1K|FFT_4K|FFT_32K, 
+ REAL_FFT, MS_ALL</span>);<br />&#160;</p>
+<p class="CodeComment">// Later in the test, compute a 32k SPECT on group 
+ 'myGrp' <br />
+// and store results in "Spect_16k"</p>
+<p class="CodeBlack"><span class="CodePink">dspspect</span>("Input", "Spect_16k", <span class="CodeRed">1</span>, 
+ <span class="CodeRed">32768</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<h4>Example 4: For SPU-112 DSPs</h4>
+<!--(Table)=========================================================-->
+<table style="width: 700px;"
+		cellspacing="0"
+		width="700">
+  <col />
+  <tr valign="top">
+    <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"><p class="CodeComment">// Suppose group 'myGrp' was formed by SPU-112's site0, site1, and site16</p>
+        <p class="CodeComment">// Call dspgenffttwids(), normally in UserInit(), only once</p>
+      <p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_SP112, <span class="CodeRed"></span>&quot;myGrp&quot;, <span class="CodePurple">FFT_1K|FFT_4K|FFT_32K</span>, <span class="CodePurple">REAL_FFT</span>, <span class="CodePurple">MS_ALL</span>);<br />
+        &#160;</p>
+      <p class="CodeComment">// Later in the test, compute a 32k SPECT on group 'myGrp' 
+        and <br />
+        // store the results in "Spect_16k"</p>
+      <p class="CodeBlack"><span class="CodePink">dspspect</span>("Input", 
+    "Spect_16k", <span class="CodeRed">1</span>, <span class="CodeRed">32768</span>);</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan">dspspect()</span> utility computes the spectrum 
+ of <span class="CourierSpan">SrcName</span>. <span class="CourierSpan">DestName</span> is a vector with points/2 elements. Each bin has dimensions of volts. The 
+ first element, Bin 1, is the DC offset.<br />
+<br />
+The <span class="CourierSpan">spect()</span> utility is included because 
+ it is occasionally useful to do subsequent operations with the spectral 
+ bins already in volts format.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">3.1 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

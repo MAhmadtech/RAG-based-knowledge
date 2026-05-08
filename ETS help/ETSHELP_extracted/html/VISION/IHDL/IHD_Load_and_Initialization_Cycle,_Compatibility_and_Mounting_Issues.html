@@ -1,0 +1,513 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>IHD Load and Initialization Cycle, Compatibility and Mounting Issues</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+
+<h4>IHD Load and Initialization Cycle, Compatibility, and Mounting Issues</h4>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="border-collapse: collapse; margin-left: 25px;"
+		cellpadding="2"
+        cellspacing="0"
+		width="537">
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">Figure 1 shows the program flow that occurs when you click the 
+ ETS Shell Run button to execute an application program.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">At the beginning of this sequence, before the application 
+ program is loaded, the ETS System sets up the application directory for 
+ backwards compatibility with older applications that still use the older 
+ external HDL software with the older HDL function calls embedded in the 
+ application program itself. To 
+ create backwards compatibility with older application programs, the IHD 
+ system copies the \ets\bin\HDLDrivers\HDLHndlrdrv.DLL file to the current 
+ application directory and renames the file to Hndlrdrv.DLL.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">The HDLHndlrdrv.DLL file contains hooks that map the 
+ old HDL functions to the corresponding new integrated HDL functions. So, 
+ that whenever an old HDL function is called in the application program, 
+ the new corresponding integrated HDL function is called instead.<br />
+<br />
+<br />
+The following table shows HDL function mapping:</p></td>
+<td style="width: 300px;"
+	width="300">
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Drawings/Plots_and_Charts/Flowcharts/flowchart_shellrun.png" alt="image" /></p>
+<p class="CenteredFigureLabel">Figure 1 &#8211; Shell Run Button Flow<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-left: 25px;
+				width: 500px;
+				border-left-color: #000000;
+				border-left-style: Solid;
+				border-top-color: #000000;
+				border-top-style: Solid;
+				border-right-color: #000000;
+				border-right-style: Solid;
+				border-bottom-color: #000000;
+				border-bottom-style: Solid;
+				border-left-width: 2px;
+				border-right-width: 2px;
+				border-top-width: 2px;
+				border-bottom-width: 2px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+<col style="width: 33.333%;">
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			background-color: #c0c0c0;
+			border-left-color: #000000;
+			border-top-color: #000000;
+			border-top-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-top-width: 1px;
+			border-right-width: 1px;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">Ext. HDL Function</p></td>
+<td rowspan="7"
+	colspan="1"
+	style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			x-cell-content-align: center;
+			background-color: Transparent;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-right-width: 1px;"
+	valign="middle"
+	width="33.333%">
+<p class="TableHeadProto">&lt; maps to &gt;</p></td>
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			background-color: #c0c0c0;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	bgcolor="#C0C0C0" width="33.333%">
+<p class="TableHeadProto">Int. HDL Function</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-left-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-width: 1px;"
+	width="33.333%">
+<p class="TableCode">hmount()</p></td>
+
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="33.333%">
+<p class="TableCode">HDLMount()</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-left-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-width: 1px;"
+	width="33.333%">
+<p class="TableCode">hopen()</p></td>
+
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="33.333%">
+<p class="TableCode">HDLOpen()</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-left-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-width: 1px;"
+	width="33.333%">
+<p class="TableCode">hsot()</p></td>
+
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="33.333%">
+<p class="TableCode">HDLSot()</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-left-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-width: 1px;"
+	width="33.333%">
+<p class="TableCode">hbin()</p></td>
+
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="33.333%">
+<p class="TableCode">HDLBin()</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-left-color: #000000;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-right-width: 1px;"
+	width="33.333%">
+<p class="TableCode">hctrl()</p></td>
+
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="33.333%">
+<p class="TableCode">HDLCtrl()</p></td></tr>
+
+<tr valign="top">
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-left-color: #000000;
+			border-right-color: #000000;
+			border-right-style: Solid;
+			border-left-width: 1px;
+			border-left-style: Solid;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;
+			border-right-width: 1px;"
+	width="33.333%">
+<p class="TableCode">hclose()</p></td>
+
+<td style="width: 33.333%;
+			padding-right: 10px;
+			padding-left: 10px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: Solid;"
+	width="33.333%">
+<p class="TableCode">HDLUnmount()</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<!--(Table)=========================================================-->
+<table style="width: 500px;
+				margin-left: 25px;"
+		cellspacing="0"
+		width="500">
+<col style="width: 50%;">
+<col style="width: 50%;">
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: None;
+			border-left-style: None;
+			border-top-style: None;
+			border-bottom-style: None;"
+	width="50%">
+<p>Steps 1 through 3 in Figure 1 set up backwards compatibility and can 
+ be further divided as follows:</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="50%">
+<p><span style="font-weight: bold;">Step 1.)</span> Step 1 is intended 
+ to undo step 3 at the beginning of application program execution.</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="50%">
+<p class="SmallTableTextProto"><span style="font-weight: bold;">1a)</span> Checks 
+ if the Hndlrdrv.DLL file exists and deletes it if it does exist.</p>
+<p class="SmallTableTextProto"><span style="font-weight: bold;">1b)</span> Checks 
+ if the HndlrdrvOrig.DLL file exists and renames it to Hndlrdrv.DLL if 
+ it does exist.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-right-style: None;
+			border-bottom-style: None;"
+	width="50%">
+<p><span style="font-weight: bold;">Step 2)</span> Determines whether the 
+ Internal Driver Interface is enabled or disabled for this application.<br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="50%">
+<p><span style="font-weight: bold;">Step 3)</span> Copies the Hndlrdrv.DLL 
+ file to the application directory if the Internal Driver Interface is 
+ enabled.</p></td>
+<td style="width: 50%;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			x-cell-content-align: center;"
+	valign="middle"
+	width="50%">
+<p class="SmallTableTextProto"><span style="font-weight: bold;">3a)</span> If 
+ the Internal Driver Interface is enabled, this step checks the application 
+ directory to see if the Hndlrdrv.DLL file already exists. If 
+ it does exist, it is renamed to HndlrdrvOrig.DLL.</p>
+<p class="SmallTableTextProto"><span style="font-weight: bold;">3b)</span> Copies 
+ the Hndlrdrv.DLL to the application directory.</p></td></tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 100%;"
+	width="100%">
+<p class="SmallTableTextProto">&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td colspan="2"
+	rowspan="1"
+	style="width: 100%;"
+	width="100%">
+<p class="TableTextProto">Once the application directory is set up for backwards 
+ compatibility with the Hndlrdrv.DLL file, the ETS System software sets 
+ the HDL_DRV_NAME TestMain variable to the selected driver name. This 
+ allows the application program to determine which driver has been selected 
+ under program control by calling the GetTestMainVariable(HDL_DRV_NAME) 
+ function in the application program.<br />
+<br />
+At this point, the application program is loaded, and a device driver is 
+ ready to be mounted. The 
+ software calls the <span class="CourierSpan">HDLMount()</span> 
+ function to mount a driver. However, the <span class="CourierSpan">HDLMount()</span> 
+ function has two methods for determining which driver to mount: <br />
+&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 50%;"
+	width="50%">
+<p class="TableTextProto"><span style="font-weight: bold;">1.)</span> Read 
+ the value of the DRIVER property key in the {GENERIC DRIVER] section in 
+ the Custom.ini file.<br />
+This method takes precedence over method 2.<br />
+&#160;</p></td>
+<td style="width: 50%;"
+	width="50%">
+<p class="TableTextProto"><span style="font-weight: bold;">2.)</span> Read 
+ the value of the DRIVER or the HID_DEFDRV_NAME property keys in the [GENRERIC 
+ DRIVER] section of the \ets\bin\shell\ETSHandler.ini file.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td rowspan="1"
+	colspan="2"
+	style="width: 100%;"
+	width="100%">
+<p class="TableTextProto">The <span class="CourierSpan">HDLMount()</span> 
+ function first determines if the Custom.ini file exists in the application 
+ directory. If 
+ the Custom.ini file exists, then the driver to be mounted is taken from 
+ this file, and the <span class="CourierSpan">HDLMount()</span> 
+ function completes the mounting procedure. If 
+ the Custom.ini file does not exist in the application directory, then 
+ the driver name is taken from the ETSHandler.ini file.<br />
+<br />
+Below is an example of the contents of a typical Custom.ini file:</p>
+<p class="Code25pxIndent">[GENERIC DRIVER] DRIVER=AETRIUM 5050</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Integrated_Driver_Interface_Program_Cycle.html">Back 
+ to IHD Program Cycle Overview</a></p>
+ 
+ <p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="IHD_Run_and_SOT_Cycle.html">Run and 
+ SOT Cycle</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">2.0 [2007B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38D: Pattern RAM Tests DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38D: Pattern RAM Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+  <li class="basic">Only run this test if there is a PSQ Module on the board<br />&#160;</li>
+</ul>
+
+<h3>Description:</h3>
+
+<ul>
+  <li class="basic">Run at all levels.</li>
+</ul>
+
+<p>This test includes two subtests:<br />&#160;</p>
+
+<ol>
+<li class="numbered"><strong>Pattern RAM Address Link Walk &#8211;</strong><br />
+This test walks the address lines &#8211; to ensure that 
+ they connect to each RAM chip &#8211; using the following procedure:
+<ol>
+<li class="letteredLC">Walks the address lines from 
+ 0 to 0x100000 (0x200000 for DPU16-8M) to test the first RAM chip.</li>
+
+<li class="letteredLC">Then, walks the address lines 
+ from 0x200000 to 0x280000 (0x400000 to 0x600000 for DPU16-8M) to test 
+ the address lines on the second RAM chip.</li>
+
+<li class="letteredLC">Repeats this test for each 
+ PIN on each PEM.</li>
+ </ol>
+ <strong><em>Error Text:</em></strong> &quot;PATTERN RAM: Address Walk&#160; &lt;address&gt;&quot;</li>
+
+<li class="numbered"><strong>Pattern RAM Auto-Increment Test &#8211;</strong><br />
+This test selects a random address in a single chip's 
+ range, and writes 0x100 bytes to the RAM using the Auto-Increment bit 
+ on the PSQ.&#160; This test checks only pin 0 on each PEM.&#160; It also 
+ checks the Pattern RAM's ninth bit register.&#160; The test proceeds as 
+ follows:
+<ol>
+<li class="letteredLC">Writes 256 bytes of random 
+ data to a random starting address using the Auto-Increment bit, and sets 
+ the address in the range of the first RAM chip (addresses 0 to 0x1FFFFF).</li>
+
+<li class="letteredLC">Checks the address after a 
+ write operation.&#160; Should be incremented by 0x100 bytes from start.<br />
+<b><i>Error Text:</i></b> &quot;PATTERN RAM: AUTOINC WRITE ADDRESS&quot;</li>
+
+<li class="letteredLC">Reads 256 bytes of random data 
+ using the Auto-Increment bit starting from the same address as in step 
+ a) above.</li>
+
+<li class="letteredLC">Checks the address after a 
+ read operation.&#160; Should be incremented by 0x100 bytes from start.<br />
+<b><i>Error Text:</i></b> &quot;PATTERN RAM: AUTOINC READ ADDRESS&quot;</li>
+
+<li class="letteredLC">Checks each element read back 
+ to ensure it matches random data written in step a) above.<br />
+<b><i>Error Text:</i></b> &quot;PATTERN RAM: AUTOINC &lt;address&gt;&quot;</li>
+
+<li class="letteredLC">Repeats with the same 
+ address, setting the MSB for the second chip (addresses 0x200000 to 0x2FFFFF).</li>
+</ol>
+</li>
+</ol>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 
+ DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38E_Fail_FIFO_Tests_DPU16.html">Test 
+ 38E: Fail FIFO Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Test Description Revision:</p>
+
+<p class="SectionRevisionNumber">2.1 [2010A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

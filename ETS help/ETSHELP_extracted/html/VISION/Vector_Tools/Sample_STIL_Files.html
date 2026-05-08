@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Sample STIL Files</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Sample STIL Files</h2>
+
+<p>&#160;</p>
+
+<h4><a href="Sample_STIL_Files.html#Sample1">Sample #1 &#8211; Basic Blocks and 
+ Statements</a></h4>
+
+<h4><a href="Sample_STIL_Files.html#Sample2">Sample #2 &#8211; Procedures, Call</a></h4>
+
+<h4><a href="Sample_STIL_Files.html#Sample3">Sample #3 &#8211; MacroDefs, Macro</a></h4>
+
+<h4><a href="Sample_STIL_Files.html#Sample4">Sample #4 &#8211; Goto</a></h4>
+
+<h4><a href="Sample_STIL_Files.html#Sample5">Sample #5 &#8211; Timeset Name Import</a></h4>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align="center"
+	size="4"
+	color="#000080">
+
+
+<h3><a name="Sample1"></a>Sample #1</h3>
+
+<p><span style="font-style: italic;">(Demonstrates use of the following 
+ STIL Blocks and Statements:</span></p>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Blocks: STIL, Signals, SignalGroups, Pattern; 
+ </p>
+
+<p class="Normal-Indent"><span style="font-style: italic;">Statements: Vector, 
+ V, Stop, Ann)</span></p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 10px;
+				border-spacing: 0px;
+				width: 550px;"
+		width="550"
+		cellspacing="0">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeBlack">STIL 1.0; <font style="color: #008000;"
+								color="#008000">/*STIL version*/</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">Signals&#160;<font style="color: #008000;"
+								color="#008000">// Signal definitions</font></p>
+<p class="CodeBlack">{</p>
+               
+<p class="Code25pxIndent">D[0..7]&#160;InOut;&#160;&#160;<font style="color:#008000">// individual data bus pins</font></p>                
+                
+                
+<p class="Code25pxIndent">A[0..15]&#160;InOut;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// individual address bus pins</font></p>
+<p class="Code25pxIndent">CS&#160;&#160;In;&#160;&#160;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// Chip select pin</font></p>
+<p class="CodeBlack">}&#160;&#160;<font style="color: #008000;"
+								color="#008000">// End of Signal definitions.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">SignalGroups&#160;<font style="color: #008000;"
+										color="#008000">// Signal Group definitions</font></p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">Data_Bus&#160;= 'D[0]+D[1]+D[2]+D[3]+D[4]+D[5]+D[6]+D[7]';</p>
+<p class="Code25pxIndent">Address_Bus&#160;= 'A[0]+A[1]+A[2]+A[3]+A[4]+A[5]+A[6]+A[7]</p>
+<p class="Code25pxIndent">+A[8]+A[9]+A[10]+A[11]+A[12]+A[13]+A[14]+A[15]';</p>
+<p class="CodeBlack">}&#160;&#160;&#160;&#160;<font style="color: #008000;"
+											color="#008000">// End of SignalGroups 
+ definitions.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">Pattern</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">A_Label: Vector</p>
+<p class="Code50pxIndent">{ Data_Bus=00000000; Data_Bus=LLLLLLLL;</p>
+<p class="Code75pxIndent">Address_Bus=0000000000000000;</p>
+<p class="Code75pxIndent">Address_Bus=LLLLLLLLLLLLLHLH;</p>
+<p class="Code75pxIndent">CS=0;</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code50pxIndent">V { CS=1; } Ann {* Enable Chip to accept 
+ data *}</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLLHLH; }</p>
+<p class="Code50pxIndent">V { Data_Bus=10101010; Data_Bus=LHLHLHLH;</p>
+<p class="Code75pxIndent">Address_Bus=LLLLLLLLLLLLLHHL; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLLHHH; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLL; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLH;}</p>
+<p class="Code50pxIndent">V { CS=0; }</p>
+<p class="Code50pxIndent">V { Data_Bus=00000000; Data_Bus=LLLLLLLL; 
+ }</p>
+<p class="Code50pxIndent">V { }</p>
+<p class="Code50pxIndent">Stop;</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align="center"
+	size="4"
+	color="#000080">
+
+
+<h3><a name="Sample2"></a>Sample #2</h3>
+
+<p style="font-style: italic;">(Demonstrates use of the following STIL 
+ Blocks and Statements:</p>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Blocks: STIL, Signals, SignalGroups, Procedures, 
+ Pattern;</p>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Statements: Vector, V, Call, Stop, Ann)</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 10px;
+				width: 475px;"
+		cellspacing="0"
+		width="475">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+
+<p class="CodeBlack">STIL 1.0; <font style="color: #008000;"
+								color="#008000">/*STIL version*/</font></p>
+
+<p>&#160;</p>
+<p class="CodeBlack">Signals&#160;<font style="color: #008000;"
+								color="#008000">// Signal definitions</font></p>
+<p class="CodeBlack">{</p>
+
+<p class="Code25pxIndent">D[0..7]&#160;InOut;&#160;&#160;<font style="color:#008000">// individual data bus pins</font></p>  
+<p class="Code25pxIndent">A[0..15]&#160;InOut;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// individual address bus pins</font></p>
+<p class="Code25pxIndent">CS&#160;&#160;In;&#160;&#160;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// Chip select pin</font></p>
+<p class="CodeBlack">}&#160;&#160;<font style="color: #008000;"
+								color="#008000">// End of Signal definitions.</font></p>
+
+<p class="CodeBlack">&nbsp;</p>
+<p class="CodeBlack">SignalGroups&#160;<font style="color: #008000;"
+										color="#008000">// Signal Group definitions</font></p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">Data_Bus&#160;= 'D[0]+D[1]+D[2]+D[3]+D[4]+D[5]+D[6]+D[7]';</p>
+<p class="Code25pxIndent">Address_Bus&#160;= 'A[0]+A[1]+A[2]+A[3]+A[4]+A[5]+A[6]+A[7]</p>
+<p class="Code25pxIndent">+A[8]+A[9]+A[10]+A[11]+A[12]+A[13]+A[14]+A[15]';</p>
+<p class="CodeBlack">}&#160;&#160;&#160;&#160;<font style="color: #008000;"
+											color="#008000">// End of SignalGroups 
+ definitions.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">Procedures</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">Proc1</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent">V { Data_Bus=00000000; 
+ Data_Bus=LLLLLLLL;</p>
+<p class="Code50pxIndent">Address_Bus=0000000000000000;</p>
+<p class="Code50pxIndent">Address_Bus= LLLLLLLLLLLLLHLH;</p>
+<p class="Code50pxIndent">CS=0; }</p>
+<p class="Code50pxIndent">Ann {* This is first 
+ vector in Procedure 1 *}</p>
+<p class="Code50pxIndent">V { Data_Bus=10101010; 
+ Data_Bus=LHLHLHLH;</p>
+<p class="Code75pxIndent"> Address_Bus=LLLLLLLLLLLLLHHL; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLLHHH; 
+  }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLL; 
+  }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLH; }</p>
+<p class="Code50pxIndent">V { }</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">}</p>
+<p>&#160;</p>
+<p class="CodeBlack">Pattern</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">A_Label: Vector</p>
+<p class="Code25pxIndent">{ Data_Bus=00000000; 
+  Data_Bus=LLLLLLLL;</p>
+<p class="Code50pxIndent">Address_Bus=0000000000000000;</p>
+<p class="Code50pxIndent">Address_Bus=LLLLLLLLLLLLLLLL;</p>
+<p class="Code50pxIndent">CS=0;</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">V { } Ann {* This vector 
+  calls procedure 1 *}</p>
+<p class="Code25pxIndent">Call Proc1;</p>
+<p class="CodeComment25pxIndent">// The vector statement below is not needed 
+  because<br />
+// the return from a procedure sets 
+ the signal<br />
+// data back to what is was before the Call.<br />
+// V { Data_Bus=00000000; Data_Bus=LLLLLLLL; 
+}</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">Stop;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align="center"
+	size="4"
+	color="#000080">
+
+
+<h3><a name="Sample3"></a>Sample #3</h3>
+
+<p style="font-style: italic;">(Demonstrates use of the following STIL 
+ Blocks and Statements:</p>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Blocks: STIL, Signals, SignalGroups, MacroDefs, 
+ Pattern;</p>
+
+<p class="Normal-Indent"><span style="font-style: italic;">Statements: Vector, 
+ V, Macro, Stop, Ann)</span></p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 10px;
+				width: 475px;"
+		cellspacing="0"
+		width="475">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeBlack">STIL 1.0; <font style="color: #008000;"
+								color="#008000">/*STIL version*/</font></p>
+<p>&#160;</p>
+
+ 
+<p class="CodeBlack">Signals&#160;<font style="color: #008000;"
+								color="#008000">// Signal definitions</font></p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">D[0..7]&#160;InOut;&#160;&#160;<font style="color:#008000">// individual data bus pins</font></p>  
+<p class="Code25pxIndent">A[0..15]&#160;InOut;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// individual address bus pins</font></p>
+<p class="Code25pxIndent">CS&#160;&#160;In;&#160;&#160;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// Chip select pin</font></p>
+<p class="CodeBlack">}&#160;&#160;<font style="color: #008000;"
+								color="#008000">// End of Signal definitions.</font></p>
+ 
+ 
+ 
+ 
+ 
+<p>&#160;</p>
+<p class="CodeBlack">SignalGroups&#160;<font style="color: #008000;"
+										color="#008000">// Signal Group definitions</font></p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">Data_Bus&#160;= 'D[0]+D[1]+D[2]+D[3]+D[4]+D[5]+D[6]+D[7]';</p>
+<p class="Code25pxIndent">Address_Bus&#160;= 'A[0]+A[1]+A[2]+A[3]+A[4]+A[5]+A[6]+A[7]</p>
+<p class="Code25pxIndent">+A[8]+A[9]+A[10]+A[11]+A[12]+A[13]+A[14]+A[15]';</p>
+<p class="CodeBlack">}&#160;&#160;<font style="color: #008000;"
+											color="#008000">// End of SignalGroups 
+ definitions.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">MacroDefs</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">Mac1</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent">V { Address_Bus= LLLLLLLLLLLLLHLH; }</p>
+<p class="Code50pxIndent">Ann 
+  {* This is the start of Macro 1 *}</p>
+<p class="Code50pxIndent">V { Data_Bus=10101010; Data_Bus=LHLHLHLH;</p>
+<p class="Code75pxIndent">Address_Bus=LLLLLLLLLLLLLHHL; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLLHHH; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLL; }</p>
+<p class="Code50pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLH;}</p>
+<p class="Code50pxIndent">V { } Ann {* Last step of macro 1 *}</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&nbsp;</p>
+<p class="CodeBlack">Pattern</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">A_Label: Vector</p>
+<p class="Code25pxIndent">{ Data_Bus=00000000; Data_Bus=LLLLLLLL;</p>
+<p class="Code50pxIndent">Address_Bus=0000000000000000;</p>
+<p class="Code50pxIndent">Address_Bus=LLLLLLLLLLLLLLLL;</p>
+<p class="Code50pxIndent">CS=0;</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">V { } </p>
+<p class="Code25pxIndent">Ann (* Insert macro code after this 
+  step *}</p>
+<p class="Code25pxIndent">Macro Mac1;</p>
+<p class="Code25pxIndent">V { Data_Bus=00000000; Data_Bus=LLLLLLLL; 
+  }</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">Stop;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align="center"
+	size="4"
+	color="#000080">
+
+
+<h3><a name="Sample4"></a>Sample #4</h3>
+
+<p style="font-style: italic;">(Demonstrates the use of the following STIL 
+ Blocks and Statements: </p>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Blocks: STIL, Signals, SignalGroups, Pattern; 
+ </p>
+
+<p class="Normal-Indent"><span style="font-style: italic;">Statements: Vector, 
+ V, Call, Stop, Goto, Ann)</span></p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 10px;
+				width: 475px;"
+		cellspacing="0"
+		width="475">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeBlack">STIL 1.0; <font style="color: #008000;"
+								color="#008000">/*STIL version*/</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">Signals&#160;<font style="color: #008000;"
+								color="#008000">// Signal definitions</font></p>
+<p class="CodeBlack">{</p>
+
+<p class="Code25pxIndent">D[0..7]&#160;InOut;&#160;&#160;<font style="color:#008000">// individual data bus pins</font></p>
+<p class="Code25pxIndent">A[0..15]&#160;InOut;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// individual address bus pins</font></p>
+<p class="Code25pxIndent">CS&#160;In;&#160;<font 
+ style="color: #008000;"
+	color="#008000">// Chip select pin</font></p>
+<p class="CodeBlack">}&#160;&#160;<font style="color: #008000;"
+								color="#008000">// End of Signal definitions.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">SignalGroups&#160;<font style="color: #008000;"
+										color="#008000">// Signal Group definitions</font></p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">Data_Bus&#160;= 'D[0]+D[1]+D[2]+D[3]+D[4]+D[5]+D[6]+D[7]';</p>
+<p class="Code25pxIndent">Address_Bus&#160;= 'A[0]+A[1]+A[2]+A[3]+A[4]+A[5]+A[6]+A[7]<br />
+  +A[8]+A[9]+A[10]+A[11]+A[12]+A[13]+A[14]+A[15]';</p>
+<p class="CodeBlack">}&#160;&#160;<font style="color: #008000;"
+											color="#008000">// End of SignalGroups 
+  definitions.</font></p>
+<p>&#160;</p>
+<p class="CodeBlack">Pattern</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">A_Label: Vector</p>
+<p class="Code25pxIndent">{ Data_Bus=00000000; 
+  Data_Bus=LLLLLLLL;</p>
+<p class="Code50pxIndent">Address_Bus=0000000000000000;</p>
+<p class="Code50pxIndent">Address_Bus=LLLLLLLLLLLLLLLL;</p>
+<p class="Code50pxIndent">CS=0;</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">Ann {* This step is 
+  labeled A_Label *}</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">V { Address_Bus=LLLLLLLLLLLLLHLH; 
+  }</p>
+<p class="Code25pxIndent">V { Data_Bus=10101010; 
+  Data_Bus=LHLHLHLH;</p>
+<p class="Code50pxIndent">Address_Bus=LLLLLLLLLLLLLHHL; }</p>
+<p class="Code25pxIndent">loop1: Loop 42</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent">Vector { CS=1; Data_Bus=01010101; 
+  }</p>
+<p class="Code50pxIndent">Vector { CS=0; Data_Bus=10101010; 
+  }</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">loop2: Loop 1042 { V 
+  { Data_Bus=00001111; } } </p>
+<p class="CodeComment25pxIndent">// Translates into</p>
+<p class="CodeComment25pxIndent">// ETS Burst Instruction</p>
+<p class="Code25pxIndent">V { Address_Bus=LLLLLLLLLLLLLHHH; 
+  }</p>
+<p class="Code25pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLL; 
+  }</p>
+<p class="Code25pxIndent">V { Address_Bus=LLLLLLLLLLLLHLLH; }</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">V { Data_Bus=00000000; 
+  Data_Bus=LLLLLLLL; }</p>
+<p class="Code25pxIndent">Ann {* End of vectors 
+  for label A_Label *}</p>
+<p class="Code25pxIndent">end: V { }</p>
+<p class="Code25pxIndent">Stop;</p>
+<p class="Code25pxIndent">Sheet2: Vector</p>
+<p class="Code25pxIndent">{ Data_Bus=00001111; 
+  Data_Bus=LLLLHHHH;</p>
+<p class="Code50pxIndent">Address_Bus=0000000000000000;</p>
+<p class="Code50pxIndent">Address_Bus=LLLLLLLLHHHHLLLL;</p>
+<p class="Code50pxIndent">CS=1;</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">Ann {* Start label 
+  Sheet2 *}</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">V { }</p>
+<p class="Code25pxIndent">Goto end;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="float: aligncenter;
+			height: 4px;
+			color: #000080;"
+	align="center"
+	size="4"
+	color="#000080">
+
+
+<h3><a name="Sample5"></a>Sample #5 &#8211; Timeset Name 
+ Import</h3>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Blocks: STIL, Signals, Timing, WaveformTable, 
+ Waveforms, Pattern.</p>
+
+<p class="Normal-Indent"
+	style="font-style: italic;">Statements: W and V.</p>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 10px;
+				border-spacing: 0px;
+				width: 600px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 100%;">
+
+<tr valign="top">
+<td style="width: 100%;
+			border-left-color: #000000;
+			border-left-width: 0px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-color: #000000;
+			border-right-width: 0px;
+			border-right-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 0px;
+			border-bottom-style: None;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="100%">
+<p class="CodeBlack">STIL 1.0; <span style="color: #008000;">/*STIL version*/</span></p>
+<p class="CodeBlack">&nbsp;</p>
+<p class="CodeBlack">Signals</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">pin1 In;</p>
+<p class="Code25pxIndent">pin1a In;</p>
+<p class="Code25pxIndent">pin1b In;</p>
+<p class="Code25pxIndent">pin2 Out;</p>
+<p class="Code25pxIndent">pin3 Out;</p>
+<p class="Code25pxIndent">pin3a Out;</p>
+<p class="Code25pxIndent">pin4 InOut;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">&nbsp;</p>
+<p class="CodeBlack">Timing Kilby {</p>
+<p class="CodeComment25pxIndent">//// "T1In" is DL=100ns and DT=300ns 
+ and associated with 3 pins:</p>
+<p class="CodeComment25pxIndent">////&#160;&#160;pin1, 
+  pin1a, pin1b</p>
+<p class="Code25pxIndent">WaveformTable T1In {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin1&#160;&#160;{ 
+  01 { '100ns' ForceUp/ForceDown; '300ns' ForceDown; } }</p>
+<p class="Code75pxIndent">pin1a { 01 { '100ns' ForceUp/ForceDown; 
+  '300ns' ForceDown; } }</p>
+<p class="Code75pxIndent">pin1b { 01 { '100ns' ForceUp/ForceDown; 
+  '300ns' ForceDown; } }</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeComment25pxIndent">//// "T10In" is DL=150ns and DT=300ns 
+  and associated with 3 pins:</p>
+<p class="CodeComment25pxIndent">////&#160;&#160;pin1, 
+ pin1a, pin1b</p>
+<p class="Code25pxIndent">WaveformTable T10In {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin1&#160;&#160;{ 
+ 01 { '150ns' ForceUp/ForceDown; '300ns' ForceDown; } }</p>
+<p class="Code75pxIndent">pin1a { 01 { '150ns' ForceUp/ForceDown; 
+ '300ns' ForceDown; } }</p>
+<p class="Code75pxIndent">pin1b { 01 { '150ns' ForceUp/ForceDown; 
+  '300ns' ForceDown; } }</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeComment25pxIndent">//// "T2Out" for pin2 is strobe 
+ at 150ns and compare window of 6ns.</p>
+<p class="Code25pxIndent">WaveformTable T2Out {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin2 { LHX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'150ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'156ns' CompareUnknown; } }</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeComment25pxIndent">//// "T20Out" for pin2 is strobe 
+ at 200ns and compare window of 6ns.</p>
+<p class="Code25pxIndent">WaveformTable T20Out {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin2 { LHX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'200ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'206ns' CompareUnknown; } }</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">} </p>
+<p class="CodeBlack">} &#160;<span style="color: #008000;">// 
+ end Kilby</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">Timing Noyce {</p>
+<p class="CodeComment25pxIndent">//// Although "T2Out" and "T3Out" 
+ have the same timing, </p>
+<p class="CodeComment25pxIndent">//// they are different tables, so import 
+ as different timesets </p>
+<p class="Code25pxIndent">WaveformTable T3Out {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin3 { LHX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'150ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'156ns' CompareUnknown; } }</p>
+<p class="Code100pxIndent">&#160;</p>
+<p class="Code75pxIndent">pin3a { LHX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'150ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'156ns' CompareUnknown; } }</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="CodeComment25pxIndent">//// Although "T20Out" and "T30Out" 
+ have the same timing, </p>
+<p class="CodeComment25pxIndent">//// they are different tables, so import 
+ as different timesets </p>
+<p class="Code25pxIndent">WaveformTable T30Out {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin3 { LHX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'200ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'206ns' CompareUnknown; } }</p>
+<p class="Code75pxIndent">pin3a { LHX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'200ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'206ns' CompareUnknown; } }</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="CodeComment25pxIndent">//// "T4InOut" for pin4 is: DL=150ns, 
+ DT=300ns, RL(strobe)=200ns</p>
+<p class="CodeComment25pxIndent">//// and compare window=6ns.</p>
+<p class="Code25pxIndent">WaveformTable T4InOut {</p>
+<p class="Code50pxIndent">Waveforms {</p>
+<p class="Code75pxIndent">pin4 {&#160;&#160;01 
+ { '150ns' ForceUp/ForceDown; '300ns' ForceDown; } </p>
+<p class="Code75pxIndent">HX { '0ns' ForceOff; '0ns' CompareUnknown;</p>
+<p class="Code100pxIndent">'200ns' CompareLowWindow/CompareHighWindow/CompareOffWindow;</p>
+<p class="Code100pxIndent">'206ns' CompareUnknown; } }</p>
+<p class="Code50pxIndent">} <span style="color: #008000;">// end 
+  Waveforms</span></p>
+<p class="Code25pxIndent">}</p>
+<p class="CodeBlack">} <span style="color: #008000;">// end Noyce</span></p>
+<p class="CodeBlack">&#160;</p>
+<p class="CodeBlack">Pattern one {</p>
+<p class="CodeComment25pxIndent">// TIMESET NAME &#160;&#160;&#160;&#160;&#160;&#160;PINS 
+ </p>
+<p class="CodeComment25pxIndent">//--------------------------------- </p>
+<p class="CodeComment25pxIndent">// T1In &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin1, 
+  pin1a and pin1b</p>
+<p class="CodeComment25pxIndent">// T2Out &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin2</p>
+<p class="CodeComment25pxIndent">// T3Out &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin3 
+  and pin3a</p>
+<p class="CodeComment25pxIndent">// T4InOut &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin4.</p>
+<p class="Code25pxIndent">W T1In; W T2Out; W T3Out; W T4InOut;</p>
+<p class="Code25pxIndent">V { pin1=1; pin1a=0; pin1b=0; pin2=L; pin3=H; 
+  pin3a=H; pin4=0; }</p>
+<p class="Code25pxIndent">V { pin1=0; pin2=L; pin3=X; }</p>
+<p class="Code25pxIndent">V { pin2=X; }</p>
+<p class="Code25pxIndent">V { pin1=1; pin3=L; }</p>
+<p class="Code25pxIndent">&#160;</p>
+<p class="CodeComment25pxIndent">// T10In &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin1</p>
+<p class="CodeComment25pxIndent">// T20Out &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin2</p>
+<p class="CodeComment25pxIndent">// T30Out &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pin3</p>
+<p class="Code25pxIndent">W T10In; W T20Out; </p>
+<p class="Code25pxIndent">V { pin1=0; }</p>
+<p class="Code25pxIndent">V { pin1=1; pin2=H; }</p>
+<p class="Code25pxIndent">V { pin1=0; pin2=L; pin3=H; }</p>
+<p class="Code25pxIndent">V { pin1=1; }</p>
+<p class="Code25pxIndent">V { pin1=0; pin2=H; pin3=L; }</p>
+<p class="CodeBlack">}</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&nbsp;</p>
+
+<p class="SectionRevisionHead"><a href="IEEE_Standard_Test_Interface_Language_STIL.html">Back to IEEE Standard Test Interface Language (STIL)</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

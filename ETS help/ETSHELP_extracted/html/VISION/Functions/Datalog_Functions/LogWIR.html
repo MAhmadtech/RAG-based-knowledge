@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogWIR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogWIR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogWIR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogWIR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">LogWIR</span>(), Direction;</p></td>
+</tr>
+
+<tr valign="middle">
+<td><p class="TableCode">STDF_WIR*</p></td>
+<td><p class="TableCode">pWIRrec;</p></td>
+</tr>
+
+<tr valign="middle">
+<td><p class="TableCode">ULONG64</p></td>
+<td><p class="TableCode">FieldID;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CourierSpan"> RetValue = <span class="CodePink">LogWIR</span>(Direction, pWIRrec, FieldID);</span></p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Direction:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">The operation that will run. Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_SET</p>
+      <p class="TableTextProto">STDF_GET</p>
+      <p class="TableTextProto">STDF_CLEAR</p>
+      <p class="TableTextProto">STDF_GETTESTVALUES</p>
+      <p class="TableTextProto">STDF_RESET</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">pWIRrec:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">A pointer to an instance of STDF_WIR, a structure containing STDF Wafer Information Record (WIR) data. The "stdfstructures.h" file defines STDF_WIR.</p>
+        <p class="TableTextProto">This parameter cannot be null when using STDF_GET, STDF_GETVALUES or STDF_CLEAR, but it can be null when using STDF_SET and STDF_RESET.</p></td>
+  </tr>
+     </table>
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">The WIR fields on which the function will run.</p>
+    <p class="TableTextProto">Contains WIR_ALL_FIELDS by default or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_SET</p>
+      <p class="TableTextProto">STDF_GET</p>
+      <p class="TableTextProto">STDF_CLEAR</p>
+      <p class="TableTextProto">STDF_GETTESTVALUES</p>
+      <p class="TableTextProto">STDF_RESET</p>
+      </td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util-Text">SUCCESS or FAILURE. Many conditions can lead to failure, including:</p>
+
+<ul>
+  <li class="basic">An invalid <span class="CourierSpan">Direction</span> parameter (see the domain list above)</li>
+  <li class="basic">A NULLstructure pointer with STDF_GET, STDF_GETETSVALUES, or STDF_CLEAR</li>
+  <li class="basic">Computer hardware failure</li>
+</ul>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Example 1 - All Fields Set</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">/// stack allocations</p>
+  <p class="CodeBlack">STDF_WIR WIRrec;</p>
+  <p class="CodeBlack">LPTSTR&#160;&#160; wafer_id = <span class="CodeBrick">&quot;WB wafer&quot;</span>;</p>
+  <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160; retCode;</span></p>
+  <p>&#160;</p>
+  <p class="CodeComment">/// Populate the structure.</p>
+  <p class="CodeComment">// </p>
+  <p class="CodeBlack">WIRrec.head_num = <span class="CodeRed">1</span>;</p>
+  <p class="CodeComment">//</p>
+  <p class="CodeComment">// We cannot set &quot;site_grp&quot;.</p>
+  <p class="CodeComment">//</p>
+  <p class="CodeBlack">WIRrec.start_t&#160; = <span class="CodeRed">1000</span>;</p>
+  <p class="CodeBlack">WIRrec.wafer_id_size = strlen(wafer_id) + <span class="CodeRed">1</span>;&#160; <span class="CodeGreen">// The + 1 is for \0.</span></p>
+  <p class="CodeBlack">WIRrec.wafer_id = wafer_id;</p>
+  <p>&#160;</p>
+  <p class="CodeBlack">retCode = LogWIR(STDF_SET, &amp WIRrec);</p>
+  <p class="CodeBlack"><span class="CodeBlue">if</span><span class="CourierSpan">(retCode == FAILURE)</span></p>
+  <p class="Code25pxIndent"><span class="CodePink">etsMessageBox</span><span class="CourierSpan">(<span class="CodeBrick">&quot;LogWIR() detected failure.&quot;</span>, MB_OK);</span></p>
+ 
+</td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h4>Example 2 - All Fields Get</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+  <p class="CodeComment">/// stack allocations</p>
+  <p class="CodeBlack">STDF_WIR WIRrec;</p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span><span class="CourierSpan">&#160;&#160;&#160;&#160; wafer_id[<span class="CodeRed">255</span>];</span></p>
+  <p class="CodeBlack"><span class="CodeBlue">int</span><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160; retCode;</span></p>
+  <p>&#160;</p>
+  <p class="CodeComment">/// Insert the pointer and synch up the size variable.</p>
+  <p class="CodeBlack">WIRrec.wafer_id = wafer_id;</p>
+  <p class="CodeBlack">WIRrec.wafer_id_size = <span class="CodeRed">255</span>;</p>
+  <p>&#160;</p>
+  <p class="CodeBlack">retCode = LogWIR(STDF_GET, &amp;WIRrec);</p>
+  <p class="CodeBlack"><span class="CodeBlue">if</span><span class="CourierSpan">(retCode == FAILURE)</span></p>
+  <p class="Code25pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">&quot;LogWIR() detected failure.&quot;</span>, MB_OK);</p>
+
+</td></tr>
+</table>
+
+<p class="CodeAutoColor"
+	style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<p>&#160;</p>
+
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">&#160;ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description:</p>
+
+<p>This function only works if you have &quot;STDF V4 Datalog Format&quot; selected in the <a href="../../Shell/TECP_Datalogging_Options_Window.html">Datalog Options</a> of the ETS Test Executive Control Panel, and you include <a href="logsetwaferconfig.html"><span class="CourierSpan">LogSetWaferConfig()</span></a> or <a href="lognewwafer.html"><span class="CourierSpan">LogNewWafer()</span></a> calls in your test application.</p>
+<p>&#160;</p>
+<p>This function creates STDF Wafer Information Records (WIRs) and performs related operations. The <span class="CourierSpan">Direction</span> parameter tells this function what operation to perform.</p>
+<p>&#160;</p>
+<p>Because ETS software writes datalog files in bursts, information called "memory WIR" can exist in the computer's RAM.</p>
+<p>&#160;</p>
+<p>If the Direction parameter is STDF_SET, this function creates new memory WIR with the passed information. If the <span class="CourierSpan">pWIRrec </span> parameter is null, an STDF_SET is equivalent to a reset.</p>
+<p>&#160;</p>
+<p>If the <span class="CourierSpan">Direction</span> parameter is STDF_GETETSVALUES, this function fills the structure in the <span class="CourierSpan">pWIRrec </span> parameter with data that would normally print to the STDF log files (in other records), or fills the fields that do not have data with 0 or NULL.</p>
+<p>&#160;</p>
+<p>If the <span class="CourierSpan">Direction</span> parameter is STDF_GET, this function retrieves data from the memory WIR, if there is any. The memory WIR only exists after you call <span class="CourierSpan">LogWIR(STDF_SET...)</span>. Even if the datalog engine creates a regular WIR during normal operation, it does not necessarily create memory WIR. This function puts the WIR data into the structure in the <span class="CourierSpan">pWIRrec</span> parameter. For fields not specified in the set that created the memory WIR, this function returns standard ETS values. If there is no memory WIR, the STDF_GET operation acts as an STDF_GETETSVALUES operation.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_RESET, this function resets at least part of the memory WIR containing the "test_num" and "site_num" numbers. The &quot;test_num&quot; number is the STDF test number of a test that is datalogged by an existing ETS datalogging utility (such as <span class="CourierSpan"><a href="../Multisite_Functions/mslogresult.html">msLogResult( )</a> </span> or <span class="CourierSpan"><a href="../Multisite_Functions/mslogdataall_1.html">msLogDataAll( )</a></span>) during the current iteration of the test loop. The &quot;site_num&quot; number is the number of a site that is datalogged during the &quot;test_num&quot; test. You can use the function <span class="CourierSpan"><a href="GetSTDFTestNum.html">GetSTDFTestNum( )</a> </span> to get the current STDF 
+test number. If <span class="CourierSpan">FieldID</span> is set as WIR_ALL_FIELDS, the memory WIR is deleted from the computer's RAM. If <span class="CourierSpan">FieldID</span> sets individual fields, this function invalidates those fields in the memory WIR. If this function can't find memory WIR with the "test_num" and "site_num" numbers, a reset is not performed. Performing an STDF_RESET does not do anything to STDF Wafer Information Records that are on your computer's hard drive.</p>
+<p>&#160;</p>
+<p> If the <span class="CourierSpan">Direction</span> parameter is STDF_CLEAR, this function clears the structure in the <span class="CourierSpan">pWIRrec</span> parameter. It sets all data fields to zero and all pointer fields to NULL. STDF_CLEAR does not affect any existing overrides; it only affects the structure that is passed into the function call.</p>
+<p>&#160;</p>
+<p class="NOTE--Text">NOTES:</p>
+<ul>
+  <li class="basic">You cannot set "site_grp."</li>
+  <li class="basic">You must have a <span class="CourierSpan">LogSetWaferConfig()</span> or <span class="CourierSpan">LogNewWafer()</span> call before any <span class="CourierSpan">LogWIR</span> calls in your test application.</li>
+  <li class="basic">"wafer_id_size" controls many operations on "wafer_id." In STDF_SET, and sizes tell this function how many input characters are valid. In STDF_GET, they tell this function how much memory the user has allocated.</li>
+  <li class="basic">"wafer_id" is a pointer field. This field has been sized it to hold the memory addresses of data, not the actual data. You must create a buffer that lies outside the structure to hold data. Then you must enter the pointer (starting address) in the "wafer_id" field.</li>
+  <li class="basic">All normal (in this context "normal" excludes STDF D-strings) STDF strings store their size in one byte. The biggest number in one byte is 255. Therefore, a stack allocation of 255 bytes can hold any normal STDF string.</li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+
+<p class="SectionRevisionNumber">1.5&#160;[2008B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

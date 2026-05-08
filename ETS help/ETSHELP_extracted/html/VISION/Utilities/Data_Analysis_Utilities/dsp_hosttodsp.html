@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dsp_hosttodsp( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dsp_hosttodsp" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dsp_hosttodsp"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dsp_hosttodsp</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">dsp_hosttodsp</span>(), status;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">start, stop, ResourceType, pos_pin_group;</p></td></tr>
+
+<tr valign="middle">
+<td>
+<p class="TableCode">char</p></td>
+<td>
+<p class="TableCode">srcName, dstName;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">dsp_hosttodsp</span>(srcName, ResourceType, pos_pin_group, 
+ dstName, start, stop);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">srcName</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Address of a string referencing an existing named source 
+ work area in computer memory.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p>&#160;</p></td>
+<td>
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">ResourceType</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The type of resource used in the digitization.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid DSP Resources are as follows:</p>
+<ul class="cellist">
+<li class="cellbullet">DSP_QMS = 0,</li>
+<li class="cellbullet">DSP_SP100 = 1,</li>
+<li class="cellbullet">DSP_DPU16 = 3,</li>
+<li class="cellbullet">DSP_HPU = 4<br />
+  &#160;</li>
+</ul></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">pos_pin_group</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The position, pin, or group number of the resource.</p></td>
+</tr>
+
+<tr valign="top">
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td><p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">dstName</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">Address of a string referencing a destination work 
+ area in DSP memory.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">start</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Sample number that is the first sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1" rowspan="2">
+<p class="TableCode">stop</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">Sample number that is the last sample.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;" width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%">
+<p>&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<p style="margin-bottom: 1px;"><span class="CourierSpan">status:</span></p>
+<!--(Table)=========================================================-->
+<table class="util_returns" style="margin-top: 0px;" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextRightProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextRightProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p class="Normal-Indent">See the <a href="../Misc_Utilities/onerr.html"><span class="CourierSpan">onerr()</span></a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">/*<br />
+Move data points 1 to 200 in "FSScollect" from computer memory 
+ to QMS pin 0 memory, and call it "QMSdata"<br />
+*/</p>
+<p class="CodeBlack"><span class="CodePink">dsp_dsptohost</span>(<span class="CodeBrick">"FSScollect"</span>, DSP_QMS, 0, <span class="CodeBrick">"QMSdata"</span>, 
+ 1, <span class="CodeRed">200</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility copies a work area named <span class="CourierSpan">srcName</span> 
+ from computer memory to a work area named <span class="CourierSpan">dstName</span> 
+ in a DSP-based resource's memory.</p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">srcName</span> is a grouped work area, 
+ this utility performs the operation on data for every resource 
+ in the group and creates <span class="CourierSpan">dstName</span>. The 
+ new <span class="CourierSpan">dstName</span> work area has the same number of grouped resources and is the same size as <span class="CourierSpan">srcName</span>.</p>
+
+<p>&#160;</p>
+
+<p>For example, <span class="CourierSpan">srcName</span> consists of two 
+ QMSs, QMS0 and QMS10, where each QMS has captured 100 data points.</p>
+
+<p>&#160;</p>
+
+<p>If the command is this:</p>
+
+<p>&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">dsp_hosttodsp</span>(<span class="CodeBrick">"Src Group"</span>, DSP_QMS, <span class="CodeRed">1000</span>, <span class="CodeBrick">"Dest 
+ Group"</span>, <span class="CodePink">1</span>, <span class="CodePink">50</span>);</p>
+
+<p>&#160;</p>
+
+<p>The result will be this:</p>
+
+<p>&#160;</p>
+
+<p style="text-align: center;"
+	align="center"><img src="../../../../Graphics/Screen_Captures/EV/Utilities_and_Functions/hosttodspresult_wmf.jpg" alt="image" /></p>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">4.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

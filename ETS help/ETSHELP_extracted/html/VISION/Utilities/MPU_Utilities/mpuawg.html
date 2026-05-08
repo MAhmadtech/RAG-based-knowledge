@@ -1,0 +1,701 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>mpuawg( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="mpuawg" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="mpuawg"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">mpuawg</span>( )</h1>
+
+<p class="CenteredText"><strong>THIS UTILITY IS 
+ NOT RECOMMENDED FOR NEW APPLICATIONS (SEE DESCRIPTION).</strong></p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				x-cell-content-align: Center;
+				margin-top: 5pt;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">mpuawg</span>(), pos, mode, range, count;</p></td></tr>
+
+<tr valign="middle">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">uclamp, lclamp, *pattern;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack"><span class="CodePink">mpuawg</span>(pos, mode, range, uclamp, lclamp, *pattern, count);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				x-cell-content-align: Center;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pos</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">MPU channel to program.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid range is -1&#160;&#8211;&#160;63 for all testers except 
+ the ETS-600, where the valid range is -1&#160;&#8211;&#160;95.<br />
+-1 programs all MPUs.<br />
+If MPU grouping is used, <span class="CourierSpan">pos</span> (which becomes 
+ a group number) can range from 256 &#8211; 32767.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The mode to put the MPU in.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid ranges are:<br />
+MPU_OFF = -1<br />
+MPU_FV_LO_CHAN = 0 Force voltage into low current channel.<br />
+MPU_FV_HI_CHAN = 1 Force voltage into high current channel.<br />
+MPU_FI_LO_CHAN = 2 Force current into low current channel.<br />
+MPU_FI_HI_CHAN = 3 Force current into high current channel.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The range to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid MPU ranges are:</p>
+<!--(Table)=========================================================-->
+<div align="center">
+<table style="float: aligncenter;
+				x-cell-content-align: Center;
+				border-left-style: Solid;
+				border-left-width: 2px;
+				border-right-style: Solid;
+				border-right-width: 2px;
+				border-top-style: Solid;
+				border-top-width: 2px;
+				border-bottom-style: Solid;
+				border-bottom-width: 2px;"
+		cellspacing="0">
+<col />
+<col />
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_10V_400UA = 0</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-style: Solid;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_40V_400MA = 9</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_10V_4MA = 1</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_40V_4A = 10</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_10V_40MA = 2</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_40V_40A = 11</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_10V_400MA = 3</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_120V_400UA = 12</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_10V_4A = 4</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_120V_4MA = 13</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_10V_40A = 5</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_120V_40MA = 14</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_40V_400UA = 6</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_120V_400MA = 15</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_40V_4MA = 7</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_120V_4A = 16</p></td></tr>
+
+<tr valign="middle">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-width: 1px;
+			border-left-color: #000000;
+			border-left-style: Solid;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: Solid;">
+<p class="TableTextProto">MPU_40V_40MA = 8</p></td>
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-right-style: Solid;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-bottom-width: 1px;
+			border-bottom-color: #000000;
+			border-bottom-style: Solid;">
+<p class="TableTextProto">MPU_120V_40A = 17</p></td></tr>
+</table>
+</div>
+
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">uclamp, clamp</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The value of the clamps in volts or amps depending 
+ on mode.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">If mode is FV, then clamp values are in amps.<br />
+If the mode is FI, then clamp values are in volts.<br />
+The maximum clamp value can be no greater than the maximum value for that 
+ range as selected from irange or vrange.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">pattern</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The pattern to load, in volts or amps.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"
+	width="150">
+<p class="TableCode">count</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-top-style: none;"
+	width="690">
+<p class="TableTextProto">The number of elements in the pattern array.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;"
+	width="575">
+<p class="TableTextProto">Valid range is 0 &#8211; 4096.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; operation successful, nonzero &#8211; failure.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="border-spacing: 0px;
+				width: 425px;"
+		width="425"
+		cellspacing="0">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-top-width: None;
+			border-top-style: None;
+			border-right-width: None;
+			border-right-style: None;
+			border-bottom-width: None;
+			border-bottom-style: None;
+			border-left-style: None;">
+  <p class="CodeComment">// Set up MCB</p>
+  <p class="CodeComment">// Set MCB master clock to 10.0 MHz</p>
+  <p class="CodeBlack"><span class="CodePink">mclkset</span>(<span class="CodeRed">10.0</span>);</p>
+  <p class="CodeComment">// Set MCB channel 0 to 50 kHz</p>
+  <p class="CodeBlack"><span class="CodePink">mclkmode</span>(<span class="CodeRed">0</span>, <span class="CodeRed">1</span>, <span class="CodeRed">200</span>, <span class="CodeRed">0</span>);</p>
+  <p class="CodeBlack"><span class="CodePink">mclkchannel</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"MPU8"</span>);</p>
+  <p class="CodeBlack"><span class="CodePink">mclksequence</span>(<span class="CodeRed">0</span>, <span class="CodeBrick">"clear, 1000, on"</span>);</p>
+  <p class="CodeComment">// Initialize array for mpuawg()</p>
+  <p class="CodeBlack"><span class="CodeBlue">for</span>(i = <span class="CodeRed">0</span>; i &lt; <span class="CodeRed">10</span>; i++) varray[i]= <span class="CodeRed">10.0</span>;</p>
+  <p class="CodeComment">// ON 200 &#181;sec</p>
+  <p class="CodeBlack"><span class="CodeBlue">for</span>(i = <span class="CodeRed">10</span>; i &lt; <span class="CodeRed">1000</span>; i++) varray[i]= <span class="CodeRed">0.0</span>;</p>
+  <p class="CodeComment">// OFF 19.8 ms</p>
+  <p class="CodeComment">// Set up to do MPU voltage pattern on</p>
+  <p class="CodeComment">// 40 V, 40 A range with clamps set at &#177;40 A.</p>
+  <p class="CodeComment">// Pattern is 200US, 10 V pulse.</p>
+  <p class="CodeBlack"><span class="CodePink">mpuawg</span>(<span class="CodeRed">8</span>, MPU_FV_HI_CHAN, MPU_40V_40A, <span class="CodeRed">40.0</span>, -<span class="CodeRed">40.0</span>,</p>
+  <p class="CodeBlack">varrary, <span class="CodeRed">1000</span>);</p>
+  <p class="CodeComment">// MPU 8 is now connected to HI I Channel forcing</p>
+  <p class="CodeComment">// 0.0 A on 40 V, 40 A range</p>
+  <p class="CodeBlack"><span class="CodePink">mclkstart</span>(<span class="CodeRed">0</span>, <span class="CodeRed">0</span>);</p>
+  <p class="CodeComment">// Start MCB</p>
+  <p class="CodeBlack"><span class="CodePink">mclkstop</span>();</p>
+  <p class="CodeComment">// Stop MCB</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p><span style="font-style: italic;">This utility has been replaced by 
+ the</span> <a href="mpuawgloader.html"><span class="CourierSpan">mpuawgloader()</span></a> 
+ <span style="font-style: italic;">utility. It 
+ has been left only for backward compatibility.</span></p>
+
+<p>&#160;</p>
+
+<p>This routine loads an arbitrary pattern into the AWG of the specified 
+ MPU. It 
+ first checks all parameters for valid ranges and returns a fatal error 
+ if incorrect. It 
+ checks the <span class="CourierSpan">config_table</span> variable on 
+ entry to determine if the appropriate MPU board is present and if not 
+ returns a fatal error. If 
+ the <span class="CourierSpan">pos</span> parameter is -1, then all MPUs 
+ are programmed. Otherwise, only the specified MPU is programmed. Either 
+ a voltage or current force pattern can be loaded. If 
+ the output mode is force voltage, the values contained in the array are checked against the voltage range. If 
+ the output mode is force current, the values contained in the array are checked against the current range. Any 
+ values in the pattern outside of the allowed range return a utility error. The 
+ pattern is loaded into the AWG RAM so that the end of the pattern is at 
+ the end address of the RAM. Make sure that the <span class="CourierSpan">pattern</span> 
+ array is <span class="CourierSpan">count</span> 
+ elements long. If 
+ <span class="CourierSpan">count</span> is 0, then the AWG 
+ RAM is cleared. The 
+ <span class="CourierSpan">pattern_size</span> and <span class="CourierSpan">pattern_start</span> elements of the status structure are updated.</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: Clamps can be set to approximately 8% over range.</p>
+
+<p>&#160;</p>
+
+<p>After <span class="CourierSpan"><span class="CodePink">mpuawg</span>()</span>returns, the MPU is 
+ connected to the DUT, and it is in a state of forcing 0&#160;A. If using 
+ FI mode, the clamps are voltage clamps set to the user specified values. However, 
+ if using FV mode, since the initial MPU state is FI, the clamps are
+ voltage clamps and are set to full scale for the selected voltage range.</p>
+
+<p>&#160;</p>
+
+<p>You can then call <span class="CourierSpan"><span class="CodePink">mclkstart</span>()</span> to execute the pattern. If 
+ you programmed FV mode, then the mode changes at this time from 
+ FI to FV, and the clamps change from voltage clamps at full scale 
+ to current clamps programmed at the values you specified.</p>
+
+<p>&#160;</p>
+
+<p><span class="CourierSpan"><span class="CodePink">mclkstop</span>()</span> returns the MPU to the 
+ state of forcing 0 A. If 
+ FI mode was selected, the clamps remain unchanged. If 
+ the mode was FV, the clamps switch to voltage clamps set to plus 
+ and minus full scale.</p>
+
+<p>&#160;</p>
+
+<p>To disconnect the MPU from the DUT, call <span class="CourierSpan"><span class="CodePink">mpuawg</span>()</span> with <span class="CourierSpan">mode</span> set to MPU_OFF. Check the 
+ MPU SOA curves against the force value (whether voltage 
+ or current), expected compliance (current or voltage), and the required 
+ pulse width.</p>
+
+<p>&#160;</p>
+
+<p>If <span class="CourierSpan">*pattern</span> is the null pointer, then 
+ the pattern is unaffected. However, other parameters such as the clamps 
+ can be changed without incurring the time penalty for reloading the pattern.</p>
+
+<p>&#160;</p>
+
+<p>A call to <span class="CourierSpan"><span class="CodePink">mpualarm</span>()</span> can be made to 
+ get the status of the MPU after a pattern has run. Various 
+ clamp, SOA, and protection bits can be examined to determine if the pattern 
+ was successfully forced.</p>
+
+<p>&#160;</p>
+
+<p>Grouping allows multiple MPUs to be programmed 
+ almost as fast as one MPU. This 
+ is useful for multisite testing. All 
+ MPUs must be set to the same condition and be in the same 
+ state, or an attempt to use MPU groups returns an error.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="mpu_utilities.html">Back to Medium Power Unit (MPU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

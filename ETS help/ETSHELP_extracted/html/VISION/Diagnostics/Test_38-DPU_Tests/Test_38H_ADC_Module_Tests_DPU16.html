@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38H: ADC Module Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38H: ADC Module Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">None (ADC Module on DPU motherboard).</li>
+</ul>
+
+<h3>Description:</h3>
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test checks the functionality of the ADC Accumulator and FIFO Flags, 
+ and measures Ground and the +3&#160;volt references.&#160; It proceeds 
+ as follows:</p>
+
+<!--(Table)=========================================================-->
+<ol>
+<li class="numbered">Points the ADC Mux to the +3 volt reference, and sets 
+ up the ADC for software strobing by calling the <span style="font-family: 'Courier New';">dpuadc()</span> 
+ function with the MUX source set to 1 and the number of samples set negative.</li>
+ <li class="numbered">Resets the ADC FIFO by writing a 0 to ports 0x10 and 
+ 0x14, page 0.</li>
+<li class="numbered">Checks the attenuator module's ability to handle conversion 
+ strobes correctly:
+<ol> 
+<li class="letteredLC">Writes to the port 0x13, page 0 100 times.</li>
+<li class="letteredLC">Checks the number of conversions detected by accumulator.<br />
+<strong><em>Error Text:</em></strong> &quot;ADC: ACCUMULATOR&quot;</li>
+</ol>
+</li>
+<li class="numbered">Resets the ADC FIFO by writing a 0 to ports 0x10 and 
+ 0x14, page 0.</li>
+<li class="numbered">Checks to make sure the FIFO reset appropriately by 
+ reading port 0x11, page 0.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;ADC: RESET FLAGS&quot;</li>
+
+<li class="numbered">Fills the ADC FIFO by writing one less than the max 
+ number to port 0x13, page 0, and checks the flags.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;ADC: FILLING FIFO: Full Flag&quot;</li>
+
+<li class="numbered">Writes one last conversion, and checks the flags again.<br />
+<strong><em>Error Text:</em></strong> &quot;ADC: FIFO Full Flag&quot;</li>
+
+<li class="numbered">Reads one thing from the FIFO by reading port 0x10, 
+ and checks the flags again.<br />
+ <strong><em>Error 
+ Text:</em></strong> &quot;ADC: EMPTYING FIFO: Full Flag&quot;</li>
+<li class="numbered">Empties the ADC FIFO by reading port 0x10, page 0 until 
+ we have 1 item left and checks the flags.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;ADC: EMPTYING FIFO: Empty Flag&quot;</li>
+
+<li class="numbered">Reads the last item and checks the flags again.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;ADC: FIFO Empty Flag&quot;</li>
+
+<li class="numbered">Measures the DUT ground MUX input by calling the <span 
+ style="font-family: 'Courier New';">dpuadc()</span> utility with the MUX 
+ source set to 3, the number of samples set to 500, and the delay between 
+ samples set to 10&#160;&#181;sec.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;ADC: Ground&quot;</li>
+
+<li class="numbered">Measures the +3 volt reference MUX input by calling 
+ the <span style="font-family: 'Courier New';">dpuadc()</span> utility 
+ with the MUX input set to 1, the number of samples set to 500, and the 
+ delay between samples set to 10&#160;&#181;sec.<br />
+<strong><em>Error 
+ Text:</em></strong> &quot;ADC: 3V Ref&quot;</li>
+ </ol>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38I_PMU_Tests_DPU16.html">Test 38I: PMU Functionality Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

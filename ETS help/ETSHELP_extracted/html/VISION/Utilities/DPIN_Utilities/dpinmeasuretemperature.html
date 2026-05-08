@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>dpinmeasuretemperature( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="dpinmeasuretemperature" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="dpinmeasuretemperature"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">dpinmeasuretemperature</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">dpinmeasuretemperature</span>() retval;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">int</p></td>
+<td>
+<p class="TableCode">board, count;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">DPIN_TEMPSTR*</p></td>
+<td>
+<p class="TableCode">dpuTemp;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">retval</span> = <span class="CodePink">dpinmeasuretemperature</span>(board, dpuTemp, count);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">board</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">An integer describing the DPU-16 board number to measure temperature with, or DPU_ALL_BOARDS (-1) to measure temperature on all DPU-16 boards in the test system.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">&#160;Valid values: 0-15, DPU_ALL_BOARDS(-1)</p>
+<p class="TableText25pxIndentProto"></p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">dpuTemp</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">A pointer to one or more DPIN_TEMPSTR structures that is filled with temperature data. This routine fills one structure per DPU-16 board being measured.&#160;</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">NULLPTR is <strong>not</strong> accepted.<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">count</p></td>
+<td colspan="2"
+	rowspan="1">
+<p class="TableTextProto">The number of DPIN_TEMPSTR structures pointed to by <span class="CourierSpan">dpuTemp</span>.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td>
+<p class="TableTextProto">&#160;</p></td>
+<td>
+<p class="TableTextProto">Valid value must be &ge; 1.<br />
+&#160;</p></td></tr>
+
+
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">retval</span>: </p>
+<p class="Normal-Indent-More" >If successful, the number of DPU-16 boards whose temperature was measured.</p>
+<p class="Normal-Indent-More"> If an error condition is encountered, FAILURE (-1) is returned.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>EXAMPLE</h2>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Read temperature on all 16 channels of DPU-16s in the test system</p>
+<p class="CodeBlack"> DPIN_TEMPSTR Dpu16TempData[16] = { 0 };</p>
+ <p class="CodeBlack"><span class="CodeBlue">const int </span>retval = <span class="CodePink">dpinmeasuretemperature</span>(DPU_ALL_BOARDS, Dpu16TempData, 
+ _countof(Dpu16TempData));</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.0</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="Util-Descript">Description</p>
+
+<p>This routine measures a temperature either on a specific DPU-16 board or on all DPU-16 boards in the tester. The resulting data, along with the board calibration temperature, is placed in structures pointed to by <span class="CourierSpan">dpuTemp</span>. One structure is filled in per DPU-16 board.</p>
+<p>&#160;</p>
+
+<p>The data structure returned by this utility is defined as follows:</p>
+<p>&#160;</p>
+<p class="Code50pxIndent"><span class="CodeBlue">
+typedef struct</span></p>
+<p class="Code50pxIndent">{</p>
+    <p class="Code75pxIndent"><span class="CodeBlue">int</span> boardNum;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// DPU-16 board number</span></p>
+    <p class="Code75pxIndent"><span class="CodeBlue">double</span> boardTemp;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// DPU-16 board temperature, in degrees C</span></p>
+<p class="Code75pxIndent"><span class="CodeBlue">double</span> lastCalTemp;&#160;&#160;&#160;<span class="CodeGreen">// DPU-16 board's calibration temperature, in degrees C</span></p>
+<p class="Code50pxIndent">} DPIN_TEMPSTR;</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="NOTE--Text">NOTE: This utility does <strong>not</strong> check whether the DPU-16 temperature is more than 5 degrees Celsius from the board calibration temperature.</p>
+<p>&#160;</p>
+<p>If a DPU-16 board is using default calibration factors, or if the last calibration temperature is otherwise unavailable, then lastCalTemp is set to DPU16_CAL_TEMP_DEF (-999.0). You can use the <span class="CodePink">calcheck</span><span class="CourierSpan">()</span> utility API to determine whether the board is in default calibration. See the <span class="CourierSpan"><a href="../Misc_Utilities/calcheck.html">calcheck()</a></span> utility for details.</p>
+<p>&#160;</p>
+<p>If <span class="CourierSpan">board</span> is DPU_ALL_BOARDS and <span class="CourierSpan">count</span> is less than the number of DPU-16 boards in the tester, then this routine only measures the first <span class="CourierSpan">count</span> DPU-16 boards (starting with DPU-16 board 0).</p>
+<p>&#160;</p>
+<p>If <span class="CourierSpan">board</span> is DPU_ALL_BOARDS and no DPU-16s are present in the tester, a fatal error is returned.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Digital_Pin_Unit_DPIN_Utilities.html">Back to Digital Pin Unit (DPIN) Utilities</a></p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">0.2 [EV 2013A]</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

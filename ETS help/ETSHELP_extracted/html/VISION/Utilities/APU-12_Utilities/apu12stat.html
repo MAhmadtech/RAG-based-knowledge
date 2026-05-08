@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>apu12stat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style type="">
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="apu12stat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="apu12stat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">apu12stat</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"	width="70%">
+<p class="TableCode"><span class="CodePink">apu12stat</span>() ret, pin;</p></td></tr>
+<tr valign="middle">
+<td><p class="TableCode">APU12_STR</p></td>
+<td><p class="TableCode">*apu_stat;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">apu12stat</span>(pin, &amp;apu_stat);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" style="width: 20%;" width="20%"><p class="TableCode">pin</p></td>
+<td colspan="2"><p class="TableTextProto">The APU-12 pin to program.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;" width="70%"><p class="TableTextProto">Valid range is 0 &#8211; 479.</p>
+<p>&#160;</p></td>
+</tr>
+
+<tr valign="top">
+<td rowspan="2"><p class="TableCode">apu_stat</p></td>
+<td colspan="2"><p class="TableTextProto">Pointer to a structure of type APU12_STR, which is filled in with current status information.</p></td>
+</tr>
+
+<tr valign="top">
+<td><p class="TableTextProto">&#160;</p></td>
+<td><p class="TableTextProto">&#160;</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+<!--(Table)=========================================================-->
+<p><span class="CourierSpan">ret</span>:</p>
+<!--(Table)=========================================================-->
+<table class="util_returns" cellpadding="2" cellspacing="0">
+<col width="15%" />
+<col width="5%" />
+<col width="80%" />
+
+<tr>
+<td style="width: 15%;"
+	width="15%">
+<p class="TableTextProto">0</p></td>
+<td style="width: 5%;"
+	width="5%">
+<p class="TableTextCenterProto">--</p></td>
+<td style="width: 80%;"
+	width="80%">
+<p class="TableTextProto">Operation successful.</p></td></tr>
+<tr>
+<td>
+<p class="TableTextProto">Nonzero</p></td>
+<td>
+<p class="TableTextCenterProto">--</p></td>
+<td>
+<p class="TableTextProto">Failure.</p></td></tr>
+</table>
+
+<p>See the <a href="../Misc_Utilities/onerr.html" class="CourierSpan">onerr()</a> description for a list of error codes.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+
+<h2>EXAMPLE</h2>
+
+<h5>Single Resource</h5>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack"><span class="CodePurple">ETS_PRGFLOW_FUNC</span>&#160;Test1(<span class="CodeBlue">int</span>&#160;<span class="CodeGray">DSIndex</span>,&#160;<span class="CodeBlue">LPCTSTR</span>&#160;<span class="CodeGray">TestLabel</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent">APU12_STR <span class="CodeGray">Stat</span>;</p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// Read back the information about the APU-12 pin 0.</p>
+<p class="Code25pxIndent"><span class="CodePink">apu12stat</span>(0, &amp;<span class="CodeGray">Stat</span>);</p>
+<p>&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(<span class="CodePurple">MS_ALL</span>));&#160;&#160;<span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">}&#160;&#160;<span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span></p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2006A</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility fills the <span class="CourierSpan">apu_stat</span> 
+ structure with the specified APU-12 information, or when called from RAIDE, 
+displays a status screen. If called from RAIDE the syntax is:<br />&#160;</p>
+
+<p class="Code50pxIndent"><span class="CodePink">apu12stat</span><span class="CourierSpan">(pin)</span>&#160; <span style="font-family: Arial, sans-serif;">or</span> 
+ &#160; <span class="CodePink">apu12stat</span><span class="CourierSpan">(-1)<br />
+&#160;</span></p>
+
+<p>A value of -1 &#8211; which can only be used in RAIDE &#8211; displays the status 
+ of all pins present.<br />&#160;</p>
+
+<p>Also, when calling <span class="CodePink">apu12stat</span><span class="CourierSpan">()</span> 
+ from RAIDE, it accepts a group number, in which case it 
+ only shows the status for pins that are in that group.</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="APU-12_Utilities.html">Back to Analog Pin Unit 12 (APU-12) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+
+<p class="SectionRevisionNumber">3.0 [EV 2013A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

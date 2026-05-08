@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 38E: Fail FIFO Tests (DPU-16)</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+<!--(XML)===========================================================-->
+
+
+
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body lang="EN-US">
+
+<h2>Test 38E: Fail FIFO Tests (DPU-16)</h2>
+
+<p>&#160;</p>
+
+<h3>Hardware Dependencies:</h3>
+
+<ul>
+<li class="basic">Only 
+ run this test if there is a PSQ module on the board.</li>
+ </ul>
+
+<h3>Description:</h3>
+
+<ul>
+<li class="basic">Run 
+ at all levels.</li>
+ </ul>
+
+<p>This test checks the High and Low Fail FIFOs by writing random data 
+ to the DPU-16 motherboard Fail FIFO port &#8211; page 4, port 0x10.&#160; It 
+ checks the Fail FIFO flags at various intervals during the test to make 
+ sure their operation is correct &#8211; page 4, port 0x11.</p>
+
+<p>The test proceeds as follows:</p>
+<ol>
+<li class="numbered">Resets the Fail FIFO.</li>
+
+<li class="numbered">Checks the flags to make sure they have reset properly.<br />
+<b><i>Error Text:</i></b> 
+ &quot;FAIL FIFO: RESET FLAGS&quot;</li>
+
+<li class="numbered">Fills the Fail FIFO with random data stopping 1 byte short.</li>
+
+<li class="numbered">Checks the Fail FIFO Flags to make sure they are NOT full.<br />
+<b><i>Error Text:</i></b> &quot;FAIL FIFO: Filling FIFO&quot;</li>
+
+<li class="numbered">Writes one more thing to the Fail FIFOs.</li>
+
+<li class="numbered">Checks the Fail FIFO flags to make sure they are full.<br />
+<b><i>Error Text:</i></b> 
+ "FAIL FIFO: FIFO FULL"</li>
+ </ol>
+
+<p>&#160;</p>
+
+<p><strong>Level 1: </strong>Reads out Low FIFO only &#8211; 
+ does not do any checking on the contents.</p>
+<ol>
+<li class="numbered">Empties the Fail FIFO except for one item.</li>
+
+<li class="numbered">Checks the Fail Flags &#8211; they should NOT be empty.<br />
+<b><i>Error Text:</i></b> 
+ "FAIL FIFO: Emptying LOW FIFO"</li>
+
+<li class="numbered">Reads one more thing.</li>
+
+<li class="numbered">Checks the Fail Flags &#8211; they should be empty now.<br />
+<b><i>Error Text:</i></b> 
+ &quot;FAIL FIFO: LOW FIFO EMPTY&quot;</li>
+</ol>
+<p>&#160;</p>
+
+<p><strong>Level 2 &amp; 3:</strong> Reads Low and High 
+ FIFOs checking contents on each step read</p>
+<ol>
+<li class="numbered">Read each byte from the Fail FIFO checking to see if it matches the Random Data written above.<br />
+<b><i>Error Text:</i></b> 
+ &quot;FAIL FIFO: Reading &lt;LOW | HIGH&gt; FIFO&quot;</li>
+
+<li class="numbered">Checks the FIFO Flags after reading one step from end &#8211; they should be 
+ empty.<br />
+<b><i>Error Text:</i></b> 
+ &quot;FAIL FIFO: Emptying &lt;LOW | HIGH&gt; FIFO&quot;</li>
+
+<li class="numbered">Checks the FIFO Flags after reading last item from FIFO &#8211; they should still be empty.&#160; <br />
+<b><i>Error Text:</i></b> 
+ &quot;FAIL FIFO: &lt;LOW | HIGH&gt; FIFO EMPTY&quot;</li>
+</ol>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="DC_Tests_DPU-16.html">Back to DPU-16 DC Diagnostic Tests</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_38F_Capture_RAM_Tests_DPU16.html">Test 38F: Capture RAM Tests </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

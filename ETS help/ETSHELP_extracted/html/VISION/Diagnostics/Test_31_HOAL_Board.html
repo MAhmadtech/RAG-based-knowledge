@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 31 - EOAL Board</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Test 31 &#8211; EOAL Board</h1>
+
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: The EOAL test is dependent on the proper operation 
+ of the PCIB and THIB.&#160;&#160;No other tests are dependent.</p>
+
+<p>&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31A: Port</h2>
+
+<p>This test performs a write/read test by walking a '1 through 0s' and 
+ a '0 through 1s' on ports 5, 6, 0x1D and serial ports 2 and 3.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31B: Power Supply to ADC1</h2>
+
+
+<p>This test applies each supply voltage to ADC1 via the 
+ ADC1 and makes measurements on that voltage.&#160;&#160;The results are 
+ compared to the expected voltages which are +5.0, -5.2, +15.0, -15.0, 
+ +24.0, -24.0, +10.0, -10.0, +2.5, +2.0 and Ground.&#160;&#160;The ADC 
+ is zeroed out prior to measuring these voltages.<br />&#160;</p>
+
+<h2 style="margin-right: 7.20pt;">Test 31C: AWG, Common 
+ Mode and Loop DACs to ADC2</h2>
+
+<p>This test applies the output of the AWG, Common Mode, and Loop DACs 
+ to ADC2 via the ADC2 MUX, makes measurements and compares the result to 
+ the expected voltages.&#160;&#160;The expected voltages are -2.5, 0.0, 
+ +2.5 and +7.5&#160;V.&#160;&#160;These 
+ are the ordered results of DAC counts 0, 0x3FFF, 0x7FFF, and 0xFFFF.&#160;&#160;The 
+ +24, +7.5, and ground references are also checked.&#160;&#160;The ADC 
+ is zeroed out prior to measuring these voltages.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31D: AUTOZERO</h2>
+
+<p>This test verifies that ADC1 and ADC2 can be zeroed out properly during 
+ the <a href="../Utilities/EOAL_Utilities/hlinit.html"><span class="CourierSpan">hlinit()</span></a> utility.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31E: Digitizer</h2>
+
+<p>This test loads the AWG with various amounts of data and digitizes.&#160;&#160;An AC measurement 
+ is then made and the number of points digitized is checked against the 
+ points loaded.&#160;&#160;The integrity of the actual digitized data is 
+ not checked until the AC Op-Amp test is performed.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31F: DC OP-AMP Tests</h2>
+
+<p>This test performs VOS, IOS, IB, AVOL, and CMRR on 
+ the onboard Diagnostic DUT strictly using the utilities.&#160;&#160;The 
+ results are compared to Data Sheet specifications for the DUT.&#160;&#160;Over-ranging 
+ alarms are checked and reported if tripped.&#160;&#160;See ETS help on 
+ <a href="../Utilities/EOAL_Utilities/hlset.html"><span class="CourierSpan">hlset()</span></a> 
+ for these DC tests.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31G: AC OP-AMP Tests</h2>
+
+<p>This test performs GBW and Slew Rate tests on the onboard Diagnostic 
+ DUT strictly using the utilities.&#160;&#160;The results are compared 
+ to Data Sheet specifications for the DUT.&#160;&#160;Over-ranging alarms 
+ are checked and reported if tripped.&#160;&#160;See ETS help on <a href="../Utilities/EOAL_Utilities/hlacset.html"><span class="CourierSpan">hlacset()</span></a> 
+ to these AC tests.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31H: Group Utilities</h2>
+
+<p>This test performs the DC and AC tests mentioned in test F and G simultaneously 
+ on all the loops present.&#160;&#160;Over-ranging alarms are checked and 
+ reported if tripped.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31I: C-Bit Port</h2>
+
+<p>Check individual C-Bit Channels 32 through 63 using the C-Bit utilities.&#160;&#160;Each C-Bit 
+ is turned on and read back through both the digital read back and the 
+ analog read back capability.&#160;&#160;It is then opened and read back 
+ again.<br />&#160;</p>
+
+<h2 style="margin-bottom: 0.00pt;">Test 31J: C-Bit</h2>
+
+<p>Check individual Channels 32 through 63 using the C-Bit utilities.&#160;&#160;Each 
+ C-Bit is turned on and read back through both the digital read back and 
+ the analog read back capability.&#160;&#160;It is then opened and read 
+ back again. </p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Diagnostic_Test_Descriptions.html">Back 
+ to the Test Descriptions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

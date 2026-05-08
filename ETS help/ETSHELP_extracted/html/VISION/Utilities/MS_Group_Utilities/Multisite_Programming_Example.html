@@ -1,0 +1,346 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Multisite Programming Example</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Multisite Programming Example</h1>
+
+<p>&#160;</p>
+<table width="650" border="0">
+  <tr>
+    <td>
+    
+<p class="CodeBlack">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;multisite.cpp</p>
+
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/**********************************************************************</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Source title:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; MultiSite.CP&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Written by:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Myron L. Campbell&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Last Modified by:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Date:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 07/14/98&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Current Rev:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; 1.00&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Description:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; Revision Histo&#160;&#160; ry:&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160; 07/14/98&#160; 1.00 - Original coding.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">***********************************************************************/</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> WIN32_LEAN_AND_MEAN&#160;&#160;&#160;&#160;&#160; <span class="CodeGreen">// Exclude rarely-used stuff from Windows headers</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">&lt;windows.h&gt;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">&lt;stdlib.h&gt;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">&lt;stdio.h&gt;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">&lt;float.h&gt;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">&lt;math.h&gt;</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"port500d.h"</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"cdef500d.h"</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"util.h"</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"gpib500d.h"</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"config.h"</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"testmain.h"</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#include</span>&#160;&#160;&#160; <span class="CodeBrick">"MultiSite.h"</span></p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">//////////////////////////////////////////////////////////////////////////////////</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// CMultiSite</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/*****************************************************************************</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Miscellaneous (Module) #defines&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">******************************************************************************/</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/*****************************************************************************</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">* I_IN = FSS0 - RMAT 0 : H&#160;&#160;&#160; &#8211;-&#160;&#160;&#160;&#160; &#160;&#160;|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; RMAT 1 : L&#160;&#160;&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160; Site 0&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">* V_OUT = WCU10 - RMAT 2 : H&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; | &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; - RMAT 3 : L&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;*</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">* I_IN = FSS1 - RMAT 4 : H&#160;&#160;&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; RMAT 5 : L&#160;&#160;&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;&#160; Site 1&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">* V_OUT = WCU12 - RMAT 6 : H&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; - RMAT 7 : L&#160; &#8211;-&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; |&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#8211;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">******************************************************************************/</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> NUM_SITES&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">2</span></p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Right Matrix Defines </p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_IH&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">0</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_IH&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">1</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_ON_OFF&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">5</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_ON_OFF&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">6</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_WCUVOUT&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">7</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_WCUVOUT&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">8</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_GND_SENSE&#160;&#160;&#160; <span class="CodeRed">9</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_GND_SENSE&#160;&#160;&#160; <span class="CodeRed">10</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_R_GND&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">14</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_R_GND&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">15</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_FSS0H&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">0</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_FSS0L&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">1</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_WCU10H&#160;&#160;&#160;&#160; <span class="CodeRed">2</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_WCU10L&#160;&#160;&#160;&#160; <span class="CodeRed">3</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_FSS1H&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">4</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_FSS1L&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">5</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_WCU12H&#160;&#160;&#160;&#160; <span class="CodeRed">6</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_WCU12L&#160;&#160;&#160;&#160; <span class="CodeRed">7</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> RMAT_DGND&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">0xA</span></p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Group numbers </p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> I_IN_GRP&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">256</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> V_OUT_GRP&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">257</span></p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Resources Site 0 </p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_FSS&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">0</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S0_WCU&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">10</span></p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">// Resources Site 1 </p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_FSS&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">1</span></p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> S1_WCU&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodeRed">12</span></p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/**************************************************************************</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Local (module) variables&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">***************************************************************************/</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/*&#160;&#160; NOTE: The Program Flow is a structure that defines the flow of the</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; test program. It is defined in the "\ets\inc\testmain.h" file.</p>
+<p class="CodeBlack"><span class="CodeGreen">*/</span> </p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> test1(<span class="CodeBlue">void</span>), test2(<span class="CodeBlue">void</span>);</p>
+<p class="CodeBlack">DECLARE_PROGRAM_FLOW(UserFlow)</p>
+<p class="Code25pxIndent">ADD_TEST(<span class="CodeBrick">"Test 1"</span>, test1)</p>
+<p class="Code25pxIndent">ADD_TEST(<span class="CodeBrick">"Test 2"</span>, test2)</p>
+<p class="CodeBlack">END_PROGRAM_FLOW()</p>
+<p class="CodeBlack">CMultiSite theApp(UserFlow);</p>
+<p class="CodeBlack"><span class="CodeBlue">#define</span> TEST_COUNT (<span class="CodeBlue">sizeof</span>(UserFlow) / <span class="CodeBlue">sizeof</span>(PRG_FLOW))</p>
+<p class="CodeBlack">GLOBAL DOUBLE hilim[TEST_COUNT + <span class="CodeRed">1</span>]; </p>
+<p class="CodeBlack">GLOBAL DOUBLE lolim[TEST_COUNT + <span class="CodeRed">1</span>]; </p>
+<p class="CodeBlack">GLOBAL <span class="CodeBlue">char</span> *units[TEST_COUNT + <span class="CodeRed">1</span>]; </p>
+<p class="CodeBlack">GLOBAL <span class="CodeBlue">char</span> *desc [TEST_COUNT + <span class="CodeRed">1</span>];</p>
+<p class="CodeBlack">DECLARE_DSFORMAT(dsformat)</p>
+<p class="Code25pxIndent">ADD_FORMAT(<span class="CodeBrick">"double"</span>, hilim)</p>
+<p class="Code25pxIndent">ADD_FORMAT(<span class="CodeBrick">"double"</span>, lolim)</p>
+<p class="Code25pxIndent">ADD_FORMAT(<span class="CodeBrick">"character"</span>, units)</p>
+<p class="Code25pxIndent">ADD_FORMAT(<span class="CodeBrick">"character"</span>, desc)</p>
+<p class="CodeBlack">END_DSFORMAT()</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> msi_ton[<span class="CodeRed">10</span>] = { <span class="CodeRed">0.0</span>, <span class="CodeRed">0.1</span>, <span class="CodeRed">0.2</span>, <span class="CodeRed">0.3</span>, <span class="CodeRed">0.4</span>, <span class="CodeRed">0.5</span>, <span class="CodeRed">0.6</span>, <span class="CodeRed">0.7</span>, <span class="CodeRed">0.8</span>, <span class="CodeRed">0.9</span> };</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/**************************************************************************</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Main-support functions&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">***************************************************************************/</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> valid[NUM_SITES], count;</p>
+<p class="Code25pxIndent"><span class="CodeGreen">/* Turn off the Auto Convert Units for the datasheet. */</span></p>
+<p class="Code25pxIndent"><span class="CodePink">SetTestMainVariable</span>(CONVERTUNITS, FALSE);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (<span class="CodePink">DSinit</span>(<span class="CodePink">GetTestMainVariable</span>(DS_FILE), dsformat))</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodePink">etsMessageBox</span>(<span class="CodeBrick">"Could Not Initialize DataSheet !!"</span>, MB_OK | MB_ICONSTOP);</p>
+<p class="Code50pxIndent"><span class="CodeBlue">return</span> FALSE;&#160;&#160; <span class="CodeGreen">// Abort run of MultiSite.DLL and exit TestExecutive</span></p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for </span>(count = <span class="CodeRed">0</span>; count NUM_SITES; count ++) </p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent">valid[count] = TRUE; </p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodePink">msSetSites</span>(NUM_SITES, valid);</p>
+<p class="Code25pxIndent"><span class="CodePink">alarmset</span>(ALARM_ALL, TRUE);</p>
+<p class="Code25pxIndent"><span class="CodeGreen">// Master clock setup </span></p>
+<p class="Code25pxIndent"><span class="CodePink">mclkset</span>(<span class="CodeRed">10.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkmode</span>(MCLK_CH0, MCLK_CLOCK, <span class="CodeRed">100</span>, <span class="CodeRed">0.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclksequence</span>(MCLK_CH0, <span class="CodeBrick">"1, OFF, 101, ON"</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkmode</span>(MCLK_CH1, MCLK_GATE, <span class="CodeRed">100</span>, <span class="CodeRed">0.0</span>); <span class="CodeGreen">// 100 kHz</span></p>
+<p class="Code25pxIndent"><span class="CodePink">mclksequence</span>(MCLK_CH1, <span class="CodeBrick">"77, OFF, 25, ON"</span>);</p>
+<p class="Code25pxIndent"><span class="CodeGreen">// FSS and WCU group setups for sites 0 and 1</span></p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(I_IN_GRP, <span class="CodeBrick">"I In"</span>, <span class="CodeBrick">"FSS%d, FSS%d"</span>, S0_FSS, S1_FSS);</p>
+<p class="Code25pxIndent"><span class="CodePink">groupset</span>(V_OUT_GRP, <span class="CodeBrick">"V Out"</span>, <span class="CodeBrick">"WCU%d, WCU%d"</span>, S0_WCU, S1_WCU);</p>
+<p class="Code25pxIndent"><span class="CodeGreen">// Group site setups for sites 0 and 1 to turn off resources on failure.</span></p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(MS_SITE0, <span class="CodeBrick">"FSS%d, WCU%d"</span>, S0_FSS, S0_WCU);</p>
+<p class="Code25pxIndent"><span class="CodePink">msGroupSite</span>(MS_SITE1, <span class="CodeBrick">"FSS%d, WCU%d"</span>, S1_FSS, S1_WCU);</p>
+<p class="Code25pxIndent"><span class="CodePink">fssawgloader</span>(I_IN_GRP, <span class="CodeBrick">"Msi Ton"</span>, FSS_FI, FSS_1A, msi_ton, <span class="CodeRed">10</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;&#160;&#160;<span class="CodeGreen">// Returning FALSE aborts Loading of Test</span></p>
+<p class="CodeComment125pxIndent">// program and exits Test Executive.</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">UserExit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{ </p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE; </p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">OnTestInit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;&#160;&#160;<span class="CodeGreen">// Returning FALSE aborts Entry into the</span></p>
+<p class="CodeComment125pxIndent">// Test/Quit prompt and returns to Main Menu</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">OnTestExit</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE; </p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">OnTestStartup</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;&#160;&#160;<span class="CodeGreen">// Returning FALSE aborts Program flow</span></p>
+<p class="CodeComment125pxIndent">// execution and returns to Test/Quit prompt</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">OnTestCompletion</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE; </p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">OnLogData</span>(<span class="CodeBlue">void</span>)</p>
+<p class="CodeBlack">{ </p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> PassFail;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (PassFail = <span class="CodePink">GetTestMainVariable</span>(PASSFAIL)) == <span class="CodeRed">2</span>)</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment50pxIndent">// An alarm condition is present. To determine what alarms are</p>
+<p class="CodeComment50pxIndent">// present, break on this line of code in the debugger, switch</p>
+<p class="CodeComment50pxIndent">// to RAIDE and call alarmstat(0);</p>
+<p class="Code50pxIndent"><span class="CodePink">PostAlarm</span>(<span class="CodeBrick">"ALARM"</span>);</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">else</span> <span class="CodeBlue">if</span> (PassFail)</p>
+<p class="Code50pxIndent"><span class="CodePink">PostAlarm</span>(<span class="CodeBrick">"FAIL"</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">else</span></p>
+<p class="Code50pxIndent"><span class="CodePink">PostAlarm</span>(<span class="CodeBrick">"&#160;&#160;&#160; "</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE; </p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack">BOOL CMultiSite::<span class="CodePink">OnFailSite</span>(<span class="CodeBlue">int</span> site)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (site == MS_SITE0)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeGreen">/* Turn off site 0. */</span></p>
+<p class="Code50pxIndent"><span class="CodePink">fssset</span>(S0_FSS, FSS_OFF, <span class="CodeRed">0.0</span>, FSS_10MA, -<span class="CodeRed">999.0</span>, -<span class="CodeRed">999.0</span>);</p>
+<p class="Code50pxIndent"><span class="CodePink">wcuset</span>(S0_WCU, WCU_OFF, <span class="CodeRed">30.0</span>, <span class="CodeRed">5.0</span>, <span class="CodeRed">10.0</span>);</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">else</span> <span class="CodeBlue">if</span> (site == MS_SITE1)</p>
+<p class="Code25pxIndent">{</p>
+<p class="CodeComment50pxIndent">/* Turn off site 1. */</p>
+<p class="Code50pxIndent"><span class="CodePink">fssset</span> (S1_FSS, FSS_OFF, <span class="CodeRed">0.0</span>, FSS_10MA, -<span class="CodeRed">999.0</span>, -<span class="CodeRed">999.0</span>);</p>
+<p class="Code50pxIndent"><span class="CodePink">wcuset</span>(S1_WCU, WCU_OFF, <span class="CodeRed">30.0</span>, <span class="CodeRed">5.0</span>, <span class="CodeRed">10.0</span>);</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> TRUE;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> CMultiSite::<span class="CodePink">OnSot</span>(<span class="CodeBlue">int</span> SotValue)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> SotValue;</p>
+<p class="CodeBlack">}</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">/******************************************************************************</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Local (module) functions&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; User Specific Application Code Follows&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; *</p>
+<p class="CodeComment" style="margin-bottom:.0001pt;line-height:normal;text-autospace:none;">*******************************************************************************/</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> test1()</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> num = <span class="CodePink">DStestLookup</span>(<span class="CodeRed">1</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> site;</p>
+<p class="Code25pxIndent">RESULTS_STR results[<span class="CodeRed">20</span>];</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> size = (<span class="CodeBlue">sizeof</span>(results) / <span class="CodeBlue">sizeof</span>RESULTS_STR));</p>
+<p class="Code25pxIndent"><span class="CodeBlue">static</span> <span class="CodeBlue">int</span> mat_connects[NUM_SITES][<span class="CodeRed">5</span>] = {</p>
+<p class="Code50pxIndent"><span class="CodeGreen">/* site0* */</span> { RMAT_FSS0H, S0_ON_OFF, RMAT_FSS0L, S0_R_GND, -<span class="CodeRed">1</span> },</p>
+<p class="Code50pxIndent"><span class="CodeGreen">/* site1* */</span> { RMAT_FSS1H, S1_ON_OFF, RMAT_FSS1L, S1_R_GND, -<span class="CodeRed">1</span> } };</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span> (site = MS_SITE0; site NUM_SITES; site++)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span> (<span class="CodePink">msSiteStat</span>(site))</p>
+<p class="Code50pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodePink">hvmatonl</span>(mat_connects[site]);</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodePink">fssset</span>I_IN_GRP, FSS_FI, -<span class="CodeRed">0.2</span>, FSS_10MA, <span class="CodeRed">5.0</span>, -<span class="CodeRed">5.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">swait</span>(<span class="CodeRed">1000</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">fssmv</span>(I_IN_GRP, <span class="CodeRed">10</span>, <span class="CodeRed">10</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">groupgetresults</span>(results, size); </p>
+<p class="Code25pxIndent"><span class="CodePink">msScaleDataAll</span>(-<span class="CodeRed">5.0</span>, results, size);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">if</span> (<span class="CodePink">msLogDataAll</span>(desc[num], <span class="CodeRed">8.2</span>, lolim[num], hilim[num],</p>
+<p class="Code50pxIndent">results, size, units[num]) != SUCCESS)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodePink">msFailSiteAll</span>(results, size);</p>
+<p class="Code50pxIndent"><span class="CodePink">msFailBinAll</span>(<span class="CodeBrick">"9"</span>, <span class="CodeBrick">"9"</span>, results, size);</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> (<span class="CodePink">msSiteStat</span>(MS_ALL));</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">int</span> test2()</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> num = <span class="CodePink">DStestLookup</span>(<span class="CodeRed">2</span>);</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> site;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> average_d_cycle, average_period, duty_cycle;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">double</span> vavg, pt1, pt2, pt3;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">static</span> <span class="CodeBlue">int</span> mat_connects[NUM_SITES][<span class="CodeRed">9</span>] = {</p>
+<p class="CodeComment50pxIndent">/* site0 */</p>
+<p class="Code50pxIndent">{ RMAT_FSS0H, S0_IH, RMAT_FSS0L, S0_R_GND,</p>
+<p class="Code75pxIndent">RMAT_WCU10H, S0_WCUVOUT, RMAT_WCU10L, S0_GND_SENSE, -<span class="CodeRed">1</span> },</p>
+<p class="CodeComment50pxIndent">/* site1 */</p>
+<p class="Code50pxIndent">{ RMAT_FSS1H, S1_IH, RMAT_FSS1L, S1_R_GND,</p>
+<p class="Code75pxIndent">RMAT_WCU12H, S1_WCUVOUT, RMAT_WCU12L, S1_GND_SENSE, -<span class="CodeRed">1</span> } };</p>
+<p class="Code25pxIndent"><span class="CodeBlue">static int</span> Vout_wcu[NUM_SITES] = {</p>
+<p class="Code50pxIndent"><span class="CodeGreen">/* site0 */</span> S0_WCU,</p>
+<p class="Code50pxIndent"><span class="CodeGreen">/* site1 */</span> S1_WCU };</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span> (site = MS_SITE0; site NUM_SITES; site++)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span> (<span class="CodePink">msSiteStat</span>(site))</p>
+<p class="Code50pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodePink">hvmatonl</span>(mat_connects[site]);</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodePink">wcuset</span>(V_OUT_GRP, WCU_CHAN0, <span class="CodeRed">30.0</span>, <span class="CodeRed">5.0</span>, <span class="CodeRed">10.0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">fssset</span>(I_IN_GRP, FSS_FIAWG, <span class="CodeRed">0.75</span>, FSS_2A, FSS_NOCLAMP, FSS_NOCLAMP);</p>
+<p class="Code25pxIndent"><span class="CodePink">fssawgselect</span>(I_IN_GRP, <span class="CodeBrick">"Msi Ton"</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkchannel</span>(MCLK_CH0, <span class="CodeBrick">"GROUP%d"</span>, I_IN_GRP);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkchannel</span>(MCLK_CH1, <span class="CodeBrick">"GROUP%d"</span>, V_OUT_GRP);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstart</span>(MCLK_SGL, <span class="CodeRed">0</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">mclkstop</span>();</p>
+<p class="Code25pxIndent"><span class="CodeBlue">for</span> (site = MS_SITE0; site NUM_SITES; site++)</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span> (<span class="CodePink">msSiteStat</span>(site))</p>
+<p class="Code50pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodePink">blockread</span>(Vout_wcu[site], <span class="CodeRed">7000</span>);</p>
+<p class="Code50pxIndent"><span class="CodePink">namedata</span>(<span class="CodeBrick">"MINSHUTI"</span>, Vout_wcu[site], <span class="CodeRed">1</span>);</p>
+<p class="Code50pxIndent">vavg = <span class="CodePink">average</span>(<span class="CodeBrick">"MINSHUTI"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">1000</span>) - <span class="CodeRed">1.0</span>;</p>
+<p class="Code50pxIndent">pt3 = <span class="CodeRed">1.0</span>;</p>
+<p class="Code50pxIndent">pt1 = <span class="CodePink">peakat</span>(<span class="CodeBrick">"MINSHUTI"</span>, <span class="CodeRed">1</span>, <span class="CodeRed">3500</span>, PEAK_LO);</p>
+<p class="Code50pxIndent">pt1 = <span class="CodePink">whereat</span>(<span class="CodeBrick">"MINSHUTI"</span>, (<span class="CodeBlue">int</span>)pt1 - <span class="CodeRed">20</span>, <span class="CodeRed">7000</span>, vavg);</p>
+<p class="Code50pxIndent">pt2 = <span class="CodePink">whereat</span>(<span class="CodeBrick">"MINSHUTI"</span>, (<span class="CodeBlue">int</span>)pt1 + <span class="CodeRed">1</span>, <span class="CodeRed">7000</span>, vavg);</p>
+<p class="Code50pxIndent">pt3 = <span class="CodePink">whereat</span>(<span class="CodeBrick">"MINSHUTI"</span>, (<span class="CodeBlue">int</span>)pt2 + <span class="CodeRed">1</span>, <span class="CodeRed">7000</span>, vavg);</p>
+<p class="Code50pxIndent">average_d_cycle = pt2 - pt1;</p>
+<p class="Code50pxIndent">average_period = pt3 - pt1;</p>
+<p class="Code50pxIndent">duty_cycle = (<span class="CodeRed">1</span>-average_d_cycle/average_period) * <span class="CodeRed">100.0</span>;</p>
+<p class="Code50pxIndent"><span class="CodeBlue">if</span> (<span class="CodePink">msLogData</span>(site, desc[num], <span class="CodeRed">7.4</span>, lolim[num], hilim[num], duty_cycle,</p>
+<p class="Code75pxIndent">units[num]))</p>
+<p class="Code50pxIndent">{</p>
+<p class="Code75pxIndent"><span class="CodePink">msFailBin</span>(site, <span class="CodeBrick">"10"</span>);</p>
+<p class="Code75pxIndent"><span class="CodePink">msFailSite</span>(site);</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code50pxIndent">}</p>
+<p class="Code25pxIndent">}</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span> (<span class="CodePink">msSiteStat</span>(-<span class="CodeRed">1</span>));</p>
+<p class="CodeBlack">&#160;}</p>
+</td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Multisite_Grouping_Utilities.html">Back to Multisite &amp; Grouping Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

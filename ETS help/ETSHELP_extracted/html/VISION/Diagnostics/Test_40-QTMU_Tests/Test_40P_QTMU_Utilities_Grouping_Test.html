@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 40P: QTMU Utilities Grouping Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 40P: QTMU Utilities Grouping Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks the QTMU utilities to ensure that they do group operations 
+ properly. </p>
+<p>&#160;</p>
+<p>First, all four TMU modules on the QTMU board are assigned to a group.</p>
+<p>&#160;</p>
+<p>The 
+  QTMU utilities are called to program the group to timer mode with the 
+  'start' and 'stop' connected to the QTMU's on-board diagnostic circuit.&#160;&#160;Next, the 
+  group is put in the DIRECTMCU arming mode to take 100 samples.&#160;&#160;MCU 
+  channel 2 creates the arming signal for each TMU through the diagnostic DUT board.&#160;&#160;The 
+  test goes through a loop where it starts the diagnostic circuit at a specific 
+  frequency, connects MCU channel 2 to one of the TMUs, and runs the MCU 
+  sequence.&#160;&#160;This arms each TMU independently, and causes that 
+  TMU to measure the frequency at which the diagnostic circuit is running.&#160;&#160;The 
+  TMU modules should measure the following:</p>
+<p>TMU 0 = 312&#160;kHz, TMU 1 
+  = 1&#160;MHz, TMU 2 = 5&#160;MHz, TMU 3 = 10&#160;MHz.</p>
+<p> Finally, <span class="CourierSpan"><a href="../../Utilities/QTMU_Utilities/qtmumt.html">qtmumt()</a></span> is called to make the group 
+  measurement, and <span style="font-family: 'Courier New';"><a href="../../Utilities/MS_Group_Utilities/groupgetresults.html">groupgetresults()</a></span> is 
+  called to retrieve the results and check them for the correct measurements.</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_40_quad_time_measurement_unit_qtmu.html">Back to Test 40 - Quad Time Measurement Unit (QTMU)</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

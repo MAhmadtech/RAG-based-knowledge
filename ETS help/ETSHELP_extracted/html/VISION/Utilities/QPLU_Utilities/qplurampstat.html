@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>qplurampstat( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)==============================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="qplurampstat" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="qplurampstat"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">qplurampstat</span>( )</h1>
+<p>&#160;</p>
+<h2>DECLARATIONS</h2>
+
+<!--(Declarations Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">qplurampstat</span>() ret, pin, size;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">LPCTSTR</p></td>
+<td>
+<p class="TableCode">name;</p></td></tr>
+
+<tr valign="top">
+<td>
+<p class="TableCode">QPLURAMP_STR&#160;</p></td>
+<td>
+<p class="TableCode">*qplu_ramp;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">ret = <span class="CodePink">qplurampstat</span>(pin, name, qplu_ramp, size);<br />
+&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Arguments Table)=========================================================-->
+
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">pin</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The QPLU pin from which to get status data.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">Valid range is 0 &#8211; 1023 or 1024 &#8211; 32767 for groups of pins.</p>
+<p class="TableTextProto">-1 sets all QPLU pins.</p></td></tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">name</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The name of the RAMP table to read.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">This string can have up to 10 characters. Additional characters are truncated.</p>
+<p class="TableTextProto">NULL is accepted and returns the status of all tables for the pin.</p></td></tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">qplu_ramp</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">A pointer to an array of <span class="CourierSpan">QPLURAMP_STR</span> structures that are filled with RAMP table information.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableTextProto">The <span class="CourierSpan">QPLURAMP_STR</span> structure is defined in the ETSQPLU.H file located in the \ets\inc directory.</p>
+<p class="TableTextProto"><span class="CourierSpan">NULLPTR</span> is accepted.</p></td></tr>
+<tr>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+  <td><p>&#160;</p></td>
+</tr>
+<tr valign="top">
+<td colspan="1"
+	rowspan="2">
+<p class="TableCode">size</p></td>
+<td colspan="2" rowspan="1">
+<p class="TableTextProto">The array size of the <span class="CourierSpan">qplu_ramp</span> structure array.</p></td>
+</tr>
+
+<tr valign="top">
+<td style="width: 10%;"
+	width="10%">
+<p class="SmallTableTextProto">&#160;</p></td>
+<td style="width: 70%;"
+	width="70%">
+  <p class="TableTextProto">This parameter is ignored if <span class="CourierSpan">qplu_ramp</span> is <span class="CourierSpan">NULLPTR</span>.</p>
+  <p class="TableTextProto">Valid range is 0 &ndash; 4096.</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<!--(Returns Table)-->
+<p>The number of elements put into the <span class="CourierSpan">qplu_ramp</span> array or, if the <span class="CourierSpan">qplu_ramp</span> parameter is <span class="CourierSpan">NULLPTR</span>, the number of RAMP tables loaded for the pin.</p>
+<p>&#160;</p>
+<p style="margin-top: 0; margin-bottom: 0;">&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h3>Single Resource</h3>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="CodeComment">// Test Function: Test1</p>
+<p class="CodeBlack">ETS_PRGFLOW_FUNC Test1(<span class="CodeBlue">int</span> DSIndex, LPCTSTR TestLabel)</p>
+<p class="CodeBlack">{</p>
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> iNumTables = 0;</p>
+<p class="Code25pxIndent">QPLURAMP_STR RampTable[10];</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment25pxIndent">// Return the number of tables loaded for the pin</p>
+<p class="Code25pxIndent">iNumTables = <span class="CodePink">qplurampstat</span>(0, NULL, NULL, 0);</p>
+<p class="CodeComment">&#160;</p>
+<p class="CodeComment25pxIndent">// Read back the information about the loaded RAMP table.</p>
+<p class="Code25pxIndent"><span class="CodePink">qplurampstat</span>(0, <span class="CodeBrick">&quot;Codes&quot;</span>, RampTable, 10);</p>
+<p class="CodeComment">&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">return</span>(<span class="CodePink">msSiteStat</span>(MS_ALL));<span class="CodeGreen">// Return w/status</span></p>
+<p class="CodeBlack">}<span class="CodeGreen">// END_ETS_PRGFLOW_FUNC</span> </p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h3>Grouped Resources</h3>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+<p class="Normal-Indent">N/A</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+<p class="Normal-Indent">Eagle Vision Rev. 2014B [2014.2.2.19]</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>This utility returns the status of the RAMP tables loaded into a QPLU pin using the <span class="CourierSpan"><a href="qpluramploader.html">qpluramploader()</a></span> utility. If <span class="CourierSpan">name</span> is <span class="CourierSpan">NULL</span>, all available RAMP tables are returned to the <span class="CourierSpan">size</span> parameter value.<br />
+<br />
+The RAMP status parameter, <span class="CourierSpan">qplu_ramp</span>, is an array of type <span class="CourierSpan">QPLURAMP_STR</span>, which is a structure defined as follows:<br />&#160;</p>
+<p class="Code25pxIndent"><span class="CodeBlue">typedef struct</span> qpluramp_str</p>
+<p class="Code25pxIndent">{</p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> Pin;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// QPLU pin number</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">char</span> name[99];&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Name of the RAMP table</span> </p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> IsSelected;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// 1 if the table is currently selected,</span></p>
+<p class="Code50pxIndent">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// 0 if not currently selected</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> IsCaled;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// 1 if the table is calibrated, 0 if not calibrated</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> Size;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Number of RAMP codes in the table</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> start;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Index of code to start on</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> stop;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Index of code to stop on</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> Range;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Voltage range: 0 = 12mV; 1 = 120mV; 2 = 1.2V</span> </p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> DUTType;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// DUT type: 0 = ADC; 1 = DAC</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> NumPedVals;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Total number of unique pedestal DAC values</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">float</span> RampStepVolts;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Ramp step size</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">char</span> StartLoop[99];&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Name of the start loop</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">char</span> InnerLoop[99];&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Name of the Inner loop</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">char</span> OuterLoop[99];&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Name of the outer loop</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">char</span> EndLoop[99];&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Name of the end loop</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">unsigned int</span> StartLoopCnt;&#160;&#160;<span class="CodeGreen">// Start loop count</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">unsigned int</span> InnerLoopCnt;&#160;&#160;<span class="CodeGreen">// Inner loop count</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">unsigned int</span> OuterLoopCnt;&#160;&#160;<span class="CodeGreen">// Outer loop count</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">unsigned int</span> EndLoopCnt;&#160;&#160;&#160;&#160;<span class="CodeGreen">// End loop count</span></p>
+<p class="Code50pxIndent"><span class="CodeBlue">int</span> loopback;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="CodeGreen">// Voltage range: 0 = 12mV; 1 = 120mV; 2 = 1.2V</span> </p>
+<p class="Code25pxIndent">} QPLURAMP_STR;</p>
+<p>&#160;</p>
+<p>If the <span class="CourierSpan">qplu_ramp</span> parameter is <span class="CourierSpan">NULLPTR</span>, then the number of tables loaded for the pin is returned. <br />
+&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="Quad_Precision_Linearity_Unit_QPLU_Utilities.html">Back to Quad Precision Linearity Unit (QPLU) Utilities</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Utility Description Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

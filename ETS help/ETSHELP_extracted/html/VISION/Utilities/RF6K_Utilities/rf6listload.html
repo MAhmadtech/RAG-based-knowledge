@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>rf6listload( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="rf6listload" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="rf6listload"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A:visited {
+	color: #333366;
+}
+
+A:link {
+	color: #3366FF;
+}
+
+-->
+</style>
+
+
+<style>
+<!--
+p.MsoNormal {
+margin:0in;
+margin-bottom:.0001pt;
+font-size:12.0pt;
+font-family:"Times New Roman","serif";
+}
+-->
+</style>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">rf6listload</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<p class="CodeBlack">int&#160;&#160;&#160;&#160;<span class="CodePink">rf6listload</span>(), status;</p>
+<p class="CodeBlack">char*&#160;&#160;listFileName;<br />
+</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent">status = <span class="CodePink">rf6listload</span>(listFileName);</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+<table
+		width="100%"
+		cellspacing="0"
+		style="width: 100%; border-spacing: 0px;
+		border-spacing: 0px;">
+  <col style="width: 20.0%;">
+  <col style="width: 6.5%;">
+  <col style="width: 73.5%;">
+  <tr style="valign=top">
+    <td
+	width="19%" height="24"
+	colspan="1"
+	style="width: 20.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-right-style: none;
+			border-left-style: none;
+			border-top-style: none;"><p class="CodeBlack">listFileName</p></td>
+    <td width="81%" rowspan="1"
+	style="width: 80.0%;
+			padding-right: 2px;
+			padding-left: 2px;
+			border-bottom-style: none;
+			border-top-style: none;
+			border-right-style: none;"><p class="TableTextProto">String that contains the address of the .CSV (comma separated value) file that contains all RF-6000 steps and settings.</p></td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS</h2>
+
+<p class="Util-Text">0 &#8211; Operation Successful</p>
+
+<p class="Util-Text">Nonzero &#8211; Failure</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+<table width="800" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td><p class="CodeBlack" style="text-autospace:none;"><span class="CodeBlue">int</span><span class="CourierSpan"> <span class="CodePink">UserInit</span>(<span class="CodeBlue">void</span>)</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span class="CourierSpan">{</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span style="font-family:'Courier New'; font-size:9.0pt; color:green; ">// MCU clock settings for list mode</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span class="CodePink">mcuset</span><span class="CourierSpan">(MCU_MAIN, <span class="CodeRed">25</span>);</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span class="CodePink">mcuclksource</span><span class="CourierSpan">(MCU_CLKA, MCU_MAIN)</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span class="CodePink">mcumode</span><span class="CourierSpan">(MCU_CH15, MCU_GATE, <span class="CodeRed">2</span>, MCU_CLKA, MCU_TRIGNORMAL, <span class="CodeRed">0.0</span>);</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span class="CodePink">mcusequence</span><span class="CourierSpan">(MCU_CH15, <span class="CodeBrick">"SeqList"</span>, <span class="CodeBrick">"100 OFF, 3 ON"</span>, <span class="CodeRed">0</span>);</span></p>
+      <p>&#160;</p>
+      <p class="CodeBlack" style="text-autospace:none;"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">mcuconnect</span>(MCU_CH15, <span class="CodeBrick">"RF6ICOM91"</span>, <span class="CodeRed">0</span>);</span></p>
+      <p class="CodeBlack" style="text-autospace:none;"><span class="CourierSpan">&#160;&#160;&#160;&#160;&#160;&#160; <span class="CodePink">mcuconnect</span>(MCU_CH15, <span class="CodeBrick">"RF6ICOM90"</span>, <span class="CodeRed">0</span>);</span></p>
+      <p>&#160;</p>
+      <p class="CodeBlack" style="text-indent:.5in;text-autospace:none;"><span class="CourierSpan">status = <span class="CodePink">rf6listload</span>("rf6listmodelist.csv");</span></p>
+      <p class="CodeBlack" style="text-indent:.5in;"><span class="CourierSpan">}</span></p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>Only relative file names are allowed because this utility only accepts .CSV files that are in the current application folder. A .CSV file can be edited using Microsoft Excel. The .CSV file cannot contain any empty cells in any steps that will be loaded. An example .CSV file, "rf6listmodelist.csv," is in the ets\bin\shell directory.</p>
+<p>&#160;</p>
+<p>On the source side, this utility loads the list memory with the patterns required for proper power and frequency setting for all the ports specified in the .CSV file. It also creates and loads the frequency and level arrays for the signal generators. Each signal generator requires a frequency list and an associated level list. </p>
+<p>&#160;</p>
+<p>Each item in the frequency list that is sent to the generators is identical the to frequency and level settings in the <a href="rf6setport.html"><span class="CourierSpan">rf6setport()</span></a> utility. If not in the combined mode, the frequency and level of the other generator is kept at the same frequency and level of the previous step in the list. </p>
+<p>&#160;</p>
+<p>On the measure side, this utility loads the list mode memory with the parameters specified in each step for the proper selection of the port, IF-Filter, conversion scheme, and measurement range.</p>
+<p>&#160;</p>
+<p>This utility also creates and loads the frequency list for the LO Generator. The LO frequency is calculated using the same algorithm as described in the <span class="CourierSpan"><a href="rf6setmeasfreq.html">rf6setmeasfreq()</a> </span> utility.</p>
+<p>&#160;</p>
+<p>This utility only loads the list memory. Call the <span class="CourierSpan"><a href="rf6setlistmode.html">rf6setlistmode()</a> </span> utility to switch to list mode operation. </p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="RF-6000_Utilities.html">Back to RF-6000 Utilities</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="SectionRevisionNumber">1.0 [2008B]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

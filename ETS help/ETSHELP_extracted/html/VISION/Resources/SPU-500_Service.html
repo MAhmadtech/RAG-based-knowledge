@@ -1,0 +1,401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>ETS-88/800 Service - SPU-500</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-ANGE-TH80-SPU500SERV00" />
+<meta name="Microsoft.Help.F1" content="SPU-500 Service" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(stylesheet Link - will need to adjust according to topic location)======================-->
+
+<link href="../../../style/MST/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body link="#3366FF" vlink="#333366">
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<h2>Smart Pin Unit- 500 V/50 mA (SPU-500) Service</h2>
+<ul>
+<li class="basic"><a href="#SPU500_SERVICE_OVERVIEW">Overview</a></li>
+<li class="basic"><a href="#SPU500SAFETY">Safety</a></li>
+<li class="basic"><a href="#SPU500TROUBLE">Troubleshooting</a></li>
+</ul>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="SPU500_SERVICE_OVERVIEW" id="SPU500_SERVICE_OVERVIEW" />Overview</h3>
+<p>The
+SPU-500 (Figure 1) is a single-slot, dual-channel, ±500 V SmartPin&trade;
+resource with six current ranges from 1&#160;&#181;A to 50 mA full-scale. The SPU-500 is
+ideal for high voltage applications that require static or dynamic
+performance. This high voltage SmartPin&trade; resource incorporates an
+arbitrary waveform generator (AWG) and a digitizer in a multistage
+four-quadrant voltage/current source (V/I). The SPU-500 also features a two-wire design and many standard capabilities of full-featured V/I's
+(including programmable clamps and measurement and clamp alarms) plus the advanced
+characteristics that SmartPin&trade; users have come to expect.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/SPU-500/SPU500_Focused.png" alt="foc"/>
+<p class="CenteredFigureLabel">Figure 1 &#8211; The Smart Pin Unit 500 V/50 mA (SPU-500) Board</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+
+<p>The V/I section of the SPU-500 is stable with almost any
+combination of inductive and capacitive loads. Programmable clamps
+bolster the SPU-500's stability, crossing over from voltage to current or
+vice-versa with minimal overshoot or instability. Bandwidth and settling time
+have been optimized for excellent measurement speed. Analog switches assure
+excellent reliability and switching speeds.</p>
+<p>&#160;</p>
+<p>The
+16-bit AWG allows to to generate arbitrary voltage and current based
+signals that are synchronized to all other digital and analog resources in the
+test system. This makes it easy to create dynamic test
+conditions that have previously been impossible in ATE without custom
+application circuitry.</p>
+<p>&#160;</p>
+<p>Integrated
+dual digitizers enable parallel measurements. Parallel measurements simplify
+many applications and decrease test times.</p>
+<p>&#160;</p>
+<p>Figure
+2 shows a block diagram of a single channel of the SPU-500. Each SPU-500
+resource has two channels. Control and pattern clock signals originate on
+the ISO-COMM board located in the Digital Card Cage. Each of SPU-500
+output has both force and sense high connections and force and sense low
+connections.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/SPU-500/SPU500_Block_Diag.png" alt="spu500blk"/>
+<p class="CenteredFigureLabel">Figure 2 &#8211; SPU-500 Block Diagram</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+
+<p>Because
+SPU-500s function properly in any slot of the FR Cage, they are often useful
+for diagnosing floating resource slot- or position-related connection problems.</p>
+
+
+<div class="figure" align="center">
+<a name="SPU500_PINOUT" id="SPU500_PINOUT" />
+<table class="borderless" cellpadding="2" cellspacing="0" style="border: hidden;
+border-style: hidden;
+border-width: 0px;
+border-collapse: collapse;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 0px;
+margin-right: 0px;
+width: 700px;" width="700">
+<col width="35%" />
+<col width="65%" />
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 35%;" width="35%">
+
+<p class="TableTextProto">The 19 kHz AC(<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac" />) rail delivers power to the SPU-500 (see <a href="../88/Service/Chp3-IndividualResources.html#19KHZACSUPPLY">19 kHz AC<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>
+Power Supply</a>). The two onboard transformers and independent power
+supplies provide the isolation necessary for fully floating operation at up to
+±1000 V<img src="../../../Graphics/Drawings/Symbols/DC_24pt.png" alt="dc"/>
+potential. Because of this isolation between channels, one
+channel can completely lose power, while the other channel continues to operate
+normally.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">The
+SPU-500 is a two-wire resource. It has a V/I mode that compensates for
+internal voltage drops and a higher speed driver mode that does not compensate
+for internal voltage drops.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">The
+ISO-COMM in the Digital Card Cage supplies control and clock signals to the
+SPU-500. The isolated communication originates at the ISO-COMM section of the
+TCB (see the <a href="../88/Service/Chp3a-DigitalResources.html#TCB">TCB resource service</a> topic) or SIU-UCU, and travels through the backplane to the SPU-500.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">SPU-500
+force and sense connections can be verified using an ohmmeter and Figure 3-49. To check the SPU-500 connections, measure continuity from the SPU-500
+connection to its corresponding application board connection. <span class="TableTextProto" style="text-indent: 25px;"> Application
+board locations are defined in <a href="../88/System/Chp4-AppBdSignalDefs.html">Application Board Signal Definitions</a>.</span></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 65%;" width="65%"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Resource_Pinouts/SPU500_pinout.png" alt="spu500pin"/></p>
+<p class="CenteredFigureLabel">Figure 3 &#8211; SPU-500 Pinout</p>
+</td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<h3><a name="SPU500SAFETY" id="SPU500SAFETY" />Safety Notes</h3>
+
+<p>For safety, the SPU-500's output is inhibited if the
+application board interlock is not satisfied. Make sure
+that hazardous voltages are not accessible to operators or any other personnel
+who may come in contact with the test apparatus. Adequately cover all electrical surfaces that
+can be energized to a potential above ±48 V<img src="../../../Graphics/Drawings/Symbols/DC_24pt.png" alt="dc"/> to eliminate
+possible electrical contact with humans.</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB31.png" alt="excla"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">SAFETY
+NOTICE:</p></td>
+ </tr>
+ <tr valign="top">
+<td
+width="30%" colspan="2" style="width: 30%;">
+    <p class="TableHeadLeftProto">This
+resource is designed to operate in a test system environment that is designed
+with the following safety features:</p><ul>
+<li class="basic">Access to this resource requires the use of a tool to remove a
+cover</li>
+
+<li class="basic">Access to Input/Output connections to this resource is blocked by
+mechanical barriers</li>
+
+<li class="basic">An electrical interlock circuit inhibits the output of this
+resource</li></ul></td>
+</tr>
+<tr valign="top">
+<td
+width="30%" colspan="2" style="width: 30%;">
+  
+
+  <p class="TableHeadLeftProto">******************************************************************************************</p>
+  <p class="TableHeadLeftProto">Hazardous Voltages Present! This
+resource generates hazardous voltages
+and must be operated in a properly
+designed enclosure with safety features in
+place. Always turn power off before
+handling this resource. Eagle Test
+Systems, Inc. accepts no responsibility for
+harm from handling or misuse of this
+resource.</p>
+<p class="TableHeadLeftProto">******************************************************************************************</p>
+<p class="TableHeadLeftProto">Use high-voltage-insulated wiring when
+wiring connections from a SPU-500 to
+points on the application boards. Teflon and
+silicone-insulated wire offer dielectric
+strengths in hundreds to thousands of
+volts.</p></td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<h3><a name="SPU500TROUBLE" id="SPU500TROUBLE" />SPU-500 Troubleshooting </h3>
+
+<p>This
+resource requires no periodic maintenance. Perform troubleshooting for diagnosis of test system problems only.</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+<p class="TableCaption">Table 1 &#8211; SPU-500 Troubleshooting Procedures</p>
+
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 850px;"
+cellpadding="2"
+cellspacing="0">
+  <col width="25%" />
+  <col width="25%" />
+  <col width="50%" />
+  <tr valign="middle">
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">Symptom</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">Possible Cause</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:50%;" width="50%"><p class="TableHeadProto">Solution</p></th>
+  </tr>
+  <tr valign="middle">
+    <td rowspan="4" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Board is not seen by system.</p></td>
+    <td class="basicell"><p class="TableTextProto">AC rail fuse is blown.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check the AC rail fuse and replace if necessary.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">19 kHz power supply is powered down.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check that the power switch for the 19 kHz power supply is engaged, and that power is being supplied to the AC rail.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Board is faulty.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check the SPU-500 in a known good position. Replace
+      the SPU-500 if it is not seen by the system using the
+      eRAIDE lconfig utility.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">ISO-COMM board is faulty.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Swap the ISO-COMM motherboard if another is
+      available. If not, swap the SPU-500 to a known good
+      position. Replace the SPU-500 if it is not seen using
+      the eRAIDE lconfig utility.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Measurement errors</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Calibration data is corrupt.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Restore calibration data with known good calibration data.</p></td>
+  </tr>
+     <tr valign="middle">
+    <td rowspan="5" class="basicell"><p class="TableTextProto">Fails diagnostics</p></td>
+    <td class="basicell"><p class="TableTextProto">Calibration data problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Using the CALEDIT program,
+      place the SPU-500 in DEFAULT calibration and rerun
+      the diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Needs repair.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace or swap SPU-500 with a known good
+      SPU-500.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Test head connection problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Use <a href="#SPU500_PINOUT">Figure 3</a> to check continuity to the connections
+      listed for failing position. Check for open as well as
+      shorted connections. Use an unwired application board
+      if possible when checking connections.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Diagnostic board failure.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace the diagnostic board and rerun the
+      diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">ISO-COMM failure.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace the ISO-COMM motherboard.</p></td>
+  </tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="../88/Service/Chp3b-FloatingResources.html">Back to ETS-88 Floating Resources Service</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

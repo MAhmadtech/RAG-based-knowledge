@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogBPS( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogBPS" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogBPS"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+<style type="text/css">
+<!--
+p.MsoNormal {
+margin-top:0in;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+line-height:115%;
+font-size:11.0pt;
+font-family:"Calibri","sans-serif";
+}
+-->
+</style>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogBPS</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+<!--(Table)=========================================================-->
+<table class="util_declarations" cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr>
+<td style="width: 30%;"
+	width="30%">
+<p class="TableCode">int</p></td>
+<td style="width: 70%;"
+	width="70%">
+<p class="TableCode"><span class="CodePink">LogBPS</span>(), command, TestNum, SubtestNum;</p></td>
+</tr>
+<tr valign="top">
+<td>
+<p class="TableCode">STDF_BPS*</p></td>
+<td>
+<p class="TableCode">MyBPS</p></td>
+</tr>
+<tr valign="top">
+<td>
+<p class="TableCode">ULONG64</p></td>
+<td>
+<p class="TableCode">FieldIDs</p></td>
+</tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> status = <span class="CodePink">LogBPS</span>(command, pMyBPS, FieldIDs, TestNum,  SubtestNum);</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p>&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR: Sets the structure or specified field pointed to by <span class="CourierSpan">pMyBPS</span> to zero.</p>
+      <p class="TableTextProto"> STDF_GET: Returns the <span class="CourierSpan">pMyBPS</span> structure in the overridden values, or the current ETS data if no overrides are present.</p>
+      <p class="TableTextProto"> STDF_GETETSVALUES: Returns  the <span class="CourierSpan">pMyBPS</span> structure in  the current ETS data whether overridden values are present or not.</p>
+    <p class="TableTextProto"> STDF_SET: Overrides the ETS data  in the STDF file with the data supplied in the <span class="CourierSpan">pMyBPS</span> structure. This override only affects data written to the STDF file and does not change any data used in other functions of the tester operations.</p>
+    <p class="TableTextProto"> STDF_RESET: Cancels prior overrides and restores the ETS data.</p>
+</td>
+  </tr>
+  <tr valign="top">
+    <td><p class="TableCode">pMyBPS:</p></td>
+    <td colspan="2"><p class="TableTextProto">Provides a pointer to a structure of the STDF_BPS (Begin Program Section Record) type.</p></td>
+  </tr>
+</table>
+  
+  
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">FieldIDs:</p></td>
+    <td colspan="2"><p class="TableTextProto">The BPS fields on which the function will run. For this record type, BPS_ALL_FIELDS (the default if this parameter is omitted) is equal to BPS_SEQ_NAME. Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">BPS_SEQ_NAME</p>
+    <p class="TableTextProto">BPS_ALL_FIELDS</p>
+  </td>
+  </tr>
+  <tr valign="top">
+    <td><p class="TableCode">TestNum:</p></td>
+    <td colspan="2"><p class="TableTextProto">This parameter can be any valid test number, or the special codes BPS_BEFORE_TESTING or BPS_AFTER_TESTING.  If not supplied, the current test and subtest number are used. This is equivalent to the test number as used in <span class="CodePink">GetTestMainVariable</span><span class="CourierSpan">(TEST_NUMBER, ...;)</span>.</p>
+    <p class="TableTextProto">In many cases, the default (current test number) is sufficient, and this function can be called like the other STDF datalog functions.</p>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td><p class="TableCode">SubtestNum:</p></td>
+    <td colspan="2"><p class="TableTextProto">This parameter can be any valid subtest number for the given test number. If not supplied, the current subtest number is used. This is equivalent to the subtest number as used in <span class="CodePink">GetTestMainVariable</span><span class="CourierSpan">(SUBTEST_NUMBER, ...;)</span>.</p>
+    <p class="TableTextProto">If <span class="CourierSpan">TestNum</span> is BPS_BEFORE_TESTING or BPS_AFTER_TESTING, the <span class="CourierSpan">SubtestNum</span> parameter is ignored.</p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE. Success indicates that the function has completed the requested action, even if some warnings were returned. Failure indicates some of the requested actions could not be performed, either due to an error in user data or an internal memory allocation failure.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>EXAMPLES:</h2>
+
+<h4>Initialize the Structure
+  <!--(Table)=========================================================-->
+</h4>
+
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_BPS&#160;&#160;&#160;&#160;&#160; MyBPS;</p>
+  <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Current Tester Values</h4>
+
+<h5>Example 1:</h5>
+<p class="Normal-Indent">This example gets the buffer size for the character array but does not get the character data itself since no space has been provided to store the data.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_BPS MyBPS;</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+    <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_GET, &amp;MyBPS);</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<h5>Example 2:</h5>
+<p class="Normal-Indent">This example gets the character data itself, using dynamic memory allocation.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_BPS MyBPS;</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_GET, &amp;MyBPS);</p>
+      <p class="CodeBlack">If (MyBPS.seq_name_size != <span class="CodeRed">0</span>)</p>
+      <p class="CodeBlack">{</p>
+      <p class="Code25pxIndent"><span class="CodeBlue">char</span> * MySeqName = <span class="CodeBlue">new</span> <span class="CodeBlue">char</span>[MyBPS.seq_name_size];</p>
+      <p class="Code25pxIndent">MyBPS.seq_name  = MySeqName;</p>
+      <p class="Code25pxIndent"><span class="CodePink">LogBPS</span>(STDF_GET, &amp;MyBPS);</p>
+      <p class="CodeBlack">}</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<h5>Example 3:</h5>
+<p class="Normal-Indent">This example immediately gets the character data itself, using a pre-allocated buffer.</p>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_BPS MyBPS;</p>
+      <p class="CodeBlack"><span class="CodeBlue">char</span> MySeqName[<span class="CodeRed">255</span>];</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+      <p class="CodeBlack">MyBPS.seq_name_size = <span class="CodeRed">255</span>;</p>
+      <p class="CodeBlack">MyBPS.seq_name = MySeqName;</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_GET, &amp;MyBPS);</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p></p>
+<h4>Create New  BPS Record for the Present Test/Subtest Number
+  <!--(Table)=========================================================-->
+</h4>
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_BPS MyBPS;</p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span> MySeqName[<span class="CodeRed">255</span>] = <span class="CodeBrick">&quot;Note special program segment for test 2 subtest 3.&quot;</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+  <p class="CodeBlack">MyBPS.seq_name_size = <span class="CodeRed">255</span>;</p>
+  <p class="CodeBlack">MyBPS.seq_name = MySeqName;</p>
+  <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_SET, &amp;MyBPS, BPS_SEQ_NAME, <span class="CodeRed">2</span>, <span class="CodeRed">3</span>);</p></td></tr>
+
+</table>
+
+<p>&#160;</p>
+
+<h4>Create New BPS Record for the Test Preparation Section</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+  <p class="CodeBlack">STDF_BPS MyBPS;</p>
+  <p class="CodeBlack"><span class="CodeBlue">char</span> MySeqName[<span class="CodeRed">255</span>] = <span class="CodeBrick">&quot;Note special program segment for test preparation.&quot;</span>;</p>
+  <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+  <p class="CodeBlack">MyBPS.seq_name_size = <span class="CodeRed">255</span>;</p>
+  <p class="CodeBlack">MyBPS.seq_name = MySeqName;</p>
+  <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_SET,  &amp;MyBPS, BPS_SEQ_NAME, BPS_BEFORE_TESTING);</p></td></tr>
+
+</table>
+
+<p>&#160;</p>
+
+<h4>Remove All Previously Created BPS Records</h4>
+
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_RESET, NULL);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<h4>Remove the Last BPS Record</h4>
+<!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;"><p class="CodeBlack">STDF_BPS MyBPS;</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_CLEAR, &amp;MyBPS);</p>
+      <p class="CodeBlack"><span class="CodePink">LogBPS</span>(STDF_RESET, &amp; MyBPS);</p>
+     </td></tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p class="Normal-Indent">ETS Software Rev. 2008B</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>This function lets you create a Begin Program Segment  Record (BPS) in the STDF file containing a user supplied text line. This record type is intended to document the flow of test software, marking the execution of particular sections of the test application. BPS records should be paired with <a href="LogEPS.html">EPS</a> (End Program Segment) records.&#160; This function is intended to be called from inside the test functions of an application.</p>
+<p>&#160;</p>
+<p> This function uses a special interface that adds a test and subtest number  to the parameter list. Whenever these values are supplied, the optional <span class="CourierSpan">FieldIDs</span> parameter must also be used, even though the BPS record contains only a single field. The test and subtest number come in three forms defined by two special constants; BPS_BEFORE_TESTING,  BPS_AFTER_TESTING, and the actual test  and subtest number. These special constants allow you to identify program sections used in setup code or in posttest data processing code. BPS records are written to the STDF file between the &quot;PIR...;PRR&quot; brackets, with all BPS_BEFORE_TESTING records first. Then, BPS records of the specified test and subtest number are written just before the associated PRR (or MPR or FTR) of that test number, followed by BPS_AFTER_TESTING after the last PTR (or MPR or FTR). The BPS_BEFORE_TESTING and BPS_AFTER_TESTING records are always  written to the file in the order that the calls to this function are made in the text program. The order of the BPS records that contain specific test and subtest numbers is dependent on the sorting of the test numbers. If no special sorting is requested, the order follows execution of the tests.</p>
+<p>&#160;</p>
+<p> If the test  and subtest numbers are omitted, the most recently executed test number is assumed. If a test and/or subtest number is explicitly provided but that test number does not exist, the BPS record is not written to the file and a warning is returned.</p>
+<p>&#160;</p>
+<p> Any calls to this function using STDF_GETETSVALUES returns an empty character array, size specified as zero, since there is no normal ETS use of this record type.</p>
+<p>&#160;</p>
+<p> Since this record has no identification fields, any calls using STDF_RESET with an STDF_BPS structure provided reset the last BPS record. Any calls using STDF_RESET with a null pointer instead of an STDF_BPS structure resets all BPS records. If all BPS records are deleted, all EPS records are deleted as well.</p>
+<p>&#160;</p>
+<p> Warning messages are returned if BPS and EPS records are not properly paired, but the records are still sent to the STDF file. ETS has no control over how third party STDF analysis software  processes such situations. This warning is returned at the time the STDF data is written to disk, after <a href="../Test_Control_Functions/ontestcompletion.html"><span class="CourierSpan">OnTestCompletion( )</span></a> processing. No pairing checks are performed when <span class="CodePink">LogBPS</span><span class="CourierSpan">()</span> is called.</p>
+<p>&#160;</p>
+<p> Any error returns an explanation in the ETS Message Handler. An error that causes the function to become unable to perform any of its actions is considered a fatal error. Errors that only prevent a single operation from completing, but allow other actions of the function to proceed are given, are warnings.</p>
+<p>&#160;</p>
+<p>Definitions that are required by this function are found in the "stdfstructures.h" file. This file is itself automatically included through &quot;testmain.h&quot; and does not need to be  explicitly included in your test program.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Function Description Revision:</p>
+<p class="SectionRevisionNumber">2.1&#160;[EV  2012A]</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

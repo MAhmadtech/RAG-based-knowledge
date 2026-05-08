@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>LogWRR( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+<!--(XML)=========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="LogWRR" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="LogWRR"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">LogWRR</span>( )</h1>
+
+<p>&#160;</p>
+<h2>DECLARATIONS:</h2>
+
+<p class="Code25pxIndent" >int&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;LogWRR(), status, command</p>
+
+<p class="Code25pxIndent" >STDF_WRR*&#160;&#160;&#160;MyWRR</p>
+
+<p class="Code25pxIndent" >ULONG64&#160;&#160;&#160;&#160;&#160;Fields</p>
+
+<p>&#160;</p>
+<h2>CALLING SYNTAX:</h2>
+
+<p class="Code25pxIndent"><span class="CodeBlue">int</span> <span class="CodePink">LogWRR</span>(<span class="CodeBlue">int</span> <font style="color:gray;">command</font>, STDF_WRR &amp;<font style="color:gray;">MyWRR</font>, ULONG64 <font style="color:gray;">Fields</font> = WRR_ALL_FIELDS);</p>
+ <p>&#160;</p>
+<h2>PARAMETERS:</h2>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">command:</p></td>
+    <td colspan="2" rowspan="1">
+<p class="TableTextProto">Valid values are as follows:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%">&#160;</td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">STDF_CLEAR</p>
+      <p class="TableTextProto">STDF_GET</p>
+      <p class="TableTextProto">STDF_GETETSVALUES</p>
+      <p class="TableTextProto">STDF_SET</p>
+      <p class="TableTextProto">STDF_RESET</p></td>
+  </tr>
+  <tr valign="top">
+    <td>
+<p class="TableCode">MyWRR:</p></td>
+    <td colspan="2">
+<p class="TableTextProto"><span class="Util_Text">Provides a pointer to a structure of the STDF_WRR type.</span></p></td>
+  </tr>
+</table>
+
+<p>&#160;</p>
+  <h4>Optional Parameters:</h4>
+<table class="util_arguments" cellpadding="2" cellspacing="0">
+<col width="20%" />
+<col width="10%" />
+<col width="70%" />
+
+<tr valign="top">
+<td rowspan="2" colspan="1" style="width: 20%;" width="20%">
+<p class="TableCode">Fields:</p></td>
+    <td colspan="2">
+<p class="TableTextProto">Fields can be combined using the Addition ( + ) and logical Or ( | ) operators. Contains WRR_ALL_FIELDS (the default if this parameter is omitted) or any combination of the following:</p></td>
+  </tr>
+  <tr valign="top">
+    <td style="width: 10%;" width="10%"><p class="TableTextProto">&#160;</p></td>
+    <td style="width: 70%;" width="70%"><p class="TableTextProto">WRR_HEAD_NUM</p>
+      <p class="TableTextProto">WRR_SITE_GRP</p>
+      <p class="TableTextProto">WRR_FINISH_T</p>
+      <p class="TableTextProto">WRR_PART_CNT</p>
+      <p class="TableTextProto">WRR_RTST_CNT</p>
+      <p class="TableTextProto">WRR_ABRT_CNT</p>
+      <p class="TableTextProto">WRR_GOOD_CNT</p>
+      <p class="TableTextProto">WRR_FUNC_CNT</p>
+      <p class="TableTextProto">WRR_WAFER_ID</p>
+      <p class="TableTextProto">WRR_FABWF_ID</p>
+      <p class="TableTextProto">WRR_FRAME_ID</p>
+      <p class="TableTextProto">WRR_MASK_ID</p>
+      <p class="TableTextProto">WRR_USR_DESC</p>
+      <p class="TableTextProto">WRR_EXC_DESC</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+<p>&#160;</p>
+<h2>RETURNS:</h2>
+
+<p class="Util_Text" >SUCCESS or FAILURE</p>
+
+<p>&#160;</p>
+<h2>EXAMPLES:</h2>
+
+<h4>Get Current Tester Values of the WRR Record</h4>
+
+<p>This gets the buffer sizes for the character arrays but does not get the character data itself, since the user has not provided any space to store the data.</p>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_WRR&#160;MyWRR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_CLEAR, &amp;MyWRR);</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_GET, &amp;MyWRR);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Set Part Count and Leave All Other Fields With the Default Value</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_WRR&#160;MyWRR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_CLEAR, &amp;MyWRR);</p>
+
+<p class="CodeBlack" >MyWRR.part_cnt = <span class="CodeRed">31415</span>;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_SET, &amp;MyWRR, WRR_P{ART_CNT);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Finish Time When STDF_SET Was Executed Prior</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_WRR&#160;MyWRR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_CLEAR, &amp;MyWRR);</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_GETETSVALUES, &amp;MyWRR, WRR_FINISH_T);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Record to ETS Tester Default Values</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_RESET, NULL);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Reset Only the Site Group to ETS Tester Default Values</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_WRR&#160;MyWRR;</p>
+
+<p class="CodeBlack" ><font style="color:fuchsia;" >LogWRR</font>(STDF_CLEAR, &amp;MyWRR);</p>
+
+<p class="CodeBlack" ><font style="color:fuchsia;" >LogWRR</font>(STDF_RESET, &amp;MyWRR, WRR_SITE_GRP);</p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+
+<h4>Get Variable Length Field Using Static Memory</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" ><span class="CodeBlue">char</span> MyUserDesc[<span class="CodeRed">255</span>];</p>
+
+<p class="CodeBlack" >STDF_WRR MyWRR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_CLEAR, &amp;MyWRR);</p>
+
+<p class="CodeBlack" >MyWRR.usr_desc_size = <span class="CodeRed">255</span>;</p>
+
+<p class="CodeBlack" >MyWRR.usr_desc = MyUserDesc; </p>
+
+<p class="CodeBlack" >&#160;<font style="color:green;">// Since MyUserDesc is an array, this stores the address</font></p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_GET, &amp;MyWRR, WRR_USR_DESC);</p></td>
+</tr></table>
+
+<h4>Get Variable Length Field Using Dynamic Memory</h4>
+
+ <!--(Table)=========================================================-->
+<table class="util_example" cellpadding="2" cellspacing="0">
+<col width="100%" />
+
+<tr valign="top">
+<td style="width: 100%;">
+
+<p class="CodeBlack" >STDF_WRR MyWRR;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_CLEAR, &amp;MyWRR);</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span>(STDF_GET, &amp;MyWRR, WRR_USR_DESC);</p>
+
+<p class="CodeBlack" >&#160;<font style="color:green;">// Will return with the user_desc_size buffer requirement set</font></p>
+
+<p class="CodeBlack" ><span class="CodeBlue">char</span> * MyUserDesc = <span class="CodeBlue">new char</span>[MyWRR.usr_desc_size];</p>
+
+<p class="CodeBlack" >&#160;<font style="color:green;">// Allocate the space;</font></p>
+
+<p class="CodeBlack" >MyWRR.usr_desc = MyUserDesc;</p>
+
+<p class="CodeBlack" ><span class="CodePink">LogWRR</span> (STDF_GET, &amp;MyWRR, WRR_USR_DESC);</p>
+
+<p class="CodeBlack" >&#160;<font style="color:green;">// Will return with the character data zero terminated</font></p>
+
+</td></tr></table>
+
+<p>&#160;</p>
+<h2>RELEASE:</h2>
+
+<p>&#160;ETS Software Rev. 2008A</p>
+
+<p>&#160;</p><p class="Util-Descript">Description:</p>
+<p>The <span class="CourierSpan">LogWRR</span> function allows you to override data contained in a WRR record that is output to an STDF file. You can override any or all fields in this record. If you override a field, the ETS software does not write to that field with any data generated by ETS operations until you issue STDF_RESET on that field. STDF_RESET removes the override as if it were never issued.</p>
+
+<p>&#160;</p><p>Definitions that are required by this function are in the "stdfstructures.h" file.</p>
+
+<p>&#160;</p><p>A WRR record contains several variable length character fields, such as the "frame_id" and "mask_id" fields. You must specify the buffer space if these fields are to be read or written. This buffer must provide for a zero termination byte. For example, the "frame_id_size" should be the buffer size, not the character count. If you dynamically allocate these buffers in memory, you are also responsible for de-allocation. The maximum number of characters that can be contained in these is 254 for a buffer size of 255.</p>
+
+<p>&#160;</p><p>Variable length fields can be set directly, but a two step process may be necessary to get the existing variable length data to provide you with the size of the field before memory is dynamically allocated. You can also statically declare a memory buffer of the maximum possible size for a one-step read.</p>
+
+<p>&#160;</p><p>Be careful to only present valid buffer pointers and correct buffer sizes when using the <span class="CourierSpan">LogWRR</span> function. Invalid buffer pointer or size may result in data overwriting the heap, which can lead to unpredictable system behavior and program crashes. Do not reuse <span class="CourierSpan">MyWRR</span> structures or call <span class="CourierSpan">LogWRR( STDF_CLEAR, &amp;MyWRR)</span> between uses.</p>
+
+<p>&#160;</p><p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Datalog_functions.html">Back to Datalog Functions</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p><p class="SectionRevisionHead">Function Description Revision:</p>
+
+
+<p class="SectionRevisionNumber">1.1&#160;[2008A]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

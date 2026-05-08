@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>thdofspect( ), dspthdofspect( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="thdofspect" />
+   <MSHelp:Keyword Index="F" Term="dspthdofspect" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="thdofspect"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">thdofspect</span>( ), <span class="CodePink">dspthdofspect</span>( )</h1>
+
+<p>&#160;</p>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="TableCode">thdofspect() <span style="font-family: Arial, sans-serif;">or</span> 
+ dspthdofspect(),reference;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">const char</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="TableCode">*SrcName, *DestName;</p></td></tr>
+
+<tr valign="top">
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	width="450">
+<p class="TableCode">start, points, FundBin, SecondBin, BinCount;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="CodeBlack"
+	style="text-indent: -135px; margin-left: 185px;"><span class="CodePink">thd</span> 
+ = <span class="CodePink">thdofspect</span>(SrcName, DestName, 
+ <span class="CodeGray">start, points</span>, FundBin, SecondBin, 
+ BinCount, <span class="CodeBlue">reference</span>);</p>
+
+<p class="NOTE--Text">NOTE: For DPU-16, QHSU, and SPU-112 DSPs, a call to <span class="CourierSpan">dspgenffttwids()</span> 
+ is required before any <br />
+FFT-related utility calls. See the examples below.<br />
+Also see the <span class="CourierSpan"><a 
+ href="dspgenffttwids.html">dspgenffttwids()</a></span> help topic for more 
+ examples and details.<br />
+This requirement does not apply to host FFT processes or FFT-related utilities.</p>
+
+<p>&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">SrcName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing an existing named source.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">DestName</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">Address of a string referencing a destination (for 
+ <span class="CourierSpan">dsppsd()</span>).</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">start</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">The sample in the vector that starts the spectrum.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">points</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">The number of points in the sample vector.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:</p>
+<p style="margin-left: 25px;">For HPU, QMS, SPU-100: 256, 512, 1024, 2048, 
+ and 4096</p>
+<p style="text-indent: -125px; margin-left: 150px;">For DPU-16, QHSU, SPU-112: 64, 
+ 128, 256, 512, 1024, 2048, 4096, <br />
+8192, 16384, 32768, and 65536.</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">FundBin</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">Bin number of the fundamental.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">SecondBin</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">Bin number of the second harmonic.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">BinCount</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">Number of harmonic bins to use.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">reference</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 690px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="690">
+<p class="TableTextProto">Optional reference level, in volts peak.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text"><span class="CourierSpan">thd: </span>THD of harmonics 
+ of <span class="CourierSpan">DestName</span> 
+ in dbV</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<h4>Example 1: HPU, QMS, and SPU-100 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 725px;"
+		cellspacing="0"
+		width="725">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Compute a 2048 point THD of 2 harmonics (2nd and 
+ 3rd) on the data <br />
+// set called <span style="margin-top: 0; margin-bottom: 0;">"Input" 
+ and store the PSD results in "Thdspct", using <br />
+// fund_bin as reference</span></p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> 
+ <span class="CodePink">thd</span>;</p>
+<p class="CodeBlack"><span class="CodePink">thd</span> 
+ = <span class="CodePink">dspthdofspect</span>("Input", 
+ "Thdspct", <span class="CodeRed">1</span>, <span class="CodeRed">2048</span>, 
+ <span class="CodeGray">fund_bin</span>, fund_bin2, <span class="CodeRed">2</span>, 
+ <span class="CodeRed">0.0</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Example 2: QHSU DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 725px;"
+		cellspacing="0"
+		width="725">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Suppose group '1000' was formed by QHSU-0, QHSU-1 
+ and QHSU-2<br />
+// Call dspgenffttwids(), normally in UserInit() only once</p>
+<p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_QHSU, <span class="CodeRed">1000</span>, <span class="CodePurple">FFT_1K</span>|<span class="CodePurple">FFT_2K</span>|<span class="CodePurple">FFT_32K</span>, 
+ <span class="CodePurple">REAL_FFT</span>);<br />&#160;</p>
+<p class="CodeComment">// Later in the test, compute a 2k THD of 2 harmonics 
+ (2nd and 3rd) on group '1000'<br />
+// and store the PSD results in "Thd_1k", using fund_bin as reference 
+ </p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> 
+ <span class="CodePink">thd</span>;</p>
+<p class="CodeBlack"><span class="CodePink">thd</span> = <span class="CodePink">dspthdofspect</span>("Input", 
+ "Thd_1k", <span class="CodeRed">1</span>, <span class="CodeRed">2048</span>, <span class="CodeGray">fund_bin</span>, fund_bin2, <span class="CodeRed">2</span>, <span class="CodeRed">0.0</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h4>Example 3: DPU-16 DSPs</h4>
+
+<!--(Table)=========================================================-->
+<table style="width: 725px;"
+		cellspacing="0"
+		width="725">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;">
+<p class="CodeComment">// Suppose group 'myGrp' was formed by DPU16's site0, 
+ site1 and site16<br />
+// Call dspgenffttwids(), normally in UserInit(), only once</p>
+<p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_DPU16, "myGrp", <span class="CodePurple">FFT_1K</span>|<span class="CodePurple">FFT_4K</span>|<span class="CodePurple">FFT_32K</span>, 
+ <span class="CodePurple">REAL_FFT</span>, <span class="CodePurple">MS_ALL</span>);<br />&#160;</p>
+<p class="CodeComment">// Later in the test, compute a 32k THD of 2 harmonics 
+ (2nd and 3rd) on <br />
+// group 'myGrp' and store results in "Thd _16k", using fund_bin 
+ as reference</p>
+<p class="CodeBlack"><span class="CodeBlue">double</span> 
+ <span class="CodePink">thd</span>;</p>
+<p class="CodeBlack"><span class="CodePink">thd</span> = <span class="CodePink">dspthdofspect</span>("Input", 
+ "Thd_16k", <span class="CodeRed">1</span>, <span class="CodeRed">32768</span>, <span class="CodeGray">fund_bin</span>, fund_bin2, <span class="CodeRed">2</span>, <span class="CodeRed">0.0</span>);</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<h4>Example 4: SPU-112 DSPs</h4>
+<!--(Table)=========================================================-->
+<table style="width: 725px;"
+		cellspacing="0"
+		width="725">
+  <col />
+  <tr valign="top">
+    <td style="padding-right: 2px;
+			padding-left: 2px;
+			border-left-color: #000000;
+			border-left-width: 1px;
+			border-left-style: None;
+			border-top-color: #000000;
+			border-top-width: 1px;
+			border-top-style: None;
+			border-bottom-color: #000000;
+			border-bottom-width: 1px;
+			border-bottom-style: None;
+			border-right-color: #000000;
+			border-right-width: 1px;
+			border-right-style: None;"><p class="CodeComment">// Suppose group 'myGrp' was formed by SPU-112's site0, site1, and site16</p>
+        <p class="CodeComment">// Call dspgenffttwids(), normally in UserInit(), only once</p>
+      <p class="CodeBlack"><span class="CodePink">dspgenffttwids</span>(DSP_SP112, <span class="CodeRed"></span>&quot;myGrp&quot;, <span class="CodePurple">FFT_1K|FFT_4K|FFT_32K</span>, <span class="CodePurple">REAL_FFT</span>, <span class="CodePurple">MS_ALL</span>);<br />
+        &#160;</p>
+      <p class="CodeComment">// Later in the test, compute a 32k THD of 2 harmonics (2nd and 3rd) on <br />
+        // group 'myGrp' and store results in &quot;Thd _16k&quot;, using fund_bin as reference</p>
+      <p class="CodeBlack"><span class="CodeBlue">double</span> <span class="CodeGray">thd</span>;</p>
+      <p class="CodeBlack"><span class="CodeGray">thd</span> = <span class="CodePink">dspthdofspect</span>(&quot;Input&quot;, &quot;Thd_16k&quot;, <span class="CodeRed">1</span>, <span class="CodeRed">32768</span>, <span class="CodeGray">fund_bin</span>, <span class="CodeRed">2</span>, <span class="CodeRed">0.0</span>); </p>
+      <p class="CodeBlack">&#160;</p></td>
+  </tr>
+</table>
+<p>&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p>The <span class="CourierSpan">thdofspect()</span> utility computes the 
+ THD of the harmonics of <span class="CourierSpan">DestName</span> with 
+ respect to the fundamental or to a reference value you supply.</p>
+
+<p>The digitized sample is <span class="CourierSpan">SrcName</span>. The 
+ Power Spectral Density of <span class="CourierSpan">SrcName</span> is computed 
+ and placed in <span class="CourierSpan">DestName</span> (This is equivalent 
+ to <span class="CourierSpan"><a href="dsppsd.html">dsppsd()</a></span>.) The THD 
+ is then computed identically to <span class="CourierSpan">dspthd()</span>. This results 
+ in time savings.</p>
+
+<p class="NOTE--Text">NOTE:</p>
+
+<ul>
+	
+	<li class="basic"><span style="font-weight: bold;"><span class="CourierSpan">start</span></span><span style="font-weight: bold;"> 
+ refers to </span><span style="font-weight: bold;"><span class="CourierSpan">SrcName</span></span><span 
+ style="font-weight: bold;"> while </span><span style="font-weight: bold;"><span class="CourierSpan">FundBin</span></span><span style="font-weight: bold;">, 
+ </span><span style="font-weight: bold;"><span class="CourierSpan">SecondBin</span></span><span 
+ style="font-weight: bold;">, and </span><span style="font-weight: bold;"><span class="CourierSpan">BinCount</span></span><span style="font-weight: bold;"> 
+ refer to </span><span style="font-weight: bold;"><span class="CourierSpan">DestName</span></span><span 
+ style="font-weight: bold;">. </span></li>
+	
+	<li class="basic"><span style="font-weight: bold;">Bins are 1-based. That is, the first bin is Bin 1, the second bin is 
+ Bin 2, and so on.</span></li>
+	
+	<li class="basic"><span style="font-weight: bold;">Bin 
+ 1 is a DC offset and should never be used as the fundamental.</span></li>
+</ul>
+
+<p>If the reference level is not zero, then it is used in place of the 
+ fundamental. </p>
+
+<p>Harmonic bins are found by computing the difference between the 
+ fundamental bin number and the second harmonic bin number.</p>
+
+<p>&#160;</p>
+
+<p class="Normal-Indent">THD = 20 log10 (square root of sum of squares (harmonic 
+ bins) / fundamental or reference)</p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Data_Analysis_utilities.html">Back to Data Analysis Utilities &amp; DSP Data Analysis Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead">Topic Revision:</p>
+
+<p class="Normal-Indent">3.1 [2009B]</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

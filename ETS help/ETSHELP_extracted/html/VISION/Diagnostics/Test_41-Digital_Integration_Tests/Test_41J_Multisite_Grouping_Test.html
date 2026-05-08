@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Test 41J: Multisite Grouping Test</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>Test 41J: Multisite Grouping Test</h2>
+
+<p>&#160;</p>
+
+<p>This test checks that groups of DPU pins and QTMU pins can be programmed, 
+ run, and measured as multisite groups.&#160;&#160;The test first figures 
+ out how many DPU boards are in each side of the tester.&#160;&#160;If 
+ there is a QTMU board on the same side of the test head as the DPU boards, 
+ it assigns each TMU pin on that side to the same site as the DPU boards.&#160;&#160;Here 
+ is an example setup that the test would use based on what is in a tester:</p>
+
+<p>&#160;</p>
+
+<h4>Primary Side</h4>
+
+<p class="Normal-Indent">Site 1: DPU0 &#8211; TMU0 (QTMU0)</p>
+
+<p class="Normal-Indent">Site 2: DPU1 &#8211; TMU1 (QTMU0)</p>
+
+<p class="Normal-Indent">Site 5: DPU4 &#8211; TMU2 (QTMU0)</p>
+
+<p class="Normal-Indent">Site 8: DPU7 &#8211; TMU3 (QTMU0)</p>
+
+<p>&#160;</p>
+
+<h4>Secondary Side</h4>
+
+<p class="Normal-Indent">Site 9: DPU8 &#8211; TMU4 (QTMU1)</p>
+
+<p class="Normal-Indent">Site 11: DPU10 &#8211; TMU5 (QTMU1)</p>
+
+<p class="Normal-Indent">Site 13: DPU12 &#8211; TMU6 (QTMU1)</p>
+
+<p class="Normal-Indent">Site 16: DPU15 &#8211; TMU7 (QTMU1)</p>
+
+<p>&#160;</p>
+
+<p>All the TMUs are put into a group.&#160;&#160;The test connects each 
+ TMU's 'start' and 'stop' to the first pin on the corresponding DPU board, 
+ and sets them to the POS edge, with 'stop' having a holdoff count of '1.'&#160;&#160;The test 
+ runs a pattern that brings the driver data high on step three, starting 
+ all the TMUs.&#160;&#160;Before this pattern is run, the test uses <span class="CourierSpan">dpinvecblockread()</span> to change the driver data 
+ on a different step for each DPU in order to trigger the 'stop' event.&#160;&#160;In 
+ the above example, the driver data would be changed as follows: </p>
+
+<p>&#160;</p>
+
+<h4>Primary Side</h4>
+
+<p class="Normal-Indent">Site 1: DPU0 &#8211; TMU0 (QTMU0): step 6 changed to 1</p>
+
+<p class="Normal-Indent">Site 2: DPU1 &#8211; TMU1 (QTMU0): step 8 changed to 1</p>
+
+<p class="Normal-Indent">Site 5: DPU4 &#8211; TMU2 (QTMU0): step 10 changed to 
+ 1</p>
+
+<p class="Normal-Indent">Site 8: DPU7 &#8211; TMU3 (QTMU0): step 12 changed to 
+ 1</p>
+
+<p>&#160;</p>
+
+<h4>Secondary Side</h4>
+
+<p class="Normal-Indent">Site 9: DPU8 &#8211; TMU4 (QTMU1): step 14 changed to 
+ 1</p>
+
+<p class="Normal-Indent">Site 11: DPU10 &#8211; TMU5 (QTMU1): step 16 changed to 
+ 1</p>
+
+<p class="Normal-Indent">Site 13: DPU12 &#8211; TMU6 (QTMU1): step 18 changed to 
+ 1</p>
+
+<p class="Normal-Indent">Site 16: DPU15 &#8211; TMU7 (QTMU1): step 20 changed to 
+ 1</p>
+
+<p>&#160;</p>
+
+<p>The pattern runs and the TMUs are measured as groups.&#160;&#160;Each TMU 
+ should get a different measurement.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="test_41_digital_integration_test.html">Back to Test 41 - Digital Integration Test</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Test_41K_Fail_Flat_Test.html" title="Test 41K: Fail Flat Test">Test 41K: Fail Flat Test</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc.&#160; All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,766 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+<!--(Title - Remember to close title tag when saving or previewing in browser)=================-->
+<title>ETS-88/800 Service - HPU-25/100</title>
+
+
+<!--(Meta)==========================================================-->
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-BFCH-ANGE-TH80-HPU25100SERV" />
+<meta name="Microsoft.Help.F1" content="HPU-25/100 Service" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+<!--(stylesheet Link - will need to adjust according to topic location)======================-->
+
+<link href="../../../style/MST/ETSHELP.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p>&#160;</p>
+
+<h2>High Power Unit (HPU-25/100) Service</h2>
+<ul>
+<li class="basic"><a href="#HPU_SERVICE_OVERVIEW">Overview</a></li>
+<li class="basic"><a href="#HPUHIICONNS">High Current Connections</a></li>
+<li class="basic"><a href="#HPULOWICONNS">Low Current Connections</a></li>
+<li class="basic"><a href="#REPLACEMENTHPUBOARDS">Replacement HPU-25/100 Boards</a></li>
+<li class="basic"><a href="#DISCHARGEHPUCAPS">Discharging HPU Booster Board Capacitive Charges</a></li>
+<li class="basic"><a href="#HPUTROUBLE">Troubleshooting</a></li>
+</ul>
+<p>&#160;</p>
+<p>&#160;</p>
+<hr align="left" width="75%" size="3px" />
+<h3><a name="HPU_SERVICE_OVERVIEW" id="HPU_SERVICE_OVERVIEW" />Overview</h3>
+<p>The HPU-25/100 (Figure 1) is a single-slot, single-channel,
+ ±100 V SmartPin&trade; resource with four voltage ranges and ten
+ current ranges.</p>
+<p>&#160;</p>
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/HPU-25_100/HPU_Cables.jpg" align="middle" alt="hpucables"/>
+<p class="CenteredFigureLabel">Figure 1 &#8211; High Power Unit (HPU-25/100) Board</p>
+</div>
+
+<p>The HPU-25/100 is independent of any other installed resource,
+containing its own power supply, 18-/16-bit Arbitrary Waveform Generator (AWG),
+and 16-bit Digitizer. The HPU-25/100 functions correctly in any slot of an
+FR Cage.</p>
+<p>&#160;</p>
+<p>Figure 2 shows a block diagram of the HPU-25/100. Each HPU-25/100
+resource has a single channel. Control and pattern clock signals originate
+on the ISO-COMM board located in the Digital Card Cage. Each of the HPU-25/100
+outputs shown &#8211; low and high current paths &#8211; has both force and sense high
+connections, and force and sense low connections.</p>
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Drawings/Block_Diagrams/Resources/HPU_Block_Diag.png" alt="hpublk" width="800" />
+<p class="CenteredFigureLabel">Figure 2 &#8211; HPU Block Diagram</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<p>Because HPU-25/100s function properly in any slot of an FR Cage,
+they are often useful for diagnosing floating resource slot or position related
+connection problems.</p>
+<p>&#160;</p>
+<p>The
+19 kHz AC (<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>)
+rail delivers power to the HPU-25/100 (see <a href="../88/Service/Chp3-IndividualResources.html#19KHZACSUPPLY">19 kHz AC<img src="../../../Graphics/Drawings/Symbols/AC_24pt.png" alt="ac"/>Power Supply</a>). The onboard transformers and independent power supplies provide the
+isolation necessary for fully floating operation at up to ±1000 VDC
+potential at the FR cage connector and ±200 VDC on the high current
+cable. There is one high current connection on each side of a dual test&#160;head, for
+a maximum of four possible high current connections in an ETS-88&trade;
+test system.</p>
+
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: Because the HPU requires a high current connection, only one HPU is allowed per side of each dual test&#160;head.</p>
+<p>&#160;</p>
+<p>The
+HPU-25/100 is a four-wire resource. A two-wire force circuit supplies the
+output voltage and current, while the two-wire sensing circuit supplies the
+feedback necessary to maintain and measure the desired voltage at the DUT.</p>
+<p>&#160;</p>
+<p>FORCE
+HIGH and SENSE HIGH must be electrically connected together at the DUT, as must
+FORCE LOW and SENSE LOW. If for any reason the SENSE lines are not connected
+to the corresponding FORCE lines, any attempt to force a voltage results in
+the HPU-25/100 output increasing until the maximum voltage is reached. An
+exception to this is driver mode. In this mode, a driver-mode relay connects
+the force and sense lines on the HPU-25/100. Using driver mode, you can force a voltage between FORCE HIGH and FORCE LOW without the external sense
+line connections. Driver mode is only available on the low current path.</p>
+<p>&#160;</p>
+<p>The low current path to the FR cage, and the high current
+path through the high current cable both have force/sense pairs that must be
+properly connected to correctly force voltage or current.</p>
+<p>&#160;</p>
+<p>The
+HPU-25/100's low current output connections are made directly to the
+application board through the force/sense connections on the even side of the
+occupied position. High current connections are made through the high current
+cables located in the cavity below the AC rail in the FR Cage.</p>
+<p>&#160;</p>
+<p>The
+ISO-COMM in the Digital Card Cage supplies control and clock signals to the
+HPU-25/100. The isolated communication originates at the ISO-COMM section of
+the <a href="../88/Service/Chp3a-DigitalResources.html#TCB">Test Head Control Board (TCB)</a> or SIU-UCU resource, and travels through
+the backplane to the HPU-25/100.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3><a name="HPUHIICONNS" id="HPUHIICONNS" />High Current Connections</h3>
+
+<p>An
+HPU-25/100 resource has two possible paths to the application board. The first
+path, for low current applications, uses the even side of a floating resource
+slot to connect FORCE HIGH, FORCE LOW, SENSE HIGH and SENSE LOW. The second
+path, for high current applications, uses the high current cable in the
+FR Cage.</p>
+<p>&#160;</p>
+<p>The
+high current cables are located in the cavity below the FR Cage and are
+labeled alphabetically beginning with the letter A. The high current cables
+connect to the high current connectors on each HPU-25/100 resource. When these
+cables are installed, the system configuration sheet identifies where each
+HPU-25/100 is to be physically located and which high current cable is used to
+connect it.</p>
+<p>&#160;</p>
+<p>You
+can check the high current connections using an application board mounted on
+the test&#160;head. The tester power should be OFF, and the cables should be
+disconnected from the HPU before measuring the continuity of the cables. To
+verify the high current connections, use an ohmmeter, and refer to <a href="#HPU_HIGHI_APPBD_PIN_LOCS_TABLE">Table 1</a> and
+the connector pinout (Figure 3). Identify the application board pin locations,
+and measure continuity to the high current cable connector. Also check that
+no connections are shorted together.</p>
+<p>&#160;</p>
+<p style="margin-left: 25px; text-indent: 25px;">With a blank application board installed, the force and
+sense connections have continuity to the appropriate connections on the
+application board only, and do not have continuity to any other point in the
+tester.</p>
+<p>&#160;</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;" width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB31.png" alt="excla"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">Power down the tester when verifying HPU high current connections.</p></td>
+ </tr>
+ <tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;" width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" alt="iso"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">Hazardous voltages may be present on the HPU high current connector
+when powered.</p></td>
+ </tr>
+
+</table>
+
+</div>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Drawings/System_Connections/Generic_and_Connectors/HighCurrentConnector.png" alt="hicurr"/>
+<p class="CenteredFigureLabel">Figure 3 &#8211; High Current Connectors</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+<p class="TableCaption"><a name="HPU_HIGHI_APPBD_PIN_LOCS_TABLE" id="HPU_HIGHI_APPBD_PIN_LOCS_TABLE" />Table 1 &#8211; Application Board Pin Locations (High-Current Cables)</p>
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 450px;"
+cellpadding="2"
+cellspacing="0">
+
+<col width="50%" />
+<col width="50%" />
+
+
+<tr valign="middle">
+    <th width="50%" colspan="2" style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:50%;"><p class="TableHeadProto">High Current Cable TH1A or TH2A</p></th>
+	</tr>
+
+<tr valign="middle">
+  <td width="50%" class="basicell" style="border-bottom-width:5px; border-bottom-color:#000000"><p class="TableHeadProto">Application Connection</p></td>
+  <td width="50%" class="basicell" style="border-bottom-width:5px; border-bottom-color:#000000"><p class="TableHeadProto">Cable Pin</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">J107-1 HPUFH_A</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">A-A1</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">J104-32 HPUFL_A</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">A-A2</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">&#160;J108-3 HPUSH_A</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">A-2</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">&#160;J105-29 HPUSL_A</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">A-1</p></td>
+</tr>
+<tr valign="middle">
+    <th width="50%" colspan="2" style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:50%;"><p class="TableHeadProto">High Current Cable TH1B or TH2B</p></th>
+
+	</tr>
+<tr valign="middle">
+  <td class="basicell" style="border-bottom-width:5px; border-bottom-color:#000000"><p class="TableHeadProto">Application Connection</p></td>
+  <td class="basicell" style="border-bottom-width:5px; border-bottom-color:#000000"><p class="TableHeadProto">Cable Pin</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">J207-1 HPUFH_B*</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">B-A1</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">J204-32 HPUFL_B*</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">B-A2</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">J208-3 HPUSH_B*</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">B-2</p></td>
+</tr>
+<tr valign="middle">
+  <td class="basicell"><p class="TableTextCenterProto">&#160;J205-29 HPUSL_B*</p></td>
+  <td class="basicell"><p class="TableTextCenterProto">B-1</p></td>
+</tr>
+
+</table>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+<p class="NOTEnew">&gt;&gt;&#160;* NOTE: J2xx ... _B designations only
+apply when using a bridged application
+board. When using two standard
+application boards on a dual test&#160;head, the
+applicable connections on both sides are those listed for the &quot;A&quot; portion of this
+table.</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h3><a name="HPULOWICONNS" id="HPULOWICONNS" />Low Current Connections<a name="HPU_PINOUT" id="HPU_PINOUT" /></h3>
+
+<div class="figure" align="center">
+<table class="borderless" cellpadding="2" cellspacing="0" style="border: hidden;
+border-style: hidden;
+border-width: 0px;
+border-collapse: collapse;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 0px;
+margin-right: 0px;
+width: 700px;" width="700">
+<col width="45%" />
+<col width="55%" />
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 45%;" width="45%">
+<p class="TableTextProto">Figure 4 shows the ISO-COMM, clock, and low current connections to the HPU at the backplane pins.</p>
+<p class="TableTextProto">&#160;</p>
+<p class="TableTextProto">Verify HPU-25/100 force and sense connections using an ohmmeter and Figure 4. To
+check the HPU-25/100 connections, measure continuity from pins on the
+HPU-25/100 to their corresponding application board connections. <span class="TableTextProto" style="text-indent: 25px;">Application
+board locations are defined in <a href="../88/System/Chp4-AppBdSignalDefs.html">Application Board Signal Definitions</a></span></p>
+<p class="TableTextProto">&#160;</p>
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+  <table class="borderless" style="border: hidden;
+border-style: hidden;
+border-width: 0px;
+border-collapse: collapse;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 0px;
+margin-right: 0px;
+width: 250px;"
+width="250"
+cellpadding="2" cellspacing="0">
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;" width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB31.png" alt="excla"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;" width="70%"><p class="TableHeadLeftProto">Power down the tester when verifying HPU low current connections.</p></td>
+ </tr>
+ <tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;" width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" alt="iso"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;" width="70%"><p class="TableHeadLeftProto">Hazardous voltages may be present on the HPU low current connector when
+powered.</p></td>
+ </tr>
+</table>
+
+</div>
+
+</td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 55%;" width="55%"><p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Resource_Pinouts/HPU_pinout.png" alt="hpupin" align="middle" /></p>
+<p class="CenteredFigureLabel">Figure 4 &#8211; HPU Pinout</p>
+</td>
+</tr>
+</table>
+</div>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+
+<h3><a name="REPLACEMENTHPUBOARDS" id="REPLACEMENTHPUBOARDS" />Replacement HPU-25/100 Boards</h3>
+
+<p>Before
+installing a replacement HPU-25/100 in the test&#160;head, visually inspect the
+resource to verify that there are no loose or missing components.</p>
+<p>&#160;</p>
+<p>After
+properly inspecting the resource, place it in the floating resource slot, and
+connect the power cable to the AC rail connector. Locate the correct test&#160;head
+high current connector for this HPU and mate this connector to the high
+current connector of the resource. Tuck the excess high current cable into the
+lower cavity of the test&#160;head before replacing the back test&#160;head panel.</p>
+<p>&#160;</p>
+<p>For
+safety purposes, the HPU-25/100's output is inhibited if the DUT board
+interlock is not satisfied. Take great care to make sure that potentially
+hazardous voltages are not accessible to operators or any other personnel who may
+come in contact with the test apparatus. All electrical surfaces that can be
+energized to a potential above ±48 VDC must be adequately covered to eliminate
+possible electrical contact with humans.</p>
+<p>&#160;</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="top">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;"
+width="30%">
+<p>&#160;</p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">WARNING: RISK OF SHOCK.</p></td>
+ </tr>
+ <tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" alt="iso"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">************************************************************</p>
+ <p class="TableHeadLeftProto">Hazardous Voltages Present. Due to the nature of this resource and its
+ use, the user must assume the burden of protecting operators and other
+ personnel from possible shock hazard. Eagle Test Systems, Inc. accepts no
+ responsibility for any possible harm this resource may cause to personnel.</p>
+    <p class="TableHeadLeftProto">************************************************************</p></td>
+ </tr>
+<tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;"
+width="30%">
+<p>&#160;</p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">************************************************************</p>
+<p class="TableHeadLeftProto">NOTE: Two LEDs on the edge of the HPU board illuminate when the test system is turned off, indicating
+discharge of the resource's capacitive charge.</p>
+<p class="TableHeadLeftProto">************************************************************</p></td>
+ </tr>
+</table>
+
+</div>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/HPU-25_100/LEDs/HPU_LethalVoltageLED.jpg" align="middle" alt="LETHAL LEDs" />
+<p class="CenteredFigureLabel">Figure 5 &#8211; HPU Capacitive Discharge LEDs</p>
+</div>
+
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<h3><a name="DISCHARGEHPUCAPS" id="DISCHARGEHPUCAPS" />Discharging HPU Booster Board Capacitive Charges</h3>
+
+<p>When sitting idle, the HPU Booster (ASM1539 &#8211; Figure 6 below) may build up a parasitic charge on its
+storage capacitors. That is, these capacitors may not only retain a voltage
+when the Booster is powered down and its cables are disconnected, but they may
+actually develop an increase in voltage. This voltage build-up not only
+presents a shock hazard, but can also damage the HPU beyond field repair. To prevent these issues, the capacitors must be discharged before
+connecting the cables to the HPU.</p>
+
+<p>&#160;</p>
+
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/HPU_Booster/HPU_Booster_w-Cables_Smaller.jpg" alt="boost" width="600" height="358"/>
+<p class="CenteredFigureLabel">Figure 6 &#8211; HPU Booster Board (ASM1539) with Shorting Connectors<br />
+(Older versions of the Booster Board may look slightly different)</p>
+</div>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+  <table class="util_declarations" cellpadding="2" cellspacing="0"> 
+<col width="30%" />
+<col width="70%" />
+
+<tr valign="top">
+<td
+width="30%" colspan="2" style="width: 30%;">
+   <p class="NOTEnew">&gt;&gt;&#160;NOTE:
+On delivery, the HPU Booster has ASM1583 shorting connectors
+installed on each of its four High Current (HC) cables. These connectors
+should be disconnected before installation, but remain attached to the HC
+cables for future use.</p></td>
+</tr>
+ <tr valign="middle">
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 30%;"
+width="30%">
+<p class="TableTextCenterProto"><img src="../../../Graphics/Drawings/Symbols/ISO3864_NoB36.png" alt="iso"/></p></td>
+<td class="hidden" style="border: hidden;
+border-collapse: collapse;
+border-style: hidden;
+border-width: 0px;
+width: 70%;"
+width="70%"><p class="TableHeadLeftProto">WARNING: Risk of shock. Because the procedure described below is
+intended to prevent the potentially hazardous build-up of capacitive charge on
+the Booster Board, the board may hold such a charge until the procedure is
+completed. Take precautions for the presence of high voltages on the board.</p></td>
+ </tr>
+
+</table>
+</div>
+
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>Required Tools and Supplies</h4>
+
+<ul>
+<li class="basic">ASM1583 &#8211; Shorting Connector (Figure 7)</li>
+</ul>
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/HPU_Booster/Cable_Disconnected_Smaller.jpg" align="middle" alt="discon" />
+<p class="CenteredFigureLabel">Figure 7 &#8211; Shorting Connector (ASM1583 &#8211; Rev. 2)</p>
+</div>
+<p class="BodyTextULTRATight">&#160;</p>
+
+<h4>Procedure</h4>
+
+<h5>Case 1 &#8211; Connecting a Booster Board or HC Cable to an HPU</h5>
+
+<ol>
+<li class="numbered">Discharge the Booster Board by attaching a
+keyed ASM1583 shorting connector to each of the Booster's HC cables as shown in
+Figure 8 below. (Note that the appearance of the shorting connector may vary slightly
+depending on its revision.)</li>
+</ol>
+<div class="figure" align="center">
+<img src="../../../Graphics/Photos/Resources/HPU_Booster/Cable_Connected_Smaller.jpg" alt="conn"/>
+<p class="CenteredFigureLabel">Figure 8 &#8211; HC Cable with Shorting Connector Connected</p>
+</div>
+<ol start="2">
+<li class="numbered">Power down the test system and wait for the LEDs on the edge of
+the HPU to turn off before attempting to connect the Booster Board/HC cables.</li>
+
+<li class="numbered">Remove the shorting connectors from any HC cables to be
+connected to the HPU, and immediately attach the cables to the HPU.</li>
+
+<li class="numbered">Retain the shorting connectors for future use, and leave
+shorting connectors installed on any HC cables that will not be connected to
+the HPU.</li></ol>
+
+<h5>Case 2 &#8211; Removing a Booster Board or HC Cables from an HPU</h5>
+
+<ol>
+<li class="numbered">Power down the test system and wait for the
+LEDs on the edge of the HPU to turn off, indicating that the charge on the
+board has been dissipated.</li>
+<li class="numbered">Disconnect
+the Booster's HC cables from the HPU, and connect the ASM1583 shorting
+connectors on all unused cables on the Booster, as shown in Figure 8.</li>
+</ol>
+
+<p>Retain any unused shorting connectors for future use.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h3><a name="HPUTROUBLE" id="HPUTROUBLE" />HPU-25/100 Troubleshooting</h3>
+
+<p>This resource requires no periodic maintenance. Troubleshooting should
+be performed for diagnosis of test system problems only. There are no
+user-serviceable parts on the HPU.</p>
+<p>&#160;</p>
+
+<div align="center" style="margin-top:10px; margin-bottom:10px;">
+<p class="TableCaption">Table 2 &#8211; HPU Troubleshooting Procedures</p>
+
+<table class="proto" style="margin-top: 5px;
+margin-bottom: 5px;
+border-left-style:solid;
+border-left-color:#999999;
+border-left-width:2px;
+border-top-style:solid;
+border-top-color:#999999;
+border-top-width:2px;
+border-right-style:solid;
+border-right-color:#333333;
+border-right-width:2px;
+border-bottom-style:solid;
+border-bottom-color:#333333;
+border-bottom-width:2px;
+width: 750px;"
+width="750"
+cellpadding="2"
+cellspacing="0">
+  <col width="15%" />
+  <col width="25%" />
+  <col width="60%" />
+  <tr valign="middle">
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:15%;" width="15%"><p class="TableHeadProto">Symptom</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:25%;" width="25%"><p class="TableHeadProto">Possible Cause</p></th>
+    <th style="border-top-style: solid;
+	border-top-color:#000000;
+	border-top-width: 2px;
+	border-bottom-style: solid;
+	border-bottom-color: #0070C0;
+	border-bottom-width: 3px;
+	border-left-style: solid;
+	border-left-color:#333333;
+	border-left-width: 1px;
+	background-color: #D9D9D9;
+	width:60%;" width="60%"><p class="TableHeadProto">Solution</p></th>
+  </tr>
+  <tr valign="middle">
+    <td rowspan="4" class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Board is not seen by system.</p></td>
+    <td class="basicell"><p class="TableTextProto">AC rail fuse is blown.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check the AC rail fuse and replace if necessary.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">19 kHz power supply is powered down.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check that the power switch for the 19 kHz power supply is engaged and that
+ power is being supplied to the AC rail.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Board is faulty.</p></td>
+    <td class="basicell"><p class="TableTextProto">Check the HPU-25/100 in a known good position. Replace the HPU-25/100 if it
+ is not seen by the eRAIDE lconfig utility.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">ISO-COMM board is faulty.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Swap the ISO-COMM motherboard if another is available. If not, swap the 
+ HPU-25/100 to a known good position. Replace the HPU-25/100 if it is not seen
+ by the eRAIDE lconfig utility.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Measurement<br />
+ errors</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Calibration data is corrupt.</p></td>
+    <td class="fatbottom" style="border-top-style: none;
+border-bottom-style: solid;
+border-bottom-color: #666666;
+border-bottom-width: 3px;
+border-left-style: solid;
+border-left-color: #666666;
+border-left-width: 1px;
+border-right-style: none;"><p class="TableTextProto">Recalibrate the resource.</p></td>
+  </tr>
+     <tr valign="middle">
+    <td rowspan="5" class="basicell"><p class="TableTextCenterProto">Fails diagnostics</p></td>
+    <td class="basicell"><p class="TableTextProto">Calibration data problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Using the CALEDIT program, place the HPU-25/100 in DEFAULT calibration
+ and rerun the diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Needs repair.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace or swap HPU-25/100 with a known good HPU-25/100.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Test head connection problem.</p></td>
+    <td class="basicell"><p class="TableTextProto">Use <a href="#HPU_PINOUT">Figure 4</a> to check continuity to the connections listed for the failing
+ position. Check for open as well as shorted connections. Use an unwired application board if possible when checking connections.</p></td>
+  </tr>
+  <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">Diagnostic board failure.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace the diagnostic board and rerun the diagnostic.</p></td>
+  </tr>
+    <tr valign="middle">
+    <td class="basicell"><p class="TableTextProto">ISO-COMM failure.</p></td>
+    <td class="basicell"><p class="TableTextProto">Replace the ISO-COMM motherboard.</p></td>
+  </tr>
+</table>
+</div>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<h5><a href="../88/Service/Chp3b-FloatingResources.html">Back to ETS-88 Floating Resources Service</a></h5>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

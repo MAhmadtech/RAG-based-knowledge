@@ -1,0 +1,628 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>hsduset( )</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+<xml>
+   <MSHelp:Keyword Index="F" Term="hsduset" />
+   <MSHelp:Attr Name="Locale" Value="kbEnglish"/>
+   <MSHelp:Attr Name="TopicType" Value="kbSyntax"/>
+   <MSHelp:Attr Name="DocSet" Value="hsduset"/>
+   <MSHelp:Attr Name="DevLang" Value="C++"/>
+   <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+</xml>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+<p class="BodyTextULTRATight">&#160;</p>
+<h1 class="utility"><span class="CodePink">hsduset</span>( )</h1>
+
+<h2>DECLARATIONS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 600px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="600">
+<col style="width: 150px;" />
+<col style="width: 450px;" />
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">int</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode"><span class="CodePink">hsduset</span>( ), status, chanGroup, mode, range, 
+ coupling, bandwidth;</p></td></tr>
+
+<tr>
+<td style="width: 150px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="150">
+<p class="TableCode">double</p></td>
+<td style="width: 450px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-right: 2px;
+			padding-bottom: 2px;"
+	valign="top"
+	width="450">
+<p class="TableCode">offset;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>CALLING SYNTAX</h2>
+
+<p class="Code25pxIndent"><span class="CodeGray">status</span> = <span class="CodePink">hsduset</span>(chanGroup, mode, range, coupling, bandwidth 
+= 0, offset = 0.0);<br />&#160;</p>
+
+<h2>PARAMETERS</h2>
+
+<!--(Table)=========================================================-->
+<table style="width: 800px;
+				margin-top: 5px;"
+		cellspacing="0"
+		width="800">
+<col style="width: 150px;" />
+<col style="width: 75px;" />
+<col style="width: 575px;" />
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">chanGroup</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The HSDU channel or previously declared group number.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are 0 &#8211; 7 for individual channels, -1 
+ for all channels present, and 256 &#8211; 32767 for groups of channels.<br />
+-OR- <br />
+The HSDU external trigger channel.<br />
+Valid values are as follows: <br />
+HSDU_EXT_TRIG_ALL = -2<br />
+HSDU_EXT_TRIG0_3 = -3<br />
+HSDU_EXT_TRIG4_7 = -4<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">mode</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The mode of the HSDU channel.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:<br />
+HSDU_OFF = -1<br />
+HSDU_ON = 0<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="150">
+<p class="TableCode">range</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-right-style: none;
+			border-bottom-style: none;"
+	width="680">
+<p class="TableTextProto">The input voltage range for basic channels.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:<br />
+HSDU_2p5V = 0<br />
+HSDU_1V = 1<br />
+HSDU_500MV = 2<br />
+HSDU_250MV = 3<br />
+HSDU_100MV = 4<br />
+HSDU_50MV = 5<br />
+HSDU_25MV = 6<br />
+-OR-<br />
+The Input Voltage Range for external trigger channels.<br />
+Valid values are as follows:<br />
+HSDU_2p5V = 0<br />
+HSDU_1V = 1<br />
+HSDU_500MV = 2<br />
+HSDU_250MV = 3<br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">coupling</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The input signal coupling mode.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:<br />
+HSDU_DC = 0 and HSDU_AC = 1<span style="font-weight: bold;"><br />
+NOTE: The input impedance is 50 &#937; for basic and external trigger channels.</span><br />
+&#160;</p></td></tr>
+
+<tr valign="top">
+<td colspan="1"
+	rowspan="2"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">bandwidth</p></td>
+<td colspan="2"
+	rowspan="1"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The bandwidth limiter.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are as follows:<br />
+HSDU_NO_BANDWIDTH_LIMIT = 0<br />
+HSDU_700MHZ = 1<br />
+HSDU_200MHZ = 2<br />
+HSDU_20MHZ = 3<br />
+This is an optional parameter with the default value being HSDU_NO_BANDWIDTH_LIMIT.</p></td></tr>
+
+<tr valign="top">
+<td rowspan="2"
+	colspan="1"
+	style="width: 150px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-left-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="150">
+<p class="TableCode">offset</p></td>
+<td rowspan="1"
+	colspan="2"
+	style="width: 680px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="680">
+<p class="TableTextProto">The input offset voltage.</p></td>
+</tr>
+
+<tr valign="top">
+
+<td style="width: 75px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="75">
+<p class="TableTextProto">&#160;</p></td>
+<td style="width: 575px;
+			padding-left: 2px;
+			padding-right: 2px;
+			border-right-style: none;
+			border-bottom-style: none;
+			padding-top: 2px;
+			padding-bottom: 2px;"
+	width="575">
+<p class="TableTextProto">Valid values are &#177;2 V when the range is HSDU_250MV 
+ or below.<br />
+Valid values are &#177;5 V when the range is above HSDU_250MV.<br />
+This value is ignored for external trigger channels.<br />
+This is an optional parameter with the default value being 0.0 V.<br />
+&#160;</p></td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RETURNS</h2>
+
+<p class="Util-Text">status: SUCCESS (0) if OK; nonzero (fatal error number) 
+ on error.</p>
+
+<p>&#160;</p>
+
+<h2>EXAMPLE</h2>
+
+<!--(Table)=========================================================-->
+<table style="margin-top: 5px;
+				border-spacing: 0px;
+				width: 650px;
+				border-spacing: 0px;"
+		cellspacing="0"
+		width="650">
+<col />
+
+<tr valign="top">
+<td style="padding-right: 2px;
+			padding-left: 2px;
+			padding-top: 2px;
+			padding-bottom: 2px;
+			border-left-style: None;
+			border-left-width: 0px;
+			border-top-width: 0px;
+			border-top-style: None;
+			border-right-style: None;
+			border-right-width: 0px;
+			border-bottom-width: 0px;
+			border-bottom-style: None;">
+<h4>Single Resource</h4>
+<p class="CodeBlack"><span class="CodeBlue">int</span> chan0 = <span class="CodeRed">4</span>, chan1 = <span class="CodeRed">5</span>, sStat;</p>
+<p>&#160;</p>
+<p class="CodeComment">// Set HSDU channel 4 'ON' in the 1 V range with DC coupling and</p>
+<p class="CodeComment">// no bandwidth limiting</p>
+<p class="CodeBlack"><span class="CodePink">hsduset</span>(chan0, HSDU_ON, HSDU_1V, HSDU_DC, HSDU_NO_BANDWIDTH_LIMIT, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// Set HSDU channel 5 'ON' in the 2.5 V range with DC coupling and</p>
+<p class="CodeComment">// no bandwidth limiting</p>
+<p class="CodeBlack"><span class="CodePink">hsduset</span>(chan1, HSDU_ON, HSDU_2p5V, HSDU_DC, HSDU_NO_BANDWIDTH_LIMIT, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// Set to trigger internally on channel 4. Trigger on a positive slope at</p>
+<p class="CodeComment">// plus 20% of 1 V or (200 mV)</p>
+<p class="CodeBlack"><span class="CodePink">hsdutriggermode</span>(chan0, HSDU_ON, HSDU_DC, HSDU_POSITIVE, <span class="CodeRed">20.0</span>, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// Arm the channels using 2 converters each.</p>
+<p class="CodeComment">// When channel 4 receives a trigger, take 1024 samples on both channel 4 and 5</p>
+<p class="CodeComment">// with a sample interval of 400 ns and no input offset</p>
+<p class="CodeBlack"><span class="CodePink">hsduarm</span>(HSDU4_7, HSDU_2CONVERT, <span class="CodeRed">1024</span>, <span class="CodeRed">0.4</span>, <span class="CodeRed">1</span>, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// A signal then triggers HSDU channel 4...</p>
+<p class="CodeComment">// Stop the channel and error check the event. </p>
+<p class="CodeComment">// Set a 500 us timeout for any nontriggered event</p>
+<p class="CodeBlack">sStat = <span class="CodePink">hsdustop</span>(<span class="CodeRed">500</span>);</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span> (sStat == HSDU_SUCCESS)</p>
+<p>&#160;</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Get the data into an ETS workspace</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>(<span class="CodeBrick">"HsduData0"</span>, NAMEARRAY_HSDU, chan0, <span class="CodeRed">1</span>);</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>(<span class="CodeBrick">"HsduData1"</span>, NAMEARRAY_HSDU, chan1, <span class="CodeRed">1</span>);</p>
+<p>&#160;</p>
+<p class="CodeBlack">}</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodeBlue">else</span></p>
+<p>&#160;</p>
+<p class="CodeComment25pxIndent">// See the <a href="hsdustop.html">hsdustop()</a> example of this function</p>
+<p>&#160;</p>
+<p class="Code25pxIndent">reportHsduStopError(sStat);</p>
+<p><br />&#160;</p>
+<p>&#160;</p>
+<h4>Grouped Resources:</h4>
+<p class="CodeBlack"><span class="CodeBlue">int</span> chan0 = <span class="CodeRed">1</span>, chan1 = <span class="CodeRed">5</span>, sStat;</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodePink">groupset</span>(<span class="CodeRed">1000</span>, <span class="CodeBrick">"Name"</span>, <span class="CodeBrick">"HSDU%d, HSDU%d"</span>, chan0, chan1);</p>
+<p>&#160;</p>
+<p class="CodeBlack"><span class="CodePink">hsduset</span>(<span class="CodeRed">1000</span>, HSDU_ON, HSDU_2p5V, HSDU_DC, HSDU_NO_BANDWIDTH_LIMIT, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// You can only trigger on 1 channel per board!</p>
+<p class="CodeBlack"><span class="CodePink">hsdutriggermode</span>(<span class="CodeRed">1000</span>, HSDU_ON, HSDU_DC, HSDU_POSITIVE, <span class="CodeRed">50.0</span>, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// Arm both boards</p>
+<p class="CodeBlack"><span class="CodePink">hsduarm</span>(HSDU_ALL, HSDU_1CONVERT, <span class="CodeRed">1024</span>, <span class="CodeRed">0.4</span>, <span class="CodeRed">1</span>, <span class="CodeRed">0.0</span>);</p>
+<p>&#160;</p>
+<p class="CodeComment">// Signals then trigger both of the HSDU channels...</p>
+<p class="CodeComment">// Stop the channels and error check the event. </p>
+<p class="CodeComment">// Set a 500 us timeout for any nontriggered event.</p>
+<p class="CodeBlack">sStat = <span class="CodePink">hsdustop</span>(<span class="CodeRed">500</span>);</p>
+<p class="CodeBlack"><span class="CodeBlue">if</span> (sStat == HSDU_SUCCESS)</p>
+<p class="CodeBlack">{</p>
+<p class="CodeComment25pxIndent">// Get the data from both channels into ETS workspaces</p>
+<p class="Code25pxIndent"><span class="CodePink">namearray</span>(<span class="CodeBrick">"HsduData"</span>, NAMEARRAY_HSDU, <span class="CodeRed">1000</span>, <span class="CodeRed">1</span>);</p>
+<p class="CodeBlack">}</p>
+<p class="CodeBlack"><span class="CodeBlue">else</span></p>
+<p class="CodeComment25pxIndent">// See the <a href="hsdustop.html">hsdustop()</a> example of this function</p>
+<p class="Code25pxIndent">reportHsduStopError(sStat);</p>
+<p>&#160;</p>
+</td></tr>
+</table>
+
+<p>&#160;</p>
+
+<h2>RELEASE</h2>
+
+<p class="Util-Text">ETS Software Rev. 4.03g<br />&#160;</p>
+
+<p class="Util-Descript">Description</p>
+
+<p class="NOTE--Text">NOTE: An HSDU board has four input channels. The 
+ HSDU0_3 board contains channels 0 &#8211; 3, and the HSDU4_7 board contains 
+ channels 4 &#8211; 7. There 
+ is one external trigger source per board (four channels). See 
+ <a href="hsdumode.html"><span class="CourierSpan">hsdumode</span>()</a> on 
+ the impact of using HSDU_COMBINE board mode.<br />&#160;</p>
+
+<p>This utility programs the vertical control settings for individual or 
+ grouped HSDU channels, as well as the external trigger channels. While 
+ one and only one input channel per board can be used as the internal trigger 
+ per <span class="CourierSpan">board</span>, 
+ all channels set with this utility to HSDU_ON that are on <span class="CourierSpan">board</span> 
+ are armed after a call to <span class="CourierSpan">hsduarm( 
+ board, &#8211;. )</span>. If you use 
+ this utility to set an external trigger channel, all basic channels 
+ set with this utility to HSDU_ON that are on <span class="CourierSpan">board</span> 
+ are armed after a call to <span class="CourierSpan">hsduarm( 
+ board, &#8211; )</span>. Use 
+ <span class="CourierSpan">hsdutriggermode()</span> 
+ to set up the coupling, slope and levels of the trigger circuitry.<br />&#160;</p>
+
+<p>Voltage ranges for basic channels are selectable from &#177;25 mV up to &#177;2.5 
+ V and from &#177;250 mV to 5 V for external trigger channels. To 
+ obtain the best dynamic range, select a <span class="CourierSpan">range</span> 
+ and <span class="CourierSpan">offset</span> 
+ setting that guarantees the input signal varies over more than 50% of 
+ the Full Scale Range.<br />&#160;</p>
+
+<p>Both AC and DC input-signal coupling modes are available. The 
+ AC mode capacitively couples the input signal removing the signal's DC 
+ component and filtering our any signal below 10 Hz. The 
+ DC mode allows all signal components to be passed through. Do 
+ not confuse this coupling mode with the input of the trigger circuitry's 
+ coupling mode.<br />&#160;</p>
+
+<p>The bandwidth can be limited using the <span class="CourierSpan">bandwidth</span> 
+ limiters parameter. This 
+ is the frequency at which the input signal is attenuated by 3 dB. If this 
+ optional parameter is not used, there is no bandwidth limiting.<br />&#160;</p>
+
+<p>You can also program an optional input offset voltage for basic channels 
+ only. This 
+ enables accurate measurements when offsets are present in the input signal. When using 
+ this offset, the actual Full Scale Range becomes:<br />&#160;</p>
+
+<p class="CenteredText">-Offset Voltage - (Range) to 
+ -Offset 
+ Voltage + (Range)<br />&#160;</p>
+
+<p>Using the input offset voltage also affects the trigger threshold (see 
+ <span class="CourierSpan">hsdutriggermode()</span> 
+ for more information). If 
+ this optional input offset voltage parameter is not used, the offset becomes 
+ 0.0 V. Remember 
+ that the input voltage on any pin (ON or OFF) should never exceed &#177;5 V.<br />
+<br />
+The <span class="CourierSpan">hsduarm()</span> 
+ utility verifies that the board has a valid trigger mode then arms all 
+ channels that are set to HSDU_ON with <span class="CourierSpan">hsduset()</span>.<br />&#160;</p>
+
+<h4>NOTE:</h4>
+
+<p class="Normal-Indent">Typically, the number of parameters in a utility 
+ call is fixed, and every parameter must be assigned some value. However, 
+ as in the case of this utility and others, using optional parameters allows 
+ you to call a utility with an arbitrary number of parameters. When 
+ the utility is executed, the default value of the optional parameter is 
+ used unless some other value is given. If 
+ you do not want to use the default value of the parameter, all parameters 
+ up to and including the optional parameter must be assigned. Check 
+ the parameter list above for all optional parameters.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="high_speed_digitizer_unit_hsdu_utilities.html">Back to High Speed Digitizer Unit (HSDU) Utilities</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>QMS Theory of Operations</title>
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.Keywords" content="QMS,Theory of Operations" />
+<meta name="Microsoft.Help.Id" content="EVHELP00-B9EA-490E-A4QM-STHEORYOFOPS" />
+<meta name="Microsoft.Help.TocParent" content="ETS_EV88-0CA1-47A5-86E0-5FBB675CCB26" />
+<meta name="Microsoft.Help.TocOrder" content="500" />
+<meta name="Microsoft.Help.Category" content="TargetOS:Windows" />
+<meta name="Microsoft.Help.Category" content="Eagle_Vision_Help" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<p>&#160;</p>
+
+<h1>QMS Theory of Operation</h1>
+<ul>
+<li class="basic"><a href="#GENERAL">General</a></li>
+<li class="basic"><a href="#DC">DC</a></li>
+<li class="basic"><a href="#SELECTIVEDC">Selective DC</a></li>
+<li class="basic"><a href="#AC">AC</a></li>
+<li class="basic"><a href="#DATAMANIP">Data Manipulation</a></li>
+</ul>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+<h2><a name="GENERAL" id="GENERAL" />General</h2>
+<p>The QMS was designed with multisite testing in mind. Test system architectures with only one precision measurement resource are quite inefficient for multisite tests due to the requirement to make precision measurements serially by site. When DSP is required, having to move all data through a single DSP processor can also become a throughput bottleneck.</p>
+<p>&#160;</p>
+<p>The QMS helps eliminate the effects of sequential precision voltage measurement. The QMS can obtain precision measurements faster than previously available precision voltage measurement resources. It can also process data on the instrument itself using a DSP processor, returning the result regardless of the number of data points digitized. All of this can be done on four independent pins in true parallel, yielding fast test times.</p>
+<p>&#160;</p>
+<p>The QMS exhibits excellent precision DC measurement capability for applications such as precision references, E(sat), line regulation, load regulation, V(drop-out) (true differential), and many others.</p>
+<p>&#160;</p>
+<p>Each instrument is fully floating on all ranges; &#177;200&#160;V, &#177;100&#160;V, &#177;50&#160;V, &#177;20&#160;V, &#177;10&#160;V, &#177;5&#160;V, &#177;2&#160;V, &#177;1&#160;V and &#177;0.5&#160;V. A special pedestal mode is also available to measure microvolt-level voltage differentials on signals with large DC offsets. For example, a regulator output may be nominally 5.0&#160;V, but may require microvolt measurement resolution to guaranty its &#177;250&#160;&#181;V line regulation specification. The QMS can make this measurement on four sites simultaneously without additional application board hardware.</p>
+<p>&#160;</p>
+<p>The QMS is also a powerful tool for measuring AC parameters such as; RMS, Pk-Pk, SNR, THD, AVE DC, template comparisons and many others. You have easy access to a large library of DSP routines.</p>
+<p>&#160;</p>
+<p>The low speed path provides access to a 16-bit, 200 ksps digitizer with three anti-aliasing filter settings. Filtering cut-off frequencies are available at 10&#160;kHz, 100&#160;kHz and 400&#160;kHz for each range. A high-speed path is also available, providing access to a higher bandwidth (4 MHz) 12-bit, 10 Msps digitizer.</p>
+<p>&#160;</p>
+<p>The 12-bit digitizer supports the input ranges of &#177;0.5&#160;V, &#177;1&#160;V, and &#177;2&#160;V only, and supports pedestal mode on these ranges. The 12-bit digitizer can also be programmed for use on the nine range low speed path (400&#160;kHz maximum BW) for applications where better time resolution is desired.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+<h2><a name="DC" id="DC" />DC</h2>
+<p>DC measurements use the selected filtering (10&#160;kHz, 100&#160;kHz or 400&#160;kHz) when using the 16-bit ADC. Run the following utilities to select filtering for DC measurements:</p>
+<p>&#160;</p>
+<p class="Code50pxIndent"><span class="CodePink">qmsset</span>();</p>
+<p class="Code50pxIndent"><span class="CodePink">qmsmv</span>();</p>
+<p class="Code50pxIndent"><span class="CodePink">groupgetresults</span>();</p>
+<p>&#160;</p>
+<p>The precision mode is a one pass 16-bit ADC digitization which takes the requested number of data points using the desired sampling rate. The high precision mode is an automatic two pass method as follows:</p>
+<ol>
+<li class="numbered">Take the 16-bit measurement with the ranging and filtering specified.</li>
+<li class="numbered">Set the pedestal to the same voltage as read in step 1, gain up the output stage amplifier to 50X, and digitize again.</li>
+<li class="numbered">Return result.</li>
+</ol>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+<h2><a name="SELECTIVEDC" id="SELECTIVEDC" />Selective DC</h2>
+<p>Implementing the pedestal mode and selecting an output gain stage other than 0.9X automatically selects QMS internal 10 kHz filtering. These higher gains allow flexibility in getting precise ESAT, line regulation, and load regulation results. Run the following commands to select QMS internal 10&#160;kHz filtering:</p>
+<p>&#160;</p>
+<p class="Code50pxIndent"><span class="CodePink">qmsset</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">// Initial qms reading</p>
+<p class="Code50pxIndent">init_val = <span class="CodePink">qmsmv</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">// Set pedestal to 'init_val' and 50X gain</p>
+<p class="Code50pxIndent"><span class="CodePink">qmspedestal</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">// Final reading</p>
+<p class="Code50pxIndent">final_val = <span class="CodePink">qmsmv</span>();</p>
+<p>&#160;</p>
+<p class="NOTEnew">&gt;&gt;&#160;NOTE: The example above is shown as single site for simplicity but can certainly be done in a multisite scenario.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+<h2><a name="AC" id="AC" />AC</h2>
+<p>Eagle has gone to great lengths to provide much-needed AC performance utilities (including THD, THD+N, SNR, and FFT). The primary coding for these calculations is as follows:</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">// Give the digitized data in the QMS a name</p>
+<p class="Code50pxIndent"><span class="CodePink">namearray</span>();</p>
+<p>&#160;</p>
+<p class="Code50pxIndent"><span class="CodePink">dspthdofspect</span>();</p>
+<p class="Code50pxIndent"><span class="CodePink">dspthdnofspect</span>();</p>
+<p>&#160;</p>
+<p>Both <a href="../Utilities/Data_Analysis_Utilities/dspthdofspect.html"><span class="CourierSpan">dspthdofspect()</span></a> and <a href="../Utilities/Data_Analysis_Utilities/dspthdnofspect.html"><span class="CourierSpan">dspthdnofspect()</span></a> take the input waveform, calculate the 2N FFT, and return a result in one command. In attempting to foresee the need to exclude certain frequency bins, these utilities allow input of two sets of bin numbers to include. In addition, if a voltage reference is preferred, rather than specifying the fundamental bin, the FFT created is scaled to the voltage reference specified in the utility. The FFT created by these utilities can be plotted during debug and is represented in V2.</p>
+<p>&#160;</p>
+<p>Other AC utilities are available when those specified above do not meet the need. They are as follows:</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">// Give the digitized data in the QMS a name</p>
+<p class="Code50pxIndent"><span class="CodePink">namearray</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">//In volts2</p>
+<p class="Code50pxIndent"><span class="CodePink">dsppsd</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">//In dBV, Calculated with dspspect();</p>
+<p class="Code50pxIndent"><span class="CodePink">dspsnr</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">//In Volts</p>
+<p class="Code50pxIndent"><span class="CodePink">dspspect</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">//In dBV</p>
+<p class="Code50pxIndent"><span class="CodePink">dspspectrum</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">//In dBV, Calculated with dsppsd();</p>
+<p class="Code50pxIndent"><span class="CodePink">dspthd</span>();</p>
+<p>&#160;</p>
+<p class="CodeComment50pxIndent">//In dBV, Calculated with dsppsd();</p>
+<p class="Code50pxIndent"><span class="CodePink">dspthdn</span>();</p>
+<p class="Code50pxIndent"><span class="CodePink">dspfft</span>();</p>
+<p>&#160;</p>
+<p>&#160;</p>
+
+<hr align="left" width="75%" size="3px" />
+<h2><a name="DATAMANIP" id="DATAMANIP" />Data Manipulation</h2>
+<p>Basic data manipulation is performed in the DSP processor residing on the QMS itself. Each QMS has its own DSP processor to evaluate data. See the <a href="../Utilities/Data_Analysis_Utilities/Data_Analysis_Utilities.html">DSP Data Analysis Utilities</a> for more information on data manipulation using the QMS. The ability to process this data in parallel is a tremendous asset in reducing the test times of many devices. Where necessary, you can still bring data back to the computer memory or into the test program for further manipulation.</p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="QMS.html">Back to QMS Resource Overview</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="../Specifications/QMS_Specifications.html">QMS Specifications</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">1.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

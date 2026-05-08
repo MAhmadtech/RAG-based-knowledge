@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Modes of Calibration</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+<!--(XML)===========================================================-->
+
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h3>Modes of Calibration</h3>
+<p>&#160;</p>
+
+<p>The operations performed by the calibration program are 
+ Cal (calibrate) and Check.</p>
+
+<p>&#160;</p>
+
+<h4>Calibrate (Cal) Mode</h4>
+<p>The calibration procedure uses the calibration instruments to determine 
+ correction factors to be used by the utilities. Measurements 
+are made on the test head as follows:</p>
+<ol>
+  <li class="numbered">Condition the calibration instruments 
+    using GPIB routines.</li>
+  <li class="numbered">Connect the appropriate ETS resource to the 
+    instruments with commands to the calibration DUT board.</li>
+  <li class="numbered">Force the 
+    resource to take a reading or produce an output.</li>
+  <li class="numbered">Collect 
+    the instrument reading through the GPIB bus.</li>
+    </ol>
+<p>The results of these measurements are used to calculate the correction factors that are written to the calibration RAM.<br />
+    <br />
+    The calibration program also makes an entry in the calibration RAM that 
+    notes the type of resource, serial number, revision level, date, and time 
+    of calibration and the calibration program revision number. Finally, 
+    a checksum is computed and stored with the resource entry to detect any 
+    corruption of the calibration data.</p>
+<p>&#160;</p>
+
+<h4>Check Mode</h4>
+<p>In check operation, the tester resource is placed in its various 
+ operating modes, and its corrected measure/force function is checked against 
+ the appropriate measurement standard in the calibration kiosk. If 
+ one or more of the program logging options are selected, a report is generated 
+ indicating the measured value and any deviation from the programmed value.<br />
+<br />
+If any of the checked values are found to be outside the specified limits, 
+ the failing measurement is flagged, and a FAIL indication is displayed.</p>
+ 
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="SectionRevisionHead"><a href="autocalibration.html">Back to Autocalibration Theory of Operation</a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="SectionRevisionHead">Topic Revision:</p>
+<p class="SectionRevisionNumber">2.0 (EV 2014B [2014.2.2.19])</p>
+<p>&#160;</p>
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

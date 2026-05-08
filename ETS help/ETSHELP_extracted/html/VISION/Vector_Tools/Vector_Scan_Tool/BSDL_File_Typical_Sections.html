@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>BSDL File Typical Sections</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h2>BSDL File Typical Sections</h2>
+
+<p>&#160;</p>
+
+<p>The BSDL file has a number of sections that define the function and 
+ declarations of a circuit. For 
+ example, there may be a Packaging section that provides specific information 
+ on the device's physical attributes.<br />&#160;</p>
+
+<p>The typical sections in a BSDL file are as follows:<br />&#160;</p>
+
+<h4>Generic Parameter</h4>
+
+<p class="Normal-Indent">This section passes information into the BSDL model. An example 
+ of the syntax for this section is as follows:</p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">generic (PHYSICAL_PIN_MAP 
+ : string := "UNDEFINED");</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">generic (PHYSICAL_PIN_MAP 
+ : string := "DW_Package");</span><br />&#160;</p>
+
+<h4>Logical Port Description</h4>
+
+<p class="Normal-Indent">Provides the VHDL port description including the 
+ VHDL identifier, mode, and pin type. An 
+ example of the syntax for this section is as follows:<br />&#160;</p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">port</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">(CLK:in 
+ bit;</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">Q:out 
+ bit_vector(1 to 8);</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">D:in 
+ bit_vector(1 to 8);</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">GND, 
+ VCC:linkage bit;</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">OC_NEG:in 
+ bit;</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">TDO:out 
+ bit;</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">TMS, 
+ TDI, TCK:in bit);</span><br />&#160;</p>
+
+<p class="Normal-Indent">The VHDL identifier attaches a symbolic name to 
+ the port as described above. The 
+ mode identifies how the system uses a device's pin as shown by the following 
+ list:</p>
+
+<ul>
+	
+	<li class="basic"><span class="CourierSpan">in</span> 
+ for a simple input pin</li>
+	
+	<li class="basic"><span class="CourierSpan">out</span> 
+ for an output pin that can participate in buses</li>
+	
+	<li class="basic"><span class="CourierSpan">buffer</span> 
+ for an output pin that cannot participate in buses</li>
+	
+	<li class="basic"><span class="CourierSpan">inout</span> 
+ for a bidirectional signal pin</li>
+	
+	<li class="basic"><span class="CourierSpan">linkage</span> 
+ for other pins such as power, ground, analog, or no-connect<br />&#160;</li>
+</ul>
+
+<h4>TAP Pin Description</h4>
+
+<p class="Normal-Indent">Defines the scan pins. An 
+ example of the syntax for this section is as follows:<br />&#160;</p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">attribute TAP_SCAN_IN 
+ &#160;&#160;&#160;of 
+ TDI : signal is true;</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">attribute TAP_SCAN_OUT 
+ &#160;&#160;of 
+ TDO : signal is true;</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">attribute TAP_SCAN_CLOCK 
+ of TCK : signal is (10.0e6, both);</span></p>
+
+<p class="Normal-Indent-More"><span class="CourierSpan">attribute TAP_SCAN_MODE&#160;&#160;of TMS 
+ : signal is true;</span><br />&#160;</p>
+
+<p class=NOTE--Text
+	style="margin-left: 50px; margin-right: 50px;">NOTE: The attribute 
+ defines for the four critical TAP pins including their names are required. The Scan 
+ Tool uses this section to identify the pin names in the vectors. This 
+ is the only BSDL section required by the scan tool. The 
+ pin names can be of any legal ETS length and format. If 
+ this statement is not given in the BSDL file, the Scan Tool assumes 
+ the default names of TDI, TDO, TCK, TMS, and TRST. These 
+ pins may be on any legally defined hardware channel.</p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+
+
+<p class="SectionRevisionHead"><a href="BSDL_File_The.html">Back to the BSDL File</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Example_Minimum_BSDL_File.html">Example BSDL File </a></p>
+
+<p>&#160;</p>
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>

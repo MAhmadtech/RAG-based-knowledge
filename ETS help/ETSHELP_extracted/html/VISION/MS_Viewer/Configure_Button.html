@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+<title>Configure Button</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="copyright" content="2015 Teradyne" />
+<meta name="Microsoft.Help.Locale" content="en-us" />
+<meta name="Microsoft.Help.TopicLocale" content="en-us" />
+<meta name="Microsoft.Help.SelfBranded" content="true" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="Microsoft.Help.Category" content="Eagle Vision Help" />
+
+
+<!--(Links)=========================================================-->
+
+<link href="../../../style/VISION/ETSHELP.css" rel="StyleSheet" type="text/css" />
+
+
+
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body><p class="FindOnPageTip">[Use &lt;Ctrl-F&gt; to find text on this page]</p>
+
+<h1>Configure Button</h1>
+
+<p>&#160;</p>
+
+<p>Use the Configure button to add waveforms to each page of the MSViewer. The Configure 
+ dialog consists of the following tabbed dialogs (Figure 1):</p>
+<ul>
+<li class="basic"><a href="Configure_Button.html#Work_Areas_Tab">Work Areas Tab</a></li>
+<li class="basic"><a href="Configure_Button.html#Measured_Data_Areas_Tab">Measured Data Areas Tab</a></li>
+<li class="basic"><a href="Configure_Button.html#Awg_Pattern_Areas_Tab">Awg Pattern Areas Tab</a></li>
+<li class="basic"><a href="Configure_Button.html#Digital_Pins_Tab">Digital Pins Tab</a></li>
+</ul> 
+ <p>&#160;</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="msv_introduction.html">Back to 
+ Mixed Signal Viewer Introduction</a></p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="MSViewer_Plot_Window.html">Operation 
+ of the Mixed Signal Viewer's Plot Window</a></p>
+
+<p>&#160;</p>
+
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+ 
+ <h2><a name="Work_Areas_Tab"></a>Work Areas Tab</h2>
+ 
+ <p>The 'Work Areas' tab (Figure 1) displays the named data work areas that have been created by either the <span class="CourierSpan">namedata()</span> 
+ or <span class="CourierSpan">namearray()</span> utilities. Data in the table shows the data space name, the board type it was taken 
+ from, its ISO-COMM position or pin number, the name of the resource, the 
+ number of samples in the work area, the clock channel that was used to 
+ capture the data, and the time duration of the data.</p>
+
+<p>&#160;</p>
+
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/MS-Viewer/ms-viewer_configure_work-areas.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 1 &#8211; Configure Dialog, Work Areas Tab</p>
+
+<p>&#160;</p>
+
+
+<p>To add work areas to the MSViewer page, highlight a name or 
+ names and click the <span style="font-weight: bold;">Add To List</span> 
+ button. This 
+ places the selected names in the &quot;Items to add to Mixed Signal Viewer 
+ Page&quot; list. Double-clicking 
+ a name also adds it to the list. Clicking 
+ the <span style="font-weight: bold;">Clear List</span> button removes 
+ all names from the list. To 
+ remove a single name, double-click that name.</p>
+
+<p>&#160;</p>
+
+<p>The first three configuration screens include a drop down list that 
+ is used to select the Master Clock sequence to view on the MSViewer. This 
+ drop down list shows all sequences that have been loaded into the 
+ Master Clock channels by the <span class="CourierSpan">mclksequence()</span> 
+ utility. When 
+ a sequence is selected, the text under the list box changes to show which 
+ clock channels have the sequence loaded, the mode for each channel, the 
+ frequency for each channel, and the time duration of the sequence. This 
+ list has a 'none' selection, if no Master Clock channel waveforms are 
+ desired.</p>
+
+<p>&#160;</p>
+
+<p>You can change the 'Clock' column by double-clicking a Clock field. A 
+ drop-down list of all clock channels shows up as in Figure 2.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/MS-Viewer/ms-viewer_configure_work_area_clk-chan.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 2 &#8211; Changing the Clock Channel for 
+ Work Areas</p>
+
+<p>&#160;</p>
+
+<p>Once you select a new clock channel, double-click the 'work area' name to add it to the MSViewer page list. When a 'work area' is plotted in relation to a clock channel, each data point 
+ of the 'work area' corresponds to a rising edge of the clock channel. If a 'work 
+ area' is not plotted in relation to a clock channel, the Clock column 
+ shows '<span class="CourierSpan">---</span>', and each data point 
+ is plotted on the frequency at which the 'work area' was digitized.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Configure_Button.html">Back to Configure Button</a></p>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+ 
+ <h2><a name="Measured_Data_Areas_Tab"></a>Measured Data Areas Tab</h2>
+
+<p>The Measured Data Areas tab (Figure 3) shows  internal utility data areas that have not yet been added to the named work areas. Such 
+ areas include Voltage or Current measurements made by digitizing resources, 
+ <span class="CourierSpan">mv()</span> <span class="CourierSpan">or mi ()</span> 
+ calls such as <span class="CourierSpan">fssmv()</span>, and so on.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/MS-Viewer/ms-viewer_configure_meas-data-areas.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 3 &#8211; Configure Dialog, Measured Data Areas Tab</p>
+
+<p>&#160;</p>
+
+<p>Data in this 'Measured Data Areas' list includes the type of resource 
+ that made the measurement, the ISO-COMM or pin number of the resource, 
+ the number of samples, the name of the resource that gathered the data, 
+ the clock channel that was used to capture the data, and the time duration 
+ of the data.</p>
+
+<p>&#160;</p>
+
+<p>The 'Measured Data Areas' screen operates the same way as the 'Work 
+ Areas' screen. Change the 
+ 'Clock' column by double-clicking a value and selecting 
+ a new clock channel. A 
+ clock channel with a * behind it, such as 0*, means that it is the actual 
+ clock channel used to capture the data.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Configure_Button.html">Back to Configure Button</a></p>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+ 
+ <h2><a name="Awg_Pattern_Areas_Tab"></a>Awg Pattern Areas Tab</h2>
+ 
+<p>The Awg Pattern Areas tab (Figure 4) shows AWG patterns that 
+ have been loaded into resources using the 'xxx' <span class="CourierSpan">awgloader()</span> 
+ utilities, such as <span class="CourierSpan">fssawgloader()</span>. These 
+ types of data areas are called AWG Pattern Areas.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/MS-Viewer/ms-viewer_configure_awg-patt-areas.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 4 &#8211; Configure Dialog, Awg Pattern 
+ Areas Tab</p>
+
+<p>&#160;</p>
+
+<p>Data in the 'AWG Pattern Areas' list includes the name of the AWG 
+ pattern, the type of resource that has the AWG pattern loaded, the ISO-COMM 
+ or pin number of the resource, the name of the resource, the clock channel 
+ that is currently connected to the resource, and the time duration of 
+ the AWG pattern.</p>
+
+<p>&#160;</p>
+
+<p>The 'AWG Pattern Areas' screen operates the same way as the 'Work Areas' 
+ screen. Change the 
+ 'Clock' column by double-clicking a value and selecting 
+ a new clock channel. A 
+ clock channel with a * behind it, such as 0*, means that is the 
+ clock channel currently connected to the resource. If 
+ an AWG name doesn't have a clock channel connected, the Clock column 
+ shows &quot;<span class="CourierSpan">---</span>&quot;, and it is 
+ plotted in relation to clock channel 0. This 
+ is done because AWG patterns by themselves don't have a time relationship. 
+ They need a clock channel to determine when each point in the AWG will 
+ be output.</p>
+ 
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Configure_Button.html">Back to Configure Button</a></p>
+
+<p>&#160;</p>
+
+<!--(HR)============================================================-->
+<hr style="width: 70%;
+			color: #c0c0c0;
+			float: alignleft;"
+	width="70%"
+	color="#C0C0C0"
+	align="left">
+ 
+ <h2><a name="Digital_Pins_Tab"></a>Digital Pins Tab</h2>
+
+<p>The Digital Pins tab (Figure 5) shows digital driver 
+ and receiver data. This screen shows all tags in the vector file that was loaded using 
+ the <span class="CourierSpan">dssload()</span> utility.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/MS-Viewer/ms-viewer_configure_digipins.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 5 &#8211; Configure Dialog, Digital 
+ Pins Tab</p>
+
+<p>&#160;</p>
+
+<p>Select a tag from the drop-down list labeled &quot;Tags.&quot; This 
+ drop down list shows all tags in the vector file. A 
+ tag does not have to be loaded with <span class="CourierSpan">vecload()</span> 
+ or <span class="CourierSpan">vecloadms()</span> to show up in this list. When you select a 
+ tag, the text under the list box changes to show the number 
+ of steps in the tag, the number of burst steps, the total time duration, 
+ and the driver and receiver pins that are enabled for the tag.</p>
+
+<p>&#160;</p>
+
+<p>Data in the list box shows information for driver and receiver 
+ pins that are in the selected tag. This 
+ list includes the type of digital pin, the name of the pin, the mode for 
+ the pin, the state of the pins output relay, the TG connected to the pin, 
+ and the formatting for driver pins.</p>
+
+<p>&#160;</p>
+
+<p>To add digital pins to the MSViewer page, highlight a pin 
+ or pins and click the <span style="font-weight: bold;">Add To List</span> 
+ button. This 
+ places the selected digital pins in the &quot;Digital Pins to add 
+ to Mixed Signal Viewer Page&quot; list. Double-clicking 
+ a pin also adds it to the list. Clicking 
+ the <span style="font-weight: bold;">Clear List</span> button 
+ removes all names from the list. To 
+ remove a single pin from the list, double-click that name.</p>
+
+<p>&#160;</p>
+
+<p>The 'Digital Pins' configuration screen only shows digital pins 
+ that are to be added to the MSViewer page. It 
+ doesn't show waveforms selected from the other three configuration 
+ screens or the master clock sequence that will be added to the MSViewer 
+ page.</p>
+
+<p>&#160;</p>
+
+<p>Change the 'TG' and 'Format' columnsby double-clicking the 
+ field to be changed. A 
+ drop-down list of all possible TGs or Formats appears as in Figure 6.</p>
+ 
+ <p>&#160;</p>
+
+<p class="CenteredFigureLabel"><img src="../../../Graphics/Screen_Captures/EV/MS-Viewer/ms-viewer_config_digipin_format.jpg" alt="image" /></p>
+
+<p class="CenteredFigureLabel">Figure 6 &#8211; Changing the Format for Digital 
+ Pins</p>
+
+<p>&#160;</p>
+
+<p>Once you select a new TG or Format, double click the driver pin to add it to the MSViewer page list. This 
+ feature allows easy viewing of how a driver pin looks with different 
+ formatting or timing data. A 
+ TG or Format with a * behind it, such as NF*, means that it is the 
+ TG or Format that the driver pin is currently using.</p>
+
+<p>&#160;</p>
+
+<p>The check box labeled 'Display mclks for Digital Patterns' sets the 
+ sequence displayed for master clock channels 6 and 7. These 
+ are the two clock channels that control digital patterns. If you select this check box, clock channels 6 and 7 display the sequence 
+ that corresponds to the tag currently selected with the <span class="CourierSpan">vecselect()</span> utility. If 
+ the check box is not selected, channels 6 and 7 show the sequence 
+ that was selected on the first three configuration screens.</p>
+
+<p>&#160;</p>
+
+<p>When you select the waveforms you want to add to the MSViewer 
+ page, click the <span style="font-weight: bold;">OK</span> button on any 
+ of the four configuration screens to return to the MSViewer plot window. Clicking 
+ the <span style="font-weight: bold;">Cancel</span> button discards any 
+ changes made to the configuration screens, and returns you to the MSViewer 
+ plot window.</p>
+
+<p>&#160;</p>
+
+<p class="SectionRevisionHead"><a href="Configure_Button.html">Back to Configure Button</a></p>
+
+<p>&#160;</p>
+<p>&#160;</p>
+
+
+
+<p>&#160;</p>
+<p class="CenteredText">&#169;2016 Teradyne, Inc. All rights reserved.</p>
+</body>
+</html>
